@@ -173,6 +173,44 @@ test('canvas slots and the builds JSON for the scripts', async () => {
   assert.ok($('link[rel=stylesheet][href="/assets/css/landing.css"]').length);
 });
 
+test('data is escaped: HTML in names renders as text, in attributes and in the JSON script', () => {
+  const evil = '<b>x</b> & "y" </script><script>alert(1)</script>';
+  const pair = (n) => ({
+    tool: { name: `${evil} tool ${n}`, summary: evil, open: 'https://example.org/?a=1&b="2"', drawing: 'graph' },
+    story: { problem: evil, approach: evil, result: evil },
+    caseStudy: { name: `${evil} case ${n}`, summary: evil, href: '/case-studies/x/' },
+  });
+  const hostile = [
+    { id: 'evil', name: evil, group: 'main', pairs: [pair(1), pair(2)] },
+    { id: 'evil-other', name: `${evil} other`, group: 'other', pairs: [{ ...pair(3), tool: { ...pair(3).tool, open: null }, caseStudy: { name: evil, summary: null, href: null } }] },
+  ];
+  const capabilities = caps.map((c, i) => (i === 0 ? { ...c, title: evil, text: evil } : c));
+  const hData = buildBuildsData(hostile);
+  const html = renderTemplate('partials/landing.njk', { site, home: { ...home, capabilities }, buildsData: hData });
+  assert.doesNotMatch(html, /<b>x<\/b>/, 'no raw tag from data');
+  assert.doesNotMatch(html, /<script>alert/, 'no injected script');
+  const $ = cheerio.load(html);
+  assert.equal($('b').filter((_, b) => $(b).text() === 'x').length, 0);
+  assert.equal($('script').length, 1, 'only the JSON script');
+  assert.equal(text($('section.lp-build[data-build=evil] h2.lp-bname')), evil);
+  assert.equal(text($('.tb').first()), evil);
+  assert.equal(text($('#lp-other li').first()), `${evil} other`);
+  assert.equal(text($('.dz-n').first()), `${evil} tool 1`);
+  assert.equal(text($('.tw-name b').first()), `${evil} tool 1`);
+  assert.equal(text($('.dz-s').first()), evil);
+  assert.equal(text($('.dz-part p').first()), evil);
+  assert.equal(text($('.dz-cn').first()), `${evil} case 1`);
+  assert.equal(seen($, $('.lp-card').first().find('h2')), evil);
+  assert.equal($('.lp-pairs').attr('aria-label'), `Pairs in ${evil}`);
+  assert.equal($('a.tw').first().attr('aria-label'), `Open the tool: ${evil} tool 1 (opens in a new tab)`);
+  assert.equal($('a.tw').first().attr('href'), 'https://example.org/?a=1&b="2"');
+  assert.equal(text($('.lp-card').first().find('.lp-prove .sr-only')), `: ${evil}`);
+  const json = $('script#lp-builds').html();
+  assert.doesNotMatch(json, /[<>]/);
+  assert.doesNotMatch(json, /<\/script/i);
+  assert.deepEqual(JSON.parse(json), { builds: hData.all, capabilities });
+});
+
 test('head: title, a description from the five capability titles, JSON-LD jobTitle from site.json', async () => {
   const $ = await page();
   assert.equal($('title').text(), 'Stephen Groff — Data & AI');
@@ -199,16 +237,42 @@ test('no-JS completeness: all cards, every build and every tool and case-study l
     const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
     const p = await ctx.newPage();
     await p.goto(server.url + '/');
+    // isVisible() is true for opacity:0 and for elements stacked under others, so also require full opacity
+    // (the product over the element and its ancestors) and visibility:visible.
     const visible = async (sel) => {
       const loc = p.locator(sel);
       const n = await loc.count();
-      for (let i = 0; i < n; i++) assert.equal(await loc.nth(i).isVisible(), true, `${sel} #${i}`);
+      for (let i = 0; i < n; i++) {
+        const el = loc.nth(i);
+        assert.equal(await el.isVisible(), true, `${sel} #${i}`);
+        const { opacity, visibility } = await el.evaluate((node) => {
+          let o = 1;
+          for (let e = node; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
+          return { opacity: o, visibility: getComputedStyle(node).visibility };
+        });
+        assert.equal(opacity, 1, `${sel} #${i}: opacity`);
+        assert.equal(visibility, 'visible', `${sel} #${i}: visibility`);
+      }
       return n;
     };
+    assert.equal(await visible('.lp-card'), 5);
     assert.equal(await visible('.lp-card h2'), 5);
+    assert.equal(await visible('.lp-card p'), 5);
     assert.equal(await visible('.lp-card a.lp-prove'), 5);
+    // The cards are stacked one under another, not piled in one grid cell.
+    const boxes = await p.locator('.lp-card').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const [a, b] = [boxes[i], boxes[j]];
+        const overlap = a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+        assert.equal(overlap, false, `cards ${i} and ${j} overlap`);
+      }
+    }
     assert.equal(await visible('section.lp-build'), 7);
+    assert.equal(await visible('article.dz'), 9);
+    assert.equal(await visible('.dz-tool .dz-n'), 9);
     assert.equal(await visible('a.tw'), 3);
+    assert.equal(await visible('div.tw.tw-soon'), 6);
     assert.equal(await visible('a.dz-read'), 5);
     assert.equal(await visible('#lp-links a'), 5);
   } finally {
