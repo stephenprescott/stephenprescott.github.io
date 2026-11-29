@@ -1,4 +1,14 @@
----
-layout: layouts/landing.njk
-title: Stephen Groff
+---js
+{
+  layout: "layouts/landing.njk",
+  title: "Stephen Groff",
+  fullTitle: "Stephen Groff — Data & AI",
+  hideShellNav: true,
+  chatFab: true,
+  chatPlaceholder: "Ask me about my experience",
+  eleventyComputed: {
+    // "Stephen Groff: " + the five capability titles. No location or job title (spec: never show on /).
+    description: (data) => `Stephen Groff: ${data.home.capabilities.map((c) => c.title).join(", ")}.`,
+  },
+}
 ---

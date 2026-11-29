@@ -8,7 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% set pageTitle = cs.title if cs else title -%}
 {% set pageDesc = (cs.summary if cs else description) or site.description -%}
-<title>{% if pageTitle and pageTitle != site.name %}{{ pageTitle }} — {% endif %}{{ site.name }}{% if not pageTitle or pageTitle == site.name %} — {{ site.title }}{% endif %}</title>
+{#- fullTitle (front matter) replaces the whole title and og:title, e.g. on / where the job title must not show. -#}
+<title>{% if fullTitle %}{{ fullTitle }}{% else %}{% if pageTitle and pageTitle != site.name %}{{ pageTitle }} — {% endif %}{{ site.name }}{% if not pageTitle or pageTitle == site.name %} — {{ site.title }}{% endif %}{% endif %}</title>
 <meta name="description" content="{{ pageDesc }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 
@@ -19,7 +20,7 @@
 <meta name="theme-color" content="#0d1117">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{ pageTitle or site.name }}">
+<meta property="og:title" content="{{ fullTitle or pageTitle or site.name }}">
 <meta property="og:description" content="{{ pageDesc }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta name="twitter:card" content="summary">
@@ -42,7 +43,8 @@
 {% endfor %}</head>
 <body class="sh-root">
 <a class="sh-skip" href="#main">Skip to content</a>
-{{ shellNav(site) }}
+{#- hideShellNav: the page carries its own main navigation (on /, the landing link row). -#}
+{% if not hideShellNav %}{{ shellNav(site) }}{% endif %}
 <main id="main">
 {{ content | safe }}
 </main>
@@ -50,7 +52,7 @@
 {% if chatEndpoint %}{{ chatPanel(chatEndpoint, chat.starters, site.url) }}
 <script src="/assets/js/chat.js" defer></script>
 {% endif %}
-<script>
+{% if not hideShellNav %}<script>
 (function () {
   var nav = document.querySelector('[data-sh-nav]'), btn = nav.querySelector('.sh-menu-btn'), links = nav.querySelector('.sh-links');
   function solid() { nav.classList.toggle('solid', window.scrollY > 24); }
@@ -62,6 +64,7 @@
   addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
 </script>
+{% endif %}
 {% for s in scripts %}<script src="{{ s }}" defer></script>
 {% endfor %}</body>
 </html>
