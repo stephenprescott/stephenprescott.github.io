@@ -6,4 +6,24 @@ scripts:
   - /assets/js/universe.js
   - /assets/js/landing.js
 ---
+{#- The fail-safe. html.js (set in the head) lets the cards share one cell so the first paint doesn't jump when
+    landing.js starts. If universe.js or landing.js fails to load or throws, or the page isn't enhanced 3 s after load,
+    drop html.js and html.lp-on (and mark html.lp-off) so every card and every build stacks, readable, as without script. -#}
+<script>
+(function () {
+  var root = document.documentElement, done = false;
+  function off() {
+    if (done) return; done = true;
+    root.classList.remove('js', 'lp-on'); root.classList.add('lp-off');
+  }
+  var mine = /\/assets\/js\/(universe|landing)\.js/;
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'SCRIPT' ? mine.test(t.src) : mine.test(e.filename || '')) off();
+  }, true);
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (!(window.Landing && root.classList.contains('lp-on'))) off(); }, 3000);
+  });
+})();
+</script>
 {% include "partials/landing.njk" %}

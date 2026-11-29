@@ -164,25 +164,87 @@ test('the descent: scrolling fades the hero, shows the explorer and settles the 
   });
 });
 
-test('scene script blocked: everything readable, no errors, cards stacked', async () => {
-  await withPage({
-    ready: false,
-    setup: (page) => page.route('**/assets/js/universe.js', (route) => route.abort()),
-  }, async (page, errors) => {
-    await page.waitForLoadState('load');
-    await page.waitForTimeout(1500);
-    assert.deepEqual(errors.filter((e) => !/Failed to load resource/.test(e)), []);
-    const r = await page.evaluate(() => {
-      const op = (node) => { let o = 1; for (let e = node; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return o; };
-      const vis = (sel) => [...document.querySelectorAll(sel)].map((e) => e.getClientRects().length > 0 && op(e) === 1 && getComputedStyle(e).visibility === 'visible');
-      return {
-        cards: vis('.lp-card'), titles: vis('.lp-card h2'), builds: vis('section.lp-build'), dz: vis('article.dz'), links: vis('#lp-links a'),
-        boxes: [...document.querySelectorAll('.lp-card')].map((e) => e.getBoundingClientRect().toJSON()),
-      };
+// Everything readable: every card, title, build, dossier and link shown at full opacity, and the cards not overlapping
+// (runs in the page; true once it holds).
+const readableInPage = () => {
+  const op = (node) => { let o = 1; for (let e = node; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return o; };
+  const vis = (sel) => { const l = [...document.querySelectorAll(sel)]; return l.length > 0 && l.every((e) => e.getClientRects().length > 0 && op(e) === 1 && getComputedStyle(e).visibility === 'visible'); };
+  const b = [...document.querySelectorAll('.lp-card')].map((e) => e.getBoundingClientRect());
+  const apart = b.every((x, i) => b.every((y, j) => j <= i || !(x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom)));
+  return b.length === 5 && apart && ['.lp-card', '.lp-card h2', '.lp-card p', 'section.lp-build', 'article.dz', '#lp-links a'].every(vis);
+};
+
+// The fail-safe: whichever way the scripts fail, the page falls back to the static layout within about 4 s.
+const failures = [
+  ['universe.js blocked', '**/assets/js/universe.js', (route) => route.abort()],
+  ['landing.js blocked', '**/assets/js/landing.js', (route) => route.abort()],
+  ['landing.js throws during setup', '**/assets/js/landing.js', (route) => route.fulfill({ contentType: 'text/javascript', body: "document.documentElement.classList.add('lp-on'); throw new Error('setup failed');" })],
+  ['landing.js never enhances', '**/assets/js/landing.js', (route) => route.fulfill({ contentType: 'text/javascript', body: '/* nothing */' })],
+];
+for (const [name, url, handler] of failures) {
+  test(`fail-safe (${name}): all five cards and every build readable within 4 s, no other errors`, async () => {
+    await withPage({ ready: false, setup: (page) => page.route(url, handler) }, async (page, errors) => {
+      await page.waitForFunction(new Function('return (' + readableInPage.toString() + ')()'), null, { timeout: 4000 + (/never/.test(name) ? 1500 : 0), polling: 100 });
+      assert.equal(await page.evaluate(() => document.documentElement.classList.contains('lp-on')), false);
+      assert.deepEqual(errors.filter((e) => !/Failed to load resource|setup failed/.test(e)), []);
     });
-    for (const k of ['cards', 'titles', 'builds', 'dz', 'links']) assert.ok(r[k].length && r[k].every(Boolean), `${k}: ${r[k]}`);
-    const [a, b] = r.boxes;
-    assert.ok(b.top >= a.bottom, 'cards are stacked one under another');
+  });
+}
+
+// The link row scrolled away, or opaque: never transparent over the explorer (runs in the page).
+const barClearInPage = () => {
+  const bar = document.getElementById('lp-bar'), r = bar.getBoundingClientRect();
+  return r.bottom <= 0 || getComputedStyle(bar, '::before').opacity === '1';
+};
+test('without the landing script the link row does not sit over the content when scrolled', async () => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 640 }]) {
+    for (const opts of [{ javaScriptEnabled: false }, { setup: (page) => page.route('**/assets/js/universe.js', (route) => route.abort()) }]) {
+      await withPage({ ready: false, viewport, ...opts }, async (page) => {
+        await page.waitForLoadState('load');
+        await page.evaluate(() => window.scrollTo({ top: 1600, behavior: 'instant' }));
+        await page.waitForTimeout(150);
+        assert.equal(await page.evaluate(barClearInPage), true, `${viewport.width} js=${opts.javaScriptEnabled !== false}`);
+      });
+    }
+  }
+});
+
+test('the sticky bar keeps its background after a resize while scrolled', async () => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    await withPage({ viewport }, async (page) => {
+      await page.evaluate(() => window.scrollTo({ top: document.getElementById('builds').getBoundingClientRect().top + window.scrollY, behavior: 'instant' }));
+      await page.waitForTimeout(200);
+      await page.setViewportSize({ width: viewport.width, height: viewport.height - 56 });
+      await page.waitForTimeout(400);
+      await page.evaluate(() => window.scrollBy({ top: -200, behavior: 'instant' }));
+      await page.waitForTimeout(200);
+      const r = await page.evaluate(() => {
+        const bar = document.getElementById('lp-bar');
+        return { top: bar.getBoundingClientRect().top, stuck: bar.classList.contains('stuck') };
+      });
+      assert.ok(Math.abs(r.top) < 1, `${viewport.width}: the bar is stuck at the top (${r.top})`);
+      assert.equal(r.stuck, true, `${viewport.width}: .stuck`);
+      await page.waitForFunction(() => getComputedStyle(document.getElementById('lp-bar'), '::before').opacity === '1', null, { timeout: 1000 });
+    });
+  }
+});
+
+test('keyboard focus shows a ring on the link row', async () => {
+  await withPage({}, async (page) => {
+    const ring = () => page.evaluate(() => { const s = getComputedStyle(document.activeElement); return { el: document.activeElement.textContent.trim(), style: s.outlineStyle, w: parseFloat(s.outlineWidth) }; });
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press('Tab');
+      const r = await ring();
+      if (r.el === 'Résumé') break;
+    }
+    const seenNames = [];
+    for (let i = 0; i < 5; i++) {
+      const r = await ring();
+      seenNames.push(r.el);
+      assert.ok(r.style !== 'none' && r.w > 0, `${r.el}: keyboard focus ring (${r.style} ${r.w})`);
+      await page.keyboard.press('Tab');
+    }
+    assert.deepEqual(seenNames, ['Résumé', 'LinkedIn', 'Email', 'AI Builds', 'Case Studies']);
   });
 });
 
