@@ -1,0 +1,221 @@
+// The v2 landing page's top screen and descent (src/assets/js/landing.js + landing.css) in a real browser:
+// the rotating capability cards, the black hole's size and its fade-out edges, the scene failing, and no
+// horizontal scroll. Headless Chromium has no GPU, so these check state and geometry, never frame rate.
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { build } from './helpers/build.mjs';
+import { serve } from './helpers/serve.mjs';
+
+let server;
+let browser;
+before(async () => {
+  server = await serve(await build());
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser.close();
+  await server.close();
+});
+
+const DESK = { width: 1440, height: 900 };
+
+// Open / in a fresh context; collects page errors and console errors. `setup(page)` runs before navigation;
+// `ready` waits for landing.js to enhance the page (false: for tests where it must not).
+async function withPage(opts, fn) {
+  const { setup, ready = true, ...ctxOpts } = opts;
+  const ctx = await browser.newContext({ viewport: DESK, ...ctxOpts });
+  try {
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    if (setup) await setup(page);
+    await page.goto(server.url + '/');
+    if (ready) await page.waitForFunction(() => document.documentElement.classList.contains('lp-on') && window.Landing, null, { timeout: 30000 });
+    await fn(page, errors);
+  } finally {
+    await ctx.close();
+  }
+}
+const card = (page) => page.evaluate(() => window.Landing.state().card);
+const box = (page, sel) => page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().toJSON());
+
+test('enhanced: html.lp-on, Landing.state() and Landing.flyTo, one build and one dossier showing', async () => {
+  await withPage({}, async (page, errors) => {
+    const s = await page.evaluate(() => window.Landing.state());
+    assert.deepEqual(Object.keys(s).sort(), ['build', 'card', 'comets', 'flying', 'pair']);
+    assert.equal(s.card, 0);
+    assert.equal(s.build, 'data-central');
+    assert.equal(s.pair, 0);
+    assert.equal(await page.evaluate(() => typeof window.Landing.flyTo), 'function');
+    const shown = await page.evaluate(() => ({
+      builds: [...document.querySelectorAll('section.lp-build')].filter((e) => e.getClientRects().length).map((e) => e.dataset.build),
+      dz: [...document.querySelectorAll('article.dz')].filter((e) => e.getClientRects().length).length,
+      cards: [...document.querySelectorAll('.lp-card')].filter((e) => getComputedStyle(e).visibility === 'visible').length,
+    }));
+    assert.deepEqual(shown.builds, ['data-central']);
+    assert.equal(shown.dz, 1);
+    assert.equal(shown.cards, 1);
+    assert.deepEqual(errors, []);
+  });
+});
+
+test('cards rotate every 4.32 s', async () => {
+  await withPage({}, async (page) => {
+    const ms = await page.evaluate(() => new Promise((res) => {
+      const t0 = performance.now();
+      (function poll() { if (window.Landing.state().card === 1) res(performance.now() - t0); else requestAnimationFrame(poll); })();
+    }));
+    assert.ok(ms >= 4000 && ms <= 4700, `card 0 -> 1 took ${Math.round(ms)} ms`);
+  });
+});
+
+test('hover on the title pauses; hover on empty card area does not', async () => {
+  await withPage({}, async (page) => {
+    const h2 = await box(page, '.lp-card.on h2');
+    await page.mouse.move(h2.x + h2.width / 2, h2.y + h2.height / 2);
+    await page.waitForTimeout(5000);
+    assert.equal(await card(page), 0, 'paused while the pointer is on the title');
+    // 300px left of the text, kept inside #lp-cards (at 1440 the title is wide enough that 300px left of it
+    // can fall outside the card area, which would test pointerleave instead).
+    const cards = await box(page, '#lp-cards');
+    const x = Math.max(cards.x + 8, h2.x - 300);
+    assert.ok(x < h2.x - 50 && x > cards.x, 'the point is in the card area, clear of the text');
+    await page.mouse.move(x, h2.y + h2.height / 2);
+    await page.mouse.move(x + 2, h2.y + h2.height / 2);
+    await page.waitForFunction(() => window.Landing.state().card === 1, null, { timeout: 6000 });
+  });
+});
+
+test('focus inside the card pauses', async () => {
+  await withPage({}, async (page) => {
+    await page.evaluate(() => document.querySelector('.lp-card.on a.lp-prove').focus());
+    await page.waitForTimeout(5000);
+    assert.equal(await card(page), 0);
+    await page.evaluate(() => document.activeElement.blur());
+    await page.waitForFunction(() => window.Landing.state().card === 1, null, { timeout: 6000 });
+  });
+});
+
+test('reduced motion: no rotation and a still hole', async () => {
+  await withPage({ reducedMotion: 'reduce' }, async (page, errors) => {
+    await page.waitForTimeout(6000);
+    assert.equal(await card(page), 0);
+    assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+    const a = await page.evaluate(() => document.getElementById('lp-hole').toDataURL());
+    await page.waitForTimeout(400);
+    const b = await page.evaluate(() => document.getElementById('lp-hole').toDataURL());
+    assert.equal(a, b, 'the explorer hole is still');
+    // a still hole in the first screen
+    assert.equal(await page.locator('#lp-mark canvas').count(), 1);
+    assert.deepEqual(errors, []);
+  });
+});
+
+test('disk size: about 420px across at 1440 x 900', async () => {
+  await withPage({}, async (page) => {
+    const d = await page.evaluate(() => window.Landing._hole().coreRect().disk * 2);
+    assert.ok(d >= 390 && d <= 450, `disk ${d}`);
+  });
+});
+
+test('no straight edge right of the hole: inline mask, canvas reaches past the glow', async () => {
+  await withPage({}, async (page) => {
+    const check = async (where) => {
+      const r = await page.evaluate(() => {
+        const cv = document.getElementById('lp-hole');
+        const c = window.Landing._hole().coreRect();
+        return { mask: cv.style.maskImage || cv.style.webkitMaskImage, w: cv.offsetWidth, need: c.x + 2.3 * c.disk };
+      });
+      assert.match(r.mask, /linear-gradient/, `${where}: inline mask`);
+      assert.ok(r.w >= r.need, `${where}: canvas ${r.w}px wide, glow reaches ${Math.round(r.need)}px`);
+    };
+    await check('top');
+    await page.evaluate(() => document.getElementById('builds').scrollIntoView({ behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    await check('at #builds');
+  });
+});
+
+test('the descent: scrolling fades the hero, shows the explorer and settles the hole beside it', async () => {
+  await withPage({}, async (page) => {
+    const top = await page.evaluate(() => ({ hero: +getComputedStyle(document.getElementById('top')).opacity, ex: +getComputedStyle(document.getElementById('builds')).opacity }));
+    assert.equal(top.hero, 1);
+    assert.equal(top.ex, 0);
+    // past the end of the descent (the explorer's top reaching the sticky bar)
+    await page.evaluate(() => window.scrollTo({ top: document.getElementById('builds').getBoundingClientRect().top + window.scrollY, behavior: 'instant' }));
+    await page.waitForTimeout(400);
+    const r = await page.evaluate(() => {
+      const c = window.Landing._hole().coreRect();
+      return {
+        hero: +getComputedStyle(document.getElementById('top')).opacity,
+        ex: +getComputedStyle(document.getElementById('builds')).opacity,
+        stuck: document.getElementById('lp-bar').classList.contains('stuck'),
+        holeX: c.clientX, exRight: document.getElementById('builds').getBoundingClientRect().right,
+        transform: document.getElementById('lp-hole').style.transform,
+      };
+    });
+    assert.equal(r.hero, 0);
+    assert.equal(r.ex, 1);
+    assert.equal(r.stuck, true, 'the link row is the sticky bar');
+    assert.equal(r.transform, '', 'the hole has settled');
+    assert.ok(r.holeX > r.exRight, 'the hole sits right of the explorer');
+  });
+});
+
+test('scene script blocked: everything readable, no errors, cards stacked', async () => {
+  await withPage({
+    ready: false,
+    setup: (page) => page.route('**/assets/js/universe.js', (route) => route.abort()),
+  }, async (page, errors) => {
+    await page.waitForLoadState('load');
+    await page.waitForTimeout(1500);
+    assert.deepEqual(errors.filter((e) => !/Failed to load resource/.test(e)), []);
+    const r = await page.evaluate(() => {
+      const op = (node) => { let o = 1; for (let e = node; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return o; };
+      const vis = (sel) => [...document.querySelectorAll(sel)].map((e) => e.getClientRects().length > 0 && op(e) === 1 && getComputedStyle(e).visibility === 'visible');
+      return {
+        cards: vis('.lp-card'), titles: vis('.lp-card h2'), builds: vis('section.lp-build'), dz: vis('article.dz'), links: vis('#lp-links a'),
+        boxes: [...document.querySelectorAll('.lp-card')].map((e) => e.getBoundingClientRect().toJSON()),
+      };
+    });
+    for (const k of ['cards', 'titles', 'builds', 'dz', 'links']) assert.ok(r[k].length && r[k].every(Boolean), `${k}: ${r[k]}`);
+    const [a, b] = r.boxes;
+    assert.ok(b.top >= a.bottom, 'cards are stacked one under another');
+  });
+});
+
+test('no horizontal scroll at 320, 390, 1024 and 1440', async () => {
+  for (const width of [320, 390, 1024, 1440]) {
+    await withPage({ viewport: { width, height: 844 } }, async (page) => {
+      for (const y of [0, 'builds', 'end']) {
+        await page.evaluate((y) => {
+          if (y === 'builds') document.getElementById('builds').scrollIntoView({ behavior: 'instant' });
+          else window.scrollTo({ top: y === 'end' ? document.documentElement.scrollHeight : 0, behavior: 'instant' });
+        }, y);
+        await page.waitForTimeout(150);
+        const r = await page.evaluate(() => {
+          window.scrollTo({ left: 400, behavior: 'instant' });
+          return { sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, sx: window.scrollX };
+        });
+        assert.equal(r.sx, 0, `${width} @ ${y}: scrolled sideways`);
+        assert.ok(r.sw <= r.cw, `${width} @ ${y}: scrollWidth ${r.sw} > ${r.cw}`);
+      }
+    });
+  }
+});
+
+test('phone (390 x 844): the hole sits above the explorer and the canvas reaches up past its glow', async () => {
+  await withPage({ viewport: { width: 390, height: 844 } }, async (page) => {
+    await page.evaluate(() => document.getElementById('builds').scrollIntoView({ behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    const r = await page.evaluate(() => {
+      const cv = document.getElementById('lp-hole'), c = window.Landing._hole().coreRect();
+      return { mask: cv.style.maskImage, top: parseFloat(cv.style.top), disk: c.disk, holeY: c.clientY, tabs: document.querySelector('.lp-tabsw').getBoundingClientRect().top };
+    });
+    assert.equal(r.mask, '', 'phones keep the CSS bottom fade');
+    assert.ok(-r.top >= 1.4 * r.disk - 1, 'canvas extended upward by 1.4 disk radii');
+    assert.ok(r.holeY < r.tabs, 'the hole is above the tabs');
+  });
+});
