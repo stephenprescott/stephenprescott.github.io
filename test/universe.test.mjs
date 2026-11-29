@@ -77,8 +77,10 @@ test('pulse with comet and from does not throw and draws', async () => {
   await withPage({}, async (page, errors) => {
     await page.waitForTimeout(500);
     const a = await corePixels(page);
-    await page.evaluate(() => window.hole.pulse({ comet: true, from: { clientX: 900, clientY: 100 }, speed: 2 }));
+    await page.evaluate(() => window.hole.pulse({ comet: true, from: { clientX: 700, clientY: 100 }, speed: 1.8 }));
     await page.waitForFunction(({ fn, was }) => new Function("return (" + fn + ")()")() !== was, { fn: corePixelsInPage.toString(), was: a }, { timeout: 2000 });
+    // keep watching while the comet lands, spirals in and strikes (the module has no signal for it)
+    await page.waitForTimeout(6000);
     assert.deepEqual(errors, []);
   });
 });
