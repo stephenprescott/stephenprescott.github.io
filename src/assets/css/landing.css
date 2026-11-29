@@ -16,7 +16,8 @@
 :where(.sh-root) :where(h1,h2,h3,h4,p,ul,ol){margin:0}
 :where(.sh-root) :where(svg,canvas){display:block;max-width:100%}
 :where(.sh-root) button{font:inherit;color:inherit;cursor:pointer}
-:where(.sh-root) :focus{outline:none}
+/* mouse focus shows no ring; keyboard focus keeps the shell's :focus-visible ring */
+:where(.sh-root) :focus:not(:focus-visible){outline:none}
 .sr-only,.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
 #lp-sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -44,9 +45,11 @@ html.js .lp-card.on{opacity:1;visibility:visible;transition:opacity .9s var(--ea
 .lp-prove:focus-visible{outline:1.5px solid rgba(255,138,92,.7);outline-offset:3px;border-radius:3px}
 
 /* the one link cluster: one row, the two orange list links after a thin vertical hairline; once scrolled, the sticky bar */
-.lp-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;min-height:64px;margin-top:14px}
+.lp-bar{position:relative;top:0;z-index:20;display:flex;align-items:center;justify-content:center;min-height:64px;margin-top:14px}
 .lp-bar::before{content:"";position:absolute;inset:0;background:rgba(9,12,18,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--hair);opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
 .lp-bar.stuck::before{opacity:1}
+/* sticky only once enhanced: without the script nothing gives it a background, so it would sit over the content */
+html.lp-on .lp-bar{position:sticky}
 .lp-home{position:absolute;left:clamp(16px,4.4vw,64px);top:50%;display:flex;align-items:center;min-height:44px;font:500 16px/1 var(--sans);letter-spacing:.01em;color:var(--accent);text-decoration:none;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .lp-bar.stuck .lp-home{opacity:1;visibility:visible;transition:opacity .3s}
 .lp-home:hover{color:var(--accent-hi)}

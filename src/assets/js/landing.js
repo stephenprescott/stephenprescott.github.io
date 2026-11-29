@@ -20,8 +20,10 @@
   var hero = $('#top'), stage = $('#lp-stage'), bar = $('#lp-bar'), mark = $('#lp-mark'), lists = $('#builds'), cue = $('.lp-cue');
   var holeCv = $('#lp-hole'), skyCv = $('#lp-sky'), cardsEl = $('#lp-cards');
   if (!hero || !stage || !bar || !mark || !lists || !holeCv || !skyCv || !cardsEl) return;
+  /* the fail-safe in layouts/landing.njk already gave up (a script failed to load or threw): stay static */
+  if (root.classList.contains('lp-off')) return;
   /* the scene failed to load: show the page as it is without script (every card and build stacked) */
-  if (!window.Universe) { root.classList.remove('js'); return; }
+  if (!window.Universe) { root.classList.remove('js', 'lp-on'); root.classList.add('lp-off'); return; }
   root.classList.add('lp-on');
 
   var reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
@@ -162,7 +164,8 @@
     G.T = Math.max(1, sr.top + sy - barH);
     G.finalY = G.tgtY - G.T;
     G.s0 = D1 / D;
-    G.N0 = bar.offsetTop;
+    /* the bar's natural top (once stuck, its own offsetTop reports the stuck place): just under the hero */
+    G.N0 = hero.offsetTop + hero.offsetHeight + parseFloat(getComputedStyle(bar).marginTop);
     if (RM) mountMark(D1 / UNIT); else unmountMark();
     /* Task 5: the tab underline, the tab row's edge fades and the pair picker's end fade are re-placed here */
     update();
