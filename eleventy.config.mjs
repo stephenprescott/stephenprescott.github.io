@@ -26,7 +26,10 @@ export default function (eleventyConfig) {
   const readData = (n) => JSON.parse(readFileSync(new URL(`./src/_data/${n}.json`, import.meta.url), 'utf8'));
   eleventyConfig.addGlobalData('landing', () => buildLandingData(readData('home'), readData('projects')));
   // AI Builds explorer: builds split into the main tabs and the "Other projects" menu.
-  eleventyConfig.addGlobalData('buildsData', () => buildBuildsData(readData('builds')));
+  // A test override (supplied through addGlobalData before this file runs) wins.
+  if (!('buildsData' in (eleventyConfig.globalData ?? {}))) {
+    eleventyConfig.addGlobalData('buildsData', () => buildBuildsData(readData('builds')));
+  }
 
   // Production builds refuse placeholder content (any data node with `placeholder: true`)
   // and missing launch values (chat endpoint, Web3Forms key).

@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import * as cheerio from 'cheerio';
+import { build } from './helpers/build.mjs';
+
+// Names and facts that must never appear on `/` (spec: "Anti-goals"). Matched as whole phrases,
+// case-insensitive, in visible text and in text-bearing attributes. URLs (href, src) are exempt.
+const BANNED = [
+  'Kyber Praxis', 'Praxis Fasti', 'Steppenwolf', 'Sprint Telemetry', 'Jobscan Board', 'Journal',
+  'Minneapolis–Saint Paul', 'Senior BI Developer',
+];
+const TEXT_ATTRS = ['alt', 'title', 'placeholder'];
+
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Any run of spaces matches a space, and any dash matches a dash, so "Minneapolis-Saint  Paul" is caught too.
+const phrase = (s) => new RegExp(`\\b${escape(s).replace(/\s+/g, '\\s+').replace(/[-–—]/g, '[-–—]')}\\b`, 'i');
+
+/** Everything a visitor (or a screen reader) can be shown: body text, text attributes, aria-*, <title>, meta content. */
+export function shownText(html) {
+  const $ = cheerio.load(html);
+  const parts = [$('title').text()];
+  $('meta[content]').each((_, m) => parts.push(m.attribs.content));
+  $('body script, body style, body template').remove();
+  parts.push($('body').text());
+  $('body *').each((_, el) => {
+    for (const [name, value] of Object.entries(el.attribs || {})) {
+      if (TEXT_ATTRS.includes(name) || name.startsWith('aria-')) parts.push(value);
+    }
+  });
+  return parts.join('\n');
+}
+
+export const hits = (text) => BANNED.filter((b) => phrase(b).test(text));
+
+test('the matcher: whole phrases, any case, attributes included, URLs exempt', () => {
+  const html = `<html><head><title>t</title></head><body>
+    <a href="/projects/kyber-praxis/" aria-label="KYBER praxis board">x</a>
+    <img src="/journal.png" alt="ok"><p>journaling is fine, Jobscan boards are not a phrase match</p>
+    <span title="Senior   BI developer"></span><p>Minneapolis-Saint Paul</p></body></html>`;
+  assert.deepEqual(hits(shownText(html)), ['Kyber Praxis', 'Minneapolis–Saint Paul', 'Senior BI Developer']);
+  assert.deepEqual(hits(shownText('<body><p>The Jobscan Board</p></body>')), ['Jobscan Board']);
+  assert.deepEqual(hits(shownText('<body><a href="/case-studies/morning-journaling/">Read</a></body>')), []);
+});
+
+test('never-show names are absent from the built /, and "Jobscan" alone is allowed', async () => {
+  const html = readFileSync(join(await build(), 'index.html'), 'utf8');
+  const text = shownText(html);
+  assert.deepEqual(hits(text), []);
+  assert.match(text, /\bJobscan\b/);
+});

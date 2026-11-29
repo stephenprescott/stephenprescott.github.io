@@ -1,0 +1,28 @@
+{#- One dossier card per tool/case-study pair (the landing page's AI Builds explorer).
+    Top: the TOOL eyebrow, name and summary, with the tool window (the only link to the tool) inset on the right,
+    or a dimmed "Tool coming soon" window when the tool has no URL. Middle: Problem / Approach / Result (omitted when
+    story is null). Foot: the case study (omitted when caseStudy is null), with "Read the case study →" or "Coming soon".
+    caseAnchor puts id="case-studies" on the foot: the no-JS target of the link row's "Case Studies". -#}
+{% from "components/tool-drawing.njk" import toolDrawing -%}
+{% macro dossier(p, index, caseAnchor=false) -%}
+{%- set t = p.tool -%}
+{%- set c = p.caseStudy -%}
+{%- set win %}<span class="tw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="tw-name"><b>{{ t.name }}</b></span></span><span class="tw-art" aria-hidden="true">{{ toolDrawing(t.drawing, t.name) }}</span>{% endset -%}
+<article class="dz" data-pair="{{ index }}">
+<div class="dz-top">
+<div class="dz-tool"><p class="dz-ey dz-ey-tool">Tool</p><h3 class="dz-n">{{ t.name }}</h3>{% if t.summary %}<p class="dz-s">{{ t.summary }}</p>{% endif %}</div>
+<div class="dz-win">{% if t.open -%}
+<a class="tw" href="{{ t.open }}" target="_blank" rel="noopener" aria-label="Open the tool: {{ t.name }} (opens in a new tab)">{{ win | safe }}<span class="tw-foot" aria-hidden="true"><span>Open the tool</span><span class="tw-ar">↗</span></span></a>
+{%- else -%}
+<div class="tw tw-soon">{{ win | safe }}<p class="tw-foot"><span>Tool coming soon<span class="sr-only">: {{ t.name }}</span></span><span class="tw-ar" aria-hidden="true"></span></p></div>
+{%- endif %}</div>
+</div>
+{% if p.story %}<div class="dz-story">
+{% for k in [["problem", "Problem"], ["approach", "Approach"], ["result", "Result"]] %}<div class="dz-part"><h4 class="dz-k">{{ k[1] }}</h4><p>{{ p.story[k[0]] or "Coming soon" }}</p></div>
+{% endfor %}</div>
+{% endif %}{% if c %}<div class="dz-case"{% if caseAnchor %} id="case-studies"{% endif %}>
+<div class="dz-cx"><p class="dz-ey">Case study</p><div class="dz-cl"><h3 class="dz-cn">{{ c.name }}</h3>{% if c.summary %}<p class="dz-cs">{{ c.summary }}</p>{% endif %}</div></div>
+<div class="dz-ca">{% if c.href %}<a class="dz-read" href="{{ c.href }}">Read the case study<span class="sr-only">: {{ c.name }}</span> <span class="dz-ar" aria-hidden="true">→</span></a>{% else %}<span class="dz-soon" tabindex="-1">Coming soon</span>{% endif %}</div>
+</div>
+{% endif %}</article>
+{%- endmacro %}
