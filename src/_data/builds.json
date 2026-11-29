@@ -1,0 +1,193 @@
+[
+  {
+    "id": "data-central",
+    "name": "Data Central",
+    "group": "main",
+    "pairs": [
+      {
+        "tool": {
+          "name": "Data Lifecycle",
+          "summary": "An interactive demo of one synthetic patient record moving through eight stages of the data lifecycle, from generation to a business dashboard, including what happens when a bad batch arrives.",
+          "open": "https://groffia.github.io/data-central/journey/",
+          "drawing": "pipeline"
+        },
+        "story": {
+          "problem": "Dashboards are visible; the steps behind them, and what protects the numbers, are not.",
+          "approach": "A synthetic health system's data, shown as a 3D journey of one row through the pipeline.",
+          "result": "A public demo anyone can open, with no install and no network calls."
+        },
+        "caseStudy": {
+          "name": "DLM - Baseline",
+          "summary": null,
+          "href": "/projects/data-central/"
+        }
+      },
+      {
+        "tool": {
+          "name": "AI Data Lifecycle",
+          "summary": null,
+          "open": null,
+          "drawing": "graph"
+        },
+        "story": null,
+        "caseStudy": {
+          "name": "AI DLM - Autonomous DLM",
+          "summary": null,
+          "href": null
+        }
+      },
+      {
+        "tool": {
+          "name": "Ontology",
+          "summary": null,
+          "open": null,
+          "drawing": "graph"
+        },
+        "story": null,
+        "caseStudy": {
+          "name": "Agentic Ontology",
+          "summary": null,
+          "href": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "task-telemetry",
+    "name": "Task Telemetry",
+    "group": "main",
+    "pairs": [
+      {
+        "tool": {
+          "name": "Task Telemetry",
+          "summary": "A personal agile board for cards, projects, sprints, check-ins and retrospectives, with backup and restore built in.",
+          "open": null,
+          "drawing": "kanban"
+        },
+        "story": {
+          "problem": "One place to plan my own work in sprints and keep a history.",
+          "approach": "A single-page board built with Claude, with its own database and backups.",
+          "result": "A live personal board that updates from one source file and restores from backup."
+        },
+        "caseStudy": {
+          "name": "Reimagined Sprint Board",
+          "summary": null,
+          "href": "/case-studies/agile-modern-tools/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ops-telemetry",
+    "name": "Ops Telemetry",
+    "group": "main",
+    "pairs": [
+      {
+        "tool": {
+          "name": "Ops Telemetry",
+          "summary": "A time-block planner with Day, Week, Month and Recap views, plus a Sandbox mode, and a shared demo that opens with sample data.",
+          "open": "https://claude.ai/artifact/GAGR9k39PRJhTpa1KSDhQG",
+          "drawing": "timeblock"
+        },
+        "story": {
+          "problem": "Plan the day in time blocks, then look back at how the time was used.",
+          "approach": "Day, Week, Month and Recap views from one source file, built with Claude.",
+          "result": "A planner in daily use, plus a public demo with sample data and no sign-in."
+        },
+        "caseStudy": {
+          "name": "Reimagined Ops Calendar",
+          "summary": null,
+          "href": "/case-studies/calendar-devops-tools/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "baseline-telemetry",
+    "name": "Baseline Telemetry",
+    "group": "main",
+    "pairs": [
+      {
+        "tool": {
+          "name": "ZeroPoint",
+          "summary": null,
+          "open": null,
+          "drawing": "graph"
+        },
+        "story": null,
+        "caseStudy": {
+          "name": "Cognitive Grounding",
+          "summary": null,
+          "href": "/case-studies/morning-journaling/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "telemetry-debrief",
+    "name": "Telemetry Debrief",
+    "group": "main",
+    "pairs": [
+      {
+        "tool": {
+          "name": "MirrorLog",
+          "summary": null,
+          "open": null,
+          "drawing": "graph"
+        },
+        "story": null,
+        "caseStudy": {
+          "name": "Execution Diagnostics",
+          "summary": null,
+          "href": "/case-studies/end-of-day-reflection/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "role-telemetry",
+    "name": "Role Telemetry",
+    "group": "other",
+    "pairs": [
+      {
+        "tool": {
+          "name": "Jobscan",
+          "summary": "The tool I built to find and rank job postings for my own job search: it collects postings three times a day, removes duplicates, scores them against written rules and shows the results in a small web app.",
+          "open": "https://groffia.github.io/pipeline-demo/",
+          "drawing": "ranked"
+        },
+        "story": {
+          "problem": "Job searching means checking many sources and judging each posting by hand.",
+          "approach": "Scheduled Claude Code skills collect, de-duplicate, score and explain postings three times a day.",
+          "result": "One ranked list to check instead of the sources, plus a demo with made-up data."
+        },
+        "caseStudy": null
+      }
+    ]
+  },
+  {
+    "id": "pulse-ledger",
+    "name": "Pulse Ledger",
+    "group": "other",
+    "pairs": [
+      {
+        "tool": {
+          "name": "Quant Radar",
+          "summary": "A research project that tests whether a systematic model can score altcoins and issue Buy, Neutral, Exit or Short signals, judged on return after trading costs.",
+          "open": null,
+          "drawing": "signal"
+        },
+        "story": {
+          "problem": "Can a systematic model score altcoins with signals that survive trading costs?",
+          "approach": "Free data, walk-forward tests with written pass marks, and every attempt recorded.",
+          "result": "Research only and still in progress. No orders, and not trading advice."
+        },
+        "caseStudy": {
+          "name": "Algorithmic Signal Detection",
+          "summary": null,
+          "href": null
+        }
+      }
+    ]
+  }
+]

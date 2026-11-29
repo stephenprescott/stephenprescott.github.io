@@ -20,6 +20,38 @@
     "headline": "I turn data into decisions",
     "headlineAccent": "decisions"
   },
+  "capabilities": [
+    {
+      "id": "decision-intelligence",
+      "title": "Data & Decision Intelligence",
+      "text": "Turning raw business data into clear forecasts and strategy.",
+      "anchor": "decision-intelligence"
+    },
+    {
+      "id": "data-lifecycle-mesh",
+      "title": "Data Lifecycle & Mesh Engineer",
+      "text": "Building reliable, end-to-end pipelines that organize company data.",
+      "anchor": "data-lifecycle-mesh"
+    },
+    {
+      "id": "kinetic-governance",
+      "title": "Kinetic Intelligence & Governance",
+      "text": "Setting security guardrails so AI safely automates business tasks.",
+      "anchor": "kinetic-governance"
+    },
+    {
+      "id": "ontology-telemetry",
+      "title": "AI Ontology & Telemetry",
+      "text": "Connecting business data to ground AI and track performance.",
+      "anchor": "ontology-telemetry"
+    },
+    {
+      "id": "autonomous-intelligence",
+      "title": "Autonomous Intelligence Developer",
+      "text": "Building custom AI agents that automate multi-step workflows.",
+      "anchor": "autonomous-intelligence"
+    }
+  ],
   "stats": [
     {
       "id": "years",
