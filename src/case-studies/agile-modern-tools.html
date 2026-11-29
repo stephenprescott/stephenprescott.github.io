@@ -1,0 +1,131 @@
+---
+permalink: /case-studies/agile-modern-tools/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Limits of Agile and the Need for Modern Tools — Stephen Groff</title>
+<meta name="description" content="Why Agile, now the default way to deliver software, is underdelivering, and what new tools can and cannot fix.">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Limits of Agile and the Need for Modern Tools">
+<meta property="og:description" content="Why Agile, now the default way to deliver software, is underdelivering, and what new tools can and cannot fix.">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<link rel="stylesheet" href="/assets/css/case-study.css">
+</head>
+<body>
+<nav class="top" aria-label="Quick links">
+  <a class="home" href="/">Stephen Groff</a>
+</nav>
+<main>
+  <header class="dz">
+    <div class="dz-h">
+      <p class="ey k">Case study</p>
+      <h1>The Limits of Agile and the Need for Modern Tools</h1>
+      <p class="lede">Why Agile, now the default way to deliver software, is underdelivering, and what new tools can and cannot fix.</p>
+      <p class="meta">Evidence review · November 2026 · 9 sources</p>
+    </div>
+    <div class="dz-p">
+      <div class="pa"><p class="gk k">Question</p><p>Is Agile failing, and do teams need new tools to make it work?</p></div>
+      <div class="pa"><p class="gk k">Evidence</p><p>Industry surveys, developer experience research and practitioner commentary from Agile's originators.</p></div>
+      <div class="pa"><p class="gk k">Finding</p><p>The principles hold; information flow does not. Pilot a tool layer that links work to outcomes.</p></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside><nav aria-label="On this page"><p class="k">On this page</p><ul><li><a href="#executive-summary">Executive summary</a></li><li><a href="#background-and-method">Background and method</a></li><li><a href="#problem-1-agile-in-name-only">Problem 1: Agile in name only</a></li><li><a href="#problem-2-scaling-and-coordination">Problem 2: Scaling and coordination</a></li><li><a href="#problem-3-metrics-requirements-and-visibility">Problem 3: Metrics, requirements and visibility</a></li><li><a href="#problem-4-tooling-overhead-and-developer-friction">Problem 4: Tooling overhead and developer friction</a></li><li><a href="#the-need-for-modern-tools">The need for modern tools</a></li><li><a href="#comparative-analysis">Comparative analysis</a></li><li><a href="#risks">Risks</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#recommendation-and-pilot">Recommendation and pilot</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#sources">Sources</a></li></ul></nav></aside>
+    <article>
+<section id="executive-summary"><h2>Executive summary</h2>
+<p>This case study reviews why Agile, now the default delivery method, is underdelivering for many organizations, and whether new tools are the fix.</p>
+<ul><li><strong>Satisfaction:</strong> only 44% of practitioners say Agile is working somewhat or very well<sup><a href="#s1" aria-label="Source 1">1</a></sup>. Only 13% say it is fully embedded<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Ceremony over outcomes:</strong> two Manifesto signatories argue the name now covers imposed, process-heavy practice that departs from the original principles<sup><a href="#s8" aria-label="Source 8">8</a> <a href="#s9" aria-label="Source 9">9</a></sup>.</li><li><strong>Scaling:</strong> 74% of organizations run hybrid or homegrown models, and only 15% of business leaders take part meaningfully<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Measurement:</strong> 52% cannot measure business outcomes, and nearly half still rely on spreadsheets<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Tool friction:</strong> half of developers lose 10 or more hours a week to non-coding friction; finding information is the top cause<sup><a href="#s6" aria-label="Source 6">6</a> <a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>Failure claims:</strong> a widely reported "268% higher failure rate" for Agile comes from a weak, commissioned survey and should not be cited as proof<sup><a href="#s3" aria-label="Source 3">3</a> <a href="#s4" aria-label="Source 4">4</a></sup>.</li></ul>
+<p><strong>Recommendation:</strong> treat the problem as one of visibility and information flow, not of method. Pilot a modern tool layer that connects work, requirements and outcomes, with success measures fixed in advance.</p>
+</section>
+<section id="background-and-method"><h2>Background and method</h2>
+<p>Agile began in 2001 as a short set of values and principles for building software in small, frequent increments. It is now the mainstream method: Scrum alone is used by 63% of Agile teams<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
+<p>This report synthesizes industry surveys, vendor research and practitioner commentary compiled on 29 November 2026. It is an evidence review, not a study of a single organization. No controlled trial comparing Agile with another method was found.</p>
+<div class="tw"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td data-h="Term">Industry survey</td><td data-h="Meaning">Self-selected practitioners answering a vendor-sponsored questionnaire. Shows sentiment, not cause.</td></tr><tr><td data-h="Term">Commissioned study</td><td data-h="Meaning">Research paid for by a party with something to sell. Read with caution.</td></tr><tr><td data-h="Term">Developer friction</td><td data-h="Meaning">Time lost to non-coding work: searching for information, switching tools, meetings, unclear requirements.</td></tr><tr><td data-h="Term">Hybrid model</td><td data-h="Meaning">A mix of Agile frameworks, or an organization's own framework, in place of one standard method.</td></tr></tbody></table></div>
+</section>
+<section id="problem-1-agile-in-name-only"><h2>Problem 1: Agile in name only</h2>
+<h3>Satisfaction is low and adoption is shallow</h3>
+<p>In the 17th State of Agile survey, only 44% said Agile was working somewhat or very well; a little more than a quarter said it was not working well<sup><a href="#s1" aria-label="Source 1">1</a></sup>. A year later, only 13% said Agile is fully embedded in their organization<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
+<p>Both figures come from a vendor survey of self-selected practitioners, a third of them Agile coaches<sup><a href="#s1" aria-label="Source 1">1</a></sup>. The direction is clear; the precise level is not.</p>
+<h3>The originators say the practice has drifted</h3>
+<ul><li><strong>Dave Thomas (2014).</strong> "The word 'agile' itself has been lost to us." He argues that "agility cannot be imposed from the top" and that values are "a compass, not a map"<sup><a href="#s9" aria-label="Source 9">9</a></sup>.</li><li><strong>Ron Jeffries (2018).</strong> Developers should "abandon 'Agile'". He calls the bad versions "Faux Agile" or "Dark Agile", and says many named methods are "far too commonly the enemy of good software development"<sup><a href="#s8" aria-label="Source 8">8</a></sup>.</li></ul>
+<p>Both authors keep the original values. Their complaint is about imposed process and ritual, not about short, iterative delivery.</p>
+<h3>Culture is the most cited barrier</h3>
+<p>Almost half of respondents named "generalized resistance to organizational change or culture clash" as the reason the business side does not embrace Agile, up 7 points from 2022<sup><a href="#s1" aria-label="Source 1">1</a></sup>. This is a people and leadership problem; tools cannot solve it alone.</p>
+</section>
+<section id="problem-2-scaling-and-coordination"><h2>Problem 2: Scaling and coordination</h2>
+<h3>Agile works best small</h3>
+<div class="tw"><table><thead><tr><th>Company size</th><th>At least half of applications delivered on time and with quality</th></tr></thead><tbody><tr><td data-h="Company size">Small</td><td data-h="At least half of applications delivered on time and with quality">74%<sup><a href="#s1" aria-label="Source 1">1</a></sup></td></tr><tr><td data-h="Company size">Large</td><td data-h="At least half of applications delivered on time and with quality">62%<sup><a href="#s1" aria-label="Source 1">1</a></sup></td></tr></tbody></table></div>
+<p>The 12-point gap is self-reported, but it matches the survey's finding that small-company respondents are more likely to be satisfied<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
+<h3>Organizations have stopped standardizing</h3>
+<ul><li><strong>Fragmented frameworks.</strong> 74% use hybrid or homegrown models<sup><a href="#s2" aria-label="Source 2">2</a></sup>. Earlier, 22% said they follow no mandated framework and 12% had built their own<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</li><li><strong>Scaled frameworks are unstable.</strong> SAFe usage fell from a peak of 53% to 26%, then rebounded to 44%<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Leaders are absent.</strong> Only 15% of business leaders participate meaningfully in Agile practices<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li></ul>
+<p>Jeffries argues that large-scale methods "appear actually to recommend imposition of process", naming SAFe, Scaled Scrum and LeSS<sup><a href="#s8" aria-label="Source 8">8</a></sup>. This is opinion, but it matches the instability in the survey data.</p>
+<h3>Why this matters for tools</h3>
+<p>When every team runs a different process, no single board shows the whole picture. Cross-team work, dependencies and outcomes fall into the gaps between tools. The next two problems follow from this.</p>
+</section>
+<section id="problem-3-metrics-requirements-and-visibility"><h2>Problem 3: Metrics, requirements and visibility</h2>
+<h3>Teams cannot see whether work pays off</h3>
+<div class="tw"><table><thead><tr><th>Finding (18th State of Agile)</th><th>Share</th></tr></thead><tbody><tr><td data-h="Finding (18th State of Agile)">Report declining software quality</td><td data-h="Share">63%<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr><tr><td data-h="Finding (18th State of Agile)">Struggle to prioritize because insights are unreliable</td><td data-h="Share">53%<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr><tr><td data-h="Finding (18th State of Agile)">Cannot measure business outcomes</td><td data-h="Share">52%<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr><tr><td data-h="Finding (18th State of Agile)">Still rely on spreadsheets</td><td data-h="Share">Nearly half<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr><tr><td data-h="Finding (18th State of Agile)">Use AI-driven analytics at scale</td><td data-h="Share">6%<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr></tbody></table></div>
+<p>The tension is visible in the same survey: 55% claim end-to-end visibility and 65% say their toolchain is well aligned, yet most cannot tie work to outcomes<sup><a href="#s2" aria-label="Source 2">2</a></sup>. Activity is tracked; value is not.</p>
+<h3>Requirements remain the weak point</h3>
+<p>The Engprax survey of 600 engineers found projects with clear requirements documented before development were 97% more likely to succeed<sup><a href="#s3" aria-label="Source 3">3</a></sup>. Psychological safety was linked to an 87% higher success rate<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</p>
+<p>The same survey produced the headline that Agile projects are "268% more likely to fail". It should not be relied on:</p>
+<ul><li><strong>Commissioned.</strong> Paid for by a consultancy promoting its own book<sup><a href="#s3" aria-label="Source 3">3</a> <a href="#s4" aria-label="Source 4">4</a></sup>.</li><li><strong>Thin method.</strong> Four days of fieldwork; the article does not define failure or show how 268% was computed<sup><a href="#s3" aria-label="Source 3">3</a> <a href="#s4" aria-label="Source 4">4</a></sup>.</li><li><strong>Attribution.</strong> A critic argues the safety finding reflects workplace culture, not Agile itself<sup><a href="#s4" aria-label="Source 4">4</a></sup>.</li></ul>
+<p>The requirements finding is still useful as a signal: unclear intent upstream costs more than the choice of method.</p>
+</section>
+<section id="problem-4-tooling-overhead-and-developer-friction"><h2>Problem 4: Tooling overhead and developer friction</h2>
+<h3>Developers lose a day or more each week</h3>
+<div class="tw"><table><thead><tr><th>Year</th><th>Finding</th><th>Sample</th></tr></thead><tbody><tr><td data-h="Year">2026</td><td data-h="Finding">72% face the same or more friction than before AI; only 25% now save 10+ hours a week with AI, down from 68%<sup><a href="#s7" aria-label="Source 7">7</a></sup></td><td data-h="Sample">Not stated in the summary</td></tr><tr><td data-h="Year">2025</td><td data-h="Finding">50% lose 10+ hours a week to non-coding friction; 90% lose 6+ hours; 16% of time is spent coding<sup><a href="#s6" aria-label="Source 6">6</a></sup></td><td data-h="Sample">3,500 developers and managers</td></tr><tr><td data-h="Year">2024</td><td data-h="Finding">69% lose 8+ hours a week to inefficiencies, about 20% of their time<sup><a href="#s5" aria-label="Source 5">5</a></sup></td><td data-h="Sample">2,100+ developers and managers</td></tr></tbody></table></div>
+<p>All three reports come from Atlassian, a vendor of Agile tooling, so the framing favors tool-based answers.</p>
+<h3>The causes are information and switching, not coding</h3>
+<ul><li><strong>Finding information</strong> is the top friction point in 2025 and 2026<sup><a href="#s6" aria-label="Source 6">6</a> <a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>Meetings, context switching, technical debt and unclear requirements</strong> follow in 2026<sup><a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>Leaders do not see it.</strong> 63% of developers say leaders do not understand their pain points, up from 44% the year before<sup><a href="#s6" aria-label="Source 6">6</a></sup>.</li></ul>
+<h3>AI has not removed the overhead</h3>
+<p>In 2025, developers were "saving 10 hours a week using AI and losing 10 hours a week to inefficiencies"<sup><a href="#s6" aria-label="Source 6">6</a></sup>. By 2026, 65% regularly spend time correcting AI output, and only 17% say their organization has a clearly implemented AI strategy<sup><a href="#s7" aria-label="Source 7">7</a></sup>. Teams with a clear strategy were twice as likely to report less friction<sup><a href="#s7" aria-label="Source 7">7</a></sup>.</p>
+</section>
+<section id="the-need-for-modern-tools"><h2>The need for modern tools</h2>
+<p>No study was found that tests a new tool against current Agile tooling. The split below separates what the surveys show from what is inferred. The split is the author's judgement.</p>
+<h3>Documented needs</h3>
+<div class="tw"><table><thead><tr><th>Need</th><th>Evidence</th><th>Strength</th></tr></thead><tbody><tr><td data-h="Need">Faster access to information</td><td data-h="Evidence">Top developer friction point two years running<sup><a href="#s6" aria-label="Source 6">6</a> <a href="#s7" aria-label="Source 7">7</a></sup></td><td data-h="Strength">Large vendor surveys; self-report</td></tr><tr><td data-h="Need">Tie work to business outcomes</td><td data-h="Evidence">52% cannot measure outcomes; 53% distrust their insights<sup><a href="#s2" aria-label="Source 2">2</a></sup></td><td data-h="Strength">Vendor survey; self-report</td></tr><tr><td data-h="Need">Replace spreadsheets</td><td data-h="Evidence">Nearly half still rely on them<sup><a href="#s2" aria-label="Source 2">2</a></sup></td><td data-h="Strength">Vendor survey; summary only</td></tr><tr><td data-h="Need">Fewer tools and switches</td><td data-h="Evidence">Context switching ranked in the top friction points<sup><a href="#s6" aria-label="Source 6">6</a> <a href="#s7" aria-label="Source 7">7</a></sup></td><td data-h="Strength">Vendor surveys</td></tr><tr><td data-h="Need">Clear requirements before build</td><td data-h="Evidence">97% higher success with documented requirements<sup><a href="#s3" aria-label="Source 3">3</a></sup></td><td data-h="Strength">Commissioned survey; weak method</td></tr><tr><td data-h="Need">A governed approach to AI</td><td data-h="Evidence">Teams with a clear AI strategy twice as likely to report less friction<sup><a href="#s7" aria-label="Source 7">7</a></sup></td><td data-h="Strength">Vendor survey; correlational</td></tr></tbody></table></div>
+<h3>Assumed or inferred</h3>
+<div class="tw"><table><thead><tr><th>Claimed benefit</th><th>Basis</th></tr></thead><tbody><tr><td data-h="Claimed benefit">A unified view across hybrid frameworks reduces coordination cost</td><td data-h="Basis">Inferred from 74% hybrid adoption<sup><a href="#s2" aria-label="Source 2">2</a></sup>; untested</td></tr><tr><td data-h="Claimed benefit">AI agents that summarize boards and docs recover lost hours</td><td data-h="Basis">Inferred from friction data<sup><a href="#s6" aria-label="Source 6">6</a></sup>; 2026 data shows AI savings shrinking<sup><a href="#s7" aria-label="Source 7">7</a></sup></td></tr><tr><td data-h="Claimed benefit">Outcome dashboards raise leader participation</td><td data-h="Basis">No direct test found</td></tr><tr><td data-h="Claimed benefit">Better tools improve satisfaction with Agile</td><td data-h="Basis">No direct test found</td></tr></tbody></table></div>
+<h3>Findings that cut against it</h3>
+<ul><li><strong>The barrier is cultural.</strong> Culture clash is the most cited obstacle<sup><a href="#s1" aria-label="Source 1">1</a></sup>, and both originators blame imposed process, not missing tools<sup><a href="#s8" aria-label="Source 8">8</a> <a href="#s9" aria-label="Source 9">9</a></sup>.</li><li><strong>Tools already look aligned.</strong> 65% say their toolchain is well aligned, yet outcomes remain unmeasured<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>New tools add friction too.</strong> Adapting to new technology is itself a top friction point<sup><a href="#s6" aria-label="Source 6">6</a></sup>.</li></ul>
+</section>
+<section id="comparative-analysis"><h2>Comparative analysis</h2>
+<div class="tw"><table><thead><tr><th>Problem</th><th>Root cause</th><th>Can a tool help?</th><th>What a modern tool must do</th></tr></thead><tbody><tr><td data-h="Problem">Agile in name only</td><td data-h="Root cause">Imposed process, culture clash</td><td data-h="Can a tool help?">Partly</td><td data-h="What a modern tool must do">Stay light; adapt to the team's process, not enforce one</td></tr><tr><td data-h="Problem">Scaling and coordination</td><td data-h="Root cause">Fragmented frameworks, absent leaders</td><td data-h="Can a tool help?">Partly</td><td data-h="What a modern tool must do">Roll up work across hybrid teams into one view</td></tr><tr><td data-h="Problem">Metrics and visibility</td><td data-h="Root cause">Activity tracked, value not</td><td data-h="Can a tool help?">Yes</td><td data-h="What a modern tool must do">Link tickets to requirements and business outcomes</td></tr><tr><td data-h="Problem">Tooling friction</td><td data-h="Root cause">Scattered information, context switching</td><td data-h="Can a tool help?">Yes</td><td data-h="What a modern tool must do">Search and summarize across tools; reduce tool count</td></tr></tbody></table></div>
+<p>Tools address the two lower rows directly. The two upper rows need leadership and culture change; a tool can support that change but cannot create it.</p>
+<p><strong>Author's inference, not a tested result.</strong> The common thread is information flow: requirements, work and outcomes live in different places, so nobody sees the whole chain.</p>
+</section>
+<section id="risks"><h2>Risks</h2>
+<ul><li><strong>Tool sprawl.</strong> A new tool added on top of existing ones increases switching, the friction it was meant to cut<sup><a href="#s6" aria-label="Source 6">6</a></sup>.</li><li><strong>Surveillance.</strong> Outcome and activity data can turn into individual productivity scoring. In 2026, 60% said AI usage is already treated as a productivity signal<sup><a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>AI rework.</strong> 65% regularly correct AI output<sup><a href="#s7" aria-label="Source 7">7</a></sup>; unchecked AI summaries can spread errors.</li><li><strong>Process imposed by software.</strong> A tool that hard-codes a framework repeats the top-down imposition the originators warn against<sup><a href="#s8" aria-label="Source 8">8</a> <a href="#s9" aria-label="Source 9">9</a></sup>.</li></ul>
+</section>
+<section id="limitations"><h2>Limitations</h2>
+<ul><li><strong>Vendor sources.</strong> Every survey here was produced by a company selling Agile or developer tooling<sup><a href="#s1" aria-label="Source 1">1</a> <a href="#s2" aria-label="Source 2">2</a> <a href="#s5" aria-label="Source 5">5</a> <a href="#s6" aria-label="Source 6">6</a> <a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>Self-report.</strong> No source measured delivery or quality objectively.</li><li><strong>Summaries only.</strong> The 18th State of Agile and the 2026 Atlassian report were read through published summaries, not the full reports<sup><a href="#s2" aria-label="Source 2">2</a> <a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>Coverage.</strong> Searches were limited and recent. "Not found" does not mean "does not exist".</li></ul>
+</section>
+<section id="recommendation-and-pilot"><h2>Recommendation and pilot</h2>
+<p>This section is the author's inference from the evidence above. It is a proposal, not a tested protocol.</p>
+<h3>Recommended approach</h3>
+<p>Keep Agile's core values and short delivery cycles. Change the layer around them:</p>
+<ol><li><strong>One source of context.</strong> A tool that searches and summarizes across boards, docs, code and chat, so information is found, not hunted.</li><li><strong>Requirements to outcomes.</strong> Every work item links to a documented requirement and to the business measure it is meant to move.</li><li><strong>Process-agnostic roll-up.</strong> Leaders see progress across teams without forcing every team onto one framework.</li><li><strong>Governed AI.</strong> A written AI strategy that says where AI is used, who checks its output, and that usage is not a performance score.</li></ol>
+<p>Retire at least one existing tool or spreadsheet for every tool added.</p>
+<h3>Pilot</h3>
+<ul><li><strong>Scope.</strong> Two to three teams for one quarter, with a comparison group or a staggered start.</li><li><strong>Baseline first.</strong> Two weeks measuring hours lost to friction, time to find information, and share of work linked to an outcome.</li><li><strong>Measures fixed in advance.</strong> One delivery metric (such as cycle time), one quality metric (such as escaped defects), weekly friction hours, and leader participation in reviews.</li><li><strong>Safeguards.</strong> Team-level reporting only; no individual productivity scoring.</li><li><strong>Stop rules.</strong> Friction hours rise, tool count rises, or teams report the tool is dictating their process.</li></ul>
+<p>A small pilot tests fit and harm, not proof of effectiveness.</p>
+</section>
+<section id="conclusion"><h2>Conclusion</h2>
+<p>Agile's principles are not the main problem; the way it is imposed, scaled and measured is. The clearest, tool-addressable gaps are scattered information and the missing link between work and outcomes.</p>
+<p>The decisive study has not been run. It would compare matched teams using current tooling against teams using a connected, outcome-linked tool layer, and measure delivery and quality objectively. Until then, a time-limited pilot with fixed measures is the defensible course.</p>
+</section>
+      <section id="sources"><h2>Sources</h2><ol class="src"><li id="s1"><a href="https://devclass.com/2024/01/17/enterprises-struggle-with-agile-methodology-reports-long-standing-survey-of-practitioners/"><span>devclass.com</span> 2024/01/17/enterprises-struggle-with-agile-methodology-reports-long-standing-survey-of-practitioners/</a></li><li id="s2"><a href="https://www.scrum.org/resources/blog/18th-state-agile-report"><span>scrum.org</span> resources/blog/18th-state-agile-report</a></li><li id="s3"><a href="https://www.theregister.com/2024/06/05/agile_failure_rates/"><span>theregister.com</span> 2024/06/05/agile_failure_rates/</a></li><li id="s4"><a href="https://buttondown.com/JoshBl/archive/about-that-study-on-the-failure-rate-of-projects/"><span>buttondown.com</span> JoshBl/archive/about-that-study-on-the-failure-rate-of-projects/</a></li><li id="s5"><a href="https://www.atlassian.com/blog/development/developer-experience-report-2024"><span>atlassian.com</span> blog/development/developer-experience-report-2024</a></li><li id="s6"><a href="https://www.atlassian.com/blog/developer/developer-experience-report-2025"><span>atlassian.com</span> blog/developer/developer-experience-report-2025</a></li><li id="s7"><a href="https://www.atlassian.com/blog/developer/developer-experience-report-2026"><span>atlassian.com</span> blog/developer/developer-experience-report-2026</a></li><li id="s8"><a href="https://ronjeffries.com/articles/018-01ff/abandon-1/"><span>ronjeffries.com</span> articles/018-01ff/abandon-1/</a></li><li id="s9"><a href="https://www.infoq.com/news/2014/10/pragmatic-dave-agility"><span>infoq.com</span> news/2014/10/pragmatic-dave-agility</a></li></ol></section>
+    </article>
+  </div>
+</main>
+<footer>© 2026 Stephen Groff.</footer>
+</body>
+</html>
