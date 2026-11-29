@@ -150,6 +150,14 @@ html:not(.lp-js) .lp-mark{height:40px}
 html:not(.lp-js) .lp-cue{display:none}
 /* enhanced: one build and, inside it, one dossier at a time (landing.js marks them .on) */
 html.lp-on .lp-build:not(.on),html.lp-on .lp-build>.dz:not(.on){display:none}
+/* the swap: landing.js puts the builds in one box (.lp-stk), which carries the gap above them and eases its height;
+   the old build or dossier fades up and out (.lp-out, lifted out of the flow), the new one rises 8px into place (.lp-in) */
+.lp-stk{position:relative;margin-top:30px}
+.lp-stk>.lp-build{margin-top:0}
+.lp-stk.lp-anim{overflow:hidden;transition:height .28s var(--ease)}
+.lp-stk .lp-build,.lp-stk .dz{transition:opacity .26s var(--ease),transform .26s var(--ease)}
+.lp-stk .lp-in{opacity:0;transform:translateY(8px)}
+html.lp-on .lp-stk .lp-out,html.lp-on .lp-stk .lp-build>.dz.lp-out{display:block;position:absolute;left:0;right:0;margin-top:0;opacity:0;transform:translateY(-8px);transition-duration:.18s;pointer-events:none}
 
 /* ---------- the tool window: a small glass window, a line-art hint of the tool, and the whole window opens it ---------- */
 .tw{position:relative;display:flex;flex-direction:column;border:1px solid rgba(154,167,187,.2);border-radius:14px;overflow:hidden;isolation:isolate;

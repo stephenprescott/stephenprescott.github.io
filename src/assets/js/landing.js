@@ -7,10 +7,12 @@
      layout    places and scales the hole for the descent; sizes the stage
      scroll    the scroll-linked descent: hero fade, hole travel, sticky bar
      cards     the rotating capability cards
-     explorer  one build and one pair at a time (Task 5: tabs, menu, pairs, comets)
+     explorer  one build and one pair at a time: tabs, the Other projects menu, the pair picker, the swap fade, comets
      fly       the fly-down (Task 6: flyTo, the orange links, arriving hashes, the AI button)
 
-   window.Landing = { state() -> { card, build, pair, comets, flying }, flyTo(y) -> Promise<void> }
+   window.Landing = { state() -> { card, build, pair, comets, flying }, select(buildId, pairIndex = 0) -> bool, flyTo(y) -> Promise<void> }
+     comets: comets launched so far; flying: comets in flight (0 or 1). select shows a build and pair with no comet.
+   Explorer handlers do nothing once html.lp-off is set (the fail-safe gave up).
    html.lp-on is set once the page is enhanced; window.Landing is assigned after the first layout (the ready signal). */
 (function () {
   'use strict';
@@ -30,17 +32,244 @@
   var RM = reduceMQ.matches;
   function smooth(a, b, x) { var k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); }
 
-  /* ============ explorer state (Task 5 fills in the behaviour) ============ */
+  /* ============ explorer: one build and one pair at a time, swapped in place ============ */
+  /* Tabs choose a main build; "Other projects" (a tab that opens a menu) chooses the rest; the pair picker chooses
+     the pair. Every change fades the old content out and the new in, eases the height, sends one comet from the
+     control into the hole and says where the visitor now is. Selection follows focus (arrow keys). */
+  var tabsW = $('.lp-tabsw', lists), tabsEl = $('[role=tablist]', lists), menu = $('#lp-other'), trig = $('.tb-other', lists);
+  var tboV = trig ? $('.tbo-v', trig) : null, sayEl = $('#lp-say');
   var buildEls = $$('section.lp-build', lists);
+  var IDS = buildEls.map(function (s) { return s.dataset.build; });
+  var ITEMS = menu ? $$('[role=menuitemradio]', menu) : [];
+  var mainTabs = $$('.tb[data-build]', tabsEl);
+  /* TABS[i]: the row item that stands for build i (its own tab, or "Other projects") */
+  var TABS = IDS.map(function (id) { return mainTabs.filter(function (t) { return t.dataset.build === id; })[0] || trig; });
   var st = { b: 0, p: 0, comets: 0, flying: 0 };
-  function showBuild(i, p) {
-    st.b = i; st.p = p || 0;
-    buildEls.forEach(function (s, k) {
-      s.classList.toggle('on', k === i);
-      $$(':scope > article.dz', s).forEach(function (d, j) { d.classList.toggle('on', k === i && j === st.p); });
+  function off() { return root.classList.contains('lp-off'); }
+  function dzOf(s) { return $$(':scope > article.dz', s); }
+  function pairsOf(s) { return $(':scope > .lp-pairs', s); }
+  function clampPair(i, p) { return Math.max(0, Math.min(dzOf(buildEls[i]).length - 1, (+p || 0) | 0)); }
+
+  /* the builds share one box, so a swap can ease its height; the box carries the gap above the first build */
+  var stk = document.createElement('div');
+  stk.className = 'lp-stk';
+  buildEls[0].parentNode.insertBefore(stk, buildEls[0]);
+  buildEls.forEach(function (s) { stk.appendChild(s); });
+  /* the sliding underline under the chosen tab */
+  var ind = document.createElement('span');
+  ind.className = 'ind'; ind.setAttribute('aria-hidden', 'true');
+  tabsEl.appendChild(ind);
+
+  function markOn(i, p) {
+    st.b = i; st.p = p;
+    buildEls.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    dzOf(buildEls[i]).forEach(function (d, j) { d.classList.toggle('on', j === p); });
+  }
+  /* every change: the old part fades up and out (lifted out of the flow), the new one rises 8px into place,
+     the box eases to its new height. A change during a fade first settles the one running. */
+  var fadeT = 0;
+  function settle() {
+    clearTimeout(fadeT);
+    $$('.lp-out', stk).forEach(function (o) { o.classList.remove('lp-out'); o.inert = false; o.removeAttribute('aria-hidden'); o.style.top = ''; });
+    $$('.lp-in', stk).forEach(function (n) { n.classList.remove('lp-in'); });
+    stk.classList.remove('lp-anim'); stk.style.height = '';
+  }
+  function swap(oldEl, newEl, apply) {
+    settle();
+    if (RM || !oldEl || oldEl === newEl || !stk.offsetHeight) { apply(); return; }
+    var h0 = stk.offsetHeight, top = oldEl.getBoundingClientRect().top - stk.getBoundingClientRect().top;
+    apply();
+    oldEl.classList.add('lp-out'); oldEl.style.top = top + 'px'; oldEl.inert = true; oldEl.setAttribute('aria-hidden', 'true');
+    newEl.classList.add('lp-in');
+    var h1 = stk.offsetHeight;
+    stk.style.height = h0 + 'px'; stk.classList.add('lp-anim'); void stk.offsetHeight;
+    stk.style.height = h1 + 'px';
+    newEl.classList.remove('lp-in');
+    fadeT = setTimeout(settle, 300);
+  }
+
+  /* the sliding tab line */
+  function placeInd(now) {
+    var t = TABS[st.b]; if (!t) return;
+    ind.classList.toggle('now', !!now || RM);
+    ind.style.width = Math.max(10, t.offsetWidth - 24) + 'px';
+    ind.style.transform = 'translateX(' + (t.offsetLeft + 12) + 'px)';
+  }
+  /* the row's edge fades (and, wide, its nudge arrows) while tabs are cut off on that side */
+  function edges() {
+    var max = tabsEl.scrollWidth - tabsEl.clientWidth;
+    tabsW.classList.toggle('fl', tabsEl.scrollLeft > 2);
+    tabsW.classList.toggle('fr', tabsEl.scrollLeft < max - 2);
+  }
+  function keepTabInView(t) {
+    var pad = 56, l = t.offsetLeft, r = l + t.offsetWidth, sl = tabsEl.scrollLeft, w = tabsEl.clientWidth, to = null;
+    if (l - pad < sl) to = Math.max(0, l - pad);
+    else if (r + pad > sl + w) to = r + pad - w;
+    if (to != null) tabsEl.scrollTo({ left: to, behavior: RM ? 'auto' : 'smooth' });
+  }
+  tabsEl.addEventListener('scroll', edges, { passive: true });
+  /* the pair picker (phones) loses its edge fade once scrolled to its end */
+  function pickEnd() { var k = pairsOf(buildEls[st.b]); if (k) k.classList.toggle('end', k.scrollLeft >= k.scrollWidth - k.clientWidth - 2); }
+  stk.addEventListener('scroll', pickEnd, true);
+  $$('.lp-nudge', tabsW).forEach(function (n) {
+    n.addEventListener('click', function () { if (!off()) tabsEl.scrollBy({ left: +n.dataset.dir * tabsEl.clientWidth * .6, behavior: RM ? 'auto' : 'smooth' }); });
+  });
+
+  function bname(i) { var h = $('.lp-bname', buildEls[i]); return h ? h.textContent.trim() : ''; }
+  function paintControls() {
+    var cur = TABS[st.b], ob = cur === trig;
+    $$('.tb', tabsEl).forEach(function (t) { var on = t === cur; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    ITEMS.forEach(function (m) { m.setAttribute('aria-checked', String(m.dataset.build === IDS[st.b])); });
+    if (tboV) {
+      /* "Other projects · Role Telemetry" once one of them is chosen; "Other projects" otherwise */
+      tboV.hidden = !ob;
+      tboV.textContent = '';
+      if (ob) {
+        var d = document.createElement('span'); d.className = 'tbo-d'; d.setAttribute('aria-hidden', 'true'); d.textContent = '·';
+        var sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = ': ';
+        tboV.appendChild(d); tboV.appendChild(sr); tboV.appendChild(document.createTextNode(bname(st.b)));
+      }
+    }
+    var pk = pairsOf(buildEls[st.b]);
+    if (pk) $$('.pk', pk).forEach(function (k) { var on = +k.dataset.pair === st.p; k.setAttribute('aria-checked', String(on)); k.tabIndex = on ? 0 : -1; });
+    placeInd(); edges();
+  }
+  /* the live region: "Ops Telemetry: Ops Telemetry and Reimagined Ops Calendar" (cleared first, so a repeat is heard) */
+  var sayT = 0;
+  function say(t) { if (!sayEl) return; clearTimeout(sayT); sayEl.textContent = ''; sayT = setTimeout(function () { sayEl.textContent = t; }, 40); }
+  function where() {
+    var d = dzOf(buildEls[st.b])[st.p], n = d && $('.dz-n', d), c = d && $('.dz-cn', d);
+    return bname(st.b) + ': ' + (n ? n.textContent.trim() : '') + (c ? ' and ' + c.textContent.trim() : '');
+  }
+
+  /* one comet from the control just used (its side facing the hole) into the hole. The hole holds one comet at a
+     time (a new one replaces it), so at most one is in flight. FLIGHT covers the longest flight measured at speed 1.8
+     (launch to strike: 1.0-2.45 s at 1440 and 390). */
+  var FLIGHT = 2500, flyT = 0;
+  function comet(el) {
+    if (RM || !hole || !el) return;
+    var r = el.getBoundingClientRect(), bb = holeCv.getBoundingClientRect(), s = scaleNow || 1;
+    if (!r.width || bb.bottom < 0 || bb.top > window.innerHeight) return;
+    var x = G.wide ? r.right + 10 : r.left + r.width / 2, y = r.top + r.height / 2;
+    x = Math.max(bb.left + 4, Math.min(bb.right - 4, x));
+    y = Math.max(bb.top + 4, Math.min(bb.bottom - 4, y));
+    /* the canvas may be scaled by the descent's transform: the hole reads `from` in its unscaled box */
+    hole.pulse({ comet: true, speed: 1.8, from: { clientX: bb.left + (x - bb.left) / s, clientY: bb.top + (y - bb.top) / s } });
+    st.comets++; st.flying = 1;
+    clearTimeout(flyT); flyT = setTimeout(function () { st.flying = 0; }, FLIGHT);
+  }
+
+  function setBuild(i, el, p) {
+    if (i < 0 || i === st.b) return;
+    var oldS = buildEls[st.b], newS = buildEls[i];
+    p = clampPair(i, p);
+    swap(oldS, newS, function () { markOn(i, p); });
+    paintControls(); keepTabInView(TABS[i]); pickEnd();
+    comet(el); say(where());
+  }
+  function setPair(p, el) {
+    p = clampPair(st.b, p);
+    if (p === st.p) return;
+    var ds = dzOf(buildEls[st.b]), b = st.b;
+    swap(ds[st.p], ds[p], function () { markOn(b, p); });
+    paintControls();
+    comet(el); say(where());
+  }
+  /* for Task 6 (Case Studies, an arriving hash): show a build and pair, no comet */
+  function select(id, p) {
+    if (off()) return false;
+    var i = IDS.indexOf(id);
+    if (i < 0) return false;
+    closeMenu(false);
+    p = clampPair(i, p);
+    if (i !== st.b) setBuild(i, null, p); else setPair(p, null);
+    return true;
+  }
+
+  /* clicks */
+  tabsEl.addEventListener('click', function (e) {
+    var t = !off() && e.target.closest('.tb');
+    if (t && t !== trig) setBuild(IDS.indexOf(t.dataset.build), t);
+  });
+  stk.addEventListener('click', function (e) {
+    var k = !off() && e.target.closest('.pk');
+    if (k && buildEls[st.b].contains(k)) setPair(+k.dataset.pair, k);
+  });
+
+  /* "Other projects": a menu button inside the tab row */
+  function placeMenu() {
+    var wr = tabsW.getBoundingClientRect(), tr = trig.getBoundingClientRect(), vw = root.clientWidth;
+    var mw = menu.offsetWidth, left = Math.max(16, Math.min(vw - 16 - mw, tr.left));
+    menu.style.left = Math.round(left - wr.left) + 'px';
+  }
+  function openMenu(focusAt) {
+    if (!menu || off()) return;
+    if (menu.hidden) {
+      /* bring the trigger fully into the row's view first, so the panel opens right under it */
+      var l = trig.offsetLeft, r = l + trig.offsetWidth, sl = tabsEl.scrollLeft, w = tabsEl.clientWidth;
+      if (r + 8 > sl + w) tabsEl.scrollLeft = r + 8 - w; else if (l < sl) tabsEl.scrollLeft = Math.max(0, l - 8);
+      menu.hidden = false; trig.setAttribute('aria-expanded', 'true');
+      placeMenu();
+      void menu.offsetWidth; menu.classList.add('on');
+    }
+    var k = ITEMS.findIndex(function (m) { return m.getAttribute('aria-checked') === 'true'; });
+    if (focusAt === 'last') k = ITEMS.length - 1; else if (k < 0) k = 0;
+    ITEMS[k].focus({ preventScroll: true });
+  }
+  function closeMenu(refocus) {
+    if (!menu || menu.hidden) return;
+    menu.classList.remove('on'); menu.hidden = true; trig.setAttribute('aria-expanded', 'false');
+    if (refocus) trig.focus({ preventScroll: true });
+  }
+  function choose(m) {
+    setBuild(IDS.indexOf(m.dataset.build), m);   /* the comet leaves from the item itself, before the panel closes */
+    closeMenu(true);
+  }
+  if (menu && trig) {
+    trig.addEventListener('click', function () { if (off()) return; if (menu.hidden) openMenu(); else closeMenu(false); });
+    trig.addEventListener('keydown', function (e) {
+      if (off()) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); openMenu('last'); }
+    });
+    menu.addEventListener('click', function (e) { var m = !off() && e.target.closest('[role=menuitemradio]'); if (m) choose(m); });
+    menu.addEventListener('keydown', function (e) {
+      if (off()) return;
+      var i = ITEMS.indexOf(document.activeElement), n = ITEMS.length;
+      var map = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: n - 1 };
+      if (e.key in map) { e.preventDefault(); ITEMS[(map[e.key] + n) % n].focus({ preventScroll: true }); }
+      else if ((e.key === 'Enter' || e.key === ' ') && i >= 0) { e.preventDefault(); choose(ITEMS[i]); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+      else if (e.key === 'Tab') closeMenu(true);   /* focus goes back to the trigger, then Tab moves on from there */
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') e.preventDefault();
+    });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !trig.contains(e.target)) closeMenu(false); });
+    menu.addEventListener('focusout', function (e) { if (!menu.hidden && e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== trig) closeMenu(false); });
+    tabsEl.addEventListener('scroll', function () { if (!menu.hidden) placeMenu(); }, { passive: true });
+    window.addEventListener('resize', function () { closeMenu(false); });
+  }
+
+  /* keys: tabs take Left/Right/Home/End; the pair picker also takes Up/Down; selection follows focus */
+  function roving(container, sel, horizontalOnly, pick) {
+    container.addEventListener('keydown', function (e) {
+      if (off()) return;
+      var list = $$(sel, container), i = list.indexOf(document.activeElement);
+      if (i < 0) return;
+      var map = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: list.length - 1 };
+      if (!horizontalOnly) { map.ArrowDown = i + 1; map.ArrowUp = i - 1; }
+      var n = map[e.key];
+      if (n == null) return;
+      e.preventDefault();
+      var t = list[(n + list.length) % list.length];
+      t.focus({ preventScroll: true }); pick(t);
     });
   }
-  showBuild(0, 0);
+  /* the trigger is part of the row's roving focus; landing on it opens nothing and changes nothing */
+  roving(tabsEl, '.tb', true, function (t) { if (t !== trig) setBuild(IDS.indexOf(t.dataset.build), t); });
+  $$('.lp-pairs', stk).forEach(function (k) { roving(k, '.pk', false, function (b) { setPair(+b.dataset.pair, b); }); });
+
+  markOn(0, 0);
+  paintControls();
 
   /* ============ scene: the sky and the hole ============ */
   Universe.mountSky(skyCv);
@@ -167,7 +396,8 @@
     /* the bar's natural top (once stuck, its own offsetTop reports the stuck place): just under the hero */
     G.N0 = hero.offsetTop + hero.offsetHeight + parseFloat(getComputedStyle(bar).marginTop);
     if (RM) mountMark(D1 / UNIT); else unmountMark();
-    /* Task 5: the tab underline, the tab row's edge fades and the pair picker's end fade are re-placed here */
+    /* the tab underline, the tab row's edge fades and the pair picker's end fade follow the new sizes */
+    placeInd(true); edges(); pickEnd();
     update();
   }
 
@@ -237,6 +467,7 @@
     state: function () {
       return { card: CI, build: buildEls[st.b] ? buildEls[st.b].dataset.build : null, pair: st.p, comets: st.comets, flying: st.flying };
     },
+    select: select,
     flyTo: flyTo,
     /* for tests: the explorer hole's handle (coreRect) */
     _hole: function () { return hole; }
