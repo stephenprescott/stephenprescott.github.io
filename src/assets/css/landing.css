@@ -1,442 +1,337 @@
-/* The landing page (/). Ported from the approved mockup (round-11/full-page.html). Loaded after shell.css
-   and uses its tokens. Everything here reads without JavaScript; the scene and chart scripts enhance it.
-   html.lp-scene-on is set by the scene script once the hero scene is running. */
-.sh-root{--soft:rgba(216,222,233,.12);--hair:rgba(154,167,187,.14)}
-.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.lp-defs{position:absolute;width:0;height:0;overflow:hidden}
-.acc{color:var(--accent)}
+/* The landing page (/), v2 "Dossier". Ported from the approved mockup .superpowers/landing-mockups/v2/round-7/dossier.html
+   (its <style> and the parts of base.css the dark shell does not already give). Loaded on / only, after shell.css.
+   States on <html>:
+     no .js  -> no script: every card and every build stacked and readable; the tab row, pair buttons and menu trigger hidden.
+     .js     -> script expected: the cards share one cell (no jump when landing.js starts).
+     .lp-on  -> landing.js has enhanced the page: one build and one dossier at a time, the controls shown. */
 
-/* ---------- hero ---------- */
-.lp-hero{position:relative;padding:72px 0 0;text-align:center}
-.lp-core-label{display:none}
-.lp-text{position:relative;z-index:3;width:min(580px,calc(100% - 32px));margin:0 auto;text-align:center}
-/* centred: this beats the eyebrow's and headline's own margins, as in the mockup's cascade */
-.lp-hero .lp-text > *{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
-.lp-text > *{animation:lp-rise .8s var(--ease) both}
-.lp-text > :nth-child(2){animation-delay:.06s}
-.lp-text > :nth-child(3){animation-delay:.14s}
-.lp-text > :nth-child(4){animation-delay:.22s}
-@keyframes lp-rise{from{opacity:0;transform:translateY(12px)}}
-.lp-eyebrow{margin:0;font:500 12px/1.75 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.lp-eyebrow .l{display:block}
-.lp-headline{margin:.42em 0 .38em;font:500 clamp(1.75rem,.6rem + 2.2vw,2.5rem)/1.15 var(--sans);letter-spacing:-.028em;white-space:nowrap}
-.lp-lede{margin:0 auto;max-width:34em;font-size:clamp(1.02rem,.95rem + .25vw,1.125rem);line-height:1.62;color:var(--ink);opacity:.86;text-wrap:pretty}
-.lp-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:30px}
-.lp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid rgba(154,167,187,.3);border-radius:999px;background:rgba(13,17,23,.55);color:var(--ink);font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:border-color .25s,color .25s,background-color .25s}
-.lp-btn:hover{border-color:var(--accent);color:var(--accent)}
-.lp-btn.primary{background:var(--accent);border-color:var(--accent);color:#0d1117}
-.lp-btn.primary:hover{background:#ffa27e;border-color:#ffa27e;color:#0d1117}
-
-/* projects: a wrapped row of constellations under the buttons (the scene script lays them on the arc) */
-.lp-projects{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 32px;width:min(1080px,calc(100% - 32px));margin:72px auto 0;padding:0;list-style:none}
-.lp-projects > li{width:168px;min-width:0}
-.lp-proj{display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:6px;text-align:center;text-decoration:none;color:inherit}
-.lp-glyph{display:block;width:min(112px,100%);height:auto;aspect-ratio:1;overflow:visible;opacity:.84;transition:opacity .3s,filter .3s}
-.lp-proj-e{order:1;display:block;margin-top:10px;font:500 12px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);transition:opacity .35s,transform .35s var(--ease)}
-.lp-proj-t{order:2;display:block;max-width:100%;margin-top:4px;font:500 17px/1.35 var(--sans);letter-spacing:-.012em;color:var(--ink);overflow-wrap:anywhere;transition:color .3s}
-.lp-proj-t i{display:inline-block;font-style:normal;opacity:0;transform:translateX(-5px);transition:opacity .3s,transform .3s var(--ease)}
-a.lp-proj:hover .lp-glyph,a.lp-proj:focus-visible .lp-glyph{opacity:1;filter:drop-shadow(0 0 4px rgba(79,216,235,.5))}
-a.lp-proj:hover .lp-proj-t,a.lp-proj:focus-visible .lp-proj-t{color:#fff}
-a.lp-proj:hover .lp-proj-t i,a.lp-proj:focus-visible .lp-proj-t i{opacity:1;transform:none;color:var(--accent)}
-.lp-glyph .lp-gs,.lp-glyph .lp-gc,.lp-glyph .lp-gd{fill:none;stroke-width:.85}
-.lp-glyph .lp-gs{stroke:rgba(216,222,233,.62)}
-.lp-glyph .lp-gc{stroke:rgba(79,216,235,.92)}
-.lp-glyph .lp-gd{stroke:rgba(154,167,187,.55);stroke-width:1.05;stroke-linecap:round;stroke-dasharray:0 3.6}
-.lp-glyph .lp-gp circle{fill:#fff}
-.lp-glyph .lp-gp .cy{fill:#e6fcff}
-
-/* ---------- hero scene (hero-scene.js) ----------
-   With JavaScript the headline block already sits where the scene puts it (top 400px of the page; 60px is the nav), so
-   nothing jumps when the scene starts. html.lp-scene-on: the stage (#lp-scene) starts at the top of the page under the
-   nav, as tall as the script sets it; the script places the headline block, the core label and the project links on it.
-   #top.lp-arc: projects on the arc (wide screens); #top.lp-compact: the hole over the headline, projects as cards below. */
-.js .lp-hero{padding-top:340px}
-/* the scene failed or its script did not load (hero-scene.js, landing.njk): the hero's own spacing again */
-html.lp-scene-off .lp-hero{padding-top:72px}
-.js .lp-text .lp-lede{max-width:27em}
-.lp-tag{display:contents}
-.lp-cst-card{display:none}
-html.lp-scene-on .lp-hero{margin-top:-60px;padding-top:0}
-.lp-scene-on #lp-scene{position:relative;width:min(1320px,calc(100% - 48px));margin:0 auto}
-.lp-flow,.lp-sky{position:absolute;left:0;top:0;pointer-events:none}
-.lp-sky{overflow:visible}
-.lp-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.lp-scene-on .lp-text{position:absolute;left:50%;margin:0;transform:translateX(-50%)}
-.lp-scene-on .lp-core-label{display:block;position:absolute;z-index:2;left:50%;transform:translate(-50%,-100%);white-space:nowrap;font:500 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);text-shadow:0 0 8px #0d1117,0 0 16px #0d1117}
-.lp-scene-on .lp-compact .lp-core-label{display:none}
-.lp-scene-on .lp-glyph{display:none}
-.lp-scene-on .lp-projects > li.lp-off{display:none}
-
-/* the arc: each link is the box over its drawn constellation, its label underneath */
-.lp-scene-on .lp-arc .lp-projects{display:block;width:auto;margin:0;padding:0}
-.lp-scene-on .lp-arc .lp-projects > li{position:absolute;z-index:2;left:0;top:0;width:auto}
-.lp-scene-on .lp-arc .lp-proj{display:block;position:absolute;inset:0;padding:0}
-.lp-scene-on .lp-arc .lp-tag{display:block;position:absolute;top:calc(100% + 4px);left:50%;width:max-content;max-width:11em;transform:translateX(-50%);text-align:center;text-wrap:balance;text-shadow:0 0 6px #0d1117,0 0 14px #0d1117,0 0 24px #0d1117}
-.lp-scene-on .lp-arc .lp-proj-e{margin:0;letter-spacing:.1em;opacity:0;transform:translateY(4px)}
-.lp-scene-on .lp-arc .lp-proj-t{margin:0;font-size:18px;color:var(--muted)}
-.lp-scene-on .lp-arc .lp-proj-t i{margin-left:.35em}
-.lp-scene-on .lp-arc a.lp-proj:hover .lp-proj-e,.lp-scene-on .lp-arc a.lp-proj:focus-visible .lp-proj-e{opacity:1;transform:none}
-@media (hover:none){.lp-scene-on .lp-arc .lp-proj-e{opacity:1;transform:none}}
-/* a project with no eyebrow keeps its line empty, so its title sits as far under the drawing as in the mockup, where
-   every label has one */
-.lp-scene-on .lp-tag:not(:has(.lp-proj-e))::before{content:"";display:block;height:calc(12px * 1.6)}
-
-/* phones: the cards show the drawn constellation and the arrow */
-.lp-scene-on .lp-compact .lp-cst-card{display:block;width:min(124px,100%);height:auto;aspect-ratio:1;overflow:visible}
-/* as in the mockup's cards, the title follows its eyebrow with no gap */
-.lp-scene-on .lp-compact .lp-proj-t{margin-top:0}
-.lp-scene-on .lp-compact .lp-proj-t i{margin-left:.25em;opacity:1;transform:none}
-.lp-scene-on .lp-compact .lp-tag:not(:has(.lp-proj-e))::before{margin-top:10px}
-
-/* when the hero shows fewer projects than there are, a quiet pointer to the full list, just under the projects */
-.lp-more-note{position:relative;z-index:3;height:44px;margin:8px 0 0;text-align:center}
-.lp-more-below{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--tert);transition:color .25s}
-.lp-more-below:hover,.lp-more-below:focus-visible{color:var(--ink)}
-
-/* the chat launcher (chat-shell.css) steps aside while it would sit on a hero project: hero-scene.js sets
-   html.lp-chat-yield. It fades, then turns visibility:hidden, so it is out of the tab order and cannot be clicked; under
-   reduced motion chat.css drops the fade. */
-html.lp-scene-on .ws-chat .ws-chat-launcher{transition:opacity .25s,visibility 0s,background-color .25s,color .25s}
-/* until the scene's first yield check has run (hero-scene.js removes html.lp-chat-wait, set by the inline script in
-   landing.njk, which also removes it if the scene script errors or never starts) the launcher stays invisible, so it
-   cannot flash on load where it will yield */
-html.lp-chat-wait .ws-chat .ws-chat-launcher{opacity:0;visibility:hidden;transition:none}
-html.lp-chat-yield .ws-chat .ws-chat-launcher{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
-
-/* constellations: drawn in, line by line, when they come into view */
-.lp-cst{transition:opacity .5s ease}
-.lp-seg{fill:none;stroke:rgba(216,222,233,.62);stroke-width:.85;stroke-linecap:butt}
-.lp-seg.cy{stroke:rgba(79,216,235,.92)}
-.lp-seg.dt{stroke:rgba(154,167,187,.55);stroke-width:1.05;stroke-linecap:round;stroke-dasharray:0 3.6;opacity:0}
-.lp-seg:not(.dt){stroke-dasharray:1 2;stroke-dashoffset:1}
-.lp-star{opacity:0;transform-box:fill-box;transform-origin:center}
-.drawn .lp-seg:not(.dt){animation:lp-draw .6s cubic-bezier(.6,.05,.3,1) var(--d) forwards}
-.drawn .lp-seg.dt{animation:lp-fade .9s ease var(--d) forwards}
-.drawn .lp-star{animation:lp-star-in .7s var(--ease) var(--d) forwards}
-.drawn .lp-star.tw .lp-halo{animation:lp-halo 5.5s ease-in-out var(--t) infinite}
-.lp-sky .lp-cst{opacity:.84}
-.lp-sky.has-lit .lp-cst:not(.lit){opacity:.26}
-.lp-sky .lp-cst.lit{opacity:1;filter:drop-shadow(0 0 4px rgba(79,216,235,.5))}
-.lp-cst.lit .lp-seg:not(.dt):not(.cy){stroke:rgba(255,255,255,.95)}
-.lp-cst.lit .lp-seg.cy{stroke:#8eeaf5}
-@keyframes lp-draw{to{stroke-dashoffset:0}}
-@keyframes lp-fade{to{opacity:1}}
-@keyframes lp-star-in{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
-@keyframes lp-halo{0%,100%{opacity:1}50%{opacity:.4}}
-
-/* ---------- lower half: one editorial grid per section ---------- */
-.lp-wrap{width:min(1200px,calc(100% - 2 * var(--gutter)));margin-inline:auto}
-/* the mockup's lower-half gutter (sections and footer): 72px, 48px up to 1180px wide, 20px on phones */
-@media (min-width:1181px){.sh-root{--gutter:72px}}
-@media (max-width:760px){.sh-root{--gutter:20px}}
-.lp-sec{padding:128px 0 0}
-/* the first section sits close under the hero's projects: about 96px below the lowest label on the arc, 64px below the
-   phone cards (the arc stage itself ends a little under its lowest label) */
-.lp-lower > .lp-sec:first-child{padding-top:72px}
-/* the numbers strip is short, so the next section sits closer to it */
-#results + .lp-sec{padding-top:56px}
-.lp-mod{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px 64px;padding-top:28px;border-top:1px solid var(--rule)}
-.lp-mod-h{align-self:start;position:sticky;top:88px}
-.lp-mod-b{min-width:0}
-.lp-label{margin:0;font:500 12px/1.75 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.lp-label .no{margin-right:12px;letter-spacing:.12em;color:var(--tert)}
-.lp-h2{margin:.55em 0 0;font:300 clamp(1.85rem,2.7vw,2.4rem)/1.16 var(--sans);letter-spacing:-.02em;text-wrap:balance}
-.lp-h2 .acc{font-weight:500}
-.lp-hint{display:flex;align-items:center;gap:10px;margin:24px 0 0;font:400 12px/1.6 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--tert)}
-.lp-hint i{flex:none;width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-/* hints describe what the scripts add */
-html:not(.js) .lp-hint{display:none}
-.lp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0 0;font:400 12px/1.6 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--tert)}
-.arr{display:inline-block;transition:transform .25s var(--ease)}
-
-/* marks: case study, figure, in progress, area */
-.mk{flex:none;display:inline-block;width:7px;height:7px;border-radius:50%;background:#eaf6fb;box-shadow:0 0 6px rgba(79,216,235,.7)}
-.mk.k-fig{width:12px;height:12px;border-radius:0;box-shadow:none;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
-.mk.k-wip{background:transparent;box-shadow:inset 0 0 0 1.5px #eaf6fb}
-.mk.k-area{width:9px;height:9px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--accent)}
-
-/* ---------- results ---------- */
-.lp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px}
-.lp-stat{position:relative;display:block;padding:22px 0 8px;border-top:1px solid rgba(154,167,187,.18);text-decoration:none;color:inherit}
-.lp-stat::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
-.lp-stat:hover::before,.lp-stat:focus-visible::before{transform:scaleX(1)}
-.lp-stat:focus-visible{outline-offset:8px}
-.lp-num{display:block;font:300 clamp(2.5rem,4vw,3.4rem)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .3s,text-shadow .3s}
-.lp-num .suf{margin-left:.06em;font-size:.56em;letter-spacing:0;color:var(--muted);transition:color .3s}
-.lp-lab{display:block;max-width:12em;margin:16px 0 0;font-size:16px;line-height:1.5;color:var(--muted);transition:color .3s}
-.lp-stat:hover .lp-num,.lp-stat:focus-visible .lp-num{color:#fff;text-shadow:0 0 22px rgba(79,216,235,.25)}
-.lp-stat:hover .suf,.lp-stat:focus-visible .suf{color:var(--accent)}
-.lp-stat:hover .lp-lab,.lp-stat:focus-visible .lp-lab{color:var(--ink)}
-
-/* ---------- expertise: one row per area with its proof (the star chart script enhances this) ---------- */
-.lp-areas,.lp-work{margin:0;padding:0;list-style:none}
-.lp-area,.lp-row{padding:22px 0 30px;border-bottom:1px solid var(--hair)}
-.lp-area-t{display:grid;grid-template-columns:36px minmax(0,1fr);gap:20px;align-items:baseline;margin:0;font:500 19px/1.3 var(--sans);letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere;text-wrap:balance}
-.lp-area-t .no,.lp-row > .no{font:500 12px var(--sans);letter-spacing:.1em;color:var(--tert)}
-.lp-area > :not(h3){margin-left:56px}
-.lp-body{max-width:46em;margin-top:14px;margin-bottom:10px;font-size:16px;line-height:1.7;color:var(--ink);opacity:.9}
-.lp-proof{max-width:46em;margin-top:0;margin-bottom:0;padding:0;list-style:none}
-.lp-proof li{border-bottom:1px solid rgba(154,167,187,.1)}
-.lp-pr{display:grid;grid-template-columns:14px minmax(0,1fr) auto 16px;align-items:center;gap:12px;min-height:46px;padding:6px 0;color:var(--ink);font:400 16px/1.35 var(--sans);text-decoration:none;transition:color .25s}
-.lp-pr .mk{justify-self:center}
-.lp-pr > span:first-of-type{overflow-wrap:anywhere}
-.lp-pr small{font:400 11px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--tert);white-space:nowrap}
-.lp-pr .arr{color:var(--tert);transition:transform .25s var(--ease),color .25s}
-a.lp-pr:hover,a.lp-pr:focus-visible{color:#fff}
-a.lp-pr:hover .arr,a.lp-pr:focus-visible .arr{color:var(--accent);transform:translateX(4px)}
-
-/* ---------- work: one row per project ---------- */
-.lp-row{display:grid;grid-template-columns:36px minmax(0,1fr);gap:20px}
-.lp-row > .no{padding-top:6px}
-.lp-row-b{min-width:0}
-.lp-ttl{margin:0;font:500 19px/1.3 var(--sans);letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere;text-wrap:balance}
-.lp-ttl .sub{font-weight:400;color:var(--muted)}
-.lp-meta .lp-proves{display:inline-flex;align-items:center;gap:8px}
-.lp-status{display:inline-flex;align-items:center;gap:8px;min-height:24px;padding:0 10px;border-radius:999px;background:rgba(79,216,235,.09);font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
-.lp-status i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-.lp-sum{max-width:46em;margin:14px 0 6px;font-size:17px;line-height:1.65;color:var(--ink)}
-.lp-tlink{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--accent);font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-decoration-color:rgba(255,138,92,.35);text-underline-offset:8px;transition:text-decoration-color .25s}
-.lp-tlink:hover,.lp-tlink:focus-visible{text-decoration-color:currentColor}
-.lp-tlink:hover .arr,.lp-tlink:focus-visible .arr{transform:translateX(4px)}
-
-/* ---------- results, with the chart script: each figure is a door to its star ---------- */
-.lp-go{display:inline-flex;align-items:center;min-height:32px;margin-top:10px;font:500 12px var(--sans);color:var(--accent);opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .35s var(--ease)}
-.lp-stat:hover .lp-go,.lp-stat:focus-visible .lp-go{opacity:1;transform:none}
-@media (hover:none){.lp-go{opacity:1;transform:none}}
-
-/* ---------- expertise, with the chart script: chart and caption on the right, the proof panel under the heading ---------- */
-.lp-sc{grid-template-areas:"head main" "side main";grid-template-rows:auto 1fr}
-.lp-sc > .lp-mod-h{grid-area:head;position:static}
-.lp-sc > .lp-mod-b{grid-area:main}
-.lp-panel{grid-area:side;align-self:start;min-width:0;padding-top:24px;border-top:1px solid var(--hair)}
-
-.lp-starchart{position:relative;width:100%;aspect-ratio:780/400;
-  background:
-    radial-gradient(1px 1px at 9% 22%,rgba(216,222,233,.5),transparent 100%),
-    radial-gradient(1px 1px at 23% 61%,rgba(216,222,233,.32),transparent 100%),
-    radial-gradient(1px 1px at 37% 12%,rgba(216,222,233,.4),transparent 100%),
-    radial-gradient(1px 1px at 52% 44%,rgba(216,222,233,.28),transparent 100%),
-    radial-gradient(1px 1px at 64% 9%,rgba(216,222,233,.45),transparent 100%),
-    radial-gradient(1px 1px at 78% 53%,rgba(216,222,233,.3),transparent 100%),
-    radial-gradient(1px 1px at 91% 27%,rgba(216,222,233,.42),transparent 100%),
-    radial-gradient(1px 1px at 46% 68%,rgba(216,222,233,.25),transparent 100%),
-    radial-gradient(1px 1px at 15% 40%,rgba(216,222,233,.22),transparent 100%),
-    radial-gradient(1px 1px at 85% 66%,rgba(216,222,233,.22),transparent 100%),
-    radial-gradient(60% 46% at 50% 78%,rgba(79,216,235,.05),rgba(79,216,235,0) 100%)}
-.lp-chart{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.lp-chart-arc{fill:none;stroke:rgba(154,167,187,.2);stroke-width:1;vector-effect:non-scaling-stroke}
-/* a line has pathLength=1, but its stroke does not scale, so the dash is measured on screen: --lp-dash (landing-chart.js:
-   chart width / 780, plus a little) keeps one dash as long as the drawn line at any chart width */
-.lp-line{fill:none;stroke:rgba(79,216,235,.6);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:var(--lp-dash,1);stroke-dashoffset:var(--lp-dash,1);animation:lp-line .6s cubic-bezier(.6,.05,.3,1) forwards}
-.lp-line.rev{stroke:rgba(255,138,92,.7)}
-.lp-line.soft{stroke:rgba(255,138,92,.42)}
-@keyframes lp-line{to{stroke-dashoffset:0}}
-
-/* a star: a small unlabelled mark inside a 30px target */
-.lp-dot{position:absolute;display:grid;place-items:center;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:opacity .4s}
-.lp-dot i{display:block;width:7px;height:7px;border-radius:50%;background:#eaf6fb;box-shadow:0 0 6px rgba(79,216,235,.7),0 0 14px rgba(79,216,235,.22);transition:transform .35s var(--ease),box-shadow .35s,background-color .3s}
-.lp-dot.k-fig i{width:13px;height:13px;border-radius:0;box-shadow:none;background:#eaf6fb;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px rgba(79,216,235,.8))}
-.lp-dot.k-wip i{background:transparent;box-shadow:inset 0 0 0 1.5px #eaf6fb,0 0 6px rgba(79,216,235,.5)}
-.lp-dot:hover i,.lp-dot:focus-visible i,.lp-dot.hov i{transform:scale(1.7)}
-.lp-dot:focus-visible{outline-offset:0;border-radius:50%}
-.lp-starchart.tracing .lp-dot:not(.lit):not(.on){opacity:.3}
-.lp-dot.lit i{transform:scale(1.35);box-shadow:0 0 8px rgba(79,216,235,.95),0 0 20px rgba(79,216,235,.4);animation:lp-twinkle 3.6s ease-in-out infinite}
-.lp-dot.k-fig.lit i{box-shadow:none}
-.lp-dot.on i{transform:scale(1.6);background:var(--accent);box-shadow:0 0 0 5px rgba(255,138,92,.14),0 0 14px rgba(255,138,92,.7);animation:none}
-.lp-dot.k-fig.on i{box-shadow:none;filter:drop-shadow(0 0 5px rgba(255,138,92,.9))}
-.lp-dot.lit:hover i,.lp-dot.lit.hov i{transform:scale(1.8)}
-@keyframes lp-twinkle{0%,100%{opacity:1}50%{opacity:.72}}
-
-/* an area of expertise: a labelled node on the arc */
-.lp-node{position:absolute;display:flex;flex-direction:column;align-items:center;width:15.6%;margin-top:-14px;padding:0 0 6px;border:0;border-radius:12px;background:none;color:var(--muted);font-family:var(--sans);text-align:center;cursor:pointer;transform:translateX(-50%);transition:color .25s}
-.lp-node .nd{position:relative;display:grid;place-items:center;width:28px;height:28px}
-.lp-node .nd::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ground);box-shadow:inset 0 0 0 1.5px rgba(154,167,187,.75);transition:box-shadow .3s,background-color .3s,transform .35s var(--ease)}
-.lp-node .nl{display:block;margin-top:6px;font:500 13px/1.32 var(--sans);letter-spacing:-.003em;text-wrap:balance}
-.lp-node .nc{display:block;margin-top:5px;font:400 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--tert);transition:color .25s}
-.lp-node:hover,.lp-node:focus-visible{color:var(--ink)}
-.lp-node:hover .nd::before,.lp-node:focus-visible .nd::before{transform:scale(1.3);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.lp-node[aria-pressed="true"]{color:#fff}
-.lp-node[aria-pressed="true"] .nd::before{transform:scale(1.35);background:var(--accent);box-shadow:0 0 0 5px rgba(255,138,92,.13),0 0 14px rgba(255,138,92,.65)}
-.lp-node[aria-pressed="true"] .nc{color:var(--accent)}
-.lp-node.lit{color:var(--ink)}
-.lp-node.lit .nd::before{transform:scale(1.3);background:var(--ground);box-shadow:inset 0 0 0 1.5px var(--accent),0 0 12px rgba(255,138,92,.55)}
-.lp-starchart.item .lp-node:not(.lit){color:var(--tert)}
-
-.lp-tip{position:absolute;z-index:3;padding:7px 12px 8px;border-radius:10px;background:rgba(8,11,16,.94);box-shadow:0 8px 26px rgba(0,0,0,.5);font:500 13px/1.3 var(--sans);color:#fff;white-space:nowrap;pointer-events:none;transform:translate(-50%,calc(-100% - 16px));opacity:0;transition:opacity .18s}
-.lp-tip.show{opacity:1}
-.lp-tip small{display:block;margin-top:2px;font:400 11px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--tert)}
-.lp-tip.l{transform:translate(-18px,calc(-100% - 16px))}
-.lp-tip.r{transform:translate(calc(-100% + 18px),calc(-100% - 16px))}
-.lp-tip.below{transform:translate(-50%,16px)}
-.lp-tip.below.l{transform:translate(-18px,16px)}
-.lp-tip.below.r{transform:translate(calc(-100% + 18px),16px)}
-
-.lp-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;margin:36px 0 0;padding-top:12px;border-top:1px solid var(--hair);font:400 11px/1.6 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--tert)}
-.lp-legend span{display:inline-flex;align-items:center;gap:8px}
-.lp-legend .keys{display:flex;flex-wrap:wrap;gap:6px 22px}
-.lp-legend b{font-weight:500;color:var(--accent)}
-
-.lp-cap{max-width:44em;margin-top:36px}
-.lp-cap-k{margin:0 0 8px;font:500 12px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tert)}
-.lp-cap-k b{margin-right:10px;font-weight:500;color:var(--accent)}
-.lp-cap-b{margin:0 0 6px;font-size:17px;line-height:1.7;color:var(--ink);opacity:.9;text-wrap:pretty}
-.lp-cap.swap,.lp-panel.swap .lp-pp-in{animation:lp-in .4s var(--ease)}
-@keyframes lp-in{from{opacity:0;transform:translateY(6px)}}
-
-/* the panel: a list of names for whatever is selected */
-.lp-pp-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;font:500 12px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tert)}
-.lp-pp-k b{font-weight:500;color:var(--accent)}
-.lp-pp-t{margin:8px 0 14px;font:500 21px/1.28 var(--sans);letter-spacing:-.014em;color:#fff;overflow-wrap:anywhere;text-wrap:balance}
-.lp-pp-t .sub{font-weight:400;color:var(--muted)}
-.lp-pp-fig{display:block;margin:10px 0 4px;font:300 44px/1 var(--sans);letter-spacing:-.04em;color:#fff}
-.lp-pp-fig small{margin-left:.05em;font-size:.56em;letter-spacing:0;color:var(--accent)}
-.lp-pp-s{margin:0 0 18px;font-size:16px;line-height:1.65;color:var(--muted);text-wrap:pretty}
-.lp-pp-h{margin:18px 0 0;font:500 12px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tert)}
-.lp-pp-list{margin:0;padding:0;list-style:none}
-.lp-pp-list li{border-bottom:1px solid rgba(154,167,187,.1)}
-button.lp-pr{width:100%;border:0;background:none;text-align:left;cursor:pointer}
-button.lp-pr:hover,button.lp-pr:focus-visible{color:#fff}
-button.lp-pr:hover .arr,button.lp-pr:focus-visible .arr{color:var(--accent);transform:translateX(4px)}
-.lp-more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:6px 0 0 -14px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--muted);font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:color .25s,background-color .25s}
-.lp-more:hover{color:#fff;background:rgba(154,167,187,.09)}
-.lp-more b{font-weight:500;color:var(--accent)}
-.lp-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-8px 0 10px -12px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--muted);font:400 14px var(--sans);text-align:left;cursor:pointer;transition:color .25s,background-color .25s}
-.lp-back:hover{color:#fff;background:rgba(154,167,187,.09)}
-.lp-panel .lp-tlink{margin-top:10px}
-
-/* ---------- accordion rows: the work list, and the areas on phones ---------- */
-.lp-acc{margin:0;padding:0;list-style:none}
-.lp-item{position:relative;border-bottom:1px solid var(--hair)}
-.lp-item-h{margin:0;font:inherit}
-.lp-trig{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) 40px;align-items:center;gap:20px;width:100%;min-height:80px;padding:14px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.lp-trig::before{content:"";position:absolute;inset:0 -16px;border-radius:12px;background:rgba(79,216,235,.035);opacity:0;transition:opacity .3s;pointer-events:none}
-.lp-trig::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
-.lp-trig:hover::before,.lp-trig:focus-visible::before{opacity:1}
-.lp-trig:hover::after,.lp-trig:focus-visible::after{transform:scaleX(.18)}
-.open > .lp-item-h .lp-trig::after{transform:scaleX(1)}
-.lp-trig:focus-visible{outline-offset:2px}
-.lp-trig .no{font:500 12px var(--sans);letter-spacing:.1em;color:var(--tert);transition:color .3s}
-.lp-trig:hover .no,.lp-trig:focus-visible .no,.open .lp-trig .no{color:var(--accent)}
-.lp-trig .hd{display:flex;flex-direction:column;gap:4px;min-width:0}
-.lp-trig .ttl{font:500 19px/1.3 var(--sans);letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere;transition:color .3s;text-wrap:balance}
-.lp-trig .ttl .sub{font-weight:400;color:var(--muted)}
-.lp-trig:hover .ttl,.open .lp-trig .ttl{color:#fff}
-.lp-trig .lp-meta{margin:0}
-.lp-ico{position:relative;justify-self:end;width:40px;height:40px;border-radius:50%;transition:background-color .3s,transform .45s var(--ease)}
-.lp-ico::before,.lp-ico::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:var(--muted);transition:transform .45s var(--ease),background-color .3s}
-.lp-ico::after{transform:rotate(90deg)}
-.lp-trig:hover .lp-ico,.lp-trig:focus-visible .lp-ico{background:rgba(216,222,233,.06)}
-.lp-trig:hover .lp-ico::before,.lp-trig:hover .lp-ico::after{background:var(--ink)}
-.open > .lp-item-h .lp-ico{transform:rotate(180deg)}
-.open > .lp-item-h .lp-ico::before,.open > .lp-item-h .lp-ico::after{background:var(--accent)}
-.open > .lp-item-h .lp-ico::after{transform:rotate(0deg)}
-.lp-acc-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--ease),visibility 0s linear .5s}
-.open > .lp-acc-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .5s var(--ease),visibility 0s}
-.lp-acc-in{min-height:0;overflow:hidden}
-.lp-acc-c{max-width:46em;padding:12px 0 40px 56px}
-.lp-acc-c .lp-sum{margin:0 0 24px;font-size:18px}
-.lp-acc-c .lp-body{margin-top:0;margin-bottom:16px}
-.lp-psr{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px 24px;margin:0 0 22px;padding:20px 0 0;border-top:1px solid var(--hair)}
-.lp-psr dt{padding-top:3px;font:500 12px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.lp-psr dd{margin:0;font-size:16px;line-height:1.7;color:var(--muted)}
-.lp-proves-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 0 10px;padding:16px 0 0;border-top:1px solid var(--hair)}
-.lp-proves-row .pv-k{margin-right:10px;font:500 12px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tert)}
-.lp-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(154,167,187,.08);color:var(--ink);font:400 14px var(--sans);text-align:left;cursor:pointer;transition:background-color .25s,color .25s}
-.lp-chip:hover{background:rgba(255,138,92,.14);color:#fff}
-/* the mockup's list foot: 10px under the list, then the "Show all" button when there is one */
-#work ol.lp-acc{margin-bottom:10px}
-.lp-xacc .lp-acc-c{padding-left:0}
-.lp-xacc .lp-trig{grid-template-columns:28px minmax(0,1fr) 40px;gap:12px;min-height:68px}
-
-/* ---------- contact: links, then the contact form (its ws- markup, restyled here) ---------- */
-.lp-c-links{display:flex;flex-wrap:wrap;gap:24px 64px;margin:0 0 56px}
-.lp-c-link{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;min-height:44px;text-decoration:none}
-.lp-c-link small{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tert)}
-.lp-c-link span{max-width:100%;padding-bottom:4px;border-bottom:1px solid rgba(255,138,92,.45);font:400 clamp(1.1rem,1.7vw,1.35rem)/1.3 var(--sans);overflow-wrap:anywhere;transition:border-color .25s,color .25s}
-.lp-c-link:hover span{border-color:var(--accent);color:#fff}
-#contact .ws-form{display:grid;gap:26px;max-width:600px;margin:0}
-#contact .ws-field label{display:block;margin-bottom:6px;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tert)}
-#contact .ws-req{color:var(--accent)}
-#contact .ws-input{display:block;width:100%;min-height:44px;padding:10px 0;border:0;border-bottom:1px solid rgba(154,167,187,.3);border-radius:0;background:transparent;color:var(--ink);font:400 17px/1.5 var(--sans);transition:border-color .25s,box-shadow .25s}
-/* four rows, as in the mockup (the shared form macro asks for five) */
-#contact textarea.ws-input{height:calc(4 * 1.5em + 21px);min-height:112px;resize:vertical}
-#contact .ws-input:focus{border-bottom-color:var(--cyan);box-shadow:0 1px 0 var(--cyan)}
-#contact .ws-btn{justify-self:end;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 24px;border:0;border-radius:999px;background:var(--accent);color:#0d1117;font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background-color .25s}
-#contact .ws-btn:hover{background:#ffa27e}
-#contact .ws-btn[disabled]{background:rgba(154,167,187,.1);color:var(--muted);cursor:not-allowed}
-#contact .ws-btn .ws-icon{display:none}
-#contact .ws-hint{margin:0;font-size:16px;color:var(--muted)}
-#contact .ws-link{color:var(--ink);text-decoration-color:rgba(255,138,92,.6);text-underline-offset:3px}
-
-/* ---------- tablet ---------- */
-@media (max-width:1199px){
-  .lp-text{width:min(500px,calc(100% - 32px))}
-  .lp-lede,.js .lp-text .lp-lede{max-width:24em}
+.sh-root{
+  --white:#ffffff; --line:#232c3a;
+  --accent-hi:#ffa27e; --accent-warm:#ffd9b8; --cyan-hi:#8eeaf5;
+  --hair:rgba(154,167,187,.14);
+  --fs-label:12px;
 }
-@media (max-width:1180px){
-  .lp-sec{padding-top:104px}
-  .lp-mod{grid-template-columns:minmax(0,1fr);gap:36px}
-  .lp-mod-h{position:static}
-  .lp-stats{gap:32px 24px}
-  .lp-sc{grid-template-areas:"head" "main" "side";grid-template-rows:auto}
-  .lp-panel{max-width:620px}
+/* the mockup's reset (base.css), on this page only */
+/* (:where keeps them at zero specificity, so every component rule below wins) */
+:where(.sh-root) :where(h1,h2,h3,h4,p,ul,ol){margin:0}
+:where(.sh-root) :where(svg,canvas){display:block;max-width:100%}
+:where(.sh-root) button{font:inherit;color:inherit;cursor:pointer}
+:where(.sh-root) :focus{outline:none}
+.sr-only,.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+#lp-sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#main{position:relative;overflow-x:clip}
+
+/* ---------- first screen: the hole, the name, the rotating card, the links ---------- */
+.lp-top{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:max(16px,calc(50svh - 330px)) 20px 0;text-align:center}
+.lp-mark{position:relative;flex:none;width:470px;max-width:100%;height:300px;pointer-events:none}
+.lp-mark canvas{position:absolute;left:50%;top:50%;max-width:none;transform:translate(-50%,-50%)}
+.lp-id{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 10px;margin-top:22px}
+.lp-name{font:500 clamp(22px,1.2rem + .6vw,28px)/1.25 var(--sans);letter-spacing:-.005em;color:var(--accent)}
+
+/* the rotating card: type only, no box; the deck is as tall as its tallest card, so nothing below moves */
+.lp-cards{width:min(1100px,100%);margin-top:18px}
+.lp-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.lp-card+.lp-card{margin-top:28px}
+html.js .lp-deck{display:grid}
+html.js .lp-card{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility 0s .9s}
+html.js .lp-card.on{opacity:1;visibility:visible;transition:opacity .9s var(--ease) .18s,visibility 0s}
+.lp-card h2{font:500 clamp(2rem,1rem + 2.8vw,3.5rem)/1.06 var(--sans);letter-spacing:-.034em;color:var(--white);text-wrap:balance}
+.lp-card p{max-width:40em;margin-top:14px;font-size:19px;line-height:1.5;color:var(--muted);text-wrap:balance}
+/* the server markup has a space before the link; .15em plus the space matches the mockup's .45em of the link's size */
+.lp-prove{margin-left:.15em;font-weight:300;font-size:.84em;letter-spacing:.01em;color:rgba(255,138,92,.78);text-decoration:underline 1px rgba(255,138,92,.28);text-underline-offset:4px;white-space:nowrap;transition:color .2s,text-decoration-color .2s}
+.lp-prove:hover{color:var(--accent);text-decoration-color:rgba(255,138,92,.7)}
+.lp-prove:focus-visible{outline:1.5px solid rgba(255,138,92,.7);outline-offset:3px;border-radius:3px}
+
+/* the one link cluster: one row, the two orange list links after a thin vertical hairline; once scrolled, the sticky bar */
+.lp-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;min-height:64px;margin-top:14px}
+.lp-bar::before{content:"";position:absolute;inset:0;background:rgba(9,12,18,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--hair);opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
+.lp-bar.stuck::before{opacity:1}
+.lp-home{position:absolute;left:clamp(16px,4.4vw,64px);top:50%;display:flex;align-items:center;min-height:44px;font:500 16px/1 var(--sans);letter-spacing:.01em;color:var(--accent);text-decoration:none;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.lp-bar.stuck .lp-home{opacity:1;visibility:visible;transition:opacity .3s}
+.lp-home:hover{color:var(--accent-hi)}
+.lp-links{position:relative;display:flex;align-items:center;justify-content:center}
+.lp-ql{position:relative;display:flex;align-items:center;gap:2px;padding:0;list-style:none}
+.lp-ql a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;font:500 16px/1 var(--sans);letter-spacing:.005em;color:var(--ink);text-decoration:none;white-space:nowrap;transition:color .2s}
+.lp-ql a:hover{color:var(--accent-hi)}
+.lp-ql a.cv{position:relative;color:#5fe6f7;text-shadow:0 0 10px rgba(79,216,235,.55),0 0 22px rgba(79,216,235,.25)}
+.lp-ql a.cv::after{content:"";position:absolute;left:15px;right:15px;bottom:9px;height:1px;background:linear-gradient(90deg,transparent,rgba(95,230,247,.85),transparent);opacity:.55;transition:opacity .2s}
+.lp-ql a.cv:hover{color:#a8f4fc;text-shadow:0 0 12px rgba(79,216,235,.8),0 0 30px rgba(79,216,235,.4)}
+.lp-ql a.cv:hover::after{opacity:1}
+@media (max-width:760px){.lp-ql a.cv::after{left:11px;right:11px}}
+.lp-ql li+li{position:relative}
+.lp-ql li+li::before{content:"";position:absolute;left:-1px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--tert);opacity:.7}
+.lp-vr{flex:none;width:1px;height:20px;margin:0 9px;background:rgba(154,167,187,.32)}
+.lp-ql-go a{color:var(--accent)}
+.lp-ql-go a:hover{color:var(--accent-hi)}
+
+.lp-gap{height:max(64px,calc(50svh - 190px))}
+.lp-cue{position:absolute;left:50%;top:calc(100svh - 62px);z-index:2;width:1px;height:42px;background:linear-gradient(rgba(154,167,187,.35),rgba(154,167,187,0));pointer-events:none}
+.lp-cue::after{content:"";position:absolute;left:-2px;top:0;width:5px;height:5px;border-radius:50%;background:var(--muted);animation:lp-cue 2.6s var(--ease) infinite}
+@keyframes lp-cue{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(36px);opacity:0}}
+
+/* ---------- the stage: one build in focus on the left two-thirds, the hole held on the right third ---------- */
+.lp-stage{position:relative;z-index:1}
+.lp-rail{position:absolute;inset:0;z-index:0;pointer-events:none}
+#lp-hole{position:absolute;left:0;top:0;z-index:0;pointer-events:none;max-width:none;will-change:transform}
+.lp-ex{position:relative;z-index:2;scroll-margin-top:72px;container-type:inline-size}
+#case-studies{scroll-margin-top:96px}
+
+/* the build tabs: one quiet row of words, a thin orange line slides under the chosen one */
+.lp-tabsw{position:relative;z-index:3}
+.lp-tabsw::after{content:"";position:absolute;left:12px;right:0;bottom:0;height:1px;background:var(--hair);pointer-events:none}
+.lp-tabs{position:relative;display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lp-tabs::-webkit-scrollbar{display:none}
+.lp-tabsw.fl .lp-tabs{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 34px,#000 104px);mask-image:linear-gradient(90deg,transparent 0,transparent 34px,#000 104px)}
+.lp-tabsw.fr .lp-tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 112px),transparent calc(100% - 34px));mask-image:linear-gradient(90deg,#000 calc(100% - 112px),transparent calc(100% - 34px))}
+.lp-tabsw.fl.fr .lp-tabs{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 34px,#000 104px,#000 calc(100% - 112px),transparent calc(100% - 34px));mask-image:linear-gradient(90deg,transparent 0,transparent 34px,#000 104px,#000 calc(100% - 112px),transparent calc(100% - 34px))}
+.tb{flex:none;position:relative;display:inline-flex;align-items:center;min-height:50px;padding:0 12px;border:0;background:none;font:500 16px/1 var(--sans);letter-spacing:-.002em;color:var(--muted);white-space:nowrap;transition:color .22s}
+.tb:hover{color:var(--ink)}
+.tb[aria-selected="true"]{color:var(--white)}
+.tb:focus-visible{outline:1.5px solid rgba(255,138,92,.7);outline-offset:-7px;border-radius:8px}
+/* .ind: the sliding underline; landing.js adds it to the tab row */
+.ind{position:absolute;left:0;bottom:0;z-index:1;width:10px;height:1.5px;border-radius:1px;background:var(--accent);transform-origin:0 50%;transition:transform .34s var(--ease),width .34s var(--ease)}
+.ind.now{transition:none}
+.lp-nudge{position:absolute;top:0;bottom:1px;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;padding:0;border:0;background:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.lp-nudge.l{left:0}
+.lp-nudge.r{right:-12px}
+.lp-nudge::before{content:"";width:7px;height:7px;border-right:1.25px solid var(--muted);border-bottom:1.25px solid var(--muted);transition:border-color .2s}
+.lp-nudge.l::before{transform:translateX(2px) rotate(135deg)}
+.lp-nudge.r::before{transform:translateX(-2px) rotate(-45deg)}
+.lp-nudge:hover::before{border-color:var(--white)}
+.lp-tabsw.fl .lp-nudge.l,.lp-tabsw.fr .lp-nudge.r{opacity:1;visibility:visible;transition:opacity .2s}
+
+/* "Other projects": the last item in the tab row, a small chevron; the chosen project's name follows it in muted text */
+.tb-other{gap:8px}
+.tb-other .tbo-v{color:var(--muted);font-weight:400}
+.tb-other .tbo-d{margin-right:8px;color:var(--slate)}
+.tb-other .chev{flex:none;width:6px;height:6px;margin:-3px 0 0 1px;border-right:1.25px solid currentColor;border-bottom:1.25px solid currentColor;opacity:.75;transform:rotate(45deg);transition:transform .22s var(--ease)}
+.tb-other[aria-expanded="true"]{color:var(--ink)}
+.tb-other[aria-selected="true"]{color:var(--white)}
+.tb-other[aria-expanded="true"] .chev{margin-top:3px;transform:rotate(-135deg)}
+/* its menu: a calm glass panel under the item */
+.lp-omenu{position:absolute;top:calc(100% + 8px);left:0;z-index:30;min-width:232px;margin:0;padding:6px;list-style:none;border:1px solid rgba(154,167,187,.2);border-radius:12px;
+  background:linear-gradient(180deg,rgba(25,33,47,.9),rgba(12,17,25,.94));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 22px 48px -18px rgba(0,0,0,.75);opacity:0;transform:translateY(-4px);transition:opacity .18s var(--ease),transform .18s var(--ease)}
+.lp-omenu.on{opacity:1;transform:none}
+.om{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px 0 12px;border:0;border-radius:8px;background:none;font:500 16px/1.2 var(--sans);letter-spacing:-.002em;color:var(--muted);text-align:left;white-space:nowrap;cursor:pointer;transition:color .18s,background .18s}
+.om::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:transparent;transition:background .18s}
+.om:hover,.om:focus-visible{color:var(--ink);background:rgba(216,222,233,.06)}
+.om[aria-checked="true"]{color:var(--white)}
+.om[aria-checked="true"]::before{background:var(--accent)}
+.om:focus-visible{outline:1.5px solid rgba(255,138,92,.7);outline-offset:-2px}
+
+/* the feature: the build's name, its pair picker (Data Central), then the dossier */
+.lp-build{margin-top:30px}
+.lp-bname{font:500 clamp(2.25rem,1.25rem + 2.1vw,3.25rem)/1.04 var(--sans);letter-spacing:-.037em;color:var(--white);text-wrap:balance}
+.lp-build>.dz{margin-top:26px}
+
+/* builds with several pairs: the pair picker, short columns, each topped by a hairline that turns orange when chosen */
+.lp-pairs{display:flex;gap:28px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+.lp-pairs::-webkit-scrollbar{display:none}
+.pk{flex:none;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:168px;min-height:44px;padding:14px 0 4px;border:0;background:none;text-align:left}
+.pk::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;border-radius:1px;background:rgba(154,167,187,.2);transition:background .3s var(--ease)}
+.pk:hover::before{background:rgba(154,167,187,.42)}
+.pk[aria-checked="true"]::before{background:var(--accent)}
+.pn{font:500 16px/1.25 var(--sans);color:var(--muted);white-space:nowrap;transition:color .22s}
+.pc{font:400 15px/1.3 var(--sans);color:var(--tert);white-space:nowrap;transition:color .22s}
+.pk:hover .pn{color:var(--ink)}
+.pk[aria-checked="true"] .pn{color:var(--white)}
+.pk[aria-checked="true"] .pc{color:var(--muted)}
+.pk:focus-visible{outline:1.5px solid rgba(255,138,92,.7);outline-offset:4px;border-radius:6px}
+
+/* without the landing script the controls do nothing, so they are hidden and every build and dossier shows, stacked */
+html:not(.lp-on) .lp-tabsw,html:not(.lp-on) .lp-pairs,html:not(.lp-on) #lp-sky,html:not(.lp-on) #lp-hole{display:none}
+html:not(.js) .lp-mark{height:40px}
+html:not(.js) .lp-cue{display:none}
+/* enhanced: one build and, inside it, one dossier at a time (landing.js marks them .on) */
+html.lp-on .lp-build:not(.on),html.lp-on .lp-build>.dz:not(.on){display:none}
+
+/* ---------- the tool window: a small glass window, a line-art hint of the tool, and the whole window opens it ---------- */
+.tw{position:relative;display:flex;flex-direction:column;border:1px solid rgba(154,167,187,.2);border-radius:14px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,rgba(25,33,47,.74),rgba(12,17,25,.82));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 26px 50px -26px rgba(0,0,0,.75),0 0 60px -20px rgba(79,216,235,.3);
+  color:var(--ink);text-decoration:none;transition:transform .38s var(--ease),border-color .3s var(--ease),box-shadow .38s var(--ease)}
+.tw::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(104deg,transparent 34%,rgba(255,226,208,.1) 46%,rgba(142,234,245,.08) 54%,transparent 66%);transform:translateX(-125%)}
+.tw::before{content:"";position:absolute;left:14%;right:14%;top:0;z-index:2;height:1px;background:linear-gradient(90deg,rgba(142,234,245,0),rgba(142,234,245,.55),rgba(142,234,245,0));pointer-events:none;transition:background .35s}
+a.tw:hover::before,a.tw:focus-visible::before{background:linear-gradient(90deg,rgba(255,138,92,0),rgba(255,190,160,.8),rgba(255,138,92,0))}
+.tw-bar{position:relative;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-bottom:1px solid rgba(154,167,187,.12);background:rgba(216,222,233,.025)}
+.tw-bar i{flex:none;width:7px;height:7px;border-radius:50%;background:rgba(154,167,187,.3);transition:background .3s var(--ease)}
+.tw-name{position:absolute;left:58px;right:58px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:500 13px/1 var(--sans);letter-spacing:.01em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.tw-name b{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.tw-art{position:relative;display:flex;align-items:center;justify-content:center;height:144px;padding:16px 18px;background:radial-gradient(70% 85% at 50% 58%,rgba(79,216,235,.1),rgba(79,216,235,0) 72%)}
+.tw-art svg{width:100%;height:100%;max-width:252px;overflow:visible}
+.tw-art .d{fill:none;stroke:rgba(154,167,187,.2);stroke-width:1;vector-effect:non-scaling-stroke}
+.tw-art .l{fill:none;stroke:rgba(142,234,245,.5);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:stroke .3s}
+.tw-art .f{fill:rgba(79,216,235,.09);stroke:rgba(142,234,245,.38);stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .3s,stroke .3s}
+.tw-art .g{fill:rgba(216,222,233,.03)}
+.tw-art .n{fill:#0e141c;stroke:rgba(142,234,245,.6);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.tw-art .c{fill:rgba(142,234,245,.42);transition:fill .3s}
+.tw-art .o{fill:var(--accent)}
+.tw-art .os{fill:rgba(255,138,92,.16);stroke:var(--accent);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.tw-art .ol{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tw-art .halo{fill:rgba(255,138,92,.22);transform-box:fill-box;transform-origin:center;animation:lp-halo 3.4s ease-in-out infinite}
+@keyframes lp-halo{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.tw-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:0;padding:0 10px 0 16px;border-top:1px solid rgba(154,167,187,.12);font:500 16px/1.2 var(--sans);letter-spacing:-.002em;color:rgba(255,138,92,.88);transition:color .3s,background .3s}
+.tw-foot .tw-ar{flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,138,92,.4);font-size:15px;line-height:1;transition:background .3s,color .3s,box-shadow .3s,transform .35s var(--ease)}
+a.tw:hover,a.tw:focus-visible{border-color:rgba(255,138,92,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 56px -24px rgba(0,0,0,.8),0 0 64px -16px rgba(255,138,92,.34),0 0 80px -24px rgba(79,216,235,.32)}
+a.tw:hover::after,a.tw:focus-visible::after{transform:translateX(125%);transition:transform 1.15s var(--ease)}
+a.tw:hover .tw-bar i:nth-child(1),a.tw:focus-visible .tw-bar i:nth-child(1){background:rgba(255,138,92,.85)}
+a.tw:hover .tw-bar i:nth-child(2),a.tw:focus-visible .tw-bar i:nth-child(2){background:rgba(255,138,92,.5)}
+a.tw:hover .tw-bar i:nth-child(3),a.tw:focus-visible .tw-bar i:nth-child(3){background:rgba(255,138,92,.28)}
+a.tw:hover .tw-name,a.tw:focus-visible .tw-name{color:var(--ink)}
+a.tw:hover .tw-art .l,a.tw:focus-visible .tw-art .l{stroke:rgba(142,234,245,.82)}
+a.tw:hover .tw-art .f,a.tw:focus-visible .tw-art .f{fill:rgba(79,216,235,.14);stroke:rgba(142,234,245,.6)}
+a.tw:hover .tw-art .c,a.tw:focus-visible .tw-art .c{fill:rgba(142,234,245,.62)}
+a.tw:hover .tw-foot,a.tw:focus-visible .tw-foot{color:var(--accent-warm);background:linear-gradient(90deg,rgba(255,138,92,.12),rgba(255,138,92,.02))}
+a.tw:hover .tw-foot .tw-ar,a.tw:focus-visible .tw-foot .tw-ar{background:var(--accent);color:#0d1117;box-shadow:inset 0 0 0 1px var(--accent),0 0 18px rgba(255,138,92,.45);transform:translate(1px,-1px)}
+a.tw:focus-visible{outline:1.5px solid rgba(255,138,92,.75);outline-offset:4px}
+a.tw:active{transform:translateY(-1px)}
+@media (hover:hover){a.tw:hover{transform:translateY(-4px)}}
+a.tw:focus-visible{transform:translateY(-4px)}
+/* no real URL yet: the same window, dimmed and still, and a quiet "Tool coming soon" */
+.tw.tw-soon{border-color:rgba(154,167,187,.12);background:rgba(15,20,28,.5);box-shadow:none}
+.tw-soon .tw-bar,.tw-soon .tw-art{opacity:.4;filter:saturate(.15)}
+.tw-soon .tw-art{background:none}
+.tw-soon .tw-foot{color:var(--tert)}
+.tw-soon .tw-foot .tw-ar{visibility:hidden}
+.tw-soon::before{display:none}
+.tw-soon .halo{animation:none;opacity:.5}
+
+/* ---------- the dossier: one calm card holds the whole pair, read top to bottom ---------- */
+.dz-ey,.dz-k,.dz-soon{font:500 var(--fs-label)/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--tert)}
+.dz{--pad:32px;--tw:264px;position:relative;container:dz/inline-size;border-radius:20px;isolation:isolate;
+  background:linear-gradient(180deg,rgba(216,222,233,.05),rgba(216,222,233,.018) 62%,rgba(216,222,233,.012));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* the card's light: a faint cyan dawn behind the tool, a faint warmth at the foot; the hairline edge sits above everything */
+.dz::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(70% 55% at 0% 0%,rgba(79,216,235,.075),rgba(79,216,235,0) 64%),radial-gradient(55% 45% at 100% 100%,rgba(255,138,92,.055),rgba(255,138,92,0) 72%)}
+.dz::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(154,167,187,.14),inset 0 1px 0 rgba(255,255,255,.04)}
+
+/* the eyebrow: a small dot, then TOOL or CASE STUDY */
+.dz-ey{display:flex;align-items:center;gap:10px}
+.dz-ey::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--slate)}
+.dz-ey-tool::before{background:var(--cyan);box-shadow:0 0 8px rgba(79,216,235,.7)}
+
+/* top: the tool's eyebrow, name and summary on the left; its window inset on the right as the card's one action */
+.dz-top{display:grid;grid-template-columns:minmax(0,1fr) var(--tw);column-gap:40px;align-items:start;padding:28px var(--pad) 24px}
+.dz-tool{min-width:0;padding-top:4px}
+.dz-n{margin-top:16px;font:500 30px/1.12 var(--sans);letter-spacing:-.028em;color:var(--white);text-wrap:balance}
+.dz-s{margin-top:12px;max-width:58ch;font-size:16px;line-height:1.62;color:var(--muted);text-wrap:pretty}
+.dz-win{min-width:0}
+.dz .tw-art{height:var(--artH,118px);padding:12px 16px}
+
+/* middle: Problem, Approach, Result in one row, split by hairlines, no boxes */
+.dz-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 var(--pad);padding:22px 0 24px;border-top:1px solid var(--hair)}
+.dz-part{min-width:0;padding:0 24px}
+.dz-part:first-child{padding-left:0}
+.dz-part:last-child{padding-right:0}
+.dz-part+.dz-part{border-left:1px solid var(--hair)}
+.dz-k{display:flex;align-items:center;gap:10px}
+.dz-k::before{content:"";flex:none;width:12px;height:1.5px;border-radius:1px;background:rgba(255,138,92,.62)}
+.dz-part p{margin-top:12px;font-size:16px;line-height:1.56;color:var(--ink);text-wrap:pretty}
+
+/* foot: a hairline, then the case study as one line, its action on the right */
+.dz-case{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:32px;padding:20px var(--pad) 22px;border-top:1px solid var(--hair);border-radius:0 0 20px 20px;background:linear-gradient(180deg,rgba(8,11,16,.2),rgba(8,11,16,.32))}
+.dz-cx{min-width:0}
+.dz-ca{margin-bottom:-9px}   /* the action's 44px target sits on the name's line */
+.dz-cl{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:4px;margin-top:12px}
+.dz-cn{font:500 21px/1.25 var(--sans);letter-spacing:-.018em;color:var(--ink)}
+.dz-cn:focus{outline:none}
+.dz-cs{font-size:16px;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.dz-read{display:inline-flex;align-items:center;gap:0;min-height:44px;padding:0 2px;font:400 16px/1.2 var(--sans);color:var(--accent);text-decoration:none;white-space:nowrap;transition:color .2s}
+.dz-read .dz-ar{display:inline-block;margin-left:8px;transition:transform .26s var(--ease)}
+.dz-read:hover{color:var(--accent-hi)}
+.dz-read:hover .dz-ar{transform:translateX(3px)}
+.dz-read:focus-visible{outline:1.5px solid rgba(255,138,92,.7);outline-offset:3px;border-radius:6px}
+.dz-soon{display:inline-flex;align-items:center;gap:9px;min-height:44px;white-space:nowrap}
+.dz-soon::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;box-shadow:inset 0 0 0 1.25px rgba(122,134,153,.75)}
+/* "Case Studies" from the link row: the foot warms once, briefly, to show where the case study is */
+.dz-case.hl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgba(255,138,92,.1),rgba(255,138,92,0) 70%);animation:lp-hl 1.6s var(--ease) both}
+@keyframes lp-hl{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+
+/* mid (around 1024): a narrower window, the three parts as rows with the label on the left.
+   (The mockup set these on an inner wrapper; here the card's own children take them.) */
+@container dz (max-width:719.98px){
+  .dz-top,.dz-story,.dz-case{--pad:26px;--tw:224px;--artH:100px}
+  .dz-top{column-gap:28px;padding-top:26px;padding-bottom:26px}
+  .dz-n{font-size:27px}
+  .dz-story{grid-template-columns:minmax(0,1fr);padding:4px 0 6px}
+  .dz-part,.dz-part:first-child,.dz-part:last-child{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:20px;padding:16px 0}
+  .dz-part+.dz-part{border-left:0;border-top:1px solid var(--hair)}
+  .dz-part .dz-k{align-self:start;padding-top:7px}
+  .dz-part p{margin-top:0}
+}
+/* phones: everything in one column; the window follows the summary, full width */
+@container dz (max-width:519.98px){
+  .dz-top,.dz-story,.dz-case{--pad:20px}
+  .dz-top{grid-template-columns:minmax(0,1fr);row-gap:22px;padding:24px var(--pad) 24px}
+  .dz-tool{padding-top:0}
+  .dz-n{margin-top:14px;font-size:26px}
+  .dz .tw-art{height:128px}
+  .dz-part,.dz-part:first-child,.dz-part:last-child{display:block;padding:18px 0}
+  .dz-part .dz-k{padding-top:0}
+  .dz-part p{margin-top:10px}
+  .dz-case{grid-template-columns:minmax(0,1fr);padding:20px var(--pad) 12px}
+  .dz-cl{display:block}
+  .dz-cs{margin-top:6px}
+  .dz-ca{margin-top:4px}
 }
 
-/* ---------- phones ---------- */
-@media (max-width:760px){
-  .lp-lower{font-size:16px}
-  .lp-eyebrow{letter-spacing:.12em}
-  .lp-headline{white-space:normal}
-  .lp-projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 16px;max-width:680px}
-  .lp-projects > li{width:auto}
-  .lp-sec{padding-top:80px}
-  .lp-lower > .lp-sec:first-child{padding-top:64px}
-  .lp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lp-area > :not(h3){margin-left:0}
-  .lp-area-t,.lp-row{grid-template-columns:28px minmax(0,1fr);gap:12px}
-  .lp-ttl,.lp-area-t{font-size:17px}
-  .lp-sum{font-size:17px}
-  .lp-c-links{gap:24px 40px}
-  .lp-trig{grid-template-columns:28px minmax(0,1fr) 40px;gap:12px}
-  .lp-trig .ttl{font-size:17px}
-  .lp-acc-c{padding-left:0}
-  .lp-acc-c .lp-sum{font-size:17px}
-  .lp-psr{grid-template-columns:minmax(0,1fr);gap:4px}
-  .lp-psr dd{margin-bottom:12px}
-  /* no chart on phones, so nothing to light up */
-  #expertise .lp-hint{display:none}
-  /* the compact stage: full width, the headline block lower on it (the script's 295px; 259px under 520px) */
-  .lp-scene-on #lp-scene{width:100%}
-  .js .lp-hero{padding-top:235px}
+/* ---------- the floating AI button (rendered in Task 6 as button.lp-fab[data-chat-open] with a span.lp-tip inside):
+   round, "AI" in small caps, a thin orange ring; on phones it parks beside the footer (.park) ---------- */
+.lp-fab{position:fixed;right:max(20px,calc(env(safe-area-inset-right) + 16px));bottom:max(20px,calc(env(safe-area-inset-bottom) + 16px));z-index:40;display:flex;align-items:center;justify-content:center;width:50px;height:50px;padding:0 0 1px;border:1px solid rgba(255,138,92,.62);border-radius:50%;background:rgba(11,15,22,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 4px rgba(255,138,92,.05),0 0 22px rgba(255,138,92,.13),0 8px 24px rgba(0,0,0,.4);font:500 19px/1 var(--sans);font-variant-caps:all-small-caps;letter-spacing:.1em;text-indent:.1em;color:var(--ink);transition:border-color .25s,box-shadow .25s,color .25s}
+.lp-fab.park{position:absolute;right:16px;bottom:14px;animation:lp-fab-in .4s var(--ease)}
+@keyframes lp-fab-in{from{opacity:0}to{opacity:1}}
+.lp-fab:hover,.lp-fab[aria-expanded="true"]{border-color:var(--accent);color:var(--white);box-shadow:0 0 0 4px rgba(255,138,92,.08),0 0 28px rgba(255,138,92,.22),0 8px 24px rgba(0,0,0,.4)}
+.lp-fab:focus-visible{outline-offset:3px;border-radius:50%}
+.lp-tip{position:absolute;right:calc(100% + 10px);top:50%;padding:7px 11px;border-radius:8px;background:rgba(12,16,23,.94);box-shadow:0 0 0 1px var(--hair);font:400 15px/1 var(--sans);font-variant-caps:normal;letter-spacing:0;text-indent:0;color:var(--ink);white-space:nowrap;transform:translate(4px,-50%);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease)}
+.lp-fab:hover .lp-tip,.lp-fab:focus-visible .lp-tip{opacity:1;transform:translate(0,-50%)}
+.lp-fab[aria-expanded="true"] .lp-tip{opacity:0}
+
+/* ---------- wide: the feature on the left two-thirds, the hole sticky in the right third ---------- */
+@media (min-width:760px){
+  .lp-stage{min-height:var(--stageH,640px)}
+  #lp-hole{position:sticky;top:var(--barH,64px)}
+  /* the defaults hold until landing.js measures (and without it): never wider than the viewport */
+  .lp-ex{margin-left:var(--padX,40px);width:var(--featW,min(820px,calc(100% - 80px)));padding:var(--exTop,48px) 0 120px}
+  .lp-tabsw{width:calc(var(--innerW,100%) + 12px);margin-left:-12px}
 }
-@media (max-width:519px){
-  .js .lp-hero{padding-top:199px}
-}
-@media (max-width:639px){
-  .lp-projects{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lp-projects > li:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:760px) and (max-width:1000px){.lp-home{display:none}}
+
+/* ---------- phones: hole on top, then the tabs (they scroll sideways), the build name, and the dossier, all stacked ---------- */
+@media (max-width:759.98px){
+  .lp-id{margin-top:16px}
+  .lp-cards{margin-top:14px}
+  .lp-card p{font-size:18px;margin-top:12px}
+  .lp-bar{padding:2px 0;margin-top:8px}
+  .lp-links{flex-wrap:wrap;row-gap:0}
+  .lp-vr{flex-basis:100%;height:0;margin:0}
+  .lp-ql a{padding:0 11px}
+  .lp-bar.stuck .lp-home{opacity:0;visibility:hidden}
+  html.lp-on .lp-stage{padding-top:var(--boxH,300px)}
+  .lp-ex{margin:0 20px;padding:4px 0 8px}
+  .lp-tabsw{margin:0 -20px}
+  .lp-tabsw::after{left:20px;right:20px}
+  .lp-tabs{padding:0 8px}
+  .lp-nudge{display:none}
+  .lp-tabsw.fl .lp-tabs,.lp-tabsw.fr .lp-tabs,.lp-tabsw.fl.fr .lp-tabs{-webkit-mask-image:linear-gradient(90deg,var(--fa,#000) 0,#000 40px,#000 calc(100% - 48px),var(--fb,#000) 100%);mask-image:linear-gradient(90deg,var(--fa,#000) 0,#000 40px,#000 calc(100% - 48px),var(--fb,#000) 100%)}
+  .lp-tabsw.fl{--fa:transparent}
+  .lp-tabsw.fr{--fb:transparent}
+  #lp-hole{-webkit-mask-image:linear-gradient(#000 calc(100% - 160px),transparent);mask-image:linear-gradient(#000 calc(100% - 160px),transparent)}
+  .lp-pairs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+  .lp-pairs.end{-webkit-mask-image:none;mask-image:none}
+  .lp-bname{font-size:34px}
+  .lp-pairs{gap:22px;margin:22px -20px 0;padding:0 20px}
+  .pk{min-width:0}
 }
 
-/* ---------- reduced motion: everything still, fully readable ---------- */
+/* reduced motion: everything still, fully readable (base.css) */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .lp-line{stroke-dashoffset:0}
-  .lp-seg:not(.dt){stroke-dashoffset:0!important}
-  .lp-seg.dt,.lp-star{opacity:1!important}
+  .sh-root *,.sh-root *::before,.sh-root *::after{animation:none!important;transition:none!important}
+  .lp-cue{display:none}
+  .tw::after{display:none}
+  a.tw:hover,a.tw:focus-visible,a.tw:active{transform:none}
+  .tw-art .halo{opacity:.7}
+  .dz-case.hl::after{display:none}
 }
-
-/* ---------- print (shell.css sets the colours): the hero as plain flow, every project listed, no scene ---------- */
-@media print{
-  #lp-scene,.lp-bg,.lp-core-label,.lp-glyph,.lp-cst-card,.lp-more-note,.lp-tip{display:none!important}
-  .lp-hero,html.lp-scene-on .lp-hero{margin:0!important;padding:24px 0 0!important}
-  .lp-text,.lp-projects,.lp-projects > li,.lp-proj,.lp-tag{position:static!important;inset:auto!important;transform:none!important;width:auto!important;height:auto!important;max-width:none!important}
-  .lp-text{margin:0 auto!important}
-  .lp-projects{display:flex!important;margin:32px auto 0!important}
-  .lp-projects > li.lp-off{display:block!important}
-  .lp-proj{display:flex!important}
-  .lp-lede,.lp-proj-e{opacity:1!important;transform:none!important}
-  /* the chart's stars, node rings and legend marks in black */
-  .lp-dot i,.mk{background:#000!important}
-  .lp-dot.k-wip i,.mk.k-wip,.mk.k-area{background:transparent!important;box-shadow:inset 0 0 0 1.5px #000!important}
-  .lp-node .nd::before{box-shadow:inset 0 0 0 1.5px #000!important}
-}
+@media print{#lp-sky,#lp-hole,.lp-cue,.lp-bar::before,.lp-fab{display:none}}
