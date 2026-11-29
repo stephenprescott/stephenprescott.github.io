@@ -6,23 +6,29 @@ scripts:
   - /assets/js/universe.js
   - /assets/js/landing.js
 ---
-{#- The fail-safe. html.js (set in the head) lets the cards share one cell so the first paint doesn't jump when
-    landing.js starts. If universe.js or landing.js fails to load or throws, or the page isn't enhanced 3 s after load,
-    drop html.js and html.lp-on (and mark html.lp-off) so every card and every build stacks, readable, as without script. -#}
+{#- The fail-safe. html.lp-js (set here, before the cards are parsed) lets the cards share one cell, so the first paint
+    doesn't jump when landing.js starts. html.js belongs to the shell (the chat keys on it) and is never touched here.
+    Give up (drop html.lp-js and html.lp-on, mark html.lp-off: every card and every build stacks, readable, as without
+    script) when universe.js or landing.js fails to load; when either throws before the page is ready (window.Landing,
+    assigned after landing.js's first layout); or when the page isn't ready 3 s after load. Errors after that are left
+    alone: the enhanced page keeps running. -#}
 <script>
 (function () {
   var root = document.documentElement, done = false;
+  root.classList.add('lp-js');
   function off() {
     if (done) return; done = true;
-    root.classList.remove('js', 'lp-on'); root.classList.add('lp-off');
+    root.classList.remove('lp-js', 'lp-on'); root.classList.add('lp-off');
   }
+  function ready() { return !!window.Landing && root.classList.contains('lp-on'); }
   var mine = /\/assets\/js\/(universe|landing)\.js/;
   window.addEventListener('error', function (e) {
     var t = e.target;
-    if (t && t.tagName === 'SCRIPT' ? mine.test(t.src) : mine.test(e.filename || '')) off();
+    if (t && t.tagName === 'SCRIPT') { if (mine.test(t.src)) off(); }   /* failed to load */
+    else if (!ready() && mine.test(e.filename || '')) off();           /* threw during setup */
   }, true);
   window.addEventListener('load', function () {
-    setTimeout(function () { if (!(window.Landing && root.classList.contains('lp-on'))) off(); }, 3000);
+    setTimeout(function () { if (!ready()) off(); }, 3000);
   });
 })();
 </script>

@@ -11,7 +11,7 @@
      fly       the fly-down (Task 6: flyTo, the orange links, arriving hashes, the AI button)
 
    window.Landing = { state() -> { card, build, pair, comets, flying }, flyTo(y) -> Promise<void> }
-   html.lp-on is set once the page is enhanced. */
+   html.lp-on is set once the page is enhanced; window.Landing is assigned after the first layout (the ready signal). */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -23,7 +23,7 @@
   /* the fail-safe in layouts/landing.njk already gave up (a script failed to load or threw): stay static */
   if (root.classList.contains('lp-off')) return;
   /* the scene failed to load: show the page as it is without script (every card and build stacked) */
-  if (!window.Universe) { root.classList.remove('js', 'lp-on'); root.classList.add('lp-off'); return; }
+  if (!window.Universe) { root.classList.remove('lp-js', 'lp-on'); root.classList.add('lp-off'); return; }
   root.classList.add('lp-on');
 
   var reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
@@ -231,6 +231,8 @@
     layout();
   });
 
+  layout();
+  /* window.Landing is the ready signal: from here on the fail-safe in layouts/landing.njk ignores script errors */
   window.Landing = {
     state: function () {
       return { card: CI, build: buildEls[st.b] ? buildEls[st.b].dataset.build : null, pair: st.p, comets: st.comets, flying: st.flying };
@@ -239,7 +241,5 @@
     /* for tests: the explorer hole's handle (coreRect) */
     _hole: function () { return hole; }
   };
-
-  layout();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 })();

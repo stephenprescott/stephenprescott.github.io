@@ -1,9 +1,10 @@
 /* The landing page (/), v2 "Dossier". Ported from the approved mockup .superpowers/landing-mockups/v2/round-7/dossier.html
    (its <style> and the parts of base.css the dark shell does not already give). Loaded on / only, after shell.css.
    States on <html>:
-     no .js  -> no script: every card and every build stacked and readable; the tab row, pair buttons and menu trigger hidden.
-     .js     -> script expected: the cards share one cell (no jump when landing.js starts).
-     .lp-on  -> landing.js has enhanced the page: one build and one dossier at a time, the controls shown. */
+     no .lp-js -> no script, or the fail-safe in layouts/landing.njk gave up: every card and every build stacked and
+                  readable; the tab row, pair buttons and menu trigger hidden. (html.js is the shell's and is left alone.)
+     .lp-js    -> set by that inline script: the cards share one cell (no jump when landing.js starts).
+     .lp-on    -> landing.js has enhanced the page: one build and one dossier at a time, the controls shown. */
 
 .sh-root{
   --white:#ffffff; --line:#232c3a;
@@ -34,9 +35,9 @@
 .lp-cards{width:min(1100px,100%);margin-top:18px}
 .lp-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 .lp-card+.lp-card{margin-top:28px}
-html.js .lp-deck{display:grid}
-html.js .lp-card{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility 0s .9s}
-html.js .lp-card.on{opacity:1;visibility:visible;transition:opacity .9s var(--ease) .18s,visibility 0s}
+html.lp-js .lp-deck{display:grid}
+html.lp-js .lp-card{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility 0s .9s}
+html.lp-js .lp-card.on{opacity:1;visibility:visible;transition:opacity .9s var(--ease) .18s,visibility 0s}
 .lp-card h2{font:500 clamp(2rem,1rem + 2.8vw,3.5rem)/1.06 var(--sans);letter-spacing:-.034em;color:var(--white);text-wrap:balance}
 .lp-card p{max-width:40em;margin-top:14px;font-size:19px;line-height:1.5;color:var(--muted);text-wrap:balance}
 /* the server markup has a space before the link; .15em plus the space matches the mockup's .45em of the link's size */
@@ -145,8 +146,8 @@ html.lp-on .lp-bar{position:sticky}
 
 /* without the landing script the controls do nothing, so they are hidden and every build and dossier shows, stacked */
 html:not(.lp-on) .lp-tabsw,html:not(.lp-on) .lp-pairs,html:not(.lp-on) #lp-sky,html:not(.lp-on) #lp-hole{display:none}
-html:not(.js) .lp-mark{height:40px}
-html:not(.js) .lp-cue{display:none}
+html:not(.lp-js) .lp-mark{height:40px}
+html:not(.lp-js) .lp-cue{display:none}
 /* enhanced: one build and, inside it, one dossier at a time (landing.js marks them .on) */
 html.lp-on .lp-build:not(.on),html.lp-on .lp-build>.dz:not(.on){display:none}
 

@@ -185,11 +185,29 @@ for (const [name, url, handler] of failures) {
   test(`fail-safe (${name}): all five cards and every build readable within 4 s, no other errors`, async () => {
     await withPage({ ready: false, setup: (page) => page.route(url, handler) }, async (page, errors) => {
       await page.waitForFunction(new Function('return (' + readableInPage.toString() + ')()'), null, { timeout: 4000 + (/never/.test(name) ? 1500 : 0), polling: 100 });
-      assert.equal(await page.evaluate(() => document.documentElement.classList.contains('lp-on')), false);
+      const cls = await page.evaluate(() => [...document.documentElement.classList]);
+      assert.ok(!cls.includes('lp-on') && !cls.includes('lp-js') && cls.includes('lp-off'), cls.join(' '));
+      assert.ok(cls.includes('js'), 'html.js stays (the shell and the chat key on it)');
       assert.deepEqual(errors.filter((e) => !/Failed to load resource|setup failed/.test(e)), []);
     });
   });
 }
+
+test('fail-safe: an error from landing.js after the page is ready leaves it enhanced', async () => {
+  await withPage({}, async (page, errors) => {
+    // make landing.js's own code throw: its next layout() reads getComputedStyle(bar).marginTop
+    await page.evaluate(() => {
+      const gcs = window.getComputedStyle;
+      window.getComputedStyle = () => null;
+      window.dispatchEvent(new Event('resize'));
+      setTimeout(() => { window.getComputedStyle = gcs; }, 400);
+    });
+    await page.waitForTimeout(900);
+    assert.ok(errors.some((e) => /marginTop|null/.test(e)), `landing.js threw: ${errors.join(' | ')}`);
+    const cls = await page.evaluate(() => [...document.documentElement.classList]);
+    assert.ok(cls.includes('lp-on') && cls.includes('lp-js') && cls.includes('js') && !cls.includes('lp-off'), cls.join(' '));
+  });
+});
 
 // The link row scrolled away, or opaque: never transparent over the explorer (runs in the page).
 const barClearInPage = () => {
