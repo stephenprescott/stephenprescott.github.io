@@ -319,7 +319,7 @@ test('rapid clicks: the last build wins, the fade settles, at most one comet in 
       for (const [k, id] of ids.entries()) {
         document.querySelector(`button.tb[data-build="${id}"]`).click();
         maxFly = Math.max(maxFly, window.Landing.state().flying);
-        if (k < ids.length - 1) await new Promise((res) => setTimeout(res, 30));
+        if (k < ids.length - 1) await new Promise((res) => setTimeout(res, 8));
       }
       const took = performance.now() - t0;
       await new Promise((res) => setTimeout(res, 1000));
@@ -431,4 +431,31 @@ test('after the fail-safe gives up (html.lp-off), the explorer controls do nothi
     assert.equal(await page.evaluate(() => document.getElementById('lp-other').hidden), true);
     assert.deepEqual(errors, []);
   });
+});
+
+test('fail-safe after the builds are wrapped: the stacked builds keep their 30px gaps', async () => {
+  const ctx = await browser.newContext({ viewport: DESK });
+  try {
+    const page = await ctx.newPage();
+    // landing.js throws during setup, after it has made the .lp-stk box (and before the scene and layout code)
+    await page.route('**/assets/js/landing.js', async (route) => {
+      const res = await route.fetch();
+      const body = await res.text();
+      const at = "tabsEl.appendChild(ind);";
+      assert.ok(body.includes(at), 'the injection point exists');
+      await route.fulfill({ response: res, body: body.replace(at, at + " throw new Error('setup failed after the wrapper');") });
+    });
+    await page.goto(server.url + '/');
+    await page.waitForFunction(() => document.documentElement.classList.contains('lp-off'), null, { timeout: 4000 });
+    const r = await page.evaluate(() => {
+      const s = [...document.querySelectorAll('section.lp-build')];
+      const gaps = s.slice(1).map((e, i) => Math.round(e.getBoundingClientRect().top - s[i].getBoundingClientRect().bottom));
+      return { wrapped: !!document.querySelector('.lp-stk'), shown: s.filter((e) => e.getClientRects().length).length, gaps };
+    });
+    assert.equal(r.wrapped, true, 'the wrapper was made before the throw');
+    assert.equal(r.shown, 7, 'every build shows');
+    assert.deepEqual(r.gaps, [30, 30, 30, 30, 30, 30]);
+  } finally {
+    await ctx.close();
+  }
 });
