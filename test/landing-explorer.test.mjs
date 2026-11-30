@@ -412,8 +412,11 @@ test('rapid clicks: the last build wins, the fade settles, at most one comet in 
       let maxFly = 0, run = true;
       (function sample() { maxFly = Math.max(maxFly, window.Landing.state().flying); if (run) requestAnimationFrame(sample); })();
       const ids = ['task-telemetry', 'ops-telemetry', 'baseline-telemetry', 'telemetry-debrief', 'data-central', 'ops-telemetry'];
+      // the point is clicks landing mid-swap: count those made while the previous change is still fading (.3 s)
+      let midFade = 0;
       const t0 = performance.now();
       for (const [k, id] of ids.entries()) {
+        if (k > 0 && document.querySelector('.lp-out, .lp-anim')) midFade++;
         document.querySelector(`button.tb[data-build="${id}"]`).click();
         maxFly = Math.max(maxFly, window.Landing.state().flying);
         if (k < ids.length - 1) await new Promise((res) => setTimeout(res, 8));
@@ -421,9 +424,10 @@ test('rapid clicks: the last build wins, the fade settles, at most one comet in 
       const took = performance.now() - t0;
       await new Promise((res) => setTimeout(res, 1000));
       run = false;
-      return { took, maxFly };
+      return { took, maxFly, midFade };
     });
-    assert.ok(r.took < 300, `six clicks took ${Math.round(r.took)} ms`);
+    // not a wall-clock limit (a slow runner once took 320 ms for all six): each click after the first came mid-fade
+    assert.equal(r.midFade, 5, `clicks 2-6 landed during the previous fade (${r.midFade} of 5; six clicks took ${Math.round(r.took)} ms)`);
     assert.ok(r.maxFly <= 1, `flying reached ${r.maxFly}`);
     assert.deepEqual(await shownBuilds(page), ['ops-telemetry']);
     assert.equal((await state(page)).build, 'ops-telemetry');
