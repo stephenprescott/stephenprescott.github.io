@@ -542,6 +542,12 @@
     if (goBusy || flyRaf || RM || off() || window.scrollY >= G.T - 2) return;
     flyTo(G.T);
   });
+  /* the reverse (Shift+Tab from the explorer back up past the link row): focus entering the cards while scrolled down
+     glides to the top, or the hero fade would leave the focused card nearly invisible. Same exceptions. */
+  cardsEl.addEventListener('focusin', function () {
+    if (flyRaf || RM || off() || window.scrollY <= 2) return;
+    flyTo(0);
+  });
   function focusQuiet(el) { goBusy = true; try { el.focus({ preventScroll: true }); } finally { goBusy = false; } }
 
   /* the case-study foot of the pair showing, if it has one */
