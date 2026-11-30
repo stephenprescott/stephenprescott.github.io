@@ -1,0 +1,987 @@
+---
+permalink: /demos/jobscan/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jobscan Demo</title>
+<meta name="description" content="A working demo of Jobscan, a job-search assistant built with Claude, filled with made-up jobs.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>body { margin: 0; } [hidden] { display: none !important; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky filter bar over a ranked list of job cards; summary line first, detail in each card. */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #17202c;
+  --muted: #5b6676;
+  --line: #dbe1e9;
+  --accent: #2f5fa7;
+  --accent-soft: #e4ecf8;
+  --good: #1f7a4d;
+  --good-soft: #e1f2e8;
+  --warn: #9a6200;
+  --warn-soft: #fbefd9;
+  --bad: #a3392f;
+  --bad-soft: #f8e3e0;
+  --off: #c9d1dc;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d; --surface: #19202a; --ink: #e6ebf2; --muted: #9aa6b6; --line: #2b3440;
+    --accent: #7fa8e6; --accent-soft: #1f2e45; --good: #5cc28d; --good-soft: #17332a;
+    --warn: #e0b057; --warn-soft: #3a2e17; --bad: #ec8a7f; --bad-soft: #3d2220; --off: #3a4452;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #19202a; --ink: #e6ebf2; --muted: #9aa6b6; --line: #2b3440;
+  --accent: #7fa8e6; --accent-soft: #1f2e45; --good: #5cc28d; --good-soft: #17332a;
+  --warn: #e0b057; --warn-soft: #3a2e17; --bad: #ec8a7f; --bad-soft: #3d2220; --off: #3a4452;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { padding-block: 24px 12px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+h1 { font-size: 26px; font-weight: 700; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 2px 0 0; }
+.summary { font-family: var(--font-data); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hmeta { display: flex; flex-direction: column; gap: 2px; }
+.lastrun { color: var(--ink); font-weight: 600; }
+.lastrun.stale { color: var(--bad); }
+.alert { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; }
+.alert[hidden] { display: none; }
+.stuck { font-size: 12px; color: var(--bad); font-weight: 600; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .wrap { padding-block: 10px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-right: 2px; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.chip .n { font-family: var(--font-data); font-size: 12px; opacity: 0.8; margin-left: 4px; }
+select, input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+input[type="search"] { min-width: 0; width: 200px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { padding-block: 16px 48px; }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; color: var(--muted); }
+.list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 980px) { .list { grid-template-columns: 1fr 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--off); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card.tA { border-left-color: var(--good); }
+.card.tB { border-left-color: var(--warn); }
+.card.st-skip { opacity: 0.6; }
+.row1 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.tier { font-family: var(--font-data); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--bg); color: var(--muted); }
+.tA .tier { background: var(--good-soft); color: var(--good); }
+.tB .tier { background: var(--warn-soft); color: var(--warn); }
+.meter { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-data); font-size: 12px; color: var(--muted); }
+.meter b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.segs { display: inline-flex; gap: 2px; }
+.segs i { display: block; width: 7px; height: 10px; border-radius: 1px; background: var(--off); }
+.segs i.on { background: var(--accent); }
+.ref { margin-left: auto; font-family: var(--font-data); font-size: 12px; color: var(--muted); }
+.title { font-size: 17px; font-weight: 600; margin: 0; line-height: 1.3; }
+.title a { color: var(--ink); text-decoration: none; }
+.title a:hover { color: var(--accent); text-decoration: underline; }
+.co { color: var(--muted); font-size: 14px; margin-top: -4px; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+.meta span { white-space: nowrap; }
+.meta .k { color: var(--muted); margin-right: 4px; }
+.pay { font-weight: 600; font-variant-numeric: tabular-nums; }
+.fits, .gaps { margin: 0; font-size: 14px; }
+.fits .k, .gaps .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; margin-right: 6px; }
+.fits .k { color: var(--good); }
+.gaps .k { color: var(--bad); }
+.flags { display: flex; flex-wrap: wrap; gap: 6px; }
+.flag { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--bad-soft); color: var(--bad); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; align-items: center; }
+.btn { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 5px 10px; border-radius: 6px; cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--accent); }
+.btn.on-shortlist { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.on-applied { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.on-skip { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn[disabled] { opacity: 0.5; cursor: default; }
+.status-tag { font-size: 12px; color: var(--muted); margin-left: auto; }
+.demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; }
+.demo p { margin: 0; flex: 1 1 320px; min-width: 0; }
+.demo b { color: var(--accent); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 6px; font-size: 14px; }
+@media (max-width: 520px) { input[type="search"] { width: 100%; } .bar .wrap { gap: 8px; } }
+@media (prefers-reduced-motion: no-preference) { .card { transition: opacity 0.15s; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Jobscan <span class="sub" style="font-size:16px;font-weight:500">demo</span></h1>
+      <p class="sub">New jobs from each scan (9am, 12pm, 7pm), ranked by Want + Match. Shortlist the ones worth applying to.</p>
+    </div>
+    <div class="hmeta">
+      <div class="summary lastrun" id="lastRun">Last ran: checking…</div>
+      <div class="summary" id="summary">Loading jobs…</div>
+    </div>
+  </header>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="group" role="group" aria-label="Status">
+      <span class="label">Show</span>
+      <button class="chip" id="st-new" data-status="new" aria-pressed="true">To review<span class="n"></span></button>
+      <button class="chip" id="st-shortlist" data-status="shortlist" aria-pressed="false">Shortlist<span class="n"></span></button>
+      <button class="chip" id="st-applying" data-status="applying" aria-pressed="false">In progress<span class="n"></span></button>
+      <button class="chip" id="st-applied" data-status="applied" aria-pressed="false">Applied<span class="n"></span></button>
+      <button class="chip" id="st-skip" data-status="skip" aria-pressed="false">Skipped<span class="n"></span></button>
+      <button class="chip" id="st-all" data-status="all" aria-pressed="false">All<span class="n"></span></button>
+    </div>
+    <div class="group" role="group" aria-label="Fit">
+      <span class="label">Fit</span>
+      <button class="chip" id="fit-top" data-fit="top" aria-pressed="true">Want 7+ · Match 3+</button>
+      <button class="chip" id="fit-all" data-fit="all" aria-pressed="false">Any</button>
+    </div>
+    <div class="group" role="group" aria-label="Tier">
+      <span class="label">Tier</span>
+      <button class="chip" id="tier-all" data-tier="all" aria-pressed="true">All</button>
+      <button class="chip" id="tier-A" data-tier="A" aria-pressed="false">A</button>
+      <button class="chip" id="tier-B" data-tier="B" aria-pressed="false">B</button>
+      <button class="chip" id="tier-C" data-tier="C" aria-pressed="false">C</button>
+    </div>
+    <div class="group">
+      <label class="label" for="date">Date</label>
+      <select id="date"><option value="all">All dates</option></select>
+      <label class="label" for="sort">Sort</label>
+      <select id="sort">
+        <option value="total">Want + Match</option>
+        <option value="want">Want</option>
+        <option value="match">Match</option>
+        <option value="pay">Pay (top of range)</option>
+        <option value="newest">Newest first</option>
+      </select>
+      <input type="search" id="q" placeholder="Search company, title, skill" aria-label="Search jobs">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="demo" role="note"><p><b>Demo with made-up data.</b> Every company, job and score here is invented. In the real board, each scan adds new postings and Apply hands the job to Claude to prepare the resume, cover letter and form. Here, buttons only change this page in your browser.</p><a class="btn" href="/">Back to Stephen Groff</a><button class="btn" data-reset="1">Reset demo</button></div>
+  <div id="alert" class="alert" role="status" hidden></div>
+  <div id="list" class="list"></div>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  const state = { jobs: [], status: "new", fit: "all", tier: "all", date: "all", sort: "total", q: "", canWrite: true, lastRun: null };
+  // 2026-11-29: filter choices are remembered on this device, so a reload never silently changes what is shown.
+  const PREFS = ["status", "fit", "tier", "sort"];
+  try {
+    const saved = JSON.parse(localStorage.getItem("jobscanDemoPrefs") || "{}");
+    const OK = { status: ["new", "shortlist", "applying", "applied", "skip", "all"], fit: ["top", "all"], tier: ["all", "A", "B", "C"], sort: ["total", "want", "match", "pay", "newest"] };
+    PREFS.forEach((k) => { if (OK[k].includes(saved[k])) state[k] = saved[k]; });
+  } catch (e) { /* storage blocked: defaults */ }
+  const savePrefs = () => {
+    try { const o = {}; PREFS.forEach((k) => { o[k] = state[k]; }); localStorage.setItem("jobscanDemoPrefs", JSON.stringify(o)); } catch (e) { /* ignore */ }
+  };
+  // Default fit bar: Want 7+ and Match 3+ (= Tier A).
+  // 2026-11-24: the Fit filter narrows only the "To review" list. Shortlisted, in-progress, applied and
+  // skipped jobs always show (and count) whatever their scores, so nothing acted on is hidden.
+  const meetsBar = (j) => (Number(j.want) || 0) >= 7 && (Number(j.match) || 0) >= 3;
+  const lastRunText = (r) => {
+    const d = r && r.at ? new Date(r.at) : null;
+    if (!d || isNaN(d)) return "Last ran: not recorded yet";
+    let s = "Last ran: " + d.toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    const bits = [];
+    if (r.run) bits.push(r.run + " run");
+    if (typeof r.newJobs === "number") bits.push(r.newJobs + " new");
+    if (r.status && r.status !== "complete") bits.push(r.status);
+    return bits.length ? s + " (" + bits.join(", ") + ")" : s;
+  };
+  // 2026-11-29: flag a missed scan. Scans run at 9am, 12pm and 7pm; a slot counts as due 45 min after it starts.
+  function missedRun(r, now) {
+    const at = r && r.at ? new Date(r.at) : null;
+    if (!at || isNaN(at)) return "No scan recorded yet.";
+    const slots = [];
+    for (let back = 0; back < 3; back++) {
+      [9, 12, 19].forEach((h) => { const d = new Date(now); d.setDate(d.getDate() - back); d.setHours(h, 0, 0, 0); slots.push(d); });
+    }
+    const due = slots.filter((d) => now - d >= 45 * 60000).sort((a, b) => b - a)[0];
+    if (due && at < due) return "The " + due.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }) + " scan didn't run. Open the Claude app so scheduled scans can run; the next scan catches up on the gap.";
+    if (r.status === "running") return now - at > 2 * 3600000 ? "The scan that started " + at.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }) + " never finished." : "";
+    if (r.status && r.status !== "complete") return "The last scan didn't finish cleanly (" + r.status + ").";
+    return "";
+  }
+  const fits = (j) => state.fit === "all" || (j.status || "new") !== "new" || meetsBar(j);
+  let db = null;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
+
+  // Annual pay top in dollars. Handles "$137.4K", "$120,000", "$85/hr" (x2080) so sorting compares like with like.
+  function payTop(p) {
+    const s = String(p || "");
+    const re = /(\d[\d,]*(?:\.\d+)?)\s*([kK])?/g;
+    let m, best = -1;
+    while ((m = re.exec(s))) {
+      let v = parseFloat(m[1].replace(/,/g, ""));
+      if (m[2]) v *= 1000;
+      else if (v < 1000 && /hr|hour/i.test(s)) v *= 2080;
+      else if (v < 1000) continue; // stray small numbers (years, counts)
+      if (v > best) best = v;
+    }
+    return best;
+  }
+  function segs(n, max) {
+    let h = "";
+    for (let i = 1; i <= max; i++) h += '<i class="' + (i <= n ? "on" : "") + '"></i>';
+    return '<span class="segs" aria-hidden="true">' + h + "</span>";
+  }
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => { t.hidden = true; }, 4000);
+  }
+
+  const viewOf = (st) => (st === "queued" || st === "held" ? "applying" : st);
+  function filtered() {
+    const q = state.q.trim().toLowerCase();
+    return state.jobs.filter((j) => {
+      const st = j.status || "new";
+      const view = viewOf(st); // queued and held jobs show under "In progress"
+      if (state.status !== "all" && view !== state.status) return false;
+      if (!fits(j)) return false;
+      if (state.tier !== "all" && j.tier !== state.tier) return false;
+      if (state.date !== "all" && j.date !== state.date) return false;
+      if (q) {
+        const hay = [j.company, j.title, j.fits, j.gaps, j.location, j.seenOn].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }).sort((a, b) => {
+      const w = (x) => Number(x.want) || 0, m = (x) => Number(x.match) || 0;
+      if (state.sort === "want") return w(b) - w(a) || m(b) - m(a);
+      if (state.sort === "match") return m(b) - m(a) || w(b) - w(a);
+      if (state.sort === "pay") return payTop(b.pay) - payTop(a.pay);
+      if (state.sort === "newest") return String(b.date + b.id).localeCompare(String(a.date + a.id));
+      return (w(b) + m(b)) - (w(a) + m(a)) || m(b) - m(a) || payTop(b.pay) - payTop(a.pay);
+    });
+  }
+
+  function renderControls() {
+    const shown = state.jobs.filter(fits);
+    const counts = { new: 0, shortlist: 0, applying: 0, applied: 0, skip: 0, all: shown.length };
+    shown.forEach((j) => { const s = viewOf(j.status || "new"); counts[s] = (counts[s] || 0) + 1; });
+    document.querySelectorAll("[data-fit]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.fit === state.fit)));
+    // 2026-11-29: below-bar jobs waiting for review are never invisible: the To review chip names them.
+    const belowBar = state.jobs.filter((j) => (j.status || "new") === "new" && !meetsBar(j)).length;
+    document.querySelectorAll("[data-status]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.status === state.status));
+      let n = String(counts[b.dataset.status] || 0);
+      if (b.dataset.status === "new" && state.fit === "top" && belowBar) n += " · +" + belowBar + " below bar";
+      if (b.dataset.status === "all" && state.fit === "top" && belowBar) n += " of " + state.jobs.length;
+      b.querySelector(".n").textContent = n;
+    });
+    document.querySelectorAll("[data-tier]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tier === state.tier)));
+    const dates = Array.from(new Set(state.jobs.map((j) => j.date).filter(Boolean))).sort().reverse();
+    const sel = $("date");
+    const want = ["all"].concat(dates).join("|");
+    if (sel.dataset.opts !== want) {
+      sel.innerHTML = '<option value="all">All dates</option>' + dates.map((d) => '<option value="' + esc(d) + '">' + esc(d) + "</option>").join("");
+      sel.dataset.opts = want;
+    }
+    sel.value = dates.includes(state.date) ? state.date : "all";
+    // Header counts every job, whatever the filters, so it never disagrees with itself.
+    const tot = { new: 0, shortlist: 0, applying: 0, applied: 0, skip: 0 };
+    state.jobs.forEach((j) => { const s = viewOf(j.status || "new"); tot[s] = (tot[s] || 0) + 1; });
+    $("summary").textContent = state.jobs.length
+      ? state.jobs.length + " jobs total · " + tot.new + " to review (" + (tot.new - belowBar) + " meet bar) · " + tot.shortlist + " shortlisted · " + tot.applying + " in progress · " + tot.applied + " applied · " + tot.skip + " skipped"
+      : "No jobs yet";
+    renderAlert();
+  }
+
+  // 2026-11-29: problems are shown, not hidden — missed scans and Apply clicks nobody has started.
+  function stuckJobs(now) {
+    return state.jobs.filter((j) => {
+      const t = new Date(j.queuedAt || j.statusAt || "");
+      return (j.status || "") === "queued" && !j.hold && !isNaN(t) && now - t > 3 * 60000;
+    });
+  }
+  function renderAlert() { $("alert").hidden = true; }
+
+  function card(j) {
+    const st = j.status || "new";
+    const url = safeUrl(j.url);
+    const flags = Array.isArray(j.flags) ? j.flags : [];
+    const dis = state.canWrite ? "" : " disabled";
+    return '<article class="card t' + esc(j.tier) + " st-" + esc(st) + '" data-card="' + esc(j.id) + '">' +
+      '<div class="row1">' +
+        '<span class="tier">Tier ' + esc(j.tier) + "</span>" +
+        '<span class="meter">Want <b>' + esc(j.want) + "</b>/10 " + segs(Number(j.want) || 0, 10) + "</span>" +
+        '<span class="meter">Match <b>' + esc(j.match) + "</b>/5 " + segs(Number(j.match) || 0, 5) + "</span>" +
+        '<span class="ref">' + esc(j.date) + " #" + esc(j.num) + "</span>" +
+      "</div>" +
+      '<h2 class="title">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(j.title) + "</a>" : esc(j.title)) + "</h2>" +
+      '<div class="co">' + esc(j.company) + (j.size ? " · " + esc(j.size) + " employees" : "") + "</div>" +
+      '<div class="meta">' +
+        '<span><span class="k">Pay</span><span class="pay">' + esc(j.pay || "not posted") + "</span></span>" +
+        '<span><span class="k">Where</span>' + esc(j.location || "") + "</span>" +
+        (j.posted ? '<span><span class="k">Posted</span>' + esc(j.posted) + "</span>" : "") +
+        (j.seenOn ? '<span><span class="k">Seen on</span>' + esc(j.seenOn) + "</span>" : "") +
+      "</div>" +
+      (j.fits ? '<p class="fits"><span class="k">Fits</span>' + esc(j.fits) + "</p>" : "") +
+      (j.gaps ? '<p class="gaps"><span class="k">Gaps</span>' + esc(j.gaps) + "</p>" : "") +
+      (flags.length ? '<div class="flags">' + flags.map((f) => '<span class="flag">' + esc(f) + "</span>").join("") + "</div>" : "") +
+      '<div class="actions">' + actions(j, st, url, dis) + "</div>" +
+    "</article>";
+  }
+
+  // 2026-11-29: buttons never toggle. A status already set shows as a label; going back is its own
+  // explicit button, and undoing an Apply or an Applied takes a second confirming click.
+  function actions(j, st, url, dis) {
+    const id = esc(j.id);
+    const btn = (act, label, cls, confirmText) => '<button class="btn' + (cls || "") + '" data-act="' + act + '" data-id="' + id + '"' + (confirmText ? ' data-confirm="' + esc(confirmText) + '"' : "") + dis + ">" + label + "</button>";
+    const badge = (cls, label) => '<span class="btn ' + cls + '" aria-disabled="true">' + label + "</span>";
+    const open = url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">Open posting</a>' : "";
+    if (st === "queued" || st === "applying" || st === "held") {
+      const label = st === "held" || j.hold ? "On hold (ask Claude to release)" : st === "queued" ? "Queued · " + ordinal(queuePos(j)) + " in line" : "Claude is applying";
+      return badge("on-applied", label) + open + btn("applied", "Mark applied", "", "Click again to mark applied") + btn("new", "Cancel apply", "", "Click again to cancel");
+    }
+    if (st === "applied") return badge("on-applied", "Applied") + open + btn("new", "Undo applied", "", "Click again to undo");
+    return btn("apply", "Apply", " primary") + open +
+      (st === "shortlist" ? badge("on-shortlist", "Shortlisted") : btn("shortlist", "Shortlist")) +
+      btn("applied", "Mark applied") +
+      (st === "skip" ? badge("on-skip", "Skipped") : btn("skip", "Skip")) +
+      (st === "new" ? "" : btn("new", "Back to review"));
+  }
+
+  function render() {
+    renderControls();
+    const rows = filtered();
+    const list = $("list");
+    if (!state.jobs.length) {
+      list.innerHTML = '<div class="note">No jobs yet. Jobscan adds new postings here at 9am, 12pm and 7pm each day.</div>';
+      return;
+    }
+    // 2026-11-29: say when Tier, Date or Search hide jobs the status chip counts.
+    const inStatus = state.jobs.filter((j) => (state.status === "all" || viewOf(j.status || "new") === state.status) && fits(j)).length;
+    const hidden = inStatus - rows.length;
+    const note = hidden > 0 ? '<div class="note">' + hidden + " more job" + (hidden > 1 ? "s" : "") + ' hidden by the Tier, Date or Search filter. <button class="btn" data-clear="1">Clear those filters</button></div>' : "";
+    list.innerHTML = (rows.length ? rows.map(card).join("") : (hidden ? "" : '<div class="note">No jobs match these filters.</div>')) + note;
+  }
+
+  const STORE = "jobscanDemoStatus";
+  function saveStatus() {
+    try { const o = {}; state.jobs.forEach((j) => { o[j.id] = [j.status, j.queuedAt || ""]; }); localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) { /* ignore */ }
+  }
+  function setStatus(id, act) {
+    const j = state.jobs.find((x) => x.id === id);
+    if (!j || (j.status || "new") === act) return;
+    j.status = act; j.queuedAt = ""; saveStatus(); render();
+    toast(act === "new" ? "Moved back to To review" : act === "shortlist" ? "Added to shortlist" : act === "applied" ? "Marked applied" : "Skipped");
+  }
+  function applyJob(id) {
+    const j = state.jobs.find((x) => x.id === id);
+    if (!j) return;
+    j.status = "queued"; j.queuedAt = new Date().toISOString(); saveStatus(); render();
+    toast("Demo: in the real board, Claude now prepares the " + j.company + " application and stops before submit. Nothing was sent.");
+  }
+  function queued() {
+    return state.jobs.filter((x) => (x.status || "") === "queued" && !x.hold).sort((a, b) => String(a.queuedAt || a.statusAt || "").localeCompare(String(b.queuedAt || b.statusAt || "")));
+  }
+  function queuePos(j) { return queued().findIndex((x) => x.id === j.id) + 1; }
+  function ordinal(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.reset) { try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ } loadDemo(); toast("Demo reset"); return; }
+    if (b.dataset.clear) { state.tier = "all"; state.date = "all"; state.q = ""; $("q").value = ""; savePrefs(); render(); return; }
+    if (b.dataset.status) { state.status = b.dataset.status; savePrefs(); render(); return; }
+    if (b.dataset.fit) { state.fit = b.dataset.fit; savePrefs(); render(); return; }
+    if (b.dataset.tier) { state.tier = b.dataset.tier; savePrefs(); render(); return; }
+    if (b.dataset.act && ev.detail > 1) return; // a double-click never confirms or hits the next card
+    if (b.dataset.act === "apply") { applyJob(b.dataset.id); return; }
+    if (b.dataset.confirm && (b.dataset.armed !== "1" || Date.now() - Number(b.dataset.armedAt || 0) < 500)) {
+      if (b.dataset.armed === "1") return; // second click too soon: ignore
+      b.dataset.armed = "1"; b.dataset.armedAt = String(Date.now()); b.dataset.label = b.textContent; b.textContent = b.dataset.confirm;
+      setTimeout(() => { if (b.isConnected && b.dataset.armed === "1") { b.dataset.armed = ""; b.textContent = b.dataset.label; } }, 4000);
+      return;
+    }
+    if (b.dataset.act) setStatus(b.dataset.id, b.dataset.act);
+  });
+  $("date").addEventListener("change", (e) => { state.date = e.target.value; render(); });
+  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; savePrefs(); render(); });
+  $("sort").value = state.sort;
+  setInterval(renderAlert, 30000); // re-check missed scans and stuck Apply clicks every 30 s
+  $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+
+  const DEMO = [
+{
+"back": 0,
+"run": "12pm",
+"num": 1,
+"want": 9,
+"match": 4,
+"tier": "A",
+"company": "Altmere Health",
+"title": "Senior Analytics Engineer",
+"pay": "$145K–$172K",
+"location": "Remote (US)",
+"size": "850",
+"fits": "LLM-assisted semantic layer; dbt and Snowflake; healthcare data",
+"gaps": "Looker (nice to have)",
+"flags": [],
+"seenOn": "LinkedIn, Greenhouse",
+"posted": "3 hours ago",
+"status": "new"
+},
+{
+"back": 0,
+"run": "12pm",
+"num": 2,
+"want": 9,
+"match": 3,
+"tier": "A",
+"company": "Corvane Logistics",
+"title": "AI Analytics Engineer",
+"pay": "$150K–$180K",
+"location": "Remote (US)",
+"size": "620",
+"fits": "Natural-language querying over the warehouse; supply chain",
+"gaps": "Airflow at scale (must)",
+"flags": [
+"remote states?"
+],
+"seenOn": "Built In",
+"posted": "5 hours ago",
+"status": "new"
+},
+{
+"back": 0,
+"run": "12pm",
+"num": 3,
+"want": 7,
+"match": 4,
+"tier": "A",
+"company": "Halvard Manufacturing",
+"title": "Lead BI Engineer",
+"pay": "$138K–$155K",
+"location": "Minneapolis, MN (hybrid)",
+"size": "2,400",
+"fits": "Owns data modeling and semantic models; Power BI and Fabric",
+"gaps": "",
+"flags": [
+"commute?"
+],
+"seenOn": "LinkedIn, Workday",
+"posted": "4 hours ago",
+"status": "new"
+},
+{
+"back": 0,
+"run": "9am",
+"num": 4,
+"want": 6,
+"match": 3,
+"tier": "B",
+"company": "Ferngate Foods",
+"title": "Data Architect",
+"pay": "",
+"location": "Remote (US)",
+"size": "3,100",
+"fits": "Lakehouse architecture; retail supply data",
+"gaps": "Kafka (must); pay not posted",
+"flags": [],
+"seenOn": "Google Jobs",
+"posted": "8 hours ago",
+"status": "new"
+},
+{
+"back": 0,
+"run": "9am",
+"num": 5,
+"want": 4,
+"match": 4,
+"tier": "B",
+"company": "Pellwick Insurance",
+"title": "BI Developer II",
+"pay": "$118K–$136K",
+"location": "Remote (US)",
+"size": "5,000",
+"fits": "Strong SQL and Power BI match",
+"gaps": "Mostly dashboard work; little AI",
+"flags": [
+"reposted"
+],
+"seenOn": "Indeed",
+"posted": "11 hours ago",
+"status": "new"
+},
+{
+"back": 0,
+"run": "9am",
+"num": 6,
+"want": 8,
+"match": 2,
+"tier": "B",
+"company": "Tarnby Retail",
+"title": "Staff Analytics Engineer",
+"pay": "$165K–$195K",
+"location": "Remote (US)",
+"size": "900",
+"fits": "Semantic layer ownership; experimentation data",
+"gaps": "Python depth (must); LookML (must)",
+"flags": [],
+"seenOn": "Lever",
+"posted": "9 hours ago",
+"status": "new"
+},
+{
+"back": 0,
+"run": "9am",
+"num": 7,
+"want": 7,
+"match": 3,
+"tier": "A",
+"company": "Rennick Outdoor",
+"title": "Analytics Engineer (contract to hire)",
+"pay": "$90/hr",
+"location": "Remote (US)",
+"size": "340",
+"fits": "dbt models feeding an AI assistant for store teams",
+"gaps": "Shopify data (must)",
+"flags": [
+"contract to hire"
+],
+"seenOn": "Dice",
+"posted": "10 hours ago",
+"status": "new"
+},
+{
+"back": 0,
+"run": "9am",
+"num": 8,
+"want": 8,
+"match": 2,
+"tier": "B",
+"company": "Ivorydale Systems",
+"title": "Senior Analytics Engineer, AI",
+"pay": "$152K–$176K",
+"location": "Remote (US)",
+"size": "540",
+"fits": "Builds the metrics layer an AI assistant answers from; dbt",
+"gaps": "Python depth (must); dbt Cloud administration (must)",
+"flags": [],
+"seenOn": "LinkedIn",
+"posted": "7 hours ago",
+"status": "new"
+},
+{
+"back": 1,
+"run": "7pm",
+"num": 9,
+"want": 6,
+"match": 3,
+"tier": "B",
+"company": "Orrin Medical",
+"title": "Lead Analytics Engineer",
+"pay": "$147K–$169K",
+"location": "Remote (US)",
+"size": "1,000",
+"fits": "Healthcare claims models; Snowflake; mentors two engineers",
+"gaps": "Epic Clarity (must)",
+"flags": [],
+"seenOn": "Greenhouse",
+"posted": "1 day ago",
+"status": "new"
+},
+{
+"back": 1,
+"run": "12pm",
+"num": 10,
+"want": 5,
+"match": 5,
+"tier": "B",
+"company": "Calderwick Foods",
+"title": "BI Engineer, Data & AI",
+"pay": "$136K–$152K",
+"location": "Minneapolis, MN (hybrid)",
+"size": "2,100",
+"fits": "Fabric lakehouse; Copilot in Power BI rollout",
+"gaps": "Company over 1,000 employees; mostly reporting",
+"flags": [
+"commute?"
+],
+"seenOn": "Workday",
+"posted": "1 day ago",
+"status": "new"
+},
+{
+"back": 2,
+"run": "7pm",
+"num": 8,
+"want": 9,
+"match": 3,
+"tier": "A",
+"company": "Fenwright Logistics",
+"title": "Analytics Architect",
+"pay": "$158K–$182K",
+"location": "Remote (US)",
+"size": "870",
+"fits": "Owns the semantic layer across warehouse and BI; route data",
+"gaps": "Kafka (nice to have)",
+"flags": [],
+"seenOn": "Built In",
+"posted": "2 days ago",
+"status": "new"
+},
+{
+"back": 0,
+"run": "12pm",
+"num": 9,
+"want": 3,
+"match": 3,
+"tier": "C",
+"company": "Pinecrest County Schools",
+"title": "Data Engineer",
+"pay": "$112K–$136K",
+"location": "Remote (US)",
+"size": "1,300",
+"fits": "SQL Server pipelines",
+"gaps": "No AI or modeling ownership; mostly ETL support",
+"flags": [],
+"seenOn": "Google Jobs",
+"posted": "2 hours ago",
+"status": "new"
+},
+{
+"back": 1,
+"run": "7pm",
+"num": 1,
+"want": 9,
+"match": 3,
+"tier": "A",
+"company": "Velmora Medical Devices",
+"title": "Manager, Analytics Engineering",
+"pay": "$160K–$185K",
+"location": "Remote (US)",
+"size": "740",
+"fits": "AI in the data pipeline; medtech; leads a small team",
+"gaps": "2+ years managing engineers (must)",
+"flags": [],
+"seenOn": "LinkedIn",
+"posted": "1 day ago",
+"status": "shortlist"
+},
+{
+"back": 1,
+"run": "7pm",
+"num": 2,
+"want": 7,
+"match": 4,
+"tier": "A",
+"company": "Wexcombe Energy",
+"title": "Senior Data Engineer, Analytics",
+"pay": "$142K–$168K",
+"location": "Remote (US)",
+"size": "1,800",
+"fits": "Databricks and dbt; owns the gold layer",
+"gaps": "Terraform (nice to have)",
+"flags": [],
+"seenOn": "Greenhouse",
+"posted": "1 day ago",
+"status": "shortlist"
+},
+{
+"back": 1,
+"run": "12pm",
+"num": 3,
+"want": 10,
+"match": 4,
+"tier": "A",
+"company": "Ashgrove Clinics",
+"title": "Analytics & AI Engineer",
+"pay": "$140K–$160K",
+"location": "St. Paul, MN (hybrid)",
+"size": "410",
+"fits": "LLM summaries of clinic operations; Fabric; healthcare",
+"gaps": "Spark (must)",
+"flags": [],
+"seenOn": "Workday",
+"posted": "1 day ago",
+"status": "queued"
+},
+{
+"back": 1,
+"run": "12pm",
+"num": 4,
+"want": 7,
+"match": 5,
+"tier": "A",
+"company": "Brindleway Software",
+"title": "Senior BI Engineer",
+"pay": "$135K–$150K",
+"location": "Remote (US)",
+"size": "300",
+"fits": "Semantic models, Git workflow, AI-assisted self-service BI",
+"gaps": "",
+"flags": [],
+"seenOn": "Wellfound",
+"posted": "1 day ago",
+"status": "applying"
+},
+{
+"back": 1,
+"run": "12pm",
+"num": 5,
+"want": 5,
+"match": 4,
+"tier": "B",
+"company": "Ostlund Supply Co.",
+"title": "BI Engineer",
+"pay": "$125K–$140K",
+"location": "Remote (US)",
+"size": "1,200",
+"fits": "Supply chain reporting with data modeling",
+"gaps": "Little AI work",
+"flags": [],
+"seenOn": "Indeed, Google Jobs",
+"posted": "1 day ago",
+"status": "new"
+},
+{
+"back": 1,
+"run": "9am",
+"num": 6,
+"want": 8,
+"match": 1,
+"tier": "C",
+"company": "Quillfield Bank",
+"title": "Director of Analytics",
+"pay": "$190K–$220K",
+"location": "Remote (US)",
+"size": "650",
+"fits": "AI strategy for a mid-size bank",
+"gaps": "People management (must); banking domain (must); 12+ years (must)",
+"flags": [],
+"seenOn": "LinkedIn",
+"posted": "1 day ago",
+"status": "new"
+},
+{
+"back": 1,
+"run": "9am",
+"num": 7,
+"want": 6,
+"match": 2,
+"tier": "B",
+"company": "Marrowby Health",
+"title": "Data Platform Architect",
+"pay": "$155K–$175K",
+"location": "Remote (US)",
+"size": "2,900",
+"fits": "Platform architecture; healthcare",
+"gaps": "Azure Synapse (must); travel 40%",
+"flags": [
+"travel 40%"
+],
+"seenOn": "Built In",
+"posted": "1 day ago",
+"status": "skip"
+},
+{
+"back": 1,
+"run": "9am",
+"num": 8,
+"want": 6,
+"match": 4,
+"tier": "B",
+"company": "Hartwell Grocers",
+"title": "Senior Analytics Engineer",
+"pay": "$139K–$162K",
+"location": "Remote (US)",
+"size": "4,000",
+"fits": "dbt and Snowflake; retail",
+"gaps": "Company over 1,000 employees",
+"flags": [],
+"seenOn": "Lever",
+"posted": "1 day ago",
+"status": "shortlist"
+},
+{
+"back": 2,
+"run": "7pm",
+"num": 1,
+"want": 8,
+"match": 4,
+"tier": "A",
+"company": "Kestrin Robotics",
+"title": "Analytics Engineer",
+"pay": "$140K–$158K",
+"location": "Remote (US)",
+"size": "260",
+"fits": "Manufacturing telemetry; dbt; ML features",
+"gaps": "",
+"flags": [],
+"seenOn": "Greenhouse",
+"posted": "2 days ago",
+"status": "applied"
+},
+{
+"back": 2,
+"run": "7pm",
+"num": 2,
+"want": 9,
+"match": 4,
+"tier": "A",
+"company": "Glenhollow Pharmacy",
+"title": "Senior Analytics Engineer",
+"pay": "$148K–$170K",
+"location": "Remote (US)",
+"size": "1,100",
+"fits": "Natural-language BI pilot; pharmacy supply data",
+"gaps": "Looker (nice to have)",
+"flags": [],
+"seenOn": "LinkedIn, Lever",
+"posted": "2 days ago",
+"status": "applied"
+},
+{
+"back": 2,
+"run": "12pm",
+"num": 3,
+"want": 5,
+"match": 5,
+"tier": "B",
+"company": "Larchmont Freight",
+"title": "Senior Power BI Developer",
+"pay": "$132K–$146K",
+"location": "Minneapolis, MN (on-site)",
+"size": "780",
+"fits": "Power BI semantic models; logistics",
+"gaps": "Mostly reporting",
+"flags": [],
+"seenOn": "Indeed",
+"posted": "2 days ago",
+"status": "applied"
+},
+{
+"back": 2,
+"run": "12pm",
+"num": 4,
+"want": 4,
+"match": 3,
+"tier": "B",
+"company": "Sablecrest Media",
+"title": "Analytics Engineer II",
+"pay": "",
+"location": "Remote (US)",
+"size": "220",
+"fits": "dbt and BigQuery",
+"gaps": "Ad-tech domain (must); pay not posted",
+"flags": [],
+"seenOn": "Wellfound",
+"posted": "2 days ago",
+"status": "skip"
+},
+{
+"back": 2,
+"run": "9am",
+"num": 5,
+"want": 9,
+"match": 2,
+"tier": "B",
+"company": "Thornbury Labs",
+"title": "AI Data Engineer",
+"pay": "$160K–$190K",
+"location": "Remote (US)",
+"size": "480",
+"fits": "LLM pipelines and retrieval over company data",
+"gaps": "PyTorch (must); ML model deployment (must)",
+"flags": [],
+"seenOn": "Built In",
+"posted": "2 days ago",
+"status": "new"
+},
+{
+"back": 2,
+"run": "9am",
+"num": 6,
+"want": 3,
+"match": 4,
+"tier": "C",
+"company": "Dunmore County Health",
+"title": "Senior Data Analyst, BI",
+"pay": "$110K–$138K",
+"location": "Remote (US)",
+"size": "1,600",
+"fits": "Power BI and SQL",
+"gaps": "Reporting only; no modeling or AI",
+"flags": [],
+"seenOn": "Google Jobs",
+"posted": "2 days ago",
+"status": "new"
+},
+{
+"back": 2,
+"run": "9am",
+"num": 7,
+"want": 7,
+"match": 3,
+"tier": "A",
+"company": "Brackenridge Mutual",
+"title": "Data Architect",
+"pay": "$150K–$172K",
+"location": "Eagan, MN (hybrid)",
+"size": "1,500",
+"fits": "Owns the enterprise data model; insurance",
+"gaps": "Erwin (nice to have)",
+"flags": [
+"date unclear"
+],
+"seenOn": "Workday",
+"posted": "2 days ago",
+"status": "new"
+}
+];
+  function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function loadDemo() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { saved = {}; }
+    const now = new Date();
+    state.jobs = DEMO.map((r, i) => {
+      const d = new Date(now); d.setDate(d.getDate() - r.back);
+      const date = ymd(d), id = date + "-" + String(r.num).padStart(3, "0");
+      const j = Object.assign({}, r, { id: id, date: date, url: "" });
+      if (j.status === "queued") j.queuedAt = new Date(now - 60000).toISOString();
+      if (saved[id]) { j.status = saved[id][0]; j.queuedAt = saved[id][1]; }
+      return j;
+    });
+    // "Last ran": the latest 9am, 12pm or 7pm slot that has passed, plus 14 minutes
+    let at = null;
+    for (let back = 0; back < 2 && !at; back++) {
+      [19, 12, 9].forEach((h) => { const t = new Date(now); t.setDate(t.getDate() - back); t.setHours(h, 14, 0, 0); if (!at && t <= now) at = t; });
+    }
+    const run = at.getHours() === 9 ? "9am" : at.getHours() === 12 ? "12pm" : "7pm";
+    state.lastRun = { at: at.toISOString(), run: run, newJobs: 3, status: "complete" };
+    $("lastRun").textContent = lastRunText(state.lastRun);
+    render();
+  }
+  loadDemo();
+})();
+</script>
+</body>
+</html>
