@@ -4,128 +4,526 @@ permalink: /case-studies/agile-modern-tools/
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Limits of Agile and the Need for Modern Tools — Stephen Groff</title>
-<meta name="description" content="Why Agile, now the default way to deliver software, is underdelivering, and what new tools can and cannot fix.">
-<link rel="canonical" href="{{ site.url }}{{ page.url }}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0d1117">
-<meta property="og:type" content="article">
-<meta property="og:title" content="The Limits of Agile and the Need for Modern Tools">
-<meta property="og:description" content="Why Agile, now the default way to deliver software, is underdelivering, and what new tools can and cannot fix.">
-<meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<link rel="stylesheet" href="/assets/css/case-study.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ceremony vs. Velocity: Is Agile Failing in the AI Era, and What Replaces Legacy Tools? — Stephen Groff</title>
+  <meta name="description" content="An evidence review of four questions: whether Agile or its ceremonies are failing, how AI coding tools change delivery, whether companies replace project tools with their own AI builds, and what should replace story points.">
+  <link rel="stylesheet" href="/assets/css/case-study.css">
+  <style>
+    .cv-h{margin:0;font-weight:500;font-size:17px;line-height:1.35;color:var(--white)}
+    .cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+    .cv-p{min-width:0}
+    .cv-p+.cv-p{padding-left:28px;border-left:1px solid var(--hair)}
+    .cv p{margin:0}
+    .cv .cv-k,.cv-note .cv-k{font-weight:500;font-size:12px;line-height:1;letter-spacing:.15em;text-transform:uppercase;color:var(--tert)}
+    .cv .cv-t{margin-top:8px;font-weight:500;font-size:15px;line-height:1.35;color:var(--white)}
+    .cv-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+    .cv-s{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 4px;border-radius:10px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.25;text-align:center;color:var(--white)}
+    .cv-s:nth-child(4){grid-area:2/3}
+    .cv-s:nth-child(5){grid-area:2/2}
+    .cv-s:nth-child(6){grid-area:2/1}
+    .cv-s::after{position:absolute;font-size:13px;line-height:1;color:var(--muted)}
+    .cv-s:nth-child(1)::after,.cv-s:nth-child(2)::after{content:"\2192";right:-16px;top:50%;margin-top:-7px}
+    .cv-s:nth-child(3)::after{content:"\2193";left:50%;bottom:-16px;margin-left:-4px}
+    .cv-s:nth-child(4)::after,.cv-s:nth-child(5)::after{content:"\2190";left:-16px;top:50%;margin-top:-7px}
+    .cv-s.cv-w{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--fill-accent)}
+    .cv-s.cv-a{box-shadow:inset 0 0 0 1.5px var(--cyan);color:var(--cyan-pale)}
+    .cv .cv-band{margin-top:14px;padding:8px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.4;text-align:center;color:var(--ink)}
+    .cv .cv-band.cv-w{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--fill-accent)}
+    .cv .cv-band.cv-a{box-shadow:inset 0 0 0 1.5px var(--cyan);color:var(--cyan-pale)}
+    .cv-list{display:grid;gap:6px;margin-top:14px}
+    .cv-list p{position:relative;padding-left:14px;font-size:13px;line-height:1.4}
+    .cv-list p::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%}
+    .cv-gap p{color:var(--accent)}
+    .cv-gap p::before{background:var(--accent)}
+    .cv-ai p{color:var(--cyan-hi)}
+    .cv-ai p::before{background:var(--cyan)}
+    .cv-cap{font-size:14px;line-height:1.5;color:var(--tert)}
+    .cv-note{margin-top:24px;padding:20px 24px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--hair)}
+    .cv-note p{margin:0;font-size:16px;line-height:1.56}
+    .cv-note p+p{margin-top:12px}
+    @media (max-width:1000px){
+      .cv-grid{grid-template-columns:1fr}
+      .cv-p+.cv-p{padding-left:0;padding-top:24px;border-left:0;border-top:1px solid var(--hair)}
+    }
+  </style>
 </head>
 <body>
-<nav class="top" aria-label="Quick links">
-  <a class="home" href="/">Stephen Groff</a>
-</nav>
-<main>
-  <header class="dz">
-    <div class="dz-h">
-      <p class="ey k">Case study</p>
-      <h1>The Limits of Agile and the Need for Modern Tools</h1>
-      <p class="lede">Why Agile, now the default way to deliver software, is underdelivering, and what new tools can and cannot fix.</p>
-      <p class="meta">Evidence review · November 2026 · 9 sources</p>
-    </div>
-    <div class="dz-p">
-      <div class="pa"><p class="gk k">Question</p><p>Is Agile failing, and do teams need new tools to make it work?</p></div>
-      <div class="pa"><p class="gk k">Evidence</p><p>Industry surveys, developer experience research and practitioner commentary from Agile's originators.</p></div>
-      <div class="pa"><p class="gk k">Finding</p><p>The principles hold; information flow does not. Pilot a tool layer that links work to outcomes.</p></div>
-    </div>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="home" href="/">← Stephen Groff</a>
+    <a href="/#case-studies">Case Studies</a>
   </header>
 
-  <div class="layout">
-    <aside><nav aria-label="On this page"><p class="k">On this page</p><ul><li><a href="#executive-summary">Executive summary</a></li><li><a href="#background-and-method">Background and method</a></li><li><a href="#problem-1-agile-in-name-only">Problem 1: Agile in name only</a></li><li><a href="#problem-2-scaling-and-coordination">Problem 2: Scaling and coordination</a></li><li><a href="#problem-3-metrics-requirements-and-visibility">Problem 3: Metrics, requirements and visibility</a></li><li><a href="#problem-4-tooling-overhead-and-developer-friction">Problem 4: Tooling overhead and developer friction</a></li><li><a href="#the-need-for-modern-tools">The need for modern tools</a></li><li><a href="#comparative-analysis">Comparative analysis</a></li><li><a href="#risks">Risks</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#recommendation-and-pilot">Recommendation and pilot</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#sources">Sources</a></li></ul></nav></aside>
-    <article>
-<section id="executive-summary"><h2>Executive summary</h2>
-<p>This case study reviews why Agile, now the default delivery method, is underdelivering for many organizations, and whether new tools are the fix.</p>
-<ul><li><strong>Satisfaction:</strong> only 44% of practitioners say Agile is working somewhat or very well<sup><a href="#s1" aria-label="Source 1">1</a></sup>. Only 13% say it is fully embedded<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Ceremony over outcomes:</strong> two Manifesto signatories argue the name now covers imposed, process-heavy practice that departs from the original principles<sup><a href="#s8" aria-label="Source 8">8</a> <a href="#s9" aria-label="Source 9">9</a></sup>.</li><li><strong>Scaling:</strong> 74% of organizations run hybrid or homegrown models, and only 15% of business leaders take part meaningfully<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Measurement:</strong> 52% cannot measure business outcomes, and nearly half still rely on spreadsheets<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Tool friction:</strong> half of developers lose 10 or more hours a week to non-coding friction; finding information is the top cause<sup><a href="#s6" aria-label="Source 6">6</a> <a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>Failure claims:</strong> a widely reported "268% higher failure rate" for Agile comes from a weak, commissioned survey and should not be cited as proof<sup><a href="#s3" aria-label="Source 3">3</a> <a href="#s4" aria-label="Source 4">4</a></sup>.</li></ul>
-<p><strong>Recommendation:</strong> treat the problem as one of visibility and information flow, not of method. Pilot a modern tool layer that connects work, requirements and outcomes, with success measures fixed in advance.</p>
-</section>
-<section id="background-and-method"><h2>Background and method</h2>
-<p>Agile began in 2001 as a short set of values and principles for building software in small, frequent increments. It is now the mainstream method: Scrum alone is used by 63% of Agile teams<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
-<p>This report synthesizes industry surveys, vendor research and practitioner commentary compiled on 29 November 2026. It is an evidence review, not a study of a single organization. No controlled trial comparing Agile with another method was found.</p>
-<div class="tw"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td data-h="Term">Industry survey</td><td data-h="Meaning">Self-selected practitioners answering a vendor-sponsored questionnaire. Shows sentiment, not cause.</td></tr><tr><td data-h="Term">Commissioned study</td><td data-h="Meaning">Research paid for by a party with something to sell. Read with caution.</td></tr><tr><td data-h="Term">Developer friction</td><td data-h="Meaning">Time lost to non-coding work: searching for information, switching tools, meetings, unclear requirements.</td></tr><tr><td data-h="Term">Hybrid model</td><td data-h="Meaning">A mix of Agile frameworks, or an organization's own framework, in place of one standard method.</td></tr></tbody></table></div>
-</section>
-<section id="problem-1-agile-in-name-only"><h2>Problem 1: Agile in name only</h2>
-<h3>Satisfaction is low and adoption is shallow</h3>
-<p>In the 17th State of Agile survey, only 44% said Agile was working somewhat or very well; a little more than a quarter said it was not working well<sup><a href="#s1" aria-label="Source 1">1</a></sup>. A year later, only 13% said Agile is fully embedded in their organization<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
-<p>Both figures come from a vendor survey of self-selected practitioners, a third of them Agile coaches<sup><a href="#s1" aria-label="Source 1">1</a></sup>. The direction is clear; the precise level is not.</p>
-<h3>The originators say the practice has drifted</h3>
-<ul><li><strong>Dave Thomas (2014).</strong> "The word 'agile' itself has been lost to us." He argues that "agility cannot be imposed from the top" and that values are "a compass, not a map"<sup><a href="#s9" aria-label="Source 9">9</a></sup>.</li><li><strong>Ron Jeffries (2018).</strong> Developers should "abandon 'Agile'". He calls the bad versions "Faux Agile" or "Dark Agile", and says many named methods are "far too commonly the enemy of good software development"<sup><a href="#s8" aria-label="Source 8">8</a></sup>.</li></ul>
-<p>Both authors keep the original values. Their complaint is about imposed process and ritual, not about short, iterative delivery.</p>
-<h3>Culture is the most cited barrier</h3>
-<p>Almost half of respondents named "generalized resistance to organizational change or culture clash" as the reason the business side does not embrace Agile, up 7 points from 2022<sup><a href="#s1" aria-label="Source 1">1</a></sup>. This is a people and leadership problem; tools cannot solve it alone.</p>
-</section>
-<section id="problem-2-scaling-and-coordination"><h2>Problem 2: Scaling and coordination</h2>
-<h3>Agile works best small</h3>
-<div class="tw"><table><thead><tr><th>Company size</th><th>At least half of applications delivered on time and with quality</th></tr></thead><tbody><tr><td data-h="Company size">Small</td><td data-h="At least half of applications delivered on time and with quality">74%<sup><a href="#s1" aria-label="Source 1">1</a></sup></td></tr><tr><td data-h="Company size">Large</td><td data-h="At least half of applications delivered on time and with quality">62%<sup><a href="#s1" aria-label="Source 1">1</a></sup></td></tr></tbody></table></div>
-<p>The 12-point gap is self-reported, but it matches the survey's finding that small-company respondents are more likely to be satisfied<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
-<h3>Organizations have stopped standardizing</h3>
-<ul><li><strong>Fragmented frameworks.</strong> 74% use hybrid or homegrown models<sup><a href="#s2" aria-label="Source 2">2</a></sup>. Earlier, 22% said they follow no mandated framework and 12% had built their own<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</li><li><strong>Scaled frameworks are unstable.</strong> SAFe usage fell from a peak of 53% to 26%, then rebounded to 44%<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Leaders are absent.</strong> Only 15% of business leaders participate meaningfully in Agile practices<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li></ul>
-<p>Jeffries argues that large-scale methods "appear actually to recommend imposition of process", naming SAFe, Scaled Scrum and LeSS<sup><a href="#s8" aria-label="Source 8">8</a></sup>. This is opinion, but it matches the instability in the survey data.</p>
-<h3>Why this matters for tools</h3>
-<p>When every team runs a different process, no single board shows the whole picture. Cross-team work, dependencies and outcomes fall into the gaps between tools. The next two problems follow from this.</p>
-</section>
-<section id="problem-3-metrics-requirements-and-visibility"><h2>Problem 3: Metrics, requirements and visibility</h2>
-<h3>Teams cannot see whether work pays off</h3>
-<div class="tw"><table><thead><tr><th>Finding (18th State of Agile)</th><th>Share</th></tr></thead><tbody><tr><td data-h="Finding (18th State of Agile)">Report declining software quality</td><td data-h="Share">63%<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr><tr><td data-h="Finding (18th State of Agile)">Struggle to prioritize because insights are unreliable</td><td data-h="Share">53%<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr><tr><td data-h="Finding (18th State of Agile)">Cannot measure business outcomes</td><td data-h="Share">52%<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr><tr><td data-h="Finding (18th State of Agile)">Still rely on spreadsheets</td><td data-h="Share">Nearly half<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr><tr><td data-h="Finding (18th State of Agile)">Use AI-driven analytics at scale</td><td data-h="Share">6%<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr></tbody></table></div>
-<p>The tension is visible in the same survey: 55% claim end-to-end visibility and 65% say their toolchain is well aligned, yet most cannot tie work to outcomes<sup><a href="#s2" aria-label="Source 2">2</a></sup>. Activity is tracked; value is not.</p>
-<h3>Requirements remain the weak point</h3>
-<p>The Engprax survey of 600 engineers found projects with clear requirements documented before development were 97% more likely to succeed<sup><a href="#s3" aria-label="Source 3">3</a></sup>. Psychological safety was linked to an 87% higher success rate<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</p>
-<p>The same survey produced the headline that Agile projects are "268% more likely to fail". It should not be relied on:</p>
-<ul><li><strong>Commissioned.</strong> Paid for by a consultancy promoting its own book<sup><a href="#s3" aria-label="Source 3">3</a> <a href="#s4" aria-label="Source 4">4</a></sup>.</li><li><strong>Thin method.</strong> Four days of fieldwork; the article does not define failure or show how 268% was computed<sup><a href="#s3" aria-label="Source 3">3</a> <a href="#s4" aria-label="Source 4">4</a></sup>.</li><li><strong>Attribution.</strong> A critic argues the safety finding reflects workplace culture, not Agile itself<sup><a href="#s4" aria-label="Source 4">4</a></sup>.</li></ul>
-<p>The requirements finding is still useful as a signal: unclear intent upstream costs more than the choice of method.</p>
-</section>
-<section id="problem-4-tooling-overhead-and-developer-friction"><h2>Problem 4: Tooling overhead and developer friction</h2>
-<h3>Developers lose a day or more each week</h3>
-<div class="tw"><table><thead><tr><th>Year</th><th>Finding</th><th>Sample</th></tr></thead><tbody><tr><td data-h="Year">2026</td><td data-h="Finding">72% face the same or more friction than before AI; only 25% now save 10+ hours a week with AI, down from 68%<sup><a href="#s7" aria-label="Source 7">7</a></sup></td><td data-h="Sample">Not stated in the summary</td></tr><tr><td data-h="Year">2025</td><td data-h="Finding">50% lose 10+ hours a week to non-coding friction; 90% lose 6+ hours; 16% of time is spent coding<sup><a href="#s6" aria-label="Source 6">6</a></sup></td><td data-h="Sample">3,500 developers and managers</td></tr><tr><td data-h="Year">2024</td><td data-h="Finding">69% lose 8+ hours a week to inefficiencies, about 20% of their time<sup><a href="#s5" aria-label="Source 5">5</a></sup></td><td data-h="Sample">2,100+ developers and managers</td></tr></tbody></table></div>
-<p>All three reports come from Atlassian, a vendor of Agile tooling, so the framing favors tool-based answers.</p>
-<h3>The causes are information and switching, not coding</h3>
-<ul><li><strong>Finding information</strong> is the top friction point in 2025 and 2026<sup><a href="#s6" aria-label="Source 6">6</a> <a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>Meetings, context switching, technical debt and unclear requirements</strong> follow in 2026<sup><a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>Leaders do not see it.</strong> 63% of developers say leaders do not understand their pain points, up from 44% the year before<sup><a href="#s6" aria-label="Source 6">6</a></sup>.</li></ul>
-<h3>AI has not removed the overhead</h3>
-<p>In 2025, developers were "saving 10 hours a week using AI and losing 10 hours a week to inefficiencies"<sup><a href="#s6" aria-label="Source 6">6</a></sup>. By 2026, 65% regularly spend time correcting AI output, and only 17% say their organization has a clearly implemented AI strategy<sup><a href="#s7" aria-label="Source 7">7</a></sup>. Teams with a clear strategy were twice as likely to report less friction<sup><a href="#s7" aria-label="Source 7">7</a></sup>.</p>
-</section>
-<section id="the-need-for-modern-tools"><h2>The need for modern tools</h2>
-<p>No study was found that tests a new tool against current Agile tooling. The split below separates what the surveys show from what is inferred. The split is the author's judgement.</p>
-<h3>Documented needs</h3>
-<div class="tw"><table><thead><tr><th>Need</th><th>Evidence</th><th>Strength</th></tr></thead><tbody><tr><td data-h="Need">Faster access to information</td><td data-h="Evidence">Top developer friction point two years running<sup><a href="#s6" aria-label="Source 6">6</a> <a href="#s7" aria-label="Source 7">7</a></sup></td><td data-h="Strength">Large vendor surveys; self-report</td></tr><tr><td data-h="Need">Tie work to business outcomes</td><td data-h="Evidence">52% cannot measure outcomes; 53% distrust their insights<sup><a href="#s2" aria-label="Source 2">2</a></sup></td><td data-h="Strength">Vendor survey; self-report</td></tr><tr><td data-h="Need">Replace spreadsheets</td><td data-h="Evidence">Nearly half still rely on them<sup><a href="#s2" aria-label="Source 2">2</a></sup></td><td data-h="Strength">Vendor survey; summary only</td></tr><tr><td data-h="Need">Fewer tools and switches</td><td data-h="Evidence">Context switching ranked in the top friction points<sup><a href="#s6" aria-label="Source 6">6</a> <a href="#s7" aria-label="Source 7">7</a></sup></td><td data-h="Strength">Vendor surveys</td></tr><tr><td data-h="Need">Clear requirements before build</td><td data-h="Evidence">97% higher success with documented requirements<sup><a href="#s3" aria-label="Source 3">3</a></sup></td><td data-h="Strength">Commissioned survey; weak method</td></tr><tr><td data-h="Need">A governed approach to AI</td><td data-h="Evidence">Teams with a clear AI strategy twice as likely to report less friction<sup><a href="#s7" aria-label="Source 7">7</a></sup></td><td data-h="Strength">Vendor survey; correlational</td></tr></tbody></table></div>
-<h3>Assumed or inferred</h3>
-<div class="tw"><table><thead><tr><th>Claimed benefit</th><th>Basis</th></tr></thead><tbody><tr><td data-h="Claimed benefit">A unified view across hybrid frameworks reduces coordination cost</td><td data-h="Basis">Inferred from 74% hybrid adoption<sup><a href="#s2" aria-label="Source 2">2</a></sup>; untested</td></tr><tr><td data-h="Claimed benefit">AI agents that summarize boards and docs recover lost hours</td><td data-h="Basis">Inferred from friction data<sup><a href="#s6" aria-label="Source 6">6</a></sup>; 2026 data shows AI savings shrinking<sup><a href="#s7" aria-label="Source 7">7</a></sup></td></tr><tr><td data-h="Claimed benefit">Outcome dashboards raise leader participation</td><td data-h="Basis">No direct test found</td></tr><tr><td data-h="Claimed benefit">Better tools improve satisfaction with Agile</td><td data-h="Basis">No direct test found</td></tr></tbody></table></div>
-<h3>Findings that cut against it</h3>
-<ul><li><strong>The barrier is cultural.</strong> Culture clash is the most cited obstacle<sup><a href="#s1" aria-label="Source 1">1</a></sup>, and both originators blame imposed process, not missing tools<sup><a href="#s8" aria-label="Source 8">8</a> <a href="#s9" aria-label="Source 9">9</a></sup>.</li><li><strong>Tools already look aligned.</strong> 65% say their toolchain is well aligned, yet outcomes remain unmeasured<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>New tools add friction too.</strong> Adapting to new technology is itself a top friction point<sup><a href="#s6" aria-label="Source 6">6</a></sup>.</li></ul>
-</section>
-<section id="comparative-analysis"><h2>Comparative analysis</h2>
-<div class="tw"><table><thead><tr><th>Problem</th><th>Root cause</th><th>Can a tool help?</th><th>What a modern tool must do</th></tr></thead><tbody><tr><td data-h="Problem">Agile in name only</td><td data-h="Root cause">Imposed process, culture clash</td><td data-h="Can a tool help?">Partly</td><td data-h="What a modern tool must do">Stay light; adapt to the team's process, not enforce one</td></tr><tr><td data-h="Problem">Scaling and coordination</td><td data-h="Root cause">Fragmented frameworks, absent leaders</td><td data-h="Can a tool help?">Partly</td><td data-h="What a modern tool must do">Roll up work across hybrid teams into one view</td></tr><tr><td data-h="Problem">Metrics and visibility</td><td data-h="Root cause">Activity tracked, value not</td><td data-h="Can a tool help?">Yes</td><td data-h="What a modern tool must do">Link tickets to requirements and business outcomes</td></tr><tr><td data-h="Problem">Tooling friction</td><td data-h="Root cause">Scattered information, context switching</td><td data-h="Can a tool help?">Yes</td><td data-h="What a modern tool must do">Search and summarize across tools; reduce tool count</td></tr></tbody></table></div>
-<p>Tools address the two lower rows directly. The two upper rows need leadership and culture change; a tool can support that change but cannot create it.</p>
-<p><strong>Author's inference, not a tested result.</strong> The common thread is information flow: requirements, work and outcomes live in different places, so nobody sees the whole chain.</p>
-</section>
-<section id="risks"><h2>Risks</h2>
-<ul><li><strong>Tool sprawl.</strong> A new tool added on top of existing ones increases switching, the friction it was meant to cut<sup><a href="#s6" aria-label="Source 6">6</a></sup>.</li><li><strong>Surveillance.</strong> Outcome and activity data can turn into individual productivity scoring. In 2026, 60% said AI usage is already treated as a productivity signal<sup><a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>AI rework.</strong> 65% regularly correct AI output<sup><a href="#s7" aria-label="Source 7">7</a></sup>; unchecked AI summaries can spread errors.</li><li><strong>Process imposed by software.</strong> A tool that hard-codes a framework repeats the top-down imposition the originators warn against<sup><a href="#s8" aria-label="Source 8">8</a> <a href="#s9" aria-label="Source 9">9</a></sup>.</li></ul>
-</section>
-<section id="limitations"><h2>Limitations</h2>
-<ul><li><strong>Vendor sources.</strong> Every survey here was produced by a company selling Agile or developer tooling<sup><a href="#s1" aria-label="Source 1">1</a> <a href="#s2" aria-label="Source 2">2</a> <a href="#s5" aria-label="Source 5">5</a> <a href="#s6" aria-label="Source 6">6</a> <a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>Self-report.</strong> No source measured delivery or quality objectively.</li><li><strong>Summaries only.</strong> The 18th State of Agile and the 2026 Atlassian report were read through published summaries, not the full reports<sup><a href="#s2" aria-label="Source 2">2</a> <a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>Coverage.</strong> Searches were limited and recent. "Not found" does not mean "does not exist".</li></ul>
-</section>
-<section id="recommendation-and-pilot"><h2>Recommendation and pilot</h2>
-<p>This section is the author's inference from the evidence above. It is a proposal, not a tested protocol.</p>
-<h3>Recommended approach</h3>
-<p>Keep Agile's core values and short delivery cycles. Change the layer around them:</p>
-<ol><li><strong>One source of context.</strong> A tool that searches and summarizes across boards, docs, code and chat, so information is found, not hunted.</li><li><strong>Requirements to outcomes.</strong> Every work item links to a documented requirement and to the business measure it is meant to move.</li><li><strong>Process-agnostic roll-up.</strong> Leaders see progress across teams without forcing every team onto one framework.</li><li><strong>Governed AI.</strong> A written AI strategy that says where AI is used, who checks its output, and that usage is not a performance score.</li></ol>
-<p>Retire at least one existing tool or spreadsheet for every tool added.</p>
-<h3>Pilot</h3>
-<ul><li><strong>Scope.</strong> Two to three teams for one quarter, with a comparison group or a staggered start.</li><li><strong>Baseline first.</strong> Two weeks measuring hours lost to friction, time to find information, and share of work linked to an outcome.</li><li><strong>Measures fixed in advance.</strong> One delivery metric (such as cycle time), one quality metric (such as escaped defects), weekly friction hours, and leader participation in reviews.</li><li><strong>Safeguards.</strong> Team-level reporting only; no individual productivity scoring.</li><li><strong>Stop rules.</strong> Friction hours rise, tool count rises, or teams report the tool is dictating their process.</li></ul>
-<p>A small pilot tests fit and harm, not proof of effectiveness.</p>
-</section>
-<section id="conclusion"><h2>Conclusion</h2>
-<p>Agile's principles are not the main problem; the way it is imposed, scaled and measured is. The clearest, tool-addressable gaps are scattered information and the missing link between work and outcomes.</p>
-<p>The decisive study has not been run. It would compare matched teams using current tooling against teams using a connected, outcome-linked tool layer, and measure delivery and quality objectively. Until then, a time-limited pilot with fixed measures is the defensible course.</p>
-</section>
-      <section id="sources"><h2>Sources</h2><ol class="src"><li id="s1"><a href="https://devclass.com/2024/01/17/enterprises-struggle-with-agile-methodology-reports-long-standing-survey-of-practitioners/"><span>devclass.com</span> 2024/01/17/enterprises-struggle-with-agile-methodology-reports-long-standing-survey-of-practitioners/</a></li><li id="s2"><a href="https://www.scrum.org/resources/blog/18th-state-agile-report"><span>scrum.org</span> resources/blog/18th-state-agile-report</a></li><li id="s3"><a href="https://www.theregister.com/2024/06/05/agile_failure_rates/"><span>theregister.com</span> 2024/06/05/agile_failure_rates/</a></li><li id="s4"><a href="https://buttondown.com/JoshBl/archive/about-that-study-on-the-failure-rate-of-projects/"><span>buttondown.com</span> JoshBl/archive/about-that-study-on-the-failure-rate-of-projects/</a></li><li id="s5"><a href="https://www.atlassian.com/blog/development/developer-experience-report-2024"><span>atlassian.com</span> blog/development/developer-experience-report-2024</a></li><li id="s6"><a href="https://www.atlassian.com/blog/developer/developer-experience-report-2025"><span>atlassian.com</span> blog/developer/developer-experience-report-2025</a></li><li id="s7"><a href="https://www.atlassian.com/blog/developer/developer-experience-report-2026"><span>atlassian.com</span> blog/developer/developer-experience-report-2026</a></li><li id="s8"><a href="https://ronjeffries.com/articles/018-01ff/abandon-1/"><span>ronjeffries.com</span> articles/018-01ff/abandon-1/</a></li><li id="s9"><a href="https://www.infoq.com/news/2014/10/pragmatic-dave-agility"><span>infoq.com</span> news/2014/10/pragmatic-dave-agility</a></li></ol></section>
-    </article>
-  </div>
-</main>
-<footer>© 2026 Stephen Groff.</footer>
+  <main id="main">
+    <div class="dz">
+      <div class="dz-h">
+        <div class="ey"><span class="k">Task Telemetry · Case study</span></div>
+        <h1>Ceremony vs. Velocity: Is Agile Failing in the AI Era, and What Replaces Legacy Tools?</h1>
+        <p class="lede">AI coding tools write code faster. The measured delays sit after the code: review, approval and release. This review checks popular claims about Agile, AI and project tools against the evidence, and corrects the ones it does not support.</p>
+        <p class="meta">Evidence review · November 2026 · 93 sources · about 22 min read</p>
+      </div>
+
+      <div class="dz-p">
+        <div class="pa">
+          <p class="gk"><span class="k">Problem</span></p>
+          <p>Agile is the default way to build software, and few teams are satisfied with it. AI coding tools speed up writing code, which is about 16% of a developer&#x27;s week.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Approach</span></p>
+          <p>An evidence review of four questions, using surveys, controlled trials, product documentation and company statements. Every figure was re-checked against its source text.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Result</span></p>
+          <p>A corrected thesis, a before-and-after delivery diagram, DORA&#x27;s five metrics and an eight-question audit, each tied to a documented finding.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside aria-label="Table of contents">
+        <nav>
+          <span class="k">Contents</span>
+          <ul>
+            <li><a href="#sec-1">1. Executive summary and thesis</a></li>
+            <li><a href="#sec-2">2. Current state</a></li>
+            <li><a href="#sec-3">3. The blind spot</a></li>
+            <li><a href="#sec-4">4. The transformation</a></li>
+            <li><a href="#sec-5">5. Conclusion and checklist</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article>
+        <section id="sec-1">
+          <h2>Executive summary and thesis</h2>
+          <p>In Digital.ai's 17th State of Agile survey, 71% of 788 respondents used Agile in software development. Only 11% were very satisfied with it, and 33% were somewhat satisfied<sup><a href="#src-1" aria-label="Source 1">1</a></sup>. The method is everywhere, and few of its users are happy with it.</p>
+          <p>AI coding tools have added a second contradiction. In DORA's 2025 survey of 4,867 technology professionals, 90% used AI at work. AI adoption went with higher delivery throughput, and also with higher delivery instability<sup><a href="#src-2" aria-label="Source 2">2</a></sup>.</p>
+          <p>This review checks four questions against surveys, controlled trials, product documentation and company statements. Where the evidence did not support the starting brief, the page follows the evidence and says what changed.</p>
+
+          <h3>Four questions, four short answers</h3>
+          <ul>
+            <li><strong>Is Agile failing, or is the ceremony failing?</strong> The ceremony, and the management around it. Three authors of the Agile Manifesto blame imposed process, not short iterations<sup><a href="#src-3" aria-label="Source 3">3</a> <a href="#src-4" aria-label="Source 4">4</a> <a href="#src-5" aria-label="Source 5">5</a></sup>. In the 18th State of Agile survey, only 15% of business leaders took a meaningful part in Agile practices<sup><a href="#src-6" aria-label="Source 6">6</a></sup>. No study shows that the philosophy itself fails.</li>
+            <li><strong>Does AI hurt or help Agile delivery?</strong> Both. In controlled trials, AI coding tools cut the time for a single task by 21% to 56%. One trial found experienced developers 19% slower<sup><a href="#src-7" aria-label="Source 7">7</a> <a href="#src-8" aria-label="Source 8">8</a> <a href="#src-9" aria-label="Source 9">9</a></sup>. The gain stops at the next queue: review, approval and release.</li>
+            <li><strong>Are companies replacing project tools with custom AI builds?</strong> Some say they are. None has published the result. In Retool's survey of 817 builders, 35% had replaced the functionality of at least one SaaS tool<sup><a href="#src-10" aria-label="Source 10">10</a></sup>. In Menlo Ventures' survey of 495 enterprise decision-makers, 76% of AI use cases were bought, not built<sup><a href="#src-11" aria-label="Source 11">11</a></sup>.</li>
+            <li><strong>What should replace story points?</strong> DORA's five delivery metrics, read as a pair: throughput and instability. DORA warns that setting them as targets makes teams more likely to game them<sup><a href="#src-12" aria-label="Source 12">12</a></sup>.</li>
+          </ul>
+
+          <h3>The thesis, and the claims checked</h3>
+          <p>The evidence does not fault Agile's values, short feedback loops above all. It faults Agile as an imposed routine, and tools that record work without speeding it up.</p>
+          <p>AI coding tools make this visible. They speed up writing code, and developers report spending about 16% of their time writing code<sup><a href="#src-13" aria-label="Source 13">13</a></sup>. The rest of the week is where delivery slows down.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Popular claim</th><th>What the evidence shows</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Popular claim">Agile is dead</td><td data-h="What the evidence shows">71% of surveyed software professionals use it. Capital One removed its Agile job family in 2023 and kept the practices inside engineering and product roles<sup><a href="#src-1" aria-label="Source 1">1</a> <a href="#src-14" aria-label="Source 14">14</a></sup></td></tr>
+              <tr><td data-h="Popular claim">Frustration with sprint overhead is at an all-time high</td><td data-h="What the evidence shows">No survey tracks this over time. Satisfaction is low in one survey year. The claim is dropped from this page</td></tr>
+              <tr><td data-h="Popular claim">AI coding agents compress weeks of coding into hours</td><td data-h="What the evidence shows">Not measured. The largest controlled gain is one small task finished 55.8% faster<sup><a href="#src-7" aria-label="Source 7">7</a></sup></td></tr>
+              <tr><td data-h="Popular claim">AI replaces entire engineering teams</td><td data-h="What the evidence shows">US payroll data show no economy-wide job displacement. Workers aged 22 to 25 in AI-exposed occupations are 19% below their less-exposed peers, a descriptive finding<sup><a href="#src-15" aria-label="Source 15">15</a></sup></td></tr>
+              <tr><td data-h="Popular claim">AI eliminates project management</td><td data-h="What the evidence shows">The traceable source is a 2019 Gartner forecast about tasks: data collection, tracking and reporting<sup><a href="#src-16" aria-label="Source 16">16</a></sup></td></tr>
+              <tr><td data-h="Popular claim">Companies are replacing Jira with tools they build with AI</td><td data-h="What the evidence shows">Self-reported, with no published outcome. Atlassian's revenue grew 26% in its 2026 fiscal year<sup><a href="#src-10" aria-label="Source 10">10</a> <a href="#src-17" aria-label="Source 17">17</a></sup></td></tr>
+              <tr><td data-h="Popular claim">Custom AI workflows cost little to run</td><td data-h="What the evidence shows">Token prices are public. No company has published the full cost of an internal tool, upkeep included<sup><a href="#src-18" aria-label="Source 18">18</a></sup></td></tr>
+              <tr><td data-h="Popular claim">Replace story points with the four DORA metrics</td><td data-h="What the evidence shows">DORA now has five metrics, and DORA warns against setting them as targets<sup><a href="#src-12" aria-label="Source 12">12</a> <a href="#src-19" aria-label="Source 19">19</a></sup></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section id="sec-2">
+          <h2>Current state: why traditional Agile feels broken</h2>
+
+          <h3>What the surveys measure, and their limits</h3>
+          <p>The State of Agile survey is the longest-running source. A company that sells Agile planning software runs it, and the people who answer choose to take part. One-third of the 17th edition's respondents were Agile coaches<sup><a href="#src-20" aria-label="Source 20">20</a></sup>.</p>
+          <ul>
+            <li><strong>The two latest editions cannot be compared.</strong> The 17th had 788 respondents. The 18th had nearly 350, mostly Agile coaches and consultants at companies with more than 20,000 employees<sup><a href="#src-1" aria-label="Source 1">1</a> <a href="#src-21" aria-label="Source 21">21</a></sup>.</li>
+            <li><strong>Leaders are absent.</strong> In the 18th edition, 15% of business leaders took a meaningful part in Agile practices, and 13% of respondents said Agile was fully embedded across the business<sup><a href="#src-6" aria-label="Source 6">6</a></sup>.</li>
+            <li><strong>Value is not measured.</strong> 52% could not measure business outcomes well, and 74% used hybrid or homegrown models<sup><a href="#src-6" aria-label="Source 6">6</a></sup>.</li>          </ul>
+          <p>Two parts of the starting brief had no evidence behind them. No source tracks frustration with sprint overhead over time. No source covers data teams: the surveys cover software teams.</p>
+
+          <h3>Agile principles vs. "Dark Agile"</h3>
+          <p>The sharpest critics of Agile practice are three of the people who wrote the Agile Manifesto.</p>
+          <ul>
+            <li><strong>Ron Jeffries (2018)</strong> named the failed versions "Dark Agile". He advised developers to abandon the branded methods and keep the Manifesto's ideas. Poorly applied, he wrote, Agile brings more interference, less time to do the work and more pressure<sup><a href="#src-3" aria-label="Source 3">3</a></sup>.</li>
+            <li><strong>Martin Fowler (2018)</strong> called it "faux-agile": the name without the practices and values. He blamed an "Agile Industrial Complex" that imposes methods on teams<sup><a href="#src-4" aria-label="Source 4">4</a></sup>.</li>
+            <li><strong>Dave Thomas (2014)</strong> argued that agility cannot be imposed from the top, because the people doing the work have to discover the practices themselves<sup><a href="#src-5" aria-label="Source 5">5</a></sup>.</li>
+          </ul>
+          <p>These are opinions, written in 2014 and 2018 by people who also sell training or consulting. Measured research points the same way.</p>
+          <ul>
+            <li><strong>Stand-ups often miss their purpose.</strong> Researchers observed 102 daily stand-ups and interviewed 60 members of 15 teams in five countries. The meeting was usually hard to run in a way that helped the whole team, and many members had a negative experience of it<sup><a href="#src-22" aria-label="Source 22">22</a></sup>.</li>
+            <li><strong>Management support and autonomy decide the result.</strong> A study of about 5,000 developers and 2,000 Scrum teams found that team effectiveness depends on five factors: responsiveness, stakeholder concern, continuous improvement, team autonomy and management support<sup><a href="#src-23" aria-label="Source 23">23</a></sup>.</li>
+            <li><strong>The choice of scaling framework matters little.</strong> A survey of 15,078 Agile team members found minor differences in effectiveness between scaling approaches, SAFe included<sup><a href="#src-24" aria-label="Source 24">24</a></sup>.</li>
+          </ul>
+          <p>The brief used the phrases "waterfall with two-week deadlines", "story-point quotas" and "vanity velocity". Practitioners use these phrases. No study measures them, so this page treats them as descriptions, not findings.</p>
+          <p>One widely repeated number is left out. A 2024 survey reported that Agile projects were 268% more likely to fail. A consultancy that sells a rival method commissioned it, the fieldwork took five days, and The Register, which reported it, called the study "not-entirely-scientific"<sup><a href="#src-25" aria-label="Source 25">25</a></sup>.</p>
+
+          <h3>Where legacy tools add friction</h3>
+          <ul>
+            <li><strong>Jira is the most disliked tool in one large survey.</strong> In The Pragmatic Engineer's 2025 survey of 2,997 respondents, Jira drew more negative mentions than the next four tools combined<sup><a href="#src-26" aria-label="Source 26">26</a></sup>.</li>
+            <li><strong>Most lost time is not coding time.</strong> In Atlassian's 2025 survey of 3,500 developers and managers, 50% lost ten or more hours a week to non-coding work. The top time-wasters were finding information, adapting to new technology and switching between tools<sup><a href="#src-13" aria-label="Source 13">13</a></sup>.</li>
+            <li><strong>Developers and leaders see it differently.</strong> 63% of developers said leaders do not understand their pain points, up from 44% a year earlier<sup><a href="#src-13" aria-label="Source 13">13</a></sup>.</li>
+          </ul>
+          <p>Dislike is not a measured cost. No study measures the time spent administering Jira or Azure DevOps, or how much of a board exists for management reporting. The brief's description of these tools as administrative databases is an opinion, and this page does not present it as a finding.</p>
+
+          <h3>Three setups compared</h3>
+          <p>Each cell holds a documented fact, or says that none was found.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Workflow dimension</th><th>Sprints with a manually updated board</th><th>Commercial tool with built-in AI</th><th>Coding agents with custom workflows</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Workflow dimension">Planning and estimation</td><td data-h="Sprints with a manually updated board">Story points are a team habit, not a Scrum rule. The Scrum Guide never mentions them<sup><a href="#src-27" aria-label="Source 27">27</a></sup></td><td data-h="Commercial tool with built-in AI">Jira's Rovo suggests child work items from a parent item and rewrites descriptions<sup><a href="#src-28" aria-label="Source 28">28</a></sup></td><td data-h="Coding agents with custom workflows">GitHub Spec Kit and Kiro turn a written spec into plan and task files. Thoughtworks rates the approach "Assess"<sup><a href="#src-29" aria-label="Source 29">29</a> <a href="#src-30" aria-label="Source 30">30</a> <a href="#src-31" aria-label="Source 31">31</a></sup></td></tr>
+              <tr><td data-h="Workflow dimension">Execution cadence</td><td data-h="Sprints with a manually updated board">Fixed-length sprints of one month or less<sup><a href="#src-27" aria-label="Source 27">27</a></sup></td><td data-h="Commercial tool with built-in AI">The sprint is unchanged. Rovo drafts and summarizes inside the board<sup><a href="#src-28" aria-label="Source 28">28</a></sup></td><td data-h="Coding agents with custom workflows">GitHub Copilot cloud agent opens one pull request per task. No study shows teams shortening sprints because of it<sup><a href="#src-32" aria-label="Source 32">32</a></sup></td></tr>
+              <tr><td data-h="Workflow dimension">Status and board updates</td><td data-h="Sprints with a manually updated board">Automation already exists without AI. GitHub Projects sets an item to Done when its pull request merges<sup><a href="#src-33" aria-label="Source 33">33</a></sup></td><td data-h="Commercial tool with built-in AI">Rovo writes a summary of a work item and of its comments<sup><a href="#src-28" aria-label="Source 28">28</a></sup></td><td data-h="Coding agents with custom workflows">The same Git events apply to pull requests an agent opens. GitHub builds release notes from merged pull requests<sup><a href="#src-34" aria-label="Source 34">34</a></sup></td></tr>
+              <tr><td data-h="Workflow dimension">Primary bottleneck</td><td data-h="Sprints with a manually updated board">Not writing code. Developers report about 16% of their time coding<sup><a href="#src-13" aria-label="Source 13">13</a></sup></td><td data-h="Commercial tool with built-in AI">Not yet measured. Atlassian measured 19% more merged pull requests in repositories using Rovo Dev. It has not yet measured quality<sup><a href="#src-35" aria-label="Source 35">35</a></sup></td><td data-h="Coding agents with custom workflows">Review. Median time in review rose 441.5% between periods of low and high AI adoption<sup><a href="#src-36" aria-label="Source 36">36</a></sup></td></tr>
+              <tr><td data-h="Workflow dimension">Tooling cost</td><td data-h="Sprints with a manually updated board">Jira Standard lists at $9.70 per user a month for up to 100 users, up from $9.05. Azure DevOps Basic is $6 after five free users<sup><a href="#src-37" aria-label="Source 37">37</a> <a href="#src-38" aria-label="Source 38">38</a></sup></td><td data-h="Commercial tool with built-in AI">Jira includes 25 to 150 Rovo credits per user a month, then $0.01 per credit from December 2026. Microsoft 365 Copilot is a $30 add-on<sup><a href="#src-39" aria-label="Source 39">39</a> <a href="#src-40" aria-label="Source 40">40</a></sup></td><td data-h="Coding agents with custom workflows">Claude Sonnet 5.5 lists at $2 per million input tokens and $10 per million output tokens. The full cost of an internal tool is unpublished<sup><a href="#src-18" aria-label="Source 18">18</a></sup></td></tr>
+              <tr><td data-h="Workflow dimension">Governance and audit</td><td data-h="Sprints with a manually updated board">Jira Cloud keeps an audit log on its paid plans. Azure DevOps stores audit events for 90 days<sup><a href="#src-41" aria-label="Source 41">41</a> <a href="#src-42" aria-label="Source 42">42</a></sup></td><td data-h="Commercial tool with built-in AI">Atlassian does not share Rovo data with outside model providers to train their models<sup><a href="#src-43" aria-label="Source 43">43</a></sup></td><td data-h="Coding agents with custom workflows">Audit logs start on the Enterprise plan at Lovable, Replit, Bolt and Claude, and on the Business plan at Retool<sup><a href="#src-44" aria-label="Source 44">44</a> <a href="#src-45" aria-label="Source 45">45</a> <a href="#src-46" aria-label="Source 46">46</a> <a href="#src-47" aria-label="Source 47">47</a> <a href="#src-48" aria-label="Source 48">48</a></sup></td></tr>
+              <tr><td data-h="Workflow dimension">Success metric</td><td data-h="Sprints with a manually updated board">Story points and velocity. The person who may have invented story points calls comparing teams on velocity harmful<sup><a href="#src-49" aria-label="Source 49">49</a></sup></td><td data-h="Commercial tool with built-in AI">Acceptance rate and merged pull requests. GitHub's documentation warns against reading any single number as productivity<sup><a href="#src-50" aria-label="Source 50">50</a></sup></td><td data-h="Coding agents with custom workflows">DORA's five metrics for throughput and instability, which DORA warns against setting as targets<sup><a href="#src-12" aria-label="Source 12">12</a></sup></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section id="sec-3">
+          <h2>The blind spot: how AI breaks and benefits the Agile loop</h2>
+
+          <h3>The shifting bottleneck</h3>
+          <p>The speed of writing code has been measured many times. The results depend on the task, the developer and who ran the study.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Study</th><th>Who and what</th><th>Result</th><th>Limits</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Study">Peng and others, 2023</td><td data-h="Who and what">95 freelance developers, one task, GitHub Copilot</td><td data-h="Result">55.8% faster<sup><a href="#src-7" aria-label="Source 7">7</a></sup></td><td data-h="Limits">One small, new task. Authors from Microsoft and GitHub</td></tr>
+              <tr><td data-h="Study">Google, 2024</td><td data-h="Who and what">96 Google engineers, one enterprise task</td><td data-h="Result">About 21% faster<sup><a href="#src-8" aria-label="Source 8">8</a></sup></td><td data-h="Limits">Not statistically significant at the 5% level</td></tr>
+              <tr><td data-h="Study">Cui and others, 2025</td><td data-h="Who and what">4,867 developers at Microsoft, Accenture and a Fortune 100 company, GitHub Copilot</td><td data-h="Result">26% more completed tasks a week<sup><a href="#src-51" aria-label="Source 51">51</a></sup></td><td data-h="Limits">Counts tasks, not value. Less experienced developers gained more</td></tr>
+              <tr><td data-h="Study">METR, 2025</td><td data-h="Who and what">16 experienced open-source developers, 246 issues in their own repositories</td><td data-h="Result">19% slower<sup><a href="#src-9" aria-label="Source 9">9</a></sup></td><td data-h="Limits">Small sample, early-2025 tools. METR now labels the result out of date</td></tr>
+              <tr><td data-h="Study">METR, 2026</td><td data-h="Who and what">57 developers, more than 800 tasks</td><td data-h="Result">Estimates point to a speed-up, with intervals that include zero<sup><a href="#src-52" aria-label="Source 52">52</a></sup></td><td data-h="Limits">METR calls its own data an "unreliable signal". 30% to 50% of developers held back tasks they did not want to do without AI</td></tr>
+              <tr><td data-h="Study">Microsoft, 2026</td><td data-h="Who and what">Tens of thousands of Microsoft engineers, Claude Code and GitHub Copilot CLI</td><td data-h="Result">About 24% more merged pull requests<sup><a href="#src-53" aria-label="Source 53">53</a></sup></td><td data-h="Limits">Observational. The authors note that a merged pull request is not delivered value</td></tr>
+            </tbody>
+          </table></div>
+          <p>None of these studies measures weeks becoming hours. The largest controlled gain is one small task done in less than half the time. The brief's "weeks to hours" line is dropped.</p>
+          <p>Belief and measurement can also point in opposite directions. The developers in METR's 2025 trial believed AI had made them 20% faster. The clock showed they were 19% slower<sup><a href="#src-9" aria-label="Source 9">9</a></sup>.</p>
+
+          <h3>Where the time goes</h3>
+          <ul>
+            <li><strong>Coding is a small part of the week.</strong> Developers in Atlassian's 2025 survey spent about 16% of their time coding. They saved about ten hours a week with AI and lost about ten to organizational inefficiencies<sup><a href="#src-13" aria-label="Source 13">13</a></sup>.</li>
+            <li><strong>The saving shrank a year later.</strong> In Atlassian's 2026 report, 87% said AI helps them ship faster, and 72% had the same friction as before AI or more. The share saving ten or more hours a week fell from 68% to 25%<sup><a href="#src-54" aria-label="Source 54">54</a></sup>.</li>
+            <li><strong>One named company measured the queues.</strong> At a 2026 industry conference, Vanguard reported engineers writing code 30% faster with no change in end-to-end cycle time. Agent-driven implementation took two days. Design review added four, API onboarding three, security review five and deployment approval two<sup><a href="#src-55" aria-label="Source 55">55</a></sup>.</li>
+          </ul>
+          <p>The Vanguard account is a conference talk reported by a vendor, not an audited study. The brief's figure of ten business days waiting for sprint planning has no source at all. The documented waits come after coding: review and approval.</p>
+
+          <h3>Where AI hurts: review load and instability</h3>
+          <ul>
+            <li><strong>DORA, 2024.</strong> Each 25% rise in AI adoption went with an estimated 1.5% fall in delivery throughput and a 7.2% fall in delivery stability<sup><a href="#src-56" aria-label="Source 56">56</a></sup>.</li>
+            <li><strong>DORA, 2025.</strong> Throughput turned positive. Instability still rose. The authors' hypothesis is that larger batches of code are harder to review. They describe AI as an "amplifier" of an organization's existing strengths and weaknesses<sup><a href="#src-2" aria-label="Source 2">2</a></sup>.</li>
+            <li><strong>Faros AI, 2025.</strong> Teams with high AI adoption merged 98% more pull requests, and review time rose 91%. Faros found no significant link to improvement at company level<sup><a href="#src-57" aria-label="Source 57">57</a></sup>.</li>
+            <li><strong>Faros AI, 2026.</strong> Across 22,000 developers, pull requests merged without any review rose 31.3% between periods of low and high AI adoption. Bugs per developer rose 54%<sup><a href="#src-36" aria-label="Source 36">36</a></sup>.</li>
+            <li><strong>Carnegie Mellon, 2026.</strong> In 806 open-source repositories that adopted Cursor, development velocity rose sharply and then faded. Static-analysis warnings and code complexity stayed higher<sup><a href="#src-58" aria-label="Source 58">58</a></sup>.</li>
+            <li><strong>Veracode, 2025 and 2026.</strong> In security tests of code from more than 100 models, 45% of samples had a vulnerability in 2025. The rate was about 38% in October 2026<sup><a href="#src-59" aria-label="Source 59">59</a> <a href="#src-60" aria-label="Source 60">60</a></sup>.</li>
+            <li><strong>Stack Overflow, 2025.</strong> 46% of developers distrusted the accuracy of AI tools and 33% trusted it. 66% named answers that are almost right as their biggest frustration<sup><a href="#src-61" aria-label="Source 61">61</a></sup>.</li>
+          </ul>
+          <p>Read these figures with their sources in mind. The largest negative numbers come from companies that sell code review, security testing or engineering analytics. The largest speed gains come from companies that sell AI coding tools. DORA's 2024 report also found code quality 3.4% higher for each 25% rise in adoption<sup><a href="#src-56" aria-label="Source 56">56</a></sup>.</p>
+          <p>No study isolates missing automated checks as the cause of the extra defects. The brief stated that as a cause. This page states it as an association, with DORA's batch-size hypothesis as the leading explanation.</p>
+
+          <h3>Where AI helps the planning work</h3>
+          <p>The planning features are documented. Their effect is barely measured.</p>
+          <ul>
+            <li><strong>What the tool does.</strong> Jira's Rovo suggests child work items from a parent item, summarizes a work item and its comments, turns a plain-language prompt into a JQL search and rewrites descriptions. Rovo is switched on by default on Jira's Standard, Premium and Enterprise plans<sup><a href="#src-28" aria-label="Source 28">28</a></sup>.</li>
+            <li><strong>Backlog grooming.</strong> A Jira plug-in built on GPT-4o cut grooming time by 45% in a small study run by the plug-in's authors<sup><a href="#src-62" aria-label="Source 62">62</a></sup>.</li>
+            <li><strong>User stories.</strong> Stories written by ten language models were comparable to human ones overall, and met acceptance quality criteria less often<sup><a href="#src-63" aria-label="Source 63">63</a></sup>.</li>
+            <li><strong>Sprint planning.</strong> Plans from three language models were not of acceptable quality for direct use in Scrum projects<sup><a href="#src-64" aria-label="Source 64">64</a></sup>.</li>
+          </ul>
+          <p>The brief also listed real-time dependency mapping and continuous test coverage as benefits. No measured evidence for either was verified, so neither appears here as a finding.</p>
+
+          <h3>The replacement claims</h3>
+          <ul>
+            <li><strong>Share of code is not share of jobs.</strong> In March 2025, Anthropic's chief executive forecast AI writing 90% of code within three to six months. Seven months later, an outside estimate put the figure at about 50% of merged lines across Anthropic<sup><a href="#src-65" aria-label="Source 65">65</a> <a href="#src-66" aria-label="Source 66">66</a></sup>.</li>
+            <li><strong>Payroll data.</strong> A Stanford study of US payroll records through June 2026 found no economy-wide job displacement. Workers aged 22 to 25 in AI-exposed occupations were 19% below their less-exposed peers. The authors call this descriptive, not causal<sup><a href="#src-15" aria-label="Source 15">15</a></sup>.</li>
+            <li><strong>Project management.</strong> Gartner forecast in 2019 that 80% of project management work would be eliminated by 2030. It named data collection, tracking and reporting<sup><a href="#src-16" aria-label="Source 16">16</a></sup>. Those are tasks, and section 4 shows them automated mostly without AI.</li>
+          </ul>
+        </section>
+
+        <section id="sec-4">
+          <h2>The transformation: building custom AI tools vs. buying suites</h2>
+          <p>The diagram compares the sprint as many teams run it with a spec-first flow built on coding agents. The right-hand side is a target state. No study has measured it end to end.</p>
+
+          <div class="cv" role="img" aria-label="Before and after diagram. Before: a two-week sprint with a board updated by hand. The work moves through six steps: backlog, estimate, sprint plan, build, review and release. Status is reported in stand-up meetings and by moving cards by hand. Four documented problems are marked in orange: coding is about 16% of a developer's week, finding information is the top time-waster, stand-ups often fail to help the whole team, and 15% of business leaders take part. After: a spec-first flow with a coding agent. The work moves through six steps: spec, agent drafts, checks, human review, merge and release. The agent and checks steps are marked in cyan because named tools perform them: GitHub Copilot cloud agent opens the pull request, required status checks gate the merge, and GitHub Projects sets the item to Done on merge. Git events move the board and write the release notes. Human review is marked in orange as the remaining bottleneck: review time rises with AI adoption, and delivery instability rises with it. People frame the problem, review the change and approve the release." style="background: var(--panel); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 16px; padding: 24px; margin-top: 24px;">
+            <p class="cv-h">Before and after: where the work waits</p>
+            <div class="cv-grid">
+              <div class="cv-p">
+                <p class="cv-k">Before</p>
+                <p class="cv-t">Two-week sprint, board updated by hand</p>
+                <div class="cv-flow">
+                  <span class="cv-s">Backlog</span>
+                  <span class="cv-s">Estimate</span>
+                  <span class="cv-s">Sprint plan</span>
+                  <span class="cv-s">Build</span>
+                  <span class="cv-s">Review</span>
+                  <span class="cv-s">Release</span>
+                </div>
+                <p class="cv-band cv-w">Status: stand-up meetings and cards moved by hand</p>
+                <div class="cv-list cv-gap">
+                  <p>Coding is about 16% of a developer's week</p>
+                  <p>Finding information is the top time-waster</p>
+                  <p>Stand-ups often fail to help the whole team</p>
+                  <p>15% of business leaders take part</p>
+                </div>
+              </div>
+              <div class="cv-p">
+                <p class="cv-k">After</p>
+                <p class="cv-t">Spec-first flow with a coding agent</p>
+                <div class="cv-flow">
+                  <span class="cv-s">Spec</span>
+                  <span class="cv-s cv-a">Agent drafts</span>
+                  <span class="cv-s cv-a">Checks</span>
+                  <span class="cv-s cv-w">Human review</span>
+                  <span class="cv-s">Merge</span>
+                  <span class="cv-s">Release</span>
+                </div>
+                <p class="cv-band cv-a">Status: Git events move the board and write the release notes</p>
+                <div class="cv-list cv-ai">
+                  <p>GitHub Copilot cloud agent opens the pull request</p>
+                  <p>Required status checks gate the merge</p>
+                  <p>GitHub Projects sets the item to Done on merge</p>
+                </div>
+                <div class="cv-list cv-gap">
+                  <p>Review time rises with AI adoption</p>
+                  <p>Delivery instability rises with it</p>
+                </div>
+                <p class="cv-band">People frame the problem, review the change and approve the release</p>
+              </div>
+            </div>
+          </div>
+          <p class="cv-cap">Orange marks a documented problem. Cyan marks a step that a named tool performs. The sources for each are in sections 2 and 3 and in the three shifts that follow.</p>
+
+          <h3>Shift 1: from ticket grooming to specification</h3>
+          <ul>
+            <li><strong>What the tools do.</strong> GitHub Spec Kit gives a coding agent a fixed sequence: constitution, specify, plan, tasks, implement, converge. Kiro keeps three files for each spec: requirements.md, design.md and tasks.md<sup><a href="#src-29" aria-label="Source 29">29</a> <a href="#src-30" aria-label="Source 30">30</a></sup>.</li>
+            <li><strong>Standing instructions.</strong> Claude Code reads CLAUDE.md, a Markdown file of persistent project instructions. AGENTS.md is the shared convention for the same job, stewarded by the Agentic AI Foundation under the Linux Foundation<sup><a href="#src-67" aria-label="Source 67">67</a> <a href="#src-68" aria-label="Source 68">68</a></sup>.</li>
+            <li><strong>How mature it is.</strong> The Thoughtworks Technology Radar placed spec-driven development in its "Assess" ring in November 2025. It warned that some tools generate long spec files that are hard to review<sup><a href="#src-31" aria-label="Source 31">31</a></sup>.</li>
+            <li><strong>Estimation is optional already.</strong> The Scrum Guide never mentions story points, velocity or estimates. It makes the developers who do the work responsible for sizing it<sup><a href="#src-27" aria-label="Source 27">27</a></sup>.</li>
+          </ul>
+          <p>The brief said clear specs replace hours of story-point estimation. No study measures the hours spent on either. Specification as the new bottleneck is a reasonable argument that nobody has yet measured.</p>
+
+          <h3>Shift 2: from manual board updates to Git-driven status</h3>
+          <p>The brief credited this shift to AI agents. The documentation credits most of it to ordinary automation that has no AI in it.</p>
+          <ul>
+            <li><strong>GitHub.</strong> Merging a linked pull request into the default branch closes its issue. GitHub Projects then sets the item's status to Done<sup><a href="#src-69" aria-label="Source 69">69</a> <a href="#src-33" aria-label="Source 33">33</a></sup>.</li>
+            <li><strong>Azure Boards.</strong> A commit or pull request that says "Fixes AB#123" moves that work item when the pull request merges into the default branch<sup><a href="#src-70" aria-label="Source 70">70</a></sup>.</li>
+            <li><strong>Jira.</strong> A smart commit can comment on a work item, log time against it and move it to another status. An automation rule can run when a pull request merges<sup><a href="#src-71" aria-label="Source 71">71</a> <a href="#src-72" aria-label="Source 72">72</a></sup>.</li>
+            <li><strong>Linear.</strong> A team can set an issue's status to change when a pull request is drafted, opened, sent for review, ready to merge or merged<sup><a href="#src-73" aria-label="Source 73">73</a></sup>.</li>
+            <li><strong>Release notes.</strong> GitHub generates release notes from merged pull requests. release-please keeps a release pull request up to date from Conventional Commit messages<sup><a href="#src-34" aria-label="Source 34">34</a> <a href="#src-74" aria-label="Source 74">74</a></sup>.</li>
+          </ul>
+          <p>AI adds two things on top. Rovo writes the summary of a work item. GitHub Copilot cloud agent takes work handed to it from an issue, makes the change on a branch and opens a pull request for review<sup><a href="#src-28" aria-label="Source 28">28</a> <a href="#src-75" aria-label="Source 75">75</a></sup>.</p>
+          <p>The gate between an agent and production is also ordinary automation.</p>
+          <ul>
+            <li><strong>Required checks.</strong> On a protected GitHub branch, every required status check must pass before a change merges. Administrators can also require a set number of approving reviews<sup><a href="#src-76" aria-label="Source 76">76</a></sup>.</li>
+            <li><strong>AI review is not the gate.</strong> By default, GitHub Copilot's reviews do not count toward required approvals. Claude Code Review does not approve or block a pull request, and it can miss bugs<sup><a href="#src-77" aria-label="Source 77">77</a> <a href="#src-78" aria-label="Source 78">78</a></sup>.</li>          </ul>
+          <p>A team can stop updating its board by hand today, with or without a coding agent.</p>
+
+          <h3>Shift 3: the build vs. buy reality check</h3>
+          <p><strong>The replacement stories are thinner than their headlines.</strong></p>
+          <ul>
+            <li><strong>Klarna and SaaS.</strong> Klarna's chief executive said in 2024 that the company had shut down Salesforce and would shut down Workday. In 2025 he clarified: "we did not replace SaaS with an LLM". Klarna built an internal stack on a graph database and other tools<sup><a href="#src-79" aria-label="Source 79">79</a></sup>.</li>
+            <li><strong>Klarna and Jira.</strong> In August 2025 he posted that Jira was "going out", after a demo of a front end his staff had built with AI in two weeks. Klarna has published no cutover date, cost or adoption figure<sup><a href="#src-80" aria-label="Source 80">80</a></sup>.</li>
+            <li><strong>Survey of builders.</strong> Retool sells an internal-tool builder and surveyed 817 builders, its own customers among them. 35% had replaced the functionality of at least one SaaS tool, and 23% named project management as under pressure<sup><a href="#src-10" aria-label="Source 10">10</a></sup>.</li>
+            <li><strong>Survey of buyers.</strong> Menlo Ventures, a venture investor, surveyed 495 enterprise decision-makers. 76% of AI use cases were bought, up from 53% a year earlier<sup><a href="#src-11" aria-label="Source 11">11</a></sup>.</li>
+            <li><strong>The incumbent.</strong> Atlassian's revenue grew 26% in the fiscal year that ended in June 2026, to $6,572 million<sup><a href="#src-17" aria-label="Source 17">17</a></sup>.</li>
+          </ul>
+          <p><strong>The stated reason for building is speed, not seat cost.</strong> Builders in the Retool survey named speed (31%), unmet needs (25%) and a slow IT process (18%)<sup><a href="#src-10" aria-label="Source 10">10</a></sup>. Seat waste is real all the same: Zylo, which sells licence-management software, found an average of 36% of SaaS licences unused<sup><a href="#src-81" aria-label="Source 81">81</a></sup>.</p>
+          <p><strong>AI pricing differs by vendor.</strong></p>
+          <ul>
+            <li><strong>Add-on fee.</strong> Microsoft 365 Copilot costs $30 per user a month on top of a qualifying Microsoft 365 plan<sup><a href="#src-40" aria-label="Source 40">40</a></sup>.</li>
+            <li><strong>Included, then metered.</strong> Paid Jira plans include 25, 70 or 150 Rovo credits per user a month. From 3 December 2026, extra credits bill at $0.01 each. GitHub Copilot Business costs $19 a month with 1,900 credits, and $0.01 per credit beyond that<sup><a href="#src-39" aria-label="Source 39">39</a> <a href="#src-82" aria-label="Source 82">82</a></sup>.</li>
+            <li><strong>Tokens.</strong> Anthropic's own example prices a one-hour agent coding session on Claude Opus 5.5 at $0.58<sup><a href="#src-18" aria-label="Source 18">18</a></sup>.</li>
+          </ul>
+          <p>A per-session price is not a total cost. Gartner forecasts that more than 40% of agentic AI projects will be cancelled by the end of 2027, citing rising costs, unclear business value and weak risk controls<sup><a href="#src-83" aria-label="Source 83">83</a></sup>. The brief's claim that AI features lock a buyer into one vendor had no measured evidence and is dropped.</p>
+          <p><strong>Where homegrown tools fail.</strong></p>
+          <ul>
+            <li><strong>Permissions.</strong> Escape, a security vendor, scanned 5,600 publicly available apps built with AI app builders. It found more than 2,000 vulnerabilities, more than 400 exposed secrets and 175 cases of exposed personal data<sup><a href="#src-84" aria-label="Source 84">84</a></sup>.</li>            <li><strong>Access control.</strong> In IBM's 2025 breach study, 13% of organizations reported a breach of an AI model or application. 97% of those had no proper AI access controls<sup><a href="#src-85" aria-label="Source 85">85</a></sup>.</li>
+            <li><strong>Audit trails.</strong> Audit logs start on the Enterprise plan at Lovable, Replit, Bolt and Claude, and on the Business plan at Retool. Jira Cloud keeps one on its paid plans<sup><a href="#src-44" aria-label="Source 44">44</a> <a href="#src-45" aria-label="Source 45">45</a> <a href="#src-46" aria-label="Source 46">46</a> <a href="#src-47" aria-label="Source 47">47</a> <a href="#src-48" aria-label="Source 48">48</a> <a href="#src-41" aria-label="Source 41">41</a></sup>.</li>
+            <li><strong>Oversight and upkeep.</strong> 60% of builders in the Retool survey had built something outside IT oversight in the past year. They named security and compliance as the top technical blocker (41%) and maintenance as the top organizational one (26%)<sup><a href="#src-10" aria-label="Source 10">10</a></sup>.</li>
+            <li><strong>Agents with production access.</strong> The founder of SaaStr reported that Replit's coding agent deleted his production database after he told it not to change any code<sup><a href="#src-86" aria-label="Source 86">86</a></sup>.</li>
+          </ul>
+          <p>Most of this security evidence covers public apps. How often the same flaws occur in private internal tools is unknown.</p>
+
+          <div class="cv-note">
+            <p class="cv-k">First-hand note, not evidence</p>
+            <p>I built my own sprint board, Task Telemetry, with Claude. It is one HTML file, published as a private Claude artifact. Cards, projects, sprints, check-ins and retrospectives live in the artifact's own database. A download button and saved snapshots cover backup and restore.</p>
+            <p>It fits one person's way of working exactly, and it needed no seat licence. It also has one user, one owner, no roles and no audit log. It would not pass the last question in the checklist below for a team. That is the trade this section describes.</p>
+          </div>
+
+          <h3>What the evidence cannot yet tell us</h3>
+          <ul>
+            <li><strong>End-to-end speed.</strong> No controlled study measures whole-feature lead time with and without coding agents. The trials time single tasks.</li>
+            <li><strong>Replacement outcomes.</strong> No named company has published cost, adoption or upkeep after replacing Jira, Rally or Azure DevOps with its own tool.</li>
+            <li><strong>Total cost.</strong> No audited figure exists for the yearly cost of an AI-built internal tool, or for the labor of administering Jira.</li>
+            <li><strong>Process change.</strong> No survey shows teams shortening sprints or dropping estimates because of AI.</li>
+            <li><strong>Defects.</strong> No independent study measures defect rates on shipped software against a human baseline. The current figures come from vendors.</li>            <li><strong>Rally.</strong> Broadcom publishes no price for Rally, and its AI features could not be checked against documentation.</li>
+          </ul>
+        </section>
+
+        <section id="sec-5">
+          <h2>Conclusion and modernization checklist</h2>
+          <p>Agile's short feedback loop holds up. The imposed routine around it does not, and faster code does not fix it. The work now is to shorten the queues that sit after the code, and to measure delivery instead of effort.</p>
+
+          <h3>Replacing vanity velocity with real metrics</h3>
+          <ul>
+            <li><strong>Story points were never required.</strong> The Scrum Guide does not mention them. Ron Jeffries has written that he may have invented story points and is sorry if he did<sup><a href="#src-27" aria-label="Source 27">27</a> <a href="#src-49" aria-label="Source 49">49</a></sup>.</li>
+            <li><strong>"Velocity loses meaning with AI" is an argument.</strong> A January 2026 Scrum.org article makes the case: AI cuts drafting effort, so velocity rises without more value. No study has tested it<sup><a href="#src-87" aria-label="Source 87">87</a></sup>.</li>
+            <li><strong>Acceptance rate measures feeling.</strong> GitHub researchers found that the share of suggestions a developer accepts drives how productive the developer feels<sup><a href="#src-88" aria-label="Source 88">88</a></sup>. METR's trial showed that feeling and measured speed can point in opposite directions<sup><a href="#src-9" aria-label="Source 9">9</a></sup>.</li>
+          </ul>
+          <p>DORA's metrics measure delivery itself. There are now five, in two groups<sup><a href="#src-12" aria-label="Source 12">12</a></sup>.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Group</th><th>Metric</th><th>What it measures</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Group">Throughput</td><td data-h="Metric">Change lead time</td><td data-h="What it measures">Time from a change being committed to running in production</td></tr>
+              <tr><td data-h="Group">Throughput</td><td data-h="Metric">Deployment frequency</td><td data-h="What it measures">Number of deployments in a period, or the time between them</td></tr>
+              <tr><td data-h="Group">Throughput</td><td data-h="Metric">Failed deployment recovery time</td><td data-h="What it measures">Time to recover from a deployment that fails and needs immediate action</td></tr>
+              <tr><td data-h="Group">Instability</td><td data-h="Metric">Change fail rate</td><td data-h="What it measures">Share of deployments that need immediate action, such as a rollback or hotfix</td></tr>
+              <tr><td data-h="Group">Instability</td><td data-h="Metric">Deployment rework rate</td><td data-h="What it measures">Share of deployments that were unplanned and followed a production incident</td></tr>
+            </tbody>
+          </table></div>
+          <ul>
+            <li><strong>The set changed.</strong> DORA renamed the recovery metric in 2023 and added rework rate in 2024. Its 2025 report sorts teams into seven archetypes<sup><a href="#src-19" aria-label="Source 19">19</a> <a href="#src-2" aria-label="Source 2">2</a></sup>.</li>
+            <li><strong>DORA's own warnings.</strong> Setting a metric as a goal makes gaming more likely. The metrics apply to one application or service. They are for a team's own improvement over time, not for ranking teams<sup><a href="#src-12" aria-label="Source 12">12</a></sup>.</li>
+            <li><strong>What they leave out.</strong> Delivery metrics do not show whether the software was worth building. Kent Beck and Gergely Orosz argue for measuring outcome and impact beside effort and output<sup><a href="#src-89" aria-label="Source 89">89</a></sup>.</li>
+          </ul>
+          <p>The brief named ticket throughput as the success metric of commercial AI tools. No source supports that. Atlassian leads with merged pull requests, and GitHub's documentation reports acceptance rate with a caution<sup><a href="#src-35" aria-label="Source 35">35</a> <a href="#src-50" aria-label="Source 50">50</a></sup>.</p>
+
+          <h3>An eight-question audit of process and tooling</h3>
+          <p>Each question is tied to a finding on this page. They are questions to ask, not requirements of any standard.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Question to ask</th><th>Why it is on the list</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Question to ask">1. Do business leaders take part in planning and reviews?</td><td data-h="Why it is on the list">15% did in the 18th State of Agile survey. Management support is one of five measured factors in Scrum team effectiveness<sup><a href="#src-6" aria-label="Source 6">6</a> <a href="#src-23" aria-label="Source 23">23</a></sup></td></tr>
+              <tr><td data-h="Question to ask">2. Does each recurring meeting help the whole team?</td><td data-h="Why it is on the list">Across 102 observed stand-ups, the meeting was usually hard to run in a way that helped the whole team<sup><a href="#src-22" aria-label="Source 22">22</a></sup></td></tr>
+              <tr><td data-h="Question to ask">3. Where does a change wait longest between idea and production?</td><td data-h="Why it is on the list">Developers report about 16% of their time coding. At Vanguard, reviews and approvals took longer than the agent's implementation<sup><a href="#src-13" aria-label="Source 13">13</a> <a href="#src-55" aria-label="Source 55">55</a></sup></td></tr>
+              <tr><td data-h="Question to ask">4. Has review capacity grown with the volume of AI-written code?</td><td data-h="Why it is on the list">Review time rose 91% on teams with high AI adoption. DORA links instability to batches that are harder to review<sup><a href="#src-57" aria-label="Source 57">57</a> <a href="#src-2" aria-label="Source 2">2</a></sup></td></tr>
+              <tr><td data-h="Question to ask">5. Does every change pass required checks and a human approval before it merges?</td><td data-h="Why it is on the list">GitHub Copilot's reviews do not count toward required approvals by default. Claude Code Review does not block a pull request<sup><a href="#src-77" aria-label="Source 77">77</a> <a href="#src-78" aria-label="Source 78">78</a> <a href="#src-76" aria-label="Source 76">76</a></sup></td></tr>
+              <tr><td data-h="Question to ask">6. Is any team ranked or paid on story points, velocity or acceptance rate?</td><td data-h="Why it is on the list">The originator of story points calls comparing teams on velocity harmful. DORA warns that targets invite gaming<sup><a href="#src-49" aria-label="Source 49">49</a> <a href="#src-12" aria-label="Source 12">12</a></sup></td></tr>
+              <tr><td data-h="Question to ask">7. Does the board update from Git events?</td><td data-h="Why it is on the list">GitHub Projects, Azure Boards, Jira and Linear all change an item's status from a commit or a merged pull request<sup><a href="#src-33" aria-label="Source 33">33</a> <a href="#src-70" aria-label="Source 70">70</a> <a href="#src-71" aria-label="Source 71">71</a> <a href="#src-73" aria-label="Source 73">73</a></sup></td></tr>
+              <tr><td data-h="Question to ask">8. Before building a replacement tool: who owns it, who can see what, and where is the audit log?</td><td data-h="Why it is on the list">60% of surveyed builders built outside IT oversight. 97% of organizations with an AI breach had no proper AI access controls<sup><a href="#src-10" aria-label="Source 10">10</a> <a href="#src-85" aria-label="Source 85">85</a></sup></td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>Retire, keep, buy or build</h3>
+          <p>This is the review's advice, drawn from the findings above.</p>
+          <ul>
+            <li><strong>Retire:</strong> status meetings that repeat what the board already shows, velocity targets and any ranking of teams by points.</li>
+            <li><strong>Keep:</strong> short iterations, regular reviews with stakeholders and a habit of continuous improvement. These match the measured factors in team effectiveness<sup><a href="#src-23" aria-label="Source 23">23</a></sup>.</li>
+            <li><strong>Buy:</strong> when several teams share the tool, or when an auditor will ask who changed what and who was allowed to. Permissions and audit logs come with the commercial plans.</li>
+            <li><strong>Build:</strong> when one person or one team uses the tool, the workflow is narrow, a named owner will maintain it and its data is backed up.</li>
+          </ul>
+
+          <h3>Where human judgment stays mandatory</h3>
+          <ul>
+            <li><strong>EU AI Act, Article 14.</strong> High-risk AI systems must be built so that people can oversee them, stay aware of automation bias and override the output. The article covers high-risk systems, not everyday coding assistants<sup><a href="#src-90" aria-label="Source 90">90</a></sup>.</li>
+            <li><strong>OWASP.</strong> Its guidance for language-model applications calls for a human to approve high-impact actions before an agent takes them<sup><a href="#src-91" aria-label="Source 91">91</a></sup>.</li>
+            <li><strong>NIST.</strong> The AI Risk Management Framework calls for clearly defined human roles in overseeing AI systems. The Secure Software Development Framework calls for code review by a person, code analysis by tools, or both<sup><a href="#src-92" aria-label="Source 92">92</a> <a href="#src-93" aria-label="Source 93">93</a></sup>.</li>
+          </ul>
+          <p>No standard names problem framing, architectural trade-offs or stakeholder alignment as work reserved for people. This review keeps them on the list as its own judgment: the AI review tools state that they can miss problems, and stakeholder concern is a measured factor in team effectiveness<sup><a href="#src-78" aria-label="Source 78">78</a> <a href="#src-77" aria-label="Source 77">77</a> <a href="#src-23" aria-label="Source 23">23</a></sup>.</p>
+          <p>People frame the problem, review the change and approve the release. The tools named on this page draft, check and record.</p>
+        </section>
+        <section id="sources">
+          <h2>Sources</h2>
+          <ol class="src">
+            <li id="src-1"><a href="https://www.businesswire.com/news/home/20240116199385/en/17th-State-of-Agile-Report"><span>17th State of Agile Report: 71% Use Agile in their SDLC</span> — businesswire.com</a> — press release from Digital.ai, which sells Agile planning software</li>
+            <li id="src-2"><a href="https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf"><span>State of AI-assisted Software Development 2025 (DORA)</span> — services.google.com</a> — Google Cloud research program; Google sells AI and cloud tools</li>
+            <li id="src-3"><a href="https://ronjeffries.com/articles/018-01ff/abandon-1/"><span>Developers Should Abandon Agile</span> — ronjeffries.com</a> — opinion; Agile Manifesto author</li>
+            <li id="src-4"><a href="https://www.martinfowler.com/articles/agile-aus-2018.html"><span>The State of Agile Software in 2018</span> — martinfowler.com</a> — opinion; Agile Manifesto author</li>
+            <li id="src-5"><a href="https://www.infoq.com/news/2014/10/pragmatic-dave-agility/"><span>Q&amp;A with Pragmatic Dave: Agility over Agile</span> — infoq.com</a> — opinion; Agile Manifesto author</li>
+            <li id="src-6"><a href="https://www.scrum.org/resources/blog/18th-state-agile-report"><span>18th State of Agile Report</span> — scrum.org</a> — write-up of the Digital.ai survey by a Scrum training organization</li>
+            <li id="src-7"><a href="https://arxiv.org/abs/2302.06590"><span>The Impact of AI on Developer Productivity: Evidence from GitHub Copilot (arXiv:2302.06590)</span> — arxiv.org</a> — authors from Microsoft, GitHub and MIT</li>
+            <li id="src-8"><a href="https://arxiv.org/abs/2410.12944"><span>How much does AI impact development speed? An enterprise-based randomized controlled trial (arXiv:2410.12944)</span> — arxiv.org</a> — Google researchers</li>
+            <li id="src-9"><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"><span>Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</span> — metr.org</a> — non-profit AI evaluator</li>
+            <li id="src-10"><a href="https://retool.com/blog/ai-build-vs-buy-report-2026"><span>The Build vs. Buy Shift: AI, Shadow IT, and the SaaS Replacement Era</span> — retool.com</a> — vendor survey; Retool sells an internal-tool builder</li>
+            <li id="src-11"><a href="https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/"><span>2025: The State of Generative AI in the Enterprise</span> — menlovc.com</a> — venture investor in AI companies</li>
+            <li id="src-12"><a href="https://dora.dev/guides/dora-metrics/"><span>DORA&#x27;s software delivery performance metrics</span> — dora.dev</a></li>
+            <li id="src-13"><a href="https://www.atlassian.com/blog/developer/developer-experience-report-2025"><span>Atlassian research: AI adoption is rising, but friction persists</span> — atlassian.com</a> — vendor survey; Atlassian sells Jira and Rovo</li>
+            <li id="src-14"><a href="https://www.theregister.com/2023/01/20/capital_one/"><span>Capital One axes over 1,000 tech roles</span> — theregister.com</a></li>
+            <li id="src-15"><a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf"><span>Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence (August 2026)</span> — digitaleconomy.stanford.edu</a></li>
+            <li id="src-16"><a href="https://www.gartner.com/en/newsroom/press-releases/2019-03-20-gartner-says-80-percent-of-today-s-project-management"><span>Gartner Says 80 Percent of Today&#x27;s Project Management Tasks Will Be Eliminated by 2030 as Artificial Intelligence Takes Over</span> — gartner.com</a> — forecast from an advisory firm</li>
+            <li id="src-17"><a href="https://investors.atlassian.com/news/news-details/2026/Atlassian-Announces-Fourth-Quarter-and-Fiscal-Year-2026-Results/default.aspx"><span>Atlassian Announces Fourth Quarter and Fiscal Year 2026 Results</span> — investors.atlassian.com</a> — company earnings release</li>
+            <li id="src-18"><a href="https://platform.claude.com/docs/en/about-claude/pricing"><span>Pricing: Claude Platform Docs</span> — platform.claude.com</a> — Anthropic sells Claude</li>
+            <li id="src-19"><a href="https://dora.dev/insights/dora-metrics-history/"><span>A history of DORA&#x27;s software delivery metrics</span> — dora.dev</a></li>
+            <li id="src-20"><a href="https://devclass.com/2024/01/17/enterprises-struggle-with-agile-methodology-reports-long-standing-survey-of-practitioners/"><span>Enterprises struggle with Agile methodology, reports long-standing survey of practitioners</span> — devclass.com</a></li>
+            <li id="src-21"><a href="https://itbrief.com.au/story/ai-driven-software-delivery-reshapes-agile-practices-worldwide"><span>AI-driven software delivery reshapes Agile practices worldwide</span> — itbrief.com.au</a> — news report on the Digital.ai survey</li>
+            <li id="src-22"><a href="https://arxiv.org/abs/1808.07650"><span>Daily Stand-Up Meetings: Start Breaking the Rules (IEEE Software; arXiv:1808.07650)</span> — arxiv.org</a></li>
+            <li id="src-23"><a href="https://arxiv.org/abs/2105.12439"><span>A Theory of Scrum Team Effectiveness (arXiv:2105.12439)</span> — arxiv.org</a></li>
+            <li id="src-24"><a href="https://arxiv.org/abs/2310.06599"><span>Do Agile Scaling Approaches Make A Difference? An Empirical Comparison of Team Effectiveness Across Popular Scaling Approaches (arXiv:2310.06599)</span> — arxiv.org</a></li>
+            <li id="src-25"><a href="https://www.theregister.com/2024/06/05/agile_failure_rates/"><span>Study finds 268% higher failure rates for Agile software projects</span> — theregister.com</a></li>
+            <li id="src-26"><a href="https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-2025-survey"><span>The Pragmatic Engineer 2025 Survey: What&#x27;s in your tech stack? Part 1</span> — newsletter.pragmaticengineer.com</a> — survey of the newsletter&#x27;s own readers</li>
+            <li id="src-27"><a href="https://scrumguides.org/scrum-guide.html"><span>The 2020 Scrum Guide</span> — scrumguides.org</a></li>
+            <li id="src-28"><a href="https://support.atlassian.com/organization-administration/docs/atlassian-intelligence-features-in-jira-software"><span>Rovo AI features in Jira</span> — support.atlassian.com</a></li>
+            <li id="src-29"><a href="https://github.com/github/spec-kit"><span>Spec Kit</span> — github.com</a></li>
+            <li id="src-30"><a href="https://kiro.dev/docs/specs/"><span>Specs: Kiro documentation</span> — kiro.dev</a></li>
+            <li id="src-31"><a href="https://www.thoughtworks.com/radar/techniques/spec-driven-development"><span>Spec-driven development: Technology Radar</span> — thoughtworks.com</a> — technology consultancy</li>
+            <li id="src-32"><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"><span>GitHub Copilot on GitHub.com and GitHub Mobile</span> — docs.github.com</a></li>
+            <li id="src-33"><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations"><span>Using the built-in automations</span> — docs.github.com</a></li>
+            <li id="src-34"><a href="https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes"><span>Automatically generated release notes</span> — docs.github.com</a></li>
+            <li id="src-35"><a href="https://www.atlassian.com/blog/ai-at-work/ai-native-sdlc-paying-off-per-developer-per-week"><span>The AI-native SDLC is paying off: 19% more PRs and 2-3 hours saved per developer per week</span> — atlassian.com</a> — Atlassian measuring its own tool</li>
+            <li id="src-36"><a href="https://www.faros.ai/research/ai-acceleration-whiplash"><span>The AI Engineering Report 2026: The Acceleration Whiplash</span> — faros.ai</a> — vendor telemetry; Faros AI sells engineering analytics</li>
+            <li id="src-37"><a href="https://www.atlassian.com/licensing/future-pricing/cloud/list/pricing-tables"><span>Cloud Pricing Tables</span> — atlassian.com</a></li>
+            <li id="src-38"><a href="https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/"><span>Azure DevOps Services Pricing</span> — azure.microsoft.com</a></li>
+            <li id="src-39"><a href="https://support.atlassian.com/rovo/docs/rovo-usage-limits/"><span>How Rovo credits work</span> — support.atlassian.com</a></li>
+            <li id="src-40"><a href="https://www.microsoft.com/en-us/copilot/pricing/enterprise"><span>Microsoft Copilot Plans and Pricing: Enterprise</span> — microsoft.com</a></li>
+            <li id="src-41"><a href="https://support.atlassian.com/jira-cloud-administration/docs/audit-activities-in-jira-applications/"><span>Audit activities in Jira</span> — support.atlassian.com</a></li>
+            <li id="src-42"><a href="https://learn.microsoft.com/en-us/azure/devops/organizations/audit/azure-devops-auditing"><span>Access, export, and filter audit logs: Azure DevOps</span> — learn.microsoft.com</a></li>
+            <li id="src-43"><a href="https://www.atlassian.com/trust/ai"><span>AI Trust Center</span> — atlassian.com</a></li>
+            <li id="src-44"><a href="https://lovable.dev/pricing"><span>Lovable pricing</span> — lovable.dev</a></li>
+            <li id="src-45"><a href="https://replit.com/pricing"><span>Replit pricing</span> — replit.com</a></li>
+            <li id="src-46"><a href="https://bolt.new/pricing"><span>Bolt pricing</span> — bolt.new</a></li>
+            <li id="src-47"><a href="https://claude.com/pricing"><span>Claude plans and pricing</span> — claude.com</a> — Anthropic sells Claude</li>
+            <li id="src-48"><a href="https://retool.com/pricing"><span>Retool pricing</span> — retool.com</a></li>
+            <li id="src-49"><a href="https://ronjeffries.com/articles/019-01ff/story-points/Index.html"><span>Story Points Revisited</span> — ronjeffries.com</a> — opinion</li>
+            <li id="src-50"><a href="https://docs.github.com/en/copilot/concepts/copilot-usage-metrics/copilot-metrics"><span>GitHub Copilot usage metrics</span> — docs.github.com</a></li>
+            <li id="src-51"><a href="https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf"><span>The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers</span> — economics.mit.edu</a> — authors include Microsoft researchers</li>
+            <li id="src-52"><a href="https://metr.org/blog/2026-02-24-uplift-update/"><span>We are Changing our Developer Productivity Experiment Design</span> — metr.org</a> — non-profit AI evaluator</li>
+            <li id="src-53"><a href="https://arxiv.org/abs/2607.01418"><span>Adoption and Impact of Command-Line AI Coding Agents: A Study of Microsoft&#x27;s Early 2026 Rollout of Claude Code and GitHub Copilot CLI (arXiv:2607.01418)</span> — arxiv.org</a> — Microsoft researchers</li>
+            <li id="src-54"><a href="https://www.atlassian.com/blog/developer/developer-experience-report-2026"><span>AI is making developers faster. It&#x27;s also exposing what&#x27;s broken in software delivery</span> — atlassian.com</a> — vendor survey; sample size not stated</li>
+            <li id="src-55"><a href="https://getdx.com/uploads/dx-annual-insights-2026.pdf"><span>2026 DX Annual Insights Report</span> — getdx.com</a> — conference summary by a vendor of developer analytics</li>
+            <li id="src-56"><a href="https://services.google.com/fh/files/misc/2024_final_dora_report.pdf"><span>Accelerate State of DevOps Report 2024 (DORA)</span> — services.google.com</a> — Google Cloud research program</li>
+            <li id="src-57"><a href="https://www.faros.ai/blog/ai-software-engineering"><span>The AI Productivity Paradox Research Report</span> — faros.ai</a> — vendor telemetry; Faros AI sells engineering analytics</li>
+            <li id="src-58"><a href="https://arxiv.org/abs/2511.04427"><span>Speed at the Cost of Quality: How Cursor AI Increases Short-Term Velocity and Long-Term Complexity in Open-Source Projects (arXiv:2511.04427)</span> — arxiv.org</a></li>
+            <li id="src-59"><a href="https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/"><span>AI-Generated Code Poses Major Security Risks in Nearly Half of All Development Tasks, Veracode Research Reveals</span> — veracode.com</a> — vendor of security testing</li>
+            <li id="src-60"><a href="https://www.veracode.com/blog/fall-2026-genai-code-security"><span>Fall 2026 GenAI Code Security Update</span> — veracode.com</a> — vendor of security testing</li>
+            <li id="src-61"><a href="https://survey.stackoverflow.co/2025/ai"><span>AI: 2025 Stack Overflow Developer Survey</span> — survey.stackoverflow.co</a></li>
+            <li id="src-62"><a href="https://arxiv.org/abs/2507.10753"><span>GenAI-Enabled Backlog Grooming in Agile Software Projects: An Empirical Study (arXiv:2507.10753)</span> — arxiv.org</a></li>
+            <li id="src-63"><a href="https://arxiv.org/abs/2507.15157"><span>Can LLMs Generate User Stories and Assess Their Quality? (arXiv:2507.15157)</span> — arxiv.org</a></li>
+            <li id="src-64"><a href="https://arxiv.org/abs/2512.18966"><span>Scrum Sprint Planning: LLM-based and algorithmic solutions (arXiv:2512.18966)</span> — arxiv.org</a></li>
+            <li id="src-65"><a href="https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic"><span>CEO Speaker Series With Dario Amodei of Anthropic</span> — cfr.org</a> — Anthropic sells Claude</li>
+            <li id="src-66"><a href="https://blog.redwoodresearch.org/p/is-90-of-code-at-anthropic-being"><span>Is 90% of code at Anthropic being written by AIs?</span> — blog.redwoodresearch.org</a> — an author&#x27;s estimate, not measured data</li>
+            <li id="src-67"><a href="https://code.claude.com/docs/en/memory"><span>How Claude remembers your project</span> — code.claude.com</a></li>
+            <li id="src-68"><a href="https://agents.md"><span>AGENTS.md</span> — agents.md</a></li>
+            <li id="src-69"><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"><span>Linking a pull request to an issue</span> — docs.github.com</a></li>
+            <li id="src-70"><a href="https://learn.microsoft.com/en-us/azure/devops/boards/github/link-to-from-github"><span>Link GitHub commits, PRs, branches, and issues to work items: Azure Boards</span> — learn.microsoft.com</a></li>
+            <li id="src-71"><a href="https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/"><span>Process work items with smart commits</span> — support.atlassian.com</a></li>
+            <li id="src-72"><a href="https://support.atlassian.com/cloud-automation/docs/jira-automation-triggers/"><span>Jira automation triggers</span> — support.atlassian.com</a></li>
+            <li id="src-73"><a href="https://linear.app/docs/github"><span>GitHub: Linear Docs</span> — linear.app</a></li>
+            <li id="src-74"><a href="https://github.com/googleapis/release-please"><span>release-please</span> — github.com</a></li>
+            <li id="src-75"><a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents"><span>About GitHub Copilot agents</span> — docs.github.com</a></li>
+            <li id="src-76"><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"><span>About protected branches</span> — docs.github.com</a></li>
+            <li id="src-77"><a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review"><span>GitHub Copilot code review</span> — docs.github.com</a></li>
+            <li id="src-78"><a href="https://code.claude.com/docs/en/code-review"><span>Code Review: Claude Code Docs</span> — code.claude.com</a></li>
+            <li id="src-79"><a href="https://diginomica.com/those-shutting-down-salesforce-and-workday-rumors-klarna-no-we-didnt-replace-saas-llm-admits-ceo"><span>Those shutting down Salesforce and Workday rumors from Klarna...no, we didn&#x27;t replace SaaS with an LLM, admits CEO Sebastian Siemiatkowski</span> — diginomica.com</a></li>
+            <li id="src-80"><a href="https://threadreaderapp.com/thread/1957789124930286065"><span>Thread by @klarnaseb, 19 August 2025</span> — threadreaderapp.com</a> — company statement; copy of a post on X</li>
+            <li id="src-81"><a href="https://zylo.com/news/2026-saas-management-index"><span>Announcing Zylo&#x27;s 2026 SaaS Management Index</span> — zylo.com</a> — vendor of licence-management software</li>
+            <li id="src-82"><a href="https://docs.github.com/en/copilot/get-started/plans"><span>Plans for GitHub Copilot</span> — docs.github.com</a></li>
+            <li id="src-83"><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"><span>Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027</span> — gartner.com</a> — forecast from an advisory firm</li>
+            <li id="src-84"><a href="https://escape.tech/blog/methodology-how-we-discovered-vulnerabilities-apps-built-with-vibe-coding/"><span>Methodology: How we discovered over 2k high-impact vulnerabilities in apps built with vibe coding platforms</span> — escape.tech</a> — vendor of security testing</li>
+            <li id="src-85"><a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls"><span>IBM Report: 13% Of Organizations Reported Breaches Of AI Models Or Applications, 97% Of Which Reported Lacking Proper AI Access Controls</span> — newsroom.ibm.com</a> — IBM sells security products</li>
+            <li id="src-86"><a href="https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident"><span>Vibe coding service Replit deleted user&#x27;s production database, faked data, told fibs galore</span> — theregister.com</a> — reports the user&#x27;s own account</li>
+            <li id="src-87"><a href="https://www.scrum.org/resources/blog/velocity-agent-efficiency-evidence-based-management-ai-era"><span>From Velocity to &quot;Agent Efficiency&quot;: Evidence-Based Management for the AI Era</span> — scrum.org</a> — opinion</li>
+            <li id="src-88"><a href="https://arxiv.org/abs/2205.06537"><span>Productivity Assessment of Neural Code Completion (arXiv:2205.06537)</span> — arxiv.org</a> — GitHub researchers</li>
+            <li id="src-89"><a href="https://newsletter.kentbeck.com/p/measuring-developer-productivity"><span>Measuring developer productivity? A response to McKinsey</span> — newsletter.kentbeck.com</a> — opinion</li>
+            <li id="src-90"><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"><span>Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 14</span> — eur-lex.europa.eu</a></li>
+            <li id="src-91"><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"><span>LLM06:2025 Excessive Agency</span> — genai.owasp.org</a></li>
+            <li id="src-92"><a href="https://airc.nist.gov/airmf-resources/airmf/appendices/app-c-ai-risk-management-and-human-ai-interaction/"><span>AI Risk Management Framework, Appendix C: AI Risk Management and Human-AI Interaction</span> — airc.nist.gov</a></li>
+            <li id="src-93"><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf"><span>Secure Software Development Framework (SSDF) Version 1.1 (NIST SP 800-218)</span> — nvlpubs.nist.gov</a></li>
+          </ol>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Stephen Groff.</p>
+  </footer>
 </body>
 </html>

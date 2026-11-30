@@ -95,7 +95,7 @@ test('an "AI Builds" source cites /#builds with the public build, tool and case-
   const src = buildKnowledgePack(data).sources.find((s) => s.title === 'AI Builds');
   assert.ok(src, 'AI Builds source');
   assert.equal(src.url, `${data.site.url}/#builds`);
-  for (const n of ['Task Telemetry', 'Quant Radar', 'Ops Telemetry', 'Jobscan', 'Reimagined Sprint Board', 'Algorithmic Signal Detection']) assert.ok(src.text.includes(n), n);
+  for (const n of ['Task Telemetry', 'Quant Radar', 'Ops Telemetry', 'Jobscan', 'Agile in the AI Era', 'Algorithmic Signal Detection']) assert.ok(src.text.includes(n), n);
   assert.match(src.text, /systematic model can score altcoins/, 'tool summary');
 });
 

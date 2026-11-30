@@ -74,8 +74,8 @@
           "result": "A live personal board that updates from one source file and restores from backup."
         },
         "caseStudy": {
-          "name": "Reimagined Sprint Board",
-          "summary": "Why Agile underdelivers for many teams: the principles hold, but information flow does not.",
+          "name": "Agile in the AI Era",
+          "summary": "Agile is the default way to build software, and few of its users are satisfied with it. This review of 93 sources asks four questions. Is Agile failing, or is the routine around it? How do AI coding tools change delivery? Are companies replacing project tools with their own AI builds? What should replace story points? AI coding tools speed up writing code, which is about 16% of a developer's week. The measured delays sit after the code, in review and approval. No company has published the result of replacing a commercial project tool with its own build. The review ends with DORA's five delivery metrics and an eight-question audit.",
           "href": "/case-studies/agile-modern-tools/"
         }
       }
