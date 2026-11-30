@@ -89,6 +89,13 @@ test('link row: Résumé, LinkedIn, Email, AI Builds, Case Studies, and it is th
   assert.equal($('a.sh-skip[href="#main"]').length, 1, 'the skip link stays');
 });
 
+test('footer on /: only the legal line, no links (the link row above holds them)', async () => {
+  const $ = await page();
+  assert.equal($('footer.sh-foot').length, 1);
+  assert.equal($('footer.sh-foot a').length, 0);
+  assert.equal(text($('footer.sh-foot')), '© 2026 Stephen Groff.');
+});
+
 test('tabs: the five main builds, then "Other projects" with its menu', async () => {
   const $ = await page();
   const list = $('#builds [role=tablist]');

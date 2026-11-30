@@ -84,8 +84,8 @@ test('375px: nav, footer, breadcrumb and mailto links meet the 44px touch target
   const lacking = [];
   for (const [path, sels] of [
     ['/resume/', ['.ws-nav-brand', '.ws-nav .ws-link', '.ws-footer .ws-link']],
-    ['/', ['.sh-brand', '.sh-menu-btn', '.sh-res', '.sh-foot-links a', '.sh-links a', '.lp-proj', '.lp-stat', '.lp-pr', '.lp-tlink', '.lp-c-link']],
-    ['/projects/', ['.sh-brand', '.sh-menu-btn', '.sh-res', '.sh-foot-links a', '.sh-links a']],
+    ['/', ['#lp-links a', '.tb', '.pk', 'a.tw', '.dz-read']],
+    ['/projects/', ['.sh-brand', '.sh-menu-btn', '.sh-foot-links a', '.sh-links a']],
     ['/projects/data-central/', ['.sh-brand', '.sh-foot-links a', '.ws-crumbs .ws-link']],
   ]) {
     const page = await ctx.newPage();

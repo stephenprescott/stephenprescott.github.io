@@ -43,7 +43,14 @@ test('projects index, case study and 404 sit on the dark shell with content styl
     assert.ok(d('body').hasClass('sh-root'), p + ' body.sh-root');
     assert.ok(d('html').hasClass('sh'), p + ' html.sh');
     assert.equal(d('html').attr('data-theme'), undefined, p + ' has no theme attribute');
-    assert.deepEqual(d('nav[aria-label="Main"] a').map((_, a) => d(a).text()).get(), ['Work', 'Expertise', 'Contact'], p + ' shell nav');
+    // the landing page's link cluster: Résumé · LinkedIn · Email | AI Builds · Case Studies
+    const nav = d('nav[aria-label="Main"] a');
+    assert.deepEqual(nav.map((_, a) => d(a).text()).get(), ['Résumé', 'LinkedIn', 'Email', 'AI Builds', 'Case Studies'], p + ' shell nav');
+    assert.ok(nav.eq(0).hasClass('cv'), p + ' Résumé is a.cv');
+    assert.equal(nav.eq(0).attr('href'), '/resume/', p + ' Résumé href');
+    assert.equal(nav.eq(3).attr('href'), '/#builds', p + ' AI Builds href');
+    assert.equal(nav.eq(4).attr('href'), '/#case-studies', p + ' Case Studies href');
+    assert.equal(d('.sh-res').length, 0, p + ' no separate Résumé pill');
     assert.equal(d('[data-theme-toggle], .ws-icon-btn[aria-label^="Switch"]').length, 0, p + ' no theme toggle');
     assert.equal(d('link[href="/assets/css/shell.css"]').length, 1, p + ' shell.css');
     assert.equal(d('link[href="/assets/css/shell-content.css"]').length, 1, p + ' shell-content.css');

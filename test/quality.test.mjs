@@ -8,12 +8,14 @@ import { build } from './helpers/build.mjs';
 import { settleReveals } from './helpers/reveal.mjs';
 import { serve } from './helpers/serve.mjs';
 import { renderMacro } from './helpers/render.mjs';
-import { buildLandingData } from '../lib/landing-data.mjs';
+import { buildBuildsData } from '../lib/builds-data.mjs';
 
 const root = resolve(import.meta.dirname, '..');
-const projects = JSON.parse(readFileSync(join(root, 'src/_data/projects.json'), 'utf8'));
 const home = JSON.parse(readFileSync(join(root, 'src/_data/home.json'), 'utf8'));
-const landing = buildLandingData(home, projects);
+const buildsData = buildBuildsData(JSON.parse(readFileSync(join(root, 'src/_data/builds.json'), 'utf8')));
+const allPairs = buildsData.all.flatMap((b) => b.pairs);
+const toolLinks = allPairs.filter((x) => x.tool.open).length;
+const caseLinks = allPairs.filter((x) => x.caseStudy && x.caseStudy.href).length;
 // Pages with the light/dark theme toggle (the old shell), and pages on the dark-only shell.
 const THEMED = ['/resume/'];
 const SHELL = ['/', '/projects/', '/projects/data-central/', '/404.html'];
@@ -83,17 +85,18 @@ test('chat panel open on /projects/ (dark shell): dark and readable, axe finds n
   }
 });
 
-// Printing a shell page: dark text on white, no nav, skip link, chat or scene. On / the hero is laid out as plain flow
-// again, so the headline, every hero project, the figures, the areas, the work list and the contact links all print.
-test('print: / and a case study print dark text on white, without the nav, skip link, chat launcher or scene', async () => {
+// Printing a shell page: dark text on white, no nav, skip link, chat or canvases. On / the five cards stack and every
+// build and every dossier prints (not just the one on screen), even from the top, where the descent has left the
+// explorer at opacity 0.
+test('print: / and a case study print dark text on white, without the nav, skip link, chat button or canvases', async () => {
   const live = await serve(await build('development', { chatEndpoint: 'https://chat.test/ask' }));
   try {
     for (const p of ['/', '/projects/data-central/']) {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const page = await ctx.newPage();
       await page.goto(live.url + p);
-      await page.waitForSelector('[data-chat-launcher]', { state: 'attached' });
-      if (p === '/') await page.waitForFunction(() => document.documentElement.classList.contains('lp-scene-on') && document.querySelector('#expertise[data-selected]'), null, { timeout: 30000 });
+      await page.waitForSelector(p === '/' ? '.lp-fab' : '[data-chat-launcher]', { state: 'attached' });
+      if (p === '/') await page.waitForFunction(() => document.documentElement.classList.contains('lp-on') && window.Landing, null, { timeout: 30000 });
       await page.emulateMedia({ media: 'print' });
       const r = await page.evaluate((home) => {
         const cs = (e) => getComputedStyle(e);
@@ -104,31 +107,29 @@ test('print: / and a case study print dark text on white, without the nav, skip 
         const gone = (sel) => [...document.querySelectorAll(sel)].every((e) => cs(e).display === 'none' || !e.getClientRects().length);
         const body = cs(document.body), before = getComputedStyle(document.body, '::before');
         // every rendered element with text of its own
-        const texts = [...document.body.querySelectorAll('*')].filter((e) => !e.closest('.sr, script, style, [hidden]')
+        const texts = [...document.body.querySelectorAll('*')].filter((e) => !e.closest('.sr, .sr-only, script, style, [hidden]')
           && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length);
         const out = {
           body: body.color, bg: body.backgroundColor, bgImage: body.backgroundImage,
           before: before.display === 'none' || before.content === 'none' || before.backgroundImage === 'none',
-          gone: ['.sh-nav', '.sh-skip', '[data-chat-launcher]', '[data-chat-panel]', '#lp-scene', '.lp-bg'].filter((s) => !gone(s)),
+          gone: ['.sh-nav', '.sh-skip', '[data-chat-launcher]', '[data-chat-panel]', '#lp-sky', '#lp-hole', '.lp-fab', '#lp-bar', '.lp-tabsw', '.lp-pairs'].filter((s) => !gone(s)),
           light: texts.filter((e) => !dark(cs(e).color)).map((e) => e.className + ': ' + cs(e).color + ' ' + e.textContent.trim().slice(0, 30)),
           missing: [],
         };
         if (home) {
           for (const [sel, n] of Object.entries(home)) {
             const els = [...document.querySelectorAll(sel)];
-            if (els.length < n || !els.every((e) => shown(e) && dark(cs(e).color))) out.missing.push(sel + ' ×' + els.length);
+            if (els.length !== n || !els.every((e) => shown(e) && dark(cs(e).color))) out.missing.push(sel + ' x' + els.length + ', shown ' + els.filter(shown).length);
           }
-          const h = document.querySelector('.lp-headline').getBoundingClientRect();
-          out.overlaps = [...document.querySelectorAll('.lp-projects .lp-proj-t, .lp-cta')].filter((e) => {
-            const b = e.getBoundingClientRect(); return Math.min(b.right, h.right) > Math.max(b.left, h.left) && Math.min(b.bottom, h.bottom) > Math.max(b.top, h.top);
-          }).length;
+          // the cards stack: no two overlap
+          const boxes = [...document.querySelectorAll('.lp-card')].map((e) => e.getBoundingClientRect());
+          out.overlaps = boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)).length;
         }
         return out;
       }, p === '/' && {
-        '.lp-eyebrow': 1, '.lp-headline': 1, '.lp-lede': 1, '.lp-projects > li .lp-proj-t': landing.projects.length,
-        '.lp-projects > li .lp-proj-e': landing.projects.filter((x) => x.subtitle || x.status).length,
-        '#results .lp-stat': landing.figures.length, '#expertise .lp-node .nl': landing.areas.length,
-        '#work li[data-slug]': landing.projects.length, '#contact .lp-c-link': 2,
+        '.lp-name': 1, '.lp-card h2': home.capabilities.length, '.lp-card p': home.capabilities.length,
+        'section.lp-build .lp-bname': buildsData.all.length, 'article.dz .dz-n': allPairs.length,
+        'a.tw': toolLinks, 'a.dz-read': caseLinks,
       });
       assert.equal(r.body, 'rgb(0, 0, 0)', p + ' body text');
       assert.ok(['rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)'].includes(r.bg) && r.bgImage === 'none', `${p} background ${r.bg} ${r.bgImage}`);
@@ -136,7 +137,7 @@ test('print: / and a case study print dark text on white, without the nav, skip 
       assert.deepEqual(r.gone, [], p + ' hidden in print');
       assert.deepEqual(r.light, [], p + ' text that is not dark');
       assert.deepEqual(r.missing, [], p + ' content not shown');
-      if (p === '/') assert.equal(r.overlaps, 0, 'nothing on top of the headline');
+      if (p === '/') assert.equal(r.overlaps, 0, 'the cards stack');
       await ctx.close();
     }
   } finally {
@@ -171,23 +172,22 @@ test('320px wide: a 60-character unbroken title and 12 tags do not overflow the 
   await ctx.close();
 });
 
-test('without JavaScript the landing page shows the headline, every project, the figures and the expertise areas', async () => {
+test('without JavaScript the landing page shows the name, every card, every build and every tool and case-study link', async () => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto(server.url + '/');
-  const shown = async (loc, what) => assert.ok(await loc.boundingBox(), what + ' has a box');
-  assert.equal(await page.innerText('h1'), 'I turn data into decisions.');
-  await shown(page.locator('h1'), 'headline');
-  for (const p of landing.projects) {
-    await shown(page.locator(`.lp-projects li[data-slug="${p.slug}"] .lp-proj-t`), p.slug + ' in the hero');
-    const row = page.locator(`.lp-work li[data-slug="${p.slug}"] h3`);
-    await shown(row, p.slug + ' in the work list');
-    assert.equal(await row.innerText(), p.title);
-  }
-  assert.deepEqual(await page.locator('.lp-stats .lp-num').allInnerTexts(), ['10+', '600+', '70%+', '12+']);
-  for (const f of landing.figures) await shown(page.locator(`[data-fig="${f.id}"]`), f.id);
-  assert.equal(await page.locator('li[data-area] h3').count(), 6);
-  for (const ar of landing.areas) await shown(page.locator(`li[data-area="${ar.id}"] h3`), ar.id);
+  const shown = async (sel, n) => {
+    const loc = page.locator(sel);
+    assert.equal(await loc.count(), n, sel + ' count');
+    for (let i = 0; i < n; i++) assert.ok(await loc.nth(i).boundingBox(), `${sel} #${i} has a box`);
+  };
+  assert.equal(await page.innerText('h1'), 'Stephen Groff');
+  await shown('.lp-card', home.capabilities.length);
+  await shown('section.lp-build', buildsData.all.length);
+  await shown('a.tw', toolLinks);
+  await shown('a.dz-read', caseLinks);
+  // the controls need the script, so they are not shown
+  for (const sel of ['.tb', '.pk']) assert.equal(await page.locator(sel).first().isVisible(), false, sel + ' hidden');
   await ctx.close();
 });
 
@@ -195,8 +195,10 @@ test('prefers-reduced-motion removes transitions', async () => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto(server.url + '/');
-  const d = await page.evaluate(() => getComputedStyle(document.querySelector('.lp-btn')).transitionDuration);
-  assert.match(d, /^0s(, 0s)*$/);
+  for (const sel of ['.lp-card', '.tb', '.pk', 'a.tw', '.dz-read', '#lp-links a']) {
+    const d = await page.evaluate((q) => getComputedStyle(document.querySelector(q)).transitionDuration, sel);
+    assert.match(d, /^0s(, 0s)*$/, sel);
+  }
   await ctx.close();
 });
 
@@ -223,46 +225,6 @@ test('keyboard: skip link is first and every focusable element shows a focus out
   }
   assert.deepEqual(lacking, []);
   await ctx.close();
-});
-
-// Live contact form (a Web3Forms key is set): the hidden inputs and honeypot must not break the gates.
-// The no-key build above stays covered.
-test('live contact form: axe finds no serious or critical violations on / (dark only)', async () => {
-  const live = await serve(await build('development', { contact: { web3formsKey: 'test-key' } }));
-  try {
-    const ctx = await browser.newContext();
-    const page = await ctx.newPage();
-    await page.goto(live.url + '/');
-    assert.equal(await page.locator('#contact input[name=access_key]').count(), 1);
-    await settleReveals(page);
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    const bad = violations.filter((v) => ['serious', 'critical'].includes(v.impact));
-    assert.deepEqual(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`), []);
-    await ctx.close();
-  } finally {
-    await live.close();
-  }
-});
-
-test('live contact form: controls meet the 44px touch target at 375px and the honeypot is not focusable', async () => {
-  const live = await serve(await build('development', { contact: { web3formsKey: 'test-key' } }));
-  try {
-    const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
-    const page = await ctx.newPage();
-    await page.goto(live.url + '/');
-    const lacking = [];
-    for (const sel of ['#contact input.ws-input', '#contact textarea', '#contact button[type=submit]']) {
-      const heights = await page.$$eval(sel, (els) => els.filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect().height));
-      assert.ok(heights.length > 0, `${sel} not found`);
-      for (const h of heights) if (h < 43.5) lacking.push(`${sel} ${h}`);
-    }
-    assert.deepEqual(lacking, []);
-    assert.equal(await page.locator('#contact button[type=submit]').isEnabled(), true);
-    assert.equal(await page.locator('#contact input[name=botcheck]').isVisible(), false);
-    await ctx.close();
-  } finally {
-    await live.close();
-  }
 });
 
 // Chat widget built in, panel open: axe on / (dark only).
@@ -345,7 +307,7 @@ test('chat with content on /: axe finds no serious or critical violations (dark 
   }
 });
 
-test('JavaScript off at 320 and 390 px: the shell nav fits, no horizontal page scroll', async () => {
+test('JavaScript off at 320 and 390 px: the link cluster fits, no horizontal page scroll', async () => {
   const lacking = [];
   for (const width of [320, 390]) {
     const ctx = await browser.newContext({ viewport: { width, height: 800 }, javaScriptEnabled: false });
@@ -354,8 +316,8 @@ test('JavaScript off at 320 and 390 px: the shell nav fits, no horizontal page s
       await page.goto(server.url + p);
       const { sw, iw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth }));
       if (sw > iw) lacking.push(`${width} ${p} scrollWidth ${sw}`);
-      // every nav link and the Résumé pill stay reachable and keep a 44px target
-      for (const sel of ['.sh-links a', '.sh-res']) {
+      // every link in the cluster (the Main nav, on / and on the shell) stays reachable and keeps a 44px target
+      for (const sel of ['nav[aria-label="Main"] a']) {
         for (const box of await page.$$eval(sel, (els) => els.map((e) => { const r = e.getBoundingClientRect(); return { h: r.height, right: r.right, w: r.width }; }))) {
           if (box.h < 43.5 || box.right > iw + 0.5 || box.w === 0) lacking.push(`${width} ${p} ${sel} ${JSON.stringify(box)}`);
         }

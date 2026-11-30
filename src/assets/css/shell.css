@@ -45,11 +45,21 @@ html.sh{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:
 .sh-nav.solid{background:rgba(10,13,19,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:rgba(35,44,58,.9)}
 .sh-brand{display:inline-flex;align-items:center;min-height:44px;font:600 16px var(--sans);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .sh-nav-r{display:flex;align-items:center;gap:20px}
-.sh-links{display:flex;align-items:center;gap:4px;margin:0;padding:0;list-style:none}
-.sh-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .25s}
-.sh-links a:hover{color:var(--ink)}
-.sh-res{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:rgba(216,222,233,.07);color:var(--ink);font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background-color .25s,color .25s}
-.sh-res:hover{background:rgba(255,138,92,.14);color:var(--accent)}
+/* the link cluster, as on /'s link row (landing.css .lp-ql): Résumé (electric cyan, glowing) · LinkedIn · Email, a thin
+   vertical hairline, then the orange list links */
+.sh-links{display:flex;align-items:center}
+.sh-ql{display:flex;align-items:center;gap:2px;margin:0;padding:0;list-style:none}
+.sh-ql a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;font:500 16px/1 var(--sans);letter-spacing:.005em;color:var(--ink);text-decoration:none;white-space:nowrap;transition:color .2s}
+.sh-ql a:hover{color:#ffa27e}
+.sh-ql a.cv{position:relative;color:#5fe6f7;text-shadow:0 0 10px rgba(79,216,235,.55),0 0 22px rgba(79,216,235,.25)}
+.sh-ql a.cv::after{content:"";position:absolute;left:15px;right:15px;bottom:9px;height:1px;background:linear-gradient(90deg,transparent,rgba(95,230,247,.85),transparent);opacity:.55;transition:opacity .2s}
+.sh-ql a.cv:hover{color:#a8f4fc;text-shadow:0 0 12px rgba(79,216,235,.8),0 0 30px rgba(79,216,235,.4)}
+.sh-ql a.cv:hover::after{opacity:1}
+.sh-ql li+li{position:relative}
+.sh-ql li+li::before{content:"";position:absolute;left:-1px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--tert);opacity:.7}
+.sh-vr{flex:none;width:1px;height:20px;margin:0 9px;background:rgba(154,167,187,.32)}
+.sh-ql-go a{color:var(--accent)}
+.sh-ql-go a:hover{color:#ffa27e}
 .sh-menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(216,222,233,.06);color:var(--ink);cursor:pointer}
 
 /* footer */
@@ -65,16 +75,23 @@ html.sh{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:
   .sh-nav{padding:0 16px}
   .sh-nav-r{gap:8px}
   /* the collapsed menu needs script; without it the links stay in the bar */
+  .sh-ql a{padding:0 11px}
+  .sh-ql a.cv::after{left:11px;right:11px}
+  /* the menu: both groups stacked, one link per row */
   .js .sh-links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px;background:rgba(10,13,19,.97);border-bottom:1px solid var(--rule)}
   .js .sh-links.open{display:flex}
-  .js .sh-links a{min-height:52px;border-bottom:1px solid rgba(35,44,58,.8)}
+  .js .sh-ql{flex-direction:column;align-items:stretch;gap:0}
+  .js .sh-ql li+li::before{display:none}
+  .js .sh-ql a{display:flex;min-height:52px;border-bottom:1px solid rgba(35,44,58,.8)}
+  .js .sh-ql a.cv::after{right:auto;width:52px}
+  .js .sh-vr{display:none}
   .js .sh-menu-btn{display:inline-flex}
-  /* without script the links stay in the bar, so the bar wraps onto a second row instead of overflowing */
-  html:not(.js) .sh-nav{flex-wrap:wrap;height:auto;min-height:60px;row-gap:0;padding-block:8px}
-  html:not(.js) .sh-nav-r{flex-wrap:wrap;gap:0 8px;min-width:0}
-  html:not(.js) .sh-links{flex-wrap:wrap}
-  .sh-links a{padding:0 8px;letter-spacing:.1em}
-  .sh-res{padding:0 14px;letter-spacing:.08em}
+  /* without script the links stay in the bar, so the bar wraps instead of overflowing: the name, then the cluster
+     on two centred rows (the hairline becomes the break), as on / */
+  html:not(.js) .sh-nav{flex-wrap:wrap;justify-content:center;height:auto;min-height:60px;row-gap:0;padding-block:8px}
+  html:not(.js) .sh-nav-r{flex-wrap:wrap;justify-content:center;min-width:0}
+  html:not(.js) .sh-links,html:not(.js) .sh-ql{flex-wrap:wrap;justify-content:center}
+  html:not(.js) .sh-vr{flex-basis:100%;height:0;margin:0}
   .sh-eyebrow{letter-spacing:.12em}
   .sh-foot{margin-top:88px}
   .sh-foot-in{justify-content:center;text-align:center}
