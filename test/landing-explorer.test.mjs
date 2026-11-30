@@ -200,12 +200,12 @@ test('Other projects menu: keyboard, Esc, click outside, and no comet on opening
     await page.keyboard.press('Enter');
     assert.equal(await page.isVisible('#lp-other'), true, 'Enter opens it');
     assert.equal(await page.getAttribute(trig, 'aria-expanded'), 'true');
-    assert.equal((await active(page)).text, 'Role Telemetry');
+    assert.equal((await active(page)).text, 'AI Job Search');
     assert.equal((await state(page)).comets, c0, 'opening the menu fires no comet');
     await page.keyboard.press('ArrowDown');
     assert.equal((await active(page)).text, 'Pulse Ledger', 'ArrowDown moves focus');
     await page.keyboard.press('ArrowDown');
-    assert.equal((await active(page)).text, 'Role Telemetry', 'and wraps');
+    assert.equal((await active(page)).text, 'AI Job Search', 'and wraps');
     await page.keyboard.press('Enter');
     await page.waitForTimeout(450);
     assert.deepEqual(await shownBuilds(page), ['role-telemetry']);
@@ -213,16 +213,16 @@ test('Other projects menu: keyboard, Esc, click outside, and no comet on opening
     assert.equal(await page.isVisible('#lp-other'), false, 'choosing closes it');
     assert.equal(await page.getAttribute(trig, 'aria-expanded'), 'false');
     assert.match((await active(page)).cls, /tb-other/, 'focus returns to the trigger');
-    assert.equal(await visText(page, trig), 'Other projects · Role Telemetry');
+    assert.equal(await visText(page, trig), 'Other projects · AI Job Search');
     assert.equal(await page.getAttribute(trig, 'aria-selected'), 'true');
     assert.equal(await page.getAttribute(trig, 'tabindex'), '0');
     assert.equal(await page.getAttribute('#lp-other [data-build="role-telemetry"]', 'aria-checked'), 'true');
-    assert.equal(await page.textContent('#lp-say'), 'Role Telemetry: Jobscan and Paywalls vs. Prompts');
+    assert.equal(await page.textContent('#lp-say'), 'AI Job Search: Jobscan and Paywalls vs. Prompts');
 
     // Esc closes it without choosing, and focus returns to the trigger
     await page.keyboard.press('ArrowDown');
     assert.equal(await page.isVisible('#lp-other'), true, 'ArrowDown on the trigger opens it');
-    assert.equal((await active(page)).text, 'Role Telemetry', 'focus starts on the chosen item');
+    assert.equal((await active(page)).text, 'AI Job Search', 'focus starts on the chosen item');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Escape');
     assert.equal(await page.isVisible('#lp-other'), false);

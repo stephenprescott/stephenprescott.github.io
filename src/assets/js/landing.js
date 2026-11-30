@@ -124,7 +124,7 @@
     $$('.tb', tabsEl).forEach(function (t) { var on = t === cur; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
     ITEMS.forEach(function (m) { m.setAttribute('aria-checked', String(m.dataset.build === IDS[st.b])); });
     if (tboV) {
-      /* "Other projects · Role Telemetry" once one of them is chosen; "Other projects" otherwise */
+      /* "Other projects · AI Job Search" once one of them is chosen; "Other projects" otherwise */
       tboV.hidden = !ob;
       tboV.textContent = '';
       if (ob) {

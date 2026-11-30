@@ -150,20 +150,20 @@
   },
   {
     "id": "role-telemetry",
-    "name": "Role Telemetry",
+    "name": "AI Job Search",
     "group": "other",
     "pairs": [
       {
         "tool": {
           "name": "Jobscan",
-          "summary": "The tool I built to find and rank job postings for my own job search: it collects postings three times a day, removes duplicates, scores them against written rules and shows the results in a small web app.",
+          "summary": "A job-search assistant I built with Claude in place of a paid subscription. It scans job sites on a schedule, scores each posting against written rules, and prepares each application from one approved resume and a file of confirmed facts. It never submits anything: a person reviews and sends.",
           "open": null,
           "drawing": "ranked"
         },
         "story": {
-          "problem": "Job searching means checking many sources and judging each posting by hand.",
-          "approach": "Scheduled Claude Code skills collect, de-duplicate, score and explain postings three times a day.",
-          "result": "One ranked list to check instead of the sources, plus a demo with made-up data."
+          "problem": "Paid job-search subscriptions bundle AI writing help that a general AI tool can also do, sold on results claims that no one outside the platforms has tested.",
+          "approach": "Written rules decide what to search and how to score it. One approved resume is the only source of claims. Everything stops before submit, so a person checks each application.",
+          "result": "A working tool, open source on GitHub. It runs on a paid Claude plan and took repeated fixes to become dependable. Whether it wins more interviews than a paid service is not measured."
         },
         "caseStudy": {
           "name": "Paywalls vs. Prompts",

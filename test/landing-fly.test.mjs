@@ -113,7 +113,7 @@ test('AI Builds glides for 1.5 s and lands on the build tabs, focus on the selec
   }
 });
 
-// Every build now has a case study, so these tests take Role Telemetry's foot away to reach the no-case-study path.
+// Every build now has a case study, so these tests take AI Job Search's foot away to reach the no-case-study path.
 test('Case Studies lands on a case study: from a build with none it switches to Data Central first, and warms the foot', async () => {
   for (const vp of [DESK, PHONE]) {
     await withPage({ viewport: vp }, async (page, errors) => {

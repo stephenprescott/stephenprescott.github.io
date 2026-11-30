@@ -9,8 +9,8 @@ const pairs = () => builds.flatMap((b) => b.pairs);
 const clone = () => JSON.parse(JSON.stringify(builds));
 
 // Expectations come from builds.json itself, so editing its content never fails the suite: only its shape and the
-// rules Stephen fixed are checked (Role Telemetry and Pulse Ledger sit in "Other projects", Role Telemetry has no
-// case study, no placeholder text, tool links null or https://, case-study links null or site paths).
+// rules Stephen fixed are checked (AI Job Search and Pulse Ledger sit in "Other projects", AI Job Search links
+// Paywalls vs. Prompts, no placeholder text, tool links null or https://, case-study links null or site paths).
 test('buildBuildsData splits main and other in file order', () => {
   const d = buildBuildsData(builds);
   assert.deepEqual(d.main.map((b) => b.id), builds.filter((b) => b.group === 'main').map((b) => b.id));
@@ -20,9 +20,9 @@ test('buildBuildsData splits main and other in file order', () => {
   assert.deepEqual(d.all.map((b) => b.slug), builds.map((b) => b.id));
 });
 
-test('Role Telemetry and Pulse Ledger are "Other projects", in that order', () => {
+test('AI Job Search and Pulse Ledger are "Other projects", in that order', () => {
   const other = buildBuildsData(builds).other.map((b) => b.name);
-  const [rt, pl] = [other.indexOf('Role Telemetry'), other.indexOf('Pulse Ledger')];
+  const [rt, pl] = [other.indexOf('AI Job Search'), other.indexOf('Pulse Ledger')];
   assert.ok(rt >= 0 && pl >= 0, other.join(', '));
   assert.ok(rt < pl, other.join(', '));
 });
@@ -40,8 +40,8 @@ test('every case-study link is null or a site path starting with /', () => {
   }
 });
 
-test('Role Telemetry links the Paywalls vs. Prompts case study', () => {
-  const rt = builds.find((b) => b.name === 'Role Telemetry');
+test('AI Job Search links the Paywalls vs. Prompts case study', () => {
+  const rt = builds.find((b) => b.name === 'AI Job Search');
   assert.equal(rt.pairs.length, 1);
   assert.equal(rt.pairs[0].caseStudy.name, 'Paywalls vs. Prompts');
   assert.equal(rt.pairs[0].caseStudy.href, '/case-studies/paywalls-vs-prompts/');
