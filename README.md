@@ -26,7 +26,7 @@ Commands: `npm run dev` (preview), `npm run build`, `npm run build:prod` (fails 
 
 **What phase 2 adds:** the landing page (v2, "Dossier": the name, five rotating capability cards and the link row over a black hole, then the AI Builds explorer, one build and one tool/case-study dossier at a time; `src/_includes/partials/landing.njk`, `src/assets/js/landing.js`, data in `src/_data/builds.json`), five case studies under `/projects/`, `/resume/` with a PDF download, motion, `/llms.txt`, the chat knowledge pack at `/chat/knowledge.json` and the chat widget. The site is live: the launch steps below have been done and are kept as the record of how it was set up (and what to repeat for a new Worker or a fresh deploy).
 
-**Production gate.** `npm run build:prod` refuses to build while any data node has `"placeholder": true` (none today) or while `chat.json` `endpoint` is empty or not `https://`. Setting `"enabled": false` in `chat.json` skips that check and renders no chat UI. (No page renders a contact form any more, so there is no form key to check; the launch steps below are the record of how it was set up.)
+**Production gate.** `npm run build:prod` refuses to build while any data node has `"placeholder": true` (none today) or while `chat.json` `endpoint` is empty or not `https://`. Setting `"enabled": false` in `chat.json` skips that check and renders no chat UI. (The site has no contact form, so there is no form key to check.)
 
 **Launch steps (Stephen, in order):**
 
@@ -34,11 +34,10 @@ Commands: `npm run dev` (preview), `npm run build`, `npm run build:prod` (fails 
 2. Cloudflare: create the account, `npx wrangler login`, create the KV namespace (`npx wrangler kv namespace create LIMITS`, put the id in `chat/wrangler.toml`), set the Anthropic key as a Worker secret (`npx wrangler secret put ANTHROPIC_API_KEY`, typed by Stephen), and set an Anthropic monthly spend limit in the Anthropic console.
 3. Deploy the Worker: `cd chat && npm install && npx wrangler deploy`. Note the URL.
 4. Run the eval locally (about 16 minutes): see `chat/README.md` → Eval. All 25 cases must pass; fix the prompt or the pack, never the eval.
-5. Get a Web3Forms access key (public by design).
-6. Put the Worker URL in `src/_data/chat.json` `endpoint` and the key in `src/_data/contact.json` `web3formsKey`; remove both placeholder flags. `npm run build:prod` and `npm test` must pass. Commit.
-7. `gh auth status` must show `stephenprescott` as the active account.
-8. Set the Pages source to GitHub Actions first. Then publish a fresh one-commit history so earlier private drafts never reach GitHub: `git checkout --orphan publish`, `git commit -m "Launch"`, `git push --force origin publish:main`. Keep working on `publish` as the new main afterwards. The deploy workflow tests, builds, generates the resume PDF and publishes.
-9. Verify live: `/`, `/chat/knowledge.json`, `/llms.txt` and `/resume/stephen-groff-resume.pdf` return 200; ask the chat three eval questions; send one test contact message.
+5. Put the Worker URL in `src/_data/chat.json` `endpoint`. `npm run build:prod` and `npm test` must pass. Commit.
+6. `gh auth status` must show `stephenprescott` as the active account.
+7. Set the Pages source to GitHub Actions first. Then publish a fresh one-commit history so earlier private drafts never reach GitHub: `git checkout --orphan publish`, `git commit -m "Launch"`, `git push --force origin publish:main`. Keep working on `publish` as the new main afterwards. The deploy workflow tests, builds, generates the resume PDF and publishes.
+8. Verify live: `/`, `/chat/knowledge.json`, `/llms.txt` and `/resume/stephen-groff-resume.pdf` return 200; ask the chat three eval questions.
 
 **Local chat widget.** The widget renders only when an endpoint is set. Run the Worker with `npx wrangler dev` in `chat/` (port 8787), then start the site with the endpoint, e.g. PowerShell `$env:CHAT_ENDPOINT='http://localhost:8787/'; npm run dev` (bash: `CHAT_ENDPOINT=http://localhost:8787/ npm run dev`). `http://localhost:8080` is in the Worker's `ALLOWED_ORIGINS`.
 
