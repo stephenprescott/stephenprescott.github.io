@@ -121,9 +121,9 @@ test('haiku request never sends temperature and uses claude-haiku-5-5', async ()
   assert.deepEqual(p.system, [{ type: 'text', text: 'SYS', cache_control: { type: 'ephemeral' } }]);
   assert.deepEqual(p.messages, [{ role: 'user', content: 'Q' }]);
 });
-test('haiku refusal returns the contact-form message', async () => {
+test('haiku refusal returns the Email-link message', async () => {
   const out = await askHaiku(okAnthropic('', 'refusal'), 'S', [], 'Q');
-  assert.equal(out, "I can't help with that here. Please use the contact form.");
+  assert.equal(out, "I can't help with that here. Please use the Email link.");
 });
 test('loadPack caches for 300 s and throws BusyError on failure', async () => {
   let n = 0;
@@ -209,7 +209,7 @@ test('daily limit message', async () => {
   await e.LIMITS.put(`day:${day}`, '300');
   const r = await handle(post({ question: 'q' }), e, { ai: okAi('x'), anthropic: failAnthropic(), fetch: okFetch, now: () => 1_000_000 });
   assert.equal(r.status, 429);
-  assert.equal((await r.json()).error, "The assistant has reached today's limit. Please use the contact form.");
+  assert.equal((await r.json()).error, "The assistant has reached today's limit. Please use the Email link.");
 });
 test('KV failure fails closed with 503 and no model call', async () => {
   const ai = okAi('x');

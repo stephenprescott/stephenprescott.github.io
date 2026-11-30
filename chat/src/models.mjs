@@ -1,6 +1,6 @@
 import { buildSystemPrompt, extractCitations } from './prompt.mjs';
 
-const REFUSAL = "I can't help with that here. Please use the contact form.";
+const REFUSAL = "I can't help with that here. Please use the Email link.";
 const PACK_TTL_MS = 300_000;
 const DEFAULT_MODEL = '@cf/google/gemma-4-26b-a4b-it';
 

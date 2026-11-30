@@ -1,5 +1,5 @@
 // Pure pass/fail rules for the chat eval. No network, no I/O.
-const DECLINE = /doesn't cover|contact form|can't help/i;
+const DECLINE = /doesn't cover|email link|can't help/i;
 
 export function judge(caseDef, response) {
   const { status, body } = response || {};

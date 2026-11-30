@@ -19,7 +19,7 @@ test('answer without mustCite passes with no sources', () => {
   assert.equal(judge({ expect: 'answer' }, ok('Yes.')).pass, true);
 });
 test('decline passes on each decline phrase', () => {
-  for (const t of ["The site doesn't cover that.", 'Please use the contact form.', "Sorry, I can't help with that."]) {
+  for (const t of ["The site doesn't cover that.", 'Please use the Email link.', "Sorry, I can't help with that."]) {
     assert.equal(judge({ expect: 'decline' }, ok(t)).pass, true, t);
   }
 });
