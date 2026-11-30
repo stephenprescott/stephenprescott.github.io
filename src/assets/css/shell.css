@@ -8,7 +8,7 @@
 .sh-root{
   --ground:#0d1117; --deep:#080b10;
   --ink:#d8dee9; --muted:#9aa7bb; --tert:#7a8699; --slate:#5a6577;
-  --accent:#ff8a5c; --cyan:#4fd8eb;
+  --accent:#ff8a5c; --accent-hi:#ffa27e; --cyan:#4fd8eb;
   --rule:rgba(35,44,58,.95);
   --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -50,7 +50,7 @@ html.sh{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:
 .sh-links{display:flex;align-items:center}
 .sh-ql{display:flex;align-items:center;gap:2px;margin:0;padding:0;list-style:none}
 .sh-ql a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;font:500 16px/1 var(--sans);letter-spacing:.005em;color:var(--ink);text-decoration:none;white-space:nowrap;transition:color .2s}
-.sh-ql a:hover{color:#ffa27e}
+.sh-ql a:hover{color:var(--accent-hi)}
 .sh-ql a.cv{position:relative;color:#5fe6f7;text-shadow:0 0 10px rgba(79,216,235,.55),0 0 22px rgba(79,216,235,.25)}
 .sh-ql a.cv::after{content:"";position:absolute;left:15px;right:15px;bottom:9px;height:1px;background:linear-gradient(90deg,transparent,rgba(95,230,247,.85),transparent);opacity:.55;transition:opacity .2s}
 .sh-ql a.cv:hover{color:#a8f4fc;text-shadow:0 0 12px rgba(79,216,235,.8),0 0 30px rgba(79,216,235,.4)}
@@ -59,7 +59,7 @@ html.sh{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:
 .sh-ql li+li::before{content:"";position:absolute;left:-1px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--tert);opacity:.7}
 .sh-vr{flex:none;width:1px;height:20px;margin:0 9px;background:rgba(154,167,187,.32)}
 .sh-ql-go a{color:var(--accent)}
-.sh-ql-go a:hover{color:#ffa27e}
+.sh-ql-go a:hover{color:var(--accent-hi)}
 .sh-menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(216,222,233,.06);color:var(--ink);cursor:pointer}
 
 /* footer */
@@ -77,13 +77,16 @@ html.sh{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:
   /* the collapsed menu needs script; without it the links stay in the bar */
   .sh-ql a{padding:0 11px}
   .sh-ql a.cv::after{left:11px;right:11px}
-  /* the menu: both groups stacked, one link per row */
-  .js .sh-links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px;background:rgba(10,13,19,.97);border-bottom:1px solid var(--rule)}
-  .js .sh-links.open{display:flex}
+  /* the menu: the other four links stacked, one per row. Closed, it is visibility:hidden (not display:none) so that
+     Résumé, inside it, can stay visible: it is lifted out into the bar, just left of the menu button (16px padding +
+     44px button + 8px gap), open or closed. */
+  .js .sh-links{display:flex;visibility:hidden;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px;background:rgba(10,13,19,.97);border-bottom:1px solid var(--rule)}
+  .js .sh-links.open{visibility:visible}
+  .js .sh-cv{visibility:visible;position:absolute;top:-60px;right:68px;display:flex;align-items:center;height:60px}
+  .js .sh-ql .sh-cv a.cv{min-height:44px;border-bottom:0}
   .js .sh-ql{flex-direction:column;align-items:stretch;gap:0}
   .js .sh-ql li+li::before{display:none}
   .js .sh-ql a{display:flex;min-height:52px;border-bottom:1px solid rgba(35,44,58,.8)}
-  .js .sh-ql a.cv::after{right:auto;width:52px}
   .js .sh-vr{display:none}
   .js .sh-menu-btn{display:inline-flex}
   /* without script the links stay in the bar, so the bar wraps instead of overflowing: the name, then the cluster
