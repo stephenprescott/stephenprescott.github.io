@@ -484,14 +484,21 @@
       flyRaf = requestAnimationFrame(step);
     });
   }
-  /* the visitor takes over: a wheel, a touch or a scroll key (not one a control uses) stops the glide, and one waiting to start */
+  /* the visitor takes over: a wheel, a touch or a scroll key stops the glide, and one waiting to start. The links move
+     focus onto a tab or the case-study link first, so a key's target is often a control: a key still cancels unless
+     that control uses it. The explorer's own key handlers (tabs, pair picker, menu) call preventDefault on the keys they
+     use; text fields keep every key; Space presses a button or a tab, pair or menu item (on a link it scrolls the page). */
   function userScroll() { arriving = false; clearTimeout(goT); if (flyRaf) flyStop(); }
   var SCROLL_KEYS = { ArrowUp: 1, ArrowDown: 1, PageUp: 1, PageDown: 1, Home: 1, End: 1, ' ': 1 };
+  function keyUsed(e) {
+    var t = e.target, c = t && t.closest ? t : null;
+    if (e.defaultPrevented || !c) return !!e.defaultPrevented;
+    if (c.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) return true;
+    return e.key === ' ' && !!c.closest('button,[role=button],[role=tab],[role=radio],[role=menuitemradio]');
+  }
   window.addEventListener('wheel', userScroll, { passive: true });
   window.addEventListener('touchstart', userScroll, { passive: true });
-  window.addEventListener('keydown', function (e) {
-    if (SCROLL_KEYS[e.key] && !(e.target.closest && e.target.closest('button,input,textarea,select,a,[role]'))) userScroll();
-  });
+  window.addEventListener('keydown', function (e) { if (SCROLL_KEYS[e.key] && !keyUsed(e)) userScroll(); });
 
   /* the case-study foot of the pair showing, if it has one */
   function footOn() { var d = dzOf(buildEls[st.b])[st.p]; return d ? $('.dz-case', d) : null; }
