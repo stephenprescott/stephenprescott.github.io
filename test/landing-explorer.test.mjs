@@ -315,29 +315,30 @@ test('keyboard reaches everything, with a ring only for keyboard focus', async (
   });
 });
 
+// effective opacity: the element's own times every ancestor's
+const opacity = (page) => page.evaluate(() => {
+  let o = 1;
+  for (let e = document.activeElement; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
+  return o;
+});
+// wait until scrollY has held still for 20 frames and no swap is fading
+const settled = (page) => page.evaluate(() => new Promise((res) => {
+  let last = -1, same = 0;
+  const t0 = performance.now();
+  (function f() {
+    const y = window.scrollY;
+    same = y === last ? same + 1 : 0; last = y;
+    if ((same >= 20 && !document.querySelector('.lp-in, .lp-out, .lp-anim')) || performance.now() - t0 > 4000) return res();
+    requestAnimationFrame(f);
+  })();
+}));
+
 // Ruling O: tabbing in from the link row must not leave the focused control faded by the scroll-linked descent.
 // The first build's tab, its pair picker (when it has one), then a tool window: if its first pair has no tool link,
 // the picker's arrows first choose the first pair that has one (all read from builds.json).
 test('Tab from the top into the explorer: the page glides down and each focused control is fully opaque', async () => {
   const first = builds[0];
   const withTool = first.pairs.findIndex((p) => p.tool.open);
-  // effective opacity: the element's own times every ancestor's
-  const opacity = (page) => page.evaluate(() => {
-    let o = 1;
-    for (let e = document.activeElement; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
-    return o;
-  });
-  // wait until scrollY has held still for 20 frames and no swap is fading
-  const settled = (page) => page.evaluate(() => new Promise((res) => {
-    let last = -1, same = 0;
-    const t0 = performance.now();
-    (function f() {
-      const y = window.scrollY;
-      same = y === last ? same + 1 : 0; last = y;
-      if ((same >= 20 && !document.querySelector('.lp-in, .lp-out, .lp-anim')) || performance.now() - t0 > 4000) return res();
-      requestAnimationFrame(f);
-    })();
-  }));
   for (const viewport of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }]) {
     await withPage({ viewport }, async (page, errors) => {
       const at = `${viewport.width}x${viewport.height}`;
@@ -366,6 +367,39 @@ test('Tab from the top into the explorer: the page glides down and each focused 
         await settled(page);
         assert.equal(await opacity(page), 1, `${at}: the tool window is fully opaque`);
       }
+      assert.deepEqual(errors, []);
+    });
+  }
+});
+
+// The reverse: Shift+Tab from the explorer back up past the link row into the cards glides to the top, so the
+// focused card link is not left faded by the hero's scroll-linked fade.
+test('Shift+Tab from the explorer into the cards: the page glides to the top and the card link is fully opaque', async () => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }]) {
+    await withPage({ viewport }, async (page, errors) => {
+      const at = `${viewport.width}x${viewport.height}`;
+      let a;
+      for (let i = 0; i < 25; i++) {
+        await page.keyboard.press('Tab');
+        a = await active(page);
+        if (a.build === builds[0].id && /\btb\b/.test(a.cls)) break;
+      }
+      assert.ok(a.build === builds[0].id && /\btb\b/.test(a.cls), `${at}: Tab reached the first build tab (${JSON.stringify(a)})`);
+      await settled(page);
+      assert.ok(await page.evaluate(() => window.scrollY) > 2, `${at}: the explorer is scrolled into view`);
+      const inCards = () => page.evaluate(() => {
+        const e = document.activeElement;
+        return e.tagName === 'A' && !!e.closest('#lp-cards');
+      });
+      let reached = false;
+      for (let i = 0; i < 15 && !reached; i++) {
+        await page.keyboard.press('Shift+Tab');
+        reached = await inCards();
+      }
+      assert.ok(reached, `${at}: Shift+Tab reached a card link (${JSON.stringify(await active(page))})`);
+      await settled(page);
+      assert.equal(await page.evaluate(() => window.scrollY), 0, `${at}: the page glided to the top`);
+      assert.equal(await opacity(page), 1, `${at}: the focused card link is fully opaque`);
       assert.deepEqual(errors, []);
     });
   }
