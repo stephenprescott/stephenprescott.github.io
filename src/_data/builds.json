@@ -167,7 +167,7 @@
         },
         "caseStudy": {
           "name": "Paywalls vs. Prompts",
-          "summary": "Are job-search subscriptions worth it when free AI exists? The writing tools are replaceable; the network access is not, and its payoff is unproven.",
+          "summary": "A paid job-search subscription sells two things as one: AI writing tools and access to a closed network. This review of 30 sources checks what each half is worth. A free chatbot can do the writing, and that edge is fading: in one study, the link between a tailored cover letter and a callback fell by 51% after an AI writing tool launched. No prompt replaces messaging strangers inside LinkedIn, but its payoff rests on the platform's own unexplained figures. No independent test compares paid with free. The review ends with eight questions to ask before paying or renewing.",
           "href": "/case-studies/paywalls-vs-prompts/"
         }
       }
