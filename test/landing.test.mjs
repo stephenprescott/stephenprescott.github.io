@@ -238,6 +238,24 @@ test('other pages keep their own titles and the shell nav', async () => {
   assert.equal($('[data-sh-nav]').length, 1);
 });
 
+test('footer on /: its text is at least 16px (the type floor), on wide screens and phones', async () => {
+  const server = await serve(await outDir());
+  const browser = await chromium.launch();
+  try {
+    for (const width of [1440, 390]) {
+      const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+      const p = await ctx.newPage();
+      await p.goto(server.url + '/');
+      const px = await p.locator('.lp-stage > footer.sh-foot span').first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+      assert.ok(px >= 16, `${width}px wide: footer text is ${px}px`);
+      await ctx.close();
+    }
+  } finally {
+    await browser.close();
+    await server.close();
+  }
+});
+
 test('no-JS completeness: all cards, every build and every tool and case-study link are visible', async () => {
   const server = await serve(await outDir());
   const browser = await chromium.launch();

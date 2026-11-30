@@ -300,9 +300,10 @@ a.tw:focus-visible{transform:translateY(-4px)}
 .lp-fab:hover .lp-tip,.lp-fab:focus-visible .lp-tip{opacity:1;transform:translate(0,-50%)}
 .lp-fab[aria-expanded="true"] .lp-tip{opacity:0}
 
-/* ---------- the footer: the legal line only, inside the stage (the mockup's footer; overrides shell.css .sh-foot) ---------- */
+/* ---------- the footer: the legal line only, inside the stage (the mockup's footer; overrides shell.css .sh-foot).
+   16px, not the mockup's 14px: the type floor (constraints.md) wins over the mockup detail. ---------- */
 .lp-stage .sh-foot{position:relative;z-index:3;margin:0;padding:28px 20px 26px;border-top:0}
-.lp-stage .sh-foot-in{display:block;width:auto;margin:0;font-size:14px;text-align:left;color:var(--tert)}
+.lp-stage .sh-foot-in{display:block;width:auto;margin:0;font-size:16px;text-align:left;color:var(--tert)}
 
 /* ---------- wide: the feature on the left two-thirds, the hole sticky in the right third ---------- */
 @media (min-width:760px){
