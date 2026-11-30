@@ -102,6 +102,38 @@ test('375px: nav, footer, breadcrumb and mailto links meet the 44px touch target
   await ctx.close();
 });
 
+test('phones (JS on, 390 and 320): Résumé stays in the bar beside the menu button; the menu holds the other four links', async () => {
+  const lacking = [];
+  for (const width of [390, 320]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 800 } });
+    for (const path of ['/projects/', '/projects/data-central/', '/404.html']) {
+      const page = await ctx.newPage();
+      await page.goto(server.url + path);
+      const at = `${width} ${path}`;
+      const box = (sel) => page.$eval(sel, (e) => e.getBoundingClientRect().toJSON());
+      const others = ['LinkedIn', 'Email', 'AI Builds', 'Case Studies'];
+      const visible = async (label) => page.locator('#sh-links').getByRole('link', { name: label, exact: true }).isVisible();
+      // closed: Résumé shows in the bar, between the name and the menu button, and the other four are hidden
+      if (!(await page.locator('#sh-links a.cv').isVisible())) lacking.push(`${at} Résumé hidden`);
+      const [cv, bar, brand, btn] = await Promise.all(['#sh-links a.cv', '.sh-nav', '.sh-brand', '.sh-menu-btn'].map(box));
+      if (cv.top < bar.top - 0.5 || cv.bottom > bar.bottom + 0.5) lacking.push(`${at} Résumé not in the bar ${JSON.stringify(cv)}`);
+      if (cv.left < brand.right || cv.right > btn.left) lacking.push(`${at} Résumé overlaps the name or the button`);
+      if (cv.height < 43.5) lacking.push(`${at} Résumé target ${cv.height}`);
+      for (const l of others) if (await visible(l)) lacking.push(`${at} ${l} visible with the menu closed`);
+      // open: the four show in the menu, Résumé stays in the bar
+      await page.click('.sh-menu-btn');
+      for (const l of others) if (!(await visible(l))) lacking.push(`${at} ${l} not in the open menu`);
+      const cvOpen = await box('#sh-links a.cv');
+      if (Math.abs(cvOpen.top - cv.top) > 0.5) lacking.push(`${at} Résumé moved when the menu opened`);
+      const { sw, iw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth }));
+      if (sw > iw) lacking.push(`${at} scrollWidth ${sw}`);
+      await page.close();
+    }
+    await ctx.close();
+  }
+  assert.deepEqual(lacking, []);
+});
+
 const W = 'Antidisestablishmentarianism'.repeat(3);
 const C = 'components/';
 const cases = {
