@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -238,6 +238,48 @@ test('data is escaped: HTML in names renders as text, in attributes and in the J
   assert.doesNotMatch(json, /[<>]/);
   assert.doesNotMatch(json, /<\/script/i);
   assert.deepEqual(JSON.parse(json), { builds: hData.all, capabilities });
+});
+
+// Ruling Q: no dead links on /. Every internal href (starting with / or #) is a built file; with a fragment, the
+// target page holds that id.
+// PENDING: the résumé's five capability sections don't exist yet (spec open item 2). Their fragments are skipped
+// until they do; the path /resume/ itself must still resolve. Remove an entry once its section exists.
+const PENDING_FRAGMENTS = new Set([
+  '/resume/#decision-intelligence',
+  '/resume/#data-lifecycle-mesh',
+  '/resume/#kinetic-governance',
+  '/resume/#ontology-telemetry',
+  '/resume/#autonomous-intelligence',
+]);
+test('every internal link on / resolves to a built page, and every fragment to an id on it', async () => {
+  const dir = await outDir();
+  const $ = await page();
+  const hrefs = [...new Set($('[href]').map((_, e) => e.attribs.href).get())]
+    .filter((h) => (h.startsWith('/') && !h.startsWith('//')) || h.startsWith('#'));
+  assert.ok(hrefs.length > 10, `found ${hrefs.length} internal links`);
+  const pages = new Map();
+  const load = (path) => {
+    if (!pages.has(path)) {
+      const rel = decodeURI(path).replace(/^\//, '');
+      let file = join(dir, rel.endsWith('/') || rel === '' ? rel + 'index.html' : rel);
+      if (!existsSync(file) && !/\.[a-z0-9]+$/i.test(rel)) file = join(dir, rel, 'index.html');
+      pages.set(path, existsSync(file) ? readFileSync(file, 'utf8') : null);
+    }
+    return pages.get(path);
+  };
+  const dead = [];
+  for (const h of hrefs) {
+    const [path, frag] = h.split('#');
+    const target = path || '/';
+    const html = load(target);
+    if (html === null) { dead.push(`${h}: no built page ${target}`); continue; }
+    if (!frag || PENDING_FRAGMENTS.has(`${target}#${frag}`)) continue;
+    if (!/\.html?$|\/$/.test(target)) continue;   // a fragment on a non-page file
+    if (cheerio.load(html)(`[id="${frag}"]`).length === 0) dead.push(`${h}: no id "${frag}" on ${target}`);
+  }
+  assert.deepEqual(dead, []);
+  // the case-study pages brought in with the publish merge
+  for (const p of ['/case-studies/calendar-devops-tools/', '/case-studies/steppenwolf/']) assert.ok(load(p), `${p} is built`);
 });
 
 test('head: title, a description from the five capability titles, JSON-LD jobTitle from site.json', async () => {
