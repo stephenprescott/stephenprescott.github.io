@@ -25,13 +25,17 @@
       {
         "tool": {
           "name": "AI Data Lifecycle",
-          "summary": null,
+          "summary": "A short film that follows the same row of synthetic patient data through the eight stages, with AI drafting each step and a named person deciding. It ends on a gap no single tool closes: deleting every AI copy of the row.",
           "open": "https://stephenprescott.github.io/data-central/ai-journey/",
           "drawing": "graph"
         },
-        "story": null,
+        "story": {
+          "problem": "Claims that AI will run the data lifecycle skip the hard parts. Which steps are AI and which are fixed rules? Who signs off each draft? And what happens to the copies made for AI tools when the source row is deleted?",
+          "approach": "Every stage has two beats: AI drafts, then a named role decides (data owner, engineer, steward, analyst, operations director). AI is shown wrong twice and unsure twice, each time caught by that person. Fixed rules, such as a storage threshold, are drawn as rules, not AI.",
+          "result": "A public film of about six minutes, nothing to install, all data synthetic. It ends at deletion: the source row goes once the data owner approves and legal confirms no hold, but its two AI copies remain. Every tool claim was checked against vendor documentation; a companion page lists the tools by stage."
+        },
         "caseStudy": {
-          "name": "AI DLM - Autonomous DLM",
+          "name": "DLM - AI-Assisted",
           "summary": null,
           "href": null
         }
