@@ -8,10 +8,13 @@
      scroll    the scroll-linked descent: hero fade, hole travel, sticky bar
      cards     the rotating capability cards
      explorer  one build and one pair at a time: tabs, the Other projects menu, the pair picker, the swap fade, comets
-     fly       the fly-down (Task 6: flyTo, the orange links, arriving hashes, the AI button)
+     fly       the 1.5 s fly-down, the two orange links (AI Builds, Case Studies), arriving with #builds or #case-studies
 
-   window.Landing = { state() -> { card, build, pair, comets, flying }, select(buildId, pairIndex = 0) -> bool, flyTo(y) -> Promise<void> }
-     comets: comets launched so far; flying: comets in flight (0 or 1). select shows a build and pair with no comet.
+   window.Landing = { state() -> { card, build, pair, comets, flying }, select(buildId, pairIndex = 0, { quiet }) -> bool, flyTo(y) -> Promise<void> }
+     comets: comets launched so far; flying: comets in flight (0 or 1). select shows a build and pair with no comet;
+     quiet: true leaves the live region alone. flyTo glides the page to y over 1.5 s (instantly under reduced motion)
+     and settles when it lands or is cancelled (a wheel, a touch or a scroll key).
+   The floating AI button (button.lp-fab, rendered with a chat endpoint; chat.js opens the panel) parks at the foot on phones.
    Explorer handlers do nothing once html.lp-off is set (the fail-safe gave up).
    html.lp-on is set once the page is enhanced; window.Landing is assigned after the first layout (the ready signal). */
 (function () {
@@ -159,30 +162,30 @@
     clearTimeout(flyT); flyT = setTimeout(function () { st.flying = 0; }, FLIGHT);
   }
 
-  function setBuild(i, el, p) {
+  function setBuild(i, el, p, quiet) {
     if (i < 0 || i === st.b) return;
     var oldS = buildEls[st.b], newS = buildEls[i];
     p = clampPair(i, p);
     swap(oldS, newS, function () { markOn(i, p); });
     paintControls(); keepTabInView(TABS[i]); pickEnd();
-    comet(el); say(where());
+    comet(el); if (!quiet) say(where());
   }
-  function setPair(p, el) {
+  function setPair(p, el, quiet) {
     p = clampPair(st.b, p);
     if (p === st.p) return;
     var ds = dzOf(buildEls[st.b]), b = st.b;
     swap(ds[st.p], ds[p], function () { markOn(b, p); });
     paintControls();
-    comet(el); say(where());
+    comet(el); if (!quiet) say(where());
   }
-  /* for Task 6 (Case Studies, an arriving hash): show a build and pair, no comet */
-  function select(id, p) {
+  /* Case Studies and arriving hashes: show a build and pair, no comet. quiet: nothing is announced (arriving on load) */
+  function select(id, p, opts) {
     if (off()) return false;
-    var i = IDS.indexOf(id);
+    var i = IDS.indexOf(id), quiet = !!(opts && opts.quiet);
     if (i < 0) return false;
     closeMenu(false);
     p = clampPair(i, p);
-    if (i !== st.b) setBuild(i, null, p); else setPair(p, null);
+    if (i !== st.b) setBuild(i, null, p, quiet); else setPair(p, null, quiet);
     return true;
   }
 
@@ -402,13 +405,18 @@
   }
 
   /* ============ scroll: the descent ============ */
-  var ticking = false, heroAway = false;
+  var ticking = false, heroAway = false, fab = $('.lp-fab'), parked = false;
   function update() {
     ticking = false;
     var y = window.scrollY, p = RM ? 1 : Math.max(0, Math.min(1, y / G.T)), e = smooth(0, 1, p);
     bar.classList.toggle('stuck', y >= G.N0 - .5);
     heroAway = Math.max(0, Math.min(1, y / G.T)) > .3;
-    /* Task 6: on phones the AI button parks beside the footer once the explorer reaches it */
+    /* phones: the AI button parks at the stage's foot once the explorer reaches it, so it never sits on the content
+       (it stays put while the chat it opened is open) */
+    if (fab) {
+      var park = !G.wide && lists.getBoundingClientRect().top < G.vh - 90;
+      if (park !== parked && fab.getAttribute('aria-expanded') !== 'true') { parked = park; fab.classList.toggle('park', park); }
+    }
     if (RM) { scaleNow = 1; holeCv.style.transform = ''; return; }
     var sx = G.markX + (G.tgtX - G.markX) * e;
     var syScreen = G.markY + (G.finalY - G.markY) * e;
@@ -449,11 +457,101 @@
   cardsEl.addEventListener('focusout', function (e) { if (!cardsEl.contains(e.relatedTarget)) focusP = false; });
   requestAnimationFrame(tick);
 
-  /* ============ fly (Task 6 replaces this with the 1.5 s glide) ============ */
-  function flyTo(y) {
-    window.scrollTo({ top: y, behavior: 'instant' });
-    return Promise.resolve();
+  /* ============ fly: the 1.5 s glide, the orange links, arriving hashes ============ */
+  /* exactly 1.5 s, eased in and out, driven frame by frame (the descent is scroll-linked, so it follows). The root's
+     smooth scroll-behavior is switched off while it flies so the two never fight; the visitor's own scrolling cancels it. */
+  var FLY = 1500, flyRaf = 0, flyDone = null, goT = 0, hlT = 0, arriving = false;
+  function flyStop() {
+    if (flyRaf) cancelAnimationFrame(flyRaf);
+    flyRaf = 0; root.style.scrollBehavior = '';
+    if (flyDone) { var d = flyDone; flyDone = null; d(); }
   }
+  function jump(y) { flyStop(); window.scrollTo({ top: y, behavior: 'instant' }); return Promise.resolve(); }
+  function flyTo(y) {
+    flyStop();
+    if (off()) return Promise.resolve();
+    y = Math.max(0, Math.round(+y || 0));
+    if (RM) return jump(y);
+    root.style.scrollBehavior = 'auto';
+    var y0 = window.scrollY, t0 = performance.now();
+    return new Promise(function (done) {
+      flyDone = done;
+      function step(now) {
+        var k = Math.max(0, Math.min(1, (now - t0) / FLY)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        window.scrollTo(0, Math.round(y0 + (y - y0) * e));
+        if (k < 1) flyRaf = requestAnimationFrame(step); else { flyRaf = 0; flyStop(); }
+      }
+      flyRaf = requestAnimationFrame(step);
+    });
+  }
+  /* the visitor takes over: a wheel, a touch or a scroll key (not one a control uses) stops the glide, and one waiting to start */
+  function userScroll() { arriving = false; clearTimeout(goT); if (flyRaf) flyStop(); }
+  var SCROLL_KEYS = { ArrowUp: 1, ArrowDown: 1, PageUp: 1, PageDown: 1, Home: 1, End: 1, ' ': 1 };
+  window.addEventListener('wheel', userScroll, { passive: true });
+  window.addEventListener('touchstart', userScroll, { passive: true });
+  window.addEventListener('keydown', function (e) {
+    if (SCROLL_KEYS[e.key] && !(e.target.closest && e.target.closest('button,input,textarea,select,a,[role]'))) userScroll();
+  });
+
+  /* the case-study foot of the pair showing, if it has one */
+  function footOn() { var d = dzOf(buildEls[st.b])[st.p]; return d ? $('.dz-case', d) : null; }
+  /* where the no-JS "Case Studies" anchor (#case-studies) points: the first build and pair with a case study */
+  function caseHome() {
+    var a = document.getElementById('case-studies'), s = a && a.closest('section.lp-build'), d = a && a.closest('article.dz');
+    return s && d ? { id: s.dataset.build, p: +d.dataset.pair } : null;
+  }
+  /* land where the whole foot is in view (on short screens it can sit below the first view of the explorer) */
+  function footY(foot) { return Math.max(G.T, Math.round(foot.getBoundingClientRect().bottom + window.scrollY + 28 - G.vh)); }
+
+  /* AI Builds: the build tabs. how: 'link' glides, focuses the selected tab and says where the visitor is;
+     'arrive' (a hash on load) jumps there quietly and leaves focus alone */
+  function goBuilds(how) {
+    var link = how === 'link';
+    if (link) { TABS[st.b].focus({ preventScroll: true }); say(where()); }
+    return link ? flyTo(G.T) : jump(G.T);
+  }
+  /* Case Studies: the case-study line of the pair showing, or of the #case-studies pair when this one has none (the
+     swap first eases the page to its new height, so the glide waits 320 ms); the foot warms once as the glide lands */
+  function goCases(how) {
+    var link = how === 'link', wait = 0, foot = footOn();
+    if (!foot) {
+      var c = caseHome();
+      if (!c) return goBuilds(how);
+      select(c.id, c.p, { quiet: true });
+      foot = footOn();
+      if (!foot) return goBuilds(how);
+      wait = link && !RM ? 320 : 0;
+    }
+    clearTimeout(hlT); foot.classList.remove('hl');
+    if (link) {
+      var f = $('.dz-read, .dz-soon', foot);
+      if (f) f.focus({ preventScroll: true });
+      say(where());
+      if (!RM) { void foot.offsetWidth; hlT = setTimeout(function () { foot.classList.add('hl'); }, wait + FLY - 300); }
+    }
+    function go() { return link ? flyTo(footY(foot)) : jump(footY(foot)); }
+    clearTimeout(goT);
+    if (!wait) return go();
+    return new Promise(function (done) { goT = setTimeout(function () { go().then(done); }, wait); });
+  }
+  function arrive(how) {
+    if (location.hash === '#builds') goBuilds(how);
+    else if (location.hash === '#case-studies') goCases(how);
+  }
+  /* the two orange links in the link row (a modified click still follows the anchor the browser's way) */
+  $$('a[data-go]', bar).forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (off() || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      arriving = false; clearTimeout(goT); flyStop();
+      if (a.dataset.go === 'cases') goCases('link'); else goBuilds('link');
+    });
+  });
+  window.addEventListener('hashchange', function () {
+    if (off()) return;
+    arriving = false; clearTimeout(goT); flyStop();
+    arrive('link');
+  });
 
   reduceMQ.addEventListener && reduceMQ.addEventListener('change', function (e) {
     RM = e.matches;
@@ -472,5 +570,10 @@
     /* for tests: the explorer hole's handle (coreRect) */
     _hole: function () { return hole; }
   };
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  /* arriving with #builds or #case-studies: land as the links do, quietly. The page settles its sizes after the fonts
+     and on load (the browser may also re-apply the fragment then), so land again until the visitor scrolls. */
+  if (location.hash === '#builds' || location.hash === '#case-studies') { arriving = true; arrive('arrive'); }
+  function reArrive() { if (arriving && !off()) arrive('arrive'); }
+  if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(reArrive, 0); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); reArrive(); });
 })();

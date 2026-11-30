@@ -36,7 +36,8 @@
 <div class="lp-gap" aria-hidden="true"></div>
 <div class="lp-cue" aria-hidden="true"></div>
 
-<section class="lp-stage" id="lp-stage" aria-label="AI Builds and Case Studies">
+{% set fab = chatEndpoint and chatFab -%}
+<section class="lp-stage{% if fab %} lp-fab-on{% endif %}" id="lp-stage" aria-label="AI Builds and Case Studies">
 <div class="lp-rail" aria-hidden="true"><canvas id="lp-hole"></canvas></div>
 <div class="lp-ex" id="builds">
 <div class="lp-tabsw">
@@ -64,4 +65,7 @@
 </div>
 </section>
 
-<script type="application/json" id="lp-builds">{{ { builds: buildsData.all, capabilities: home.capabilities } | jsonLd | safe }}</script>
+{#- The floating AI button: opens the chat panel (chat.js shows it and wires every [data-chat-open]). Only with a chat
+    endpoint; the shell then leaves out its own launcher (chatFab). On phones landing.js parks it at the foot (.park). -#}
+{% if fab %}<button type="button" class="lp-fab" data-chat-open aria-haspopup="dialog" aria-expanded="false" aria-controls="ws-chat-panel" aria-label="Ask my AI" hidden>AI<span class="lp-tip" aria-hidden="true">Ask my AI</span></button>
+{% endif %}<script type="application/json" id="lp-builds">{{ { builds: buildsData.all, capabilities: home.capabilities } | jsonLd | safe }}</script>

@@ -269,10 +269,10 @@ test('live contact form: controls meet the 44px touch target at 375px and the ho
 test('chat widget open: axe finds no serious or critical violations on / (dark only)', async () => {
   const live = await serve(await build('development', { chatEndpoint: 'https://chat.test/ask' }));
   try {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); // 1440×900: the launcher is clear of the hero projects
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(live.url + '/');
-    await page.click('[data-chat-launcher]');
+    await page.click('.lp-fab'); // on / the AI button opens the chat (no launcher there)
     assert.equal(await page.locator('[role=dialog]').isVisible(), true);
     // the landing page loads no bundle.css: the panel is styled by chat.css (via shell-content.css) and chat-shell.css
     const panel = await page.$eval('[role=dialog]', (el) => { const s = getComputedStyle(el); return { bg: s.backgroundColor, border: s.borderTopColor, pad: s.paddingTop }; });
@@ -307,7 +307,7 @@ async function axeBad(page) {
 test('chat with content on /: axe finds no serious or critical violations (dark only)', async () => {
   const live = await serve(await build('development', { chatEndpoint: CHAT_ENDPOINT }));
   const newPage = async (seed) => {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); // 1440×900: the launcher is clear of the hero projects
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await ctx.addInitScript((s) => {
       if (s && !sessionStorage.getItem('ws-chat-seeded')) {
         sessionStorage.setItem('ws-chat', JSON.stringify(s));
@@ -324,7 +324,7 @@ test('chat with content on /: axe finds no serious or critical violations (dark 
     // 1. After an answered question.
     let { ctx, page } = await newPage();
     await page.goto(live.url + '/');
-    await page.click('[data-chat-launcher]');
+    await page.click('.lp-fab'); // on / the AI button opens the chat (no launcher there)
     await page.fill('[data-chat-input]', 'How long?');
     await page.keyboard.press('Enter');
     await page.waitForSelector('[role=log] .ws-chat-sources a');
@@ -336,7 +336,7 @@ test('chat with content on /: axe finds no serious or critical violations (dark 
     for (let i = 0; i < 4; i++) turns.push({ role: 'user', content: `Question ${i}?` }, { role: 'assistant', content: LONG });
     ({ ctx, page } = await newPage(turns));
     await page.goto(live.url + '/');
-    await page.click('[data-chat-launcher]');
+    await page.click('.lp-fab'); // on / the AI button opens the chat (no launcher there)
     assert.ok(await page.$eval('[data-chat-log]', (l) => l.scrollHeight > l.clientHeight), 'log overflows');
     assert.deepEqual(await axeBad(page), [], 'restored overflowing conversation');
     await ctx.close();

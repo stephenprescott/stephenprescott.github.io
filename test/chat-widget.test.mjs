@@ -36,8 +36,9 @@ async function fakeWorker(page, handler = () => ({ status: 200, json: OK })) {
   return bodies;
 }
 
-// 1440×900 unless a test sets its own viewport: on / the launcher steps aside while it would sit on a hero project,
-// and at this size it does not, so tests about the chat itself can use it.
+// On / the floating AI button opens the chat (the shell leaves its launcher out there); other pages keep the launcher.
+const FAB = '.lp-fab';
+// 1440×900 unless a test sets its own viewport.
 async function open(opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...opts });
   const page = await ctx.newPage();
@@ -49,7 +50,7 @@ test('panel never opens on its own', async () => {
   await page.goto(live.url + '/');
   await page.waitForTimeout(3000);
   assert.equal(await page.locator('[role=dialog]').isVisible(), false);
-  assert.equal(await page.locator('[data-chat-launcher]').isVisible(), true);
+  assert.equal(await page.locator(FAB).isVisible(), true);
   await ctx.close();
 });
 
@@ -57,7 +58,7 @@ test('asking shows the answer and its source links', async () => {
   const { ctx, page } = await open();
   const bodies = await fakeWorker(page);
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   assert.equal(await page.locator('[role=dialog]').isVisible(), true);
   assert.equal(await page.getAttribute('[role=dialog]', 'aria-label'), "Ask Stephen's AI");
   assert.equal(await page.getAttribute('[role=log]', 'aria-live'), 'polite');
@@ -88,7 +89,7 @@ test('model output is rendered as text, never HTML', async () => {
     json: { answer: '<img src=x onerror="window.__pwn=1">hi', sources: [{ id: 1, title: 'Bad', url: 'javascript:alert(1)' }] },
   }));
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   await page.fill('[data-chat-input]', 'x');
   await page.keyboard.press('Enter');
   await page.waitForSelector('[role=log] >> text=hi');
@@ -99,14 +100,14 @@ test('model output is rendered as text, never HTML', async () => {
   await ctx.close();
 });
 
-test('no hero chat box on /: the floating launcher shows, and the hero Ask button opens the panel with its input focused', async () => {
+test('on /: no hero chat box and no launcher; the AI button opens the panel with its input focused', async () => {
   const { ctx, page } = await open();
   const bodies = await fakeWorker(page);
   await page.goto(live.url + '/');
   assert.equal(await page.locator('.lp-chat, [data-chat-inline], [data-chat-starter]').count(), 0);
-  assert.equal(await page.locator('.ws-chat-launcher').isVisible(), true);
-  assert.equal(await page.locator('button[data-chat-open]').isVisible(), true);
-  await page.click('button[data-chat-open]');
+  assert.equal(await page.locator('[data-chat-launcher]').count(), 0);
+  assert.equal(await page.locator(FAB).isVisible(), true);
+  await page.click(FAB);
   assert.equal(await page.locator('#ws-chat-panel').isVisible(), true);
   assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('#ws-chat-panel [data-chat-input]')), true);
   await page.keyboard.type('What do you do?');
@@ -116,11 +117,29 @@ test('no hero chat box on /: the floating launcher shows, and the hero Ask butto
   await ctx.close();
 });
 
+test('the AI button is keyboard-focusable with a visible focus outline, and Enter opens the panel', async () => {
+  const { ctx, page } = await open();
+  await page.goto(live.url + '/');
+  await page.waitForSelector(FAB, { state: 'visible' });
+  let reached = false;
+  for (let i = 0; i < 80 && !reached; i++) {
+    await page.keyboard.press('Tab');
+    reached = await page.evaluate(() => document.activeElement.matches('.lp-fab'));
+  }
+  assert.equal(reached, true, 'reachable by Tab');
+  const info = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) }; });
+  assert.notEqual(info.style, 'none');
+  assert.ok(info.width > 0);
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('[role=dialog]').isVisible(), true);
+  await ctx.close();
+});
+
 test('starter chips send their question', async () => {
   const { ctx, page } = await open();
   const bodies = await fakeWorker(page);
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   await page.click('[data-chat-starters] button >> nth=0');
   await page.waitForSelector('[role=log] >> text=Ten years');
   assert.equal(bodies[0].question, 'What has Stephen built with AI?');
@@ -145,7 +164,7 @@ test('error response shows the error text and keeps the input', async () => {
   const { ctx, page } = await open();
   await fakeWorker(page, () => ({ status: 429, json: { error: 'Too many questions. Try again soon.' } }));
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   await page.fill('[data-chat-input]', 'Will this fail?');
   await page.keyboard.press('Enter');
   await page.waitForSelector('[role=log] >> text=Too many questions');
@@ -158,7 +177,7 @@ test('network failure shows a plain error and keeps the input', async () => {
   const { ctx, page } = await open();
   await page.route(ENDPOINT, (route) => route.abort());
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   await page.fill('[data-chat-input]', 'Offline?');
   await page.keyboard.press('Enter');
   await page.waitForSelector('[role=log] [data-role=error]');
@@ -168,7 +187,7 @@ test('network failure shows a plain error and keeps the input', async () => {
 
 test('Escape closes the panel and returns focus to the launcher', async () => {
   const { ctx, page } = await open();
-  await page.goto(live.url + '/');
+  await page.goto(live.url + '/projects/');
   await page.click('[data-chat-launcher]');
   assert.equal(await page.evaluate(() => document.activeElement.matches('[data-chat-input]')), true);
   await page.keyboard.press('Escape');
@@ -180,7 +199,7 @@ test('Escape closes the panel and returns focus to the launcher', async () => {
 test('focus is trapped in the panel while open', async () => {
   const { ctx, page } = await open();
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => !!document.activeElement.closest('[role=dialog]')), true, `tab ${i}`);
@@ -192,37 +211,10 @@ test('focus is trapped in the panel while open', async () => {
   await ctx.close();
 });
 
-test('hero Ask button is keyboard-focusable with a visible focus outline once revealed', async () => {
-  const { ctx, page } = await open();
-  await page.goto(live.url + '/');
-  await page.waitForSelector('[data-chat-open]', { state: 'visible' });
-  await page.focus('[data-chat-open]');
-  const info = await page.evaluate(() => {
-    const el = document.activeElement;
-    const s = getComputedStyle(el);
-    return { is: el.matches('[data-chat-open]'), style: s.outlineStyle, width: parseFloat(s.outlineWidth) };
-  });
-  assert.equal(info.is, true);
-  assert.notEqual(info.style, 'none');
-  assert.ok(info.width > 0);
-  // reachable by Tab and opens with Enter
-  await page.reload();
-  await page.waitForSelector('[data-chat-open]', { state: 'visible' });
-  let reached = false;
-  for (let i = 0; i < 40 && !reached; i++) {
-    await page.keyboard.press('Tab');
-    reached = await page.evaluate(() => document.activeElement.matches('[data-chat-open]'));
-  }
-  assert.equal(reached, true, 'reachable by Tab');
-  await page.keyboard.press('Enter');
-  assert.equal(await page.locator('[role=dialog]').isVisible(), true);
-  await ctx.close();
-});
-
 test('no chat UI or AI-provider notice text in the page', async () => {
   const { ctx, page } = await open();
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   const text = await page.evaluate(() => document.querySelector('[data-chat]').textContent);
   assert.doesNotMatch(text, /Gemini|Gemma|Google|Anthropic|Claude|Cloudflare|Workers AI|improve .* products/i);
   await ctx.close();
@@ -231,7 +223,7 @@ test('no chat UI or AI-provider notice text in the page', async () => {
 test('reduced motion: chat widget has no transitions', async () => {
   const { ctx, page } = await open({ reducedMotion: 'reduce' });
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   const bad = await page.$$eval('[data-chat], [data-chat] *', (els) =>
     els
       .map((e) => `${e.tagName}.${e.className}:${getComputedStyle(e).transitionDuration}|${getComputedStyle(e).animationName}`)
@@ -243,7 +235,7 @@ test('reduced motion: chat widget has no transitions', async () => {
 test('320px: panel fits the viewport with no horizontal scroll; its sentence text (note, starter questions) is 16px', async () => {
   const { ctx, page } = await open({ viewport: { width: 320, height: 640 } });
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   assert.ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= 320);
   const box = await page.locator('[role=dialog]').boundingBox();
   assert.ok(box.x >= 0 && box.x + box.width <= 320, JSON.stringify(box));
@@ -259,13 +251,14 @@ test('320px: panel fits the viewport with no horizontal scroll; its sentence tex
   await ctx.close();
 });
 
-test('JavaScript off: no chat UI visible, contact section reachable', async () => {
+test('JavaScript off: no chat UI visible, the Email link reachable', async () => {
   const { ctx, page } = await open({ javaScriptEnabled: false });
   await page.goto(live.url + '/');
-  assert.equal(await page.locator('[data-chat-launcher]').isVisible(), false);
   assert.equal(await page.locator('[role=dialog]').isVisible(), false);
   assert.equal(await page.locator('[data-chat-open]').isVisible(), false);
-  assert.equal(await page.locator('#contact').isVisible(), true);
+  assert.equal(await page.locator('#lp-links a[href^="mailto:"]').isVisible(), true);
+  await page.goto(live.url + '/projects/');
+  assert.equal(await page.locator('[data-chat-launcher]').isVisible(), false);
   await ctx.close();
 });
 
@@ -288,13 +281,12 @@ const lineCount = (page, sel) => page.$eval(sel, (el) => {
 });
 
 for (const vp of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
-  test(`${vp.width}px: Send, Close and hero Ask labels stay on one line`, async () => {
+  test(`${vp.width}px: Send, Close and launcher labels stay on one line`, async () => {
     const { ctx, page } = await open({ viewport: vp });
-    await page.goto(live.url + '/');
-    await page.waitForSelector('button[data-chat-open]', { state: 'visible' });
-    assert.equal(await lineCount(page, 'button[data-chat-open]'), 1, 'hero Ask');
+    await page.goto(live.url + '/projects/');
+    await page.waitForSelector('[data-chat-launcher]', { state: 'visible' });
     assert.equal(await lineCount(page, '[data-chat-launcher]'), 1, 'launcher');
-    await page.click('button[data-chat-open]'); // the launcher may be stepping aside for the hero projects here
+    await page.click('[data-chat-launcher]');
     for (const sel of ['[data-chat-send]', '[data-chat-close]']) {
       assert.equal(await lineCount(page, sel), 1, sel);
       const { h, lh } = await page.$eval(sel, (el) => {
@@ -325,7 +317,7 @@ test('citation markers match the numbers shown in the source list (non-sequentia
     },
   }));
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   await page.fill('[data-chat-input]', 'What?');
   await page.keyboard.press('Enter');
   await page.waitForSelector('[role=log] .ws-chat-sources li');
@@ -339,7 +331,7 @@ test('a request that never answers times out: busy text shown, form usable again
   await page.clock.install();
   await page.route(ENDPOINT, () => { /* never fulfilled */ });
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   await page.fill('[data-chat-input]', 'Hello?');
   await page.keyboard.press('Enter');
   await page.waitForSelector('[role=log] [data-role=pending]');
@@ -363,7 +355,7 @@ test('focus stays on the question field while a request is in flight', async () 
     return route.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(OK) });
   });
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   await page.fill('[data-chat-input]', 'Wait?');
   await page.keyboard.press('Enter');
   await page.waitForSelector('[role=log] [data-role=pending]');
@@ -392,7 +384,7 @@ test('starter chip click keeps focus inside the dialog', async () => {
   const { ctx, page } = await open();
   await fakeWorker(page);
   await page.goto(live.url + '/');
-  await page.click('[data-chat-launcher]');
+  await page.click(FAB);
   await page.click('[data-chat-starters] button >> nth=0');
   assert.equal(await page.evaluate(() => !!document.activeElement.closest('[role=dialog]')), true);
   await page.waitForSelector('[role=log] >> text=Ten years');
@@ -400,9 +392,12 @@ test('starter chip click keeps focus inside the dialog', async () => {
   await ctx.close();
 });
 
-test('conversation log is keyboard-focusable and the launcher controls the panel', async () => {
+test('conversation log is keyboard-focusable; the launcher and the AI button control the panel', async () => {
   const { ctx, page } = await open();
   await page.goto(live.url + '/');
+  assert.equal(await page.getAttribute(FAB, 'aria-controls'), 'ws-chat-panel');
+  assert.equal(await page.getAttribute(FAB, 'aria-haspopup'), 'dialog');
+  await page.goto(live.url + '/projects/');
   assert.equal(await page.getAttribute('[data-chat-log]', 'tabindex'), '0');
   assert.equal(await page.getAttribute('[data-chat-launcher]', 'aria-expanded'), 'false');
   const id = await page.getAttribute('[data-chat-launcher]', 'aria-controls');
@@ -412,15 +407,18 @@ test('conversation log is keyboard-focusable and the launcher controls the panel
 });
 
 // The dark restyle (chat-shell.css) on the shell: Space Grotesk, borderless pills, a pill launcher clear of the text.
+// On / the AI button stands in for the launcher (it has its own style), so the launcher checks run on /projects/ only.
 for (const path of ['/', '/projects/']) test(`shell chat restyle on ${path}: Space Grotesk, palette colours, borderless pill buttons, a soft pill input`, async () => {
   const { ctx, page } = await open();
   await page.goto(live.url + path);
-  await page.waitForSelector('[data-chat-launcher]', { state: 'visible' });
+  const opener = path === '/' ? FAB : '[data-chat-launcher]';
+  await page.waitForSelector(opener, { state: 'visible' });
   // read before the click: afterwards the pointer rests on the launcher and it shows its hover colour
-  const launcherBg = await page.$eval('[data-chat-launcher]', (el) => getComputedStyle(el).backgroundColor);
-  await page.click('[data-chat-launcher]');
+  const launcherBg = path === '/' ? null : await page.$eval(opener, (el) => getComputedStyle(el).backgroundColor);
+  await page.click(opener);
   const s = await page.evaluate(() => {
-    const g = (sel) => getComputedStyle(document.querySelector(sel));
+    // on / there is no launcher: its checks read the Send button, which shares the pill style
+    const g = (sel) => getComputedStyle(document.querySelector(sel) || document.querySelector('[data-chat-send]'));
     const launcher = g('[data-chat-launcher]'), send = g('[data-chat-send]'), close = g('[data-chat-close]'), input = g('[data-chat-input]'), panel = g('#ws-chat-panel'), title = g('.ws-chat-title');
     return {
       title: title.fontFamily, input: input.fontFamily, sendFont: send.fontFamily,
@@ -438,181 +436,11 @@ for (const path of ['/', '/projects/']) test(`shell chat restyle on ${path}: Spa
   assert.equal(s.panelInk, 'rgb(216, 222, 233)');
   assert.deepEqual([s.sendBorder, s.closeBorder, s.launcherBorder], ['0px', '0px', '0px']);
   assert.equal(s.sendBg, 'rgb(255, 138, 92)');
-  assert.equal(launcherBg, 'rgb(255, 138, 92)');
+  if (launcherBg) assert.equal(launcherBg, 'rgb(255, 138, 92)');
   for (const r of s.radii) assert.ok(r >= 22, `pill radius ${r}`);
   // a barely visible border on the input: low alpha
   const alpha = Number((s.inputBorder.match(/rgba\([^)]*,\s*([\d.]+)\)/) || [])[1]);
   assert.ok(alpha > 0 && alpha <= 0.2, `input border ${s.inputBorder}`);
-  await ctx.close();
-});
-
-// The launcher yields to the hero's projects: on / it hides (out of the tab order) while it would sit on a project
-// item or the "+N more below" line, and comes back once nothing is under it. The hero's "Ask my AI" is the entry meanwhile.
-const LAUNCHER_SIZES = [
-  { width: 1440, height: 900 }, { width: 1280, height: 800 }, { width: 1280, height: 780 }, { width: 1280, height: 760 },
-  { width: 1280, height: 740 }, { width: 1024, height: 768 }, { width: 390, height: 844 },
-];
-// rAF twice, then let the fade finish
-const settle = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 400)))));
-const launcherShown = (page) => page.$eval('[data-chat-launcher]', (l) => !l.hidden && getComputedStyle(l).visibility !== 'hidden');
-// visible hero project items (box, glyph, label) and the "+N more below" line that the launcher overlaps
-const launcherHits = (page) => page.evaluate(() => {
-  const l = document.querySelector('[data-chat-launcher]').getBoundingClientRect();
-  const items = [...document.querySelectorAll('.lp-projects > li:not(.lp-off), .lp-projects > li:not(.lp-off) .lp-proj-t, .lp-projects > li:not(.lp-off) .lp-proj-e, a.lp-more-below')];
-  return items.filter((e) => [...e.getClientRects()].some((b) => b.width && Math.min(b.right, l.right) > Math.max(b.left, l.left) && Math.min(b.bottom, l.bottom) > Math.max(b.top, l.top)))
-    .map((e) => (e.closest('li') ? e.closest('li').dataset.slug : 'more') + ' ' + e.className);
-});
-const loadLanding = async (page) => {
-  await page.goto(live.url + '/');
-  await page.waitForFunction(() => document.documentElement.classList.contains('lp-scene-on'), null, { timeout: 30000 });
-  await page.waitForSelector('[data-chat-launcher]', { state: 'attached' });
-  await page.waitForFunction(() => !document.querySelector('[data-chat-launcher]').hidden);
-  await settle(page);
-};
-
-for (const vp of LAUNCHER_SIZES) {
-  test(`${vp.width}×${vp.height}: the launcher never sits on a hero project while shown, covers no hero or footer text`, async () => {
-    const { ctx, page } = await open({ viewport: vp });
-    await loadLanding(page);
-    const heroEnd = await page.evaluate(() => { const h = document.getElementById('top'); return h.offsetTop + h.offsetHeight; });
-    const bad = [];
-    for (let y = 0; y <= heroEnd + 60; y += 60) {
-      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
-      await settle(page);
-      if (await launcherShown(page)) for (const h of await launcherHits(page)) bad.push(`scroll ${y}: ${h}`);
-    }
-    assert.deepEqual(bad, []);
-    // and no hero or footer text under it while it shows
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await settle(page);
-    const covered = (sel) => page.evaluate((s) => {
-      const el = document.querySelector('[data-chat-launcher]');
-      if (getComputedStyle(el).visibility === 'hidden') return [];
-      const l = el.getBoundingClientRect();
-      const out = [];
-      for (const e of document.querySelectorAll(s)) {
-        const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
-        for (let n = w.nextNode(); n; n = w.nextNode()) {
-          if (!n.textContent.trim()) continue;
-          const r = document.createRange();
-          r.selectNodeContents(n);
-          for (const b of r.getClientRects()) {
-            if (b.width && Math.min(b.right, l.right) > Math.max(b.left, l.left) && Math.min(b.bottom, l.bottom) > Math.max(b.top, l.top)) out.push(n.textContent.trim());
-          }
-        }
-      }
-      return out;
-    }, sel);
-    assert.deepEqual(await covered('.lp-text, .lp-projects > li:not(.lp-off), .lp-more-note'), [], 'hero');
-    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
-    await settle(page);
-    assert.equal(await launcherShown(page), true, 'shown at the bottom of the page');
-    assert.deepEqual(await covered('.sh-foot'), [], 'footer');
-    await ctx.close();
-  });
-}
-
-for (const vp of [{ width: 1280, height: 740 }, { width: 1280, height: 760 }, { width: 1280, height: 780 }, { width: 1024, height: 768 }]) {
-  test(`${vp.width}×${vp.height}: the launcher is hidden on load (Ask my AI still opens the chat) and returns past the hero`, async () => {
-    const { ctx, page } = await open({ viewport: vp });
-    await loadLanding(page);
-    assert.equal(await launcherShown(page), false, 'hidden on load');
-    assert.equal(await page.locator('[data-chat-launcher]').isVisible(), false);
-    // out of the tab order: it cannot take focus while hidden
-    assert.equal(await page.$eval('[data-chat-launcher]', (l) => { l.focus(); return document.activeElement === l; }), false, 'not focusable');
-    await page.click('button[data-chat-open]');
-    assert.equal(await page.locator('#ws-chat-panel').isVisible(), true);
-    await page.keyboard.press('Escape');
-    assert.equal(await page.locator('#ws-chat-panel').isVisible(), false);
-    await page.evaluate(() => { const h = document.getElementById('top'); window.scrollTo({ top: h.offsetTop + h.offsetHeight, behavior: 'instant' }); });
-    await settle(page);
-    assert.equal(await launcherShown(page), true, 'back after scrolling past the hero');
-    await page.click('[data-chat-launcher]');
-    assert.equal(await page.locator('#ws-chat-panel').isVisible(), true);
-    await ctx.close();
-  });
-}
-
-test('1440×900: the launcher shows on load', async () => {
-  const { ctx, page } = await open({ viewport: { width: 1440, height: 900 } });
-  await loadLanding(page);
-  assert.equal(await launcherShown(page), true);
-  assert.equal(await page.locator('[data-chat-launcher]').isVisible(), true);
-  await ctx.close();
-});
-
-test('reduced motion: the launcher yields without a fade', async () => {
-  const { ctx, page } = await open({ viewport: { width: 1280, height: 760 }, reducedMotion: 'reduce' });
-  await loadLanding(page);
-  const s = await page.$eval('[data-chat-launcher]', (l) => ({ v: getComputedStyle(l).visibility, t: getComputedStyle(l).transitionDuration }));
-  assert.equal(s.v, 'hidden');
-  assert.match(s.t, /^0s(, 0s)*$/);
-  await ctx.close();
-});
-
-// No flash: on / the launcher stays invisible from first paint until the scene's first yield check has run.
-// A rAF loop (installed before any page script) records every frame in which the launcher is actually visible.
-const watchLauncher = (page) => page.addInitScript(() => {
-  const w = (window.__lw = { shownFrames: 0, firstShownAt: -1, waitClassSeen: false });
-  const tick = () => {
-    const l = document.querySelector('[data-chat-launcher]');
-    if (l && !l.hidden) {
-      const cs = getComputedStyle(l);
-      if (cs.display !== 'none' && cs.visibility === 'visible' && Number(cs.opacity) > 0) {
-        w.shownFrames++;
-        if (w.firstShownAt < 0) {
-          w.firstShownAt = performance.now();
-          w.sceneReadyWhenShown = document.documentElement.classList.contains('lp-scene-on') && !document.documentElement.classList.contains('lp-chat-wait');
-        }
-      }
-    }
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-});
-
-for (const vp of [{ width: 1280, height: 740 }, { width: 390, height: 844 }]) test(`${vp.width}×${vp.height}: the launcher yields on load and is never visible on the way (no flash)`, async () => {
-  const { ctx, page } = await open({ viewport: vp });
-  await watchLauncher(page);
-  await page.goto(live.url + '/');
-  await page.waitForFunction(() => document.documentElement.classList.contains('lp-scene-on'), null, { timeout: 30000 });
-  await page.waitForFunction(() => !document.documentElement.classList.contains('lp-chat-wait'), null, { timeout: 30000 });
-  await settle(page);
-  assert.equal(await launcherShown(page), false);
-  assert.equal(await page.evaluate(() => window.__lw.shownFrames), 0);
-  await ctx.close();
-});
-
-test('1440×900: the launcher appears only after the scene is ready', async () => {
-  const { ctx, page } = await open();
-  await watchLauncher(page);
-  await page.goto(live.url + '/');
-  await page.waitForFunction(() => document.documentElement.classList.contains('lp-scene-on'), null, { timeout: 30000 });
-  await page.waitForFunction(() => window.__lw.shownFrames > 0, null, { timeout: 10000 });
-  assert.equal(await page.evaluate(() => window.__lw.sceneReadyWhenShown), true);
-  assert.equal(await page.locator('[data-chat-launcher]').isVisible(), true);
-  await ctx.close();
-});
-
-test('the scene script blocked: the launcher still ends up visible', async () => {
-  const { ctx, page } = await open();
-  await page.route('**/hero-scene.js', (route) => route.abort());
-  await page.goto(live.url + '/');
-  // well before the 4s backstop (which starts at load): only the script's error listener can have cleared it
-  await page.waitForFunction(() => !document.documentElement.classList.contains('lp-chat-wait'), null, { timeout: 2000 });
-  await page.waitForFunction(() => !document.querySelector('[data-chat-launcher]').hidden && getComputedStyle(document.querySelector('[data-chat-launcher]')).visibility === 'visible' && Number(getComputedStyle(document.querySelector('[data-chat-launcher]')).opacity) > 0, null, { timeout: 10000 });
-  assert.equal(await page.locator('[data-chat-launcher]').isVisible(), true);
-  assert.equal(await page.evaluate(() => document.documentElement.classList.contains('lp-chat-wait')), false);
-  await ctx.close();
-});
-
-test('the scene script failing to run: the launcher is not left hidden', async () => {
-  const { ctx, page } = await open();
-  await page.route('**/hero-scene.js', (route) => route.fulfill({ contentType: 'text/javascript', body: 'throw new Error("scene down");' }));
-  page.on('pageerror', () => {});
-  await page.goto(live.url + '/');
-  await page.waitForFunction(() => !document.documentElement.classList.contains('lp-chat-wait'), null, { timeout: 15000 });
-  assert.equal(await page.locator('[data-chat-launcher]').isVisible(), true);
   await ctx.close();
 });
 

@@ -9,8 +9,8 @@
 .sh-root .ws-chat .ws-btn-primary{background:var(--accent);color:var(--ground)}
 .sh-root .ws-chat .ws-btn-primary:hover{background:#ffa27e;color:var(--ground)}
 
-/* the launcher: a compact pill tucked into the corner. On / it steps aside while it would sit on a hero project
-   (landing.css, hero-scene.js); at the end of a page it stays clear of the footer text (the footer keeps 96px below it) */
+/* the launcher: a compact pill tucked into the corner (not on /, where the landing's AI button, .lp-fab, opens the
+   panel instead); at the end of a page it stays clear of the footer text (the footer keeps 96px below it) */
 .sh-root .ws-chat .ws-chat-launcher{z-index:21;right:16px;bottom:16px;padding:0 18px;box-shadow:0 0 0 6px rgba(13,17,23,.35),0 10px 30px rgba(0,0,0,.45)}
 
 /* the panel */

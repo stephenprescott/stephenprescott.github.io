@@ -335,6 +335,10 @@ a.tw:focus-visible{transform:translateY(-4px)}
   .lp-bname{font-size:34px}
   .lp-pairs{gap:22px;margin:22px -20px 0;padding:0 20px}
   .pk{min-width:0}
+  /* the AI button parks at the stage's foot (landing.js: .park) and never sits on the explorer; the strip keeps it
+     clear of the last dossier. Not enhanced (the fail-safe gave up), it stays parked there. */
+  .lp-stage.lp-fab-on{padding-bottom:72px}
+  html:not(.lp-on) .lp-fab{position:absolute;right:16px;bottom:14px}
 }
 
 /* reduced motion: everything still, fully readable (base.css) */
