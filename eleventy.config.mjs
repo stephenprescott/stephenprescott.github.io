@@ -29,7 +29,7 @@ export default function (eleventyConfig) {
   }
 
   // Production builds refuse placeholder content (any data node with `placeholder: true`)
-  // and missing launch values (chat endpoint, Web3Forms key).
+  // and a missing launch value (the chat endpoint).
   eleventyConfig.on('eleventy.before', () => {
     // Every environment: builds have unique ids, a known group, pairs and well-formed links.
     assertBuilds(readData('builds'));
@@ -43,7 +43,7 @@ export default function (eleventyConfig) {
       all[f.replace(/\.json$/, '')] = JSON.parse(readFileSync(new URL(f, dataDir), 'utf8'));
     }
     assertNoPlaceholders(all);
-    assertProductionConfig({ chat: all.chat, contact: all.contact }, process.env);
+    assertProductionConfig({ chat: all.chat }, process.env);
   });
   eleventyConfig.addPassthroughCopy('src/assets');
   for (const file of [

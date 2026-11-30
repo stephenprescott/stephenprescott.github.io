@@ -10,7 +10,7 @@ export const ROOT_CLASS = {
   Highlight: 'ws-highlight', Icon: 'ws-icon', Hero: 'ws-hero', SocialLinks: 'ws-social', Stat: 'ws-stat',
   FeatureCard: 'ws-card', SectionHeading: 'ws-section-head', ProjectCard: 'ws-project', ProjectGrid: 'ws-project',
   Avatar: 'ws-avatar', 'Avatar.initials': 'ws-avatar-initials', Timeline: 'ws-timeline', SkillGroup: 'ws-skill-group', ArticleList: 'ws-articles',
-  ContactForm: 'ws-form', Field: 'ws-field', Tag: 'ws-tag', Footer: 'ws-footer', Breadcrumbs: 'ws-crumbs',
+  Field: 'ws-field', Tag: 'ws-tag', Footer: 'ws-footer', Breadcrumbs: 'ws-crumbs',
   CaseStudyHeader: 'ws-case-head', CaseStudySection: 'ws-case-section', Figure: 'ws-figure',
   ProjectNav: 'ws-pnav', NotFound: 'ws-404',
 };

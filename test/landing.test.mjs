@@ -185,21 +185,18 @@ test('removed sections: no results, expertise, work, contact, stats, forms or in
   }
 });
 
-test('canvas slots and the builds JSON for the scripts', async () => {
+test('canvas slots and the scripts', async () => {
   const $ = await page();
   assert.equal($('canvas#lp-sky').length, 1);
   assert.equal($('canvas#lp-hole').length, 1);
-  const json = $('script#lp-builds');
-  assert.equal(json.attr('type'), 'application/json');
-  assert.doesNotMatch(json.html(), /</);
-  assert.deepEqual(JSON.parse(json.html()), { builds: buildsData.all, capabilities: caps });
+  assert.equal($('script#lp-builds').length, 0, 'no inline builds JSON (landing.js reads the markup)');
   const scripts = $('script[src]').map((_, s) => s.attribs.src).get();
   assert.ok(scripts.includes('/assets/js/universe.js') && scripts.includes('/assets/js/landing.js'), scripts.join(' '));
   assert.ok(!scripts.some((s) => /hero-scene|landing-chart/.test(s)), scripts.join(' '));
   assert.ok($('link[rel=stylesheet][href="/assets/css/landing.css"]').length);
 });
 
-test('data is escaped: HTML in names renders as text, in attributes and in the JSON script', () => {
+test('data is escaped: HTML in names renders as text and in attributes', () => {
   const evil = '<b>x</b> & "y" </script><script>alert(1)</script>';
   const pair = (n) => ({
     tool: { name: `${evil} tool ${n}`, summary: evil, open: 'https://example.org/?a=1&b="2"', drawing: 'graph' },
@@ -217,7 +214,7 @@ test('data is escaped: HTML in names renders as text, in attributes and in the J
   assert.doesNotMatch(html, /<script>alert/, 'no injected script');
   const $ = cheerio.load(html);
   assert.equal($('b').filter((_, b) => $(b).text() === 'x').length, 0);
-  assert.equal($('script').length, 1, 'only the JSON script');
+  assert.equal($('script').length, 0, 'no script from data');
   assert.equal(text($('section.lp-build[data-build=evil] h2.lp-bname')), evil);
   assert.equal(text($('.tb').first()), evil);
   assert.equal(text($('#lp-other li').first()), `${evil} other`);
@@ -234,10 +231,6 @@ test('data is escaped: HTML in names renders as text, in attributes and in the J
   // the screen readers' static list of the cards
   assert.equal(text($('.lp-sr-cards li').first().find('h2')), evil);
   assert.equal(text($('.lp-sr-cards li').first().find('a .sr-only')), `: ${evil}`);
-  const json = $('script#lp-builds').html();
-  assert.doesNotMatch(json, /[<>]/);
-  assert.doesNotMatch(json, /<\/script/i);
-  assert.deepEqual(JSON.parse(json), { builds: hData.all, capabilities });
 });
 
 // Ruling Q: no dead links on /. Every internal href (starting with / or #) is a built file; with a fragment, the
@@ -418,25 +411,21 @@ test('production build fails when scanned data holds a placeholder; development 
 });
 
 const LIVE_CHAT = { endpoint: 'https://ask.example.workers.dev/', starters: [] };
-const LIVE_CONTACT = { web3formsKey: 'public-test-key' };
 
 test('production build succeeds when scanned data has no placeholders and launch values are set', async () => {
-  await withScanDir({ 'projects.json': [{ title: 'x', placeholder: false }], 'chat.json': LIVE_CHAT, 'contact.json': LIVE_CONTACT }, async () => {
+  await withScanDir({ 'projects.json': [{ title: 'x', placeholder: false }], 'chat.json': LIVE_CHAT }, async () => {
     await assert.doesNotReject(() => build('production'));
   });
 });
 
-test('assertProductionConfig: needs an https chat endpoint and a contact key unless disabled', () => {
-  assert.doesNotThrow(() => assertProductionConfig({ chat: LIVE_CHAT, contact: LIVE_CONTACT }));
-  assert.throws(() => assertProductionConfig({ chat: { endpoint: '' }, contact: LIVE_CONTACT }), /chat\.json endpoint/);
-  assert.throws(() => assertProductionConfig({ chat: { endpoint: 'http://ask.example.dev/' }, contact: LIVE_CONTACT }), /chat\.json endpoint/);
-  assert.throws(() => assertProductionConfig({ chat: undefined, contact: LIVE_CONTACT }), /chat\.json endpoint/);
-  assert.throws(() => assertProductionConfig({ chat: LIVE_CHAT, contact: { web3formsKey: '  ' } }), /contact\.json web3formsKey/);
-  assert.throws(() => assertProductionConfig({ chat: LIVE_CHAT, contact: undefined }), /contact\.json web3formsKey/);
-  assert.throws(() => assertProductionConfig({ chat: { endpoint: '' }, contact: { web3formsKey: '' } }), (e) => /chat\.json/.test(e.message) && /contact\.json/.test(e.message));
-  assert.doesNotThrow(() => assertProductionConfig({ chat: { endpoint: '', enabled: false }, contact: { web3formsKey: '', enabled: false } }));
+test('assertProductionConfig: needs an https chat endpoint unless disabled (no form, so no form key)', () => {
+  assert.doesNotThrow(() => assertProductionConfig({ chat: LIVE_CHAT }));
+  assert.throws(() => assertProductionConfig({ chat: { endpoint: '' } }), /chat\.json endpoint/);
+  assert.throws(() => assertProductionConfig({ chat: { endpoint: 'http://ask.example.dev/' } }), /chat\.json endpoint/);
+  assert.throws(() => assertProductionConfig({ chat: undefined }), /chat\.json endpoint/);
+  assert.doesNotThrow(() => assertProductionConfig({ chat: { endpoint: '', enabled: false } }));
   // CHAT_ENDPOINT (which wins over chat.json when rendering) also satisfies the gate.
-  assert.doesNotThrow(() => assertProductionConfig({ chat: { endpoint: '' }, contact: LIVE_CONTACT }, { CHAT_ENDPOINT: 'https://ask.example.dev/' }));
+  assert.doesNotThrow(() => assertProductionConfig({ chat: { endpoint: '' } }, { CHAT_ENDPOINT: 'https://ask.example.dev/' }));
 });
 
 test('chatEndpointFor: env var wins; "enabled": false renders no chat', () => {
@@ -446,19 +435,16 @@ test('chatEndpointFor: env var wins; "enabled": false renders no chat', () => {
   assert.equal(chatEndpointFor({ endpoint: 'https://a.dev/', enabled: false }, { CHAT_ENDPOINT: 'http://localhost:8787/' }), '');
 });
 
-test('production build fails on an empty or non-https chat endpoint or an empty contact key', async () => {
+test('production build fails on an empty or non-https chat endpoint', async () => {
   const ok = { 'projects.json': [{ title: 'x' }] };
-  await withScanDir({ ...ok, 'chat.json': { endpoint: '' }, 'contact.json': LIVE_CONTACT }, async () => {
+  await withScanDir({ ...ok, 'chat.json': { endpoint: '' } }, async () => {
     await assert.rejects(() => muted(() => build('production')), /chat\.json endpoint/);
     await assert.doesNotReject(() => build('development'));
   });
-  await withScanDir({ ...ok, 'chat.json': { endpoint: 'http://ask.example.dev/' }, 'contact.json': LIVE_CONTACT }, async () => {
+  await withScanDir({ ...ok, 'chat.json': { endpoint: 'http://ask.example.dev/' } }, async () => {
     await assert.rejects(() => muted(() => build('production')), /chat\.json endpoint/);
   });
-  await withScanDir({ ...ok, 'chat.json': LIVE_CHAT, 'contact.json': { web3formsKey: '' } }, async () => {
-    await assert.rejects(() => muted(() => build('production')), /contact\.json web3formsKey/);
-  });
-  await withScanDir({ ...ok, 'chat.json': { endpoint: '', enabled: false }, 'contact.json': { web3formsKey: '', enabled: false } }, async () => {
+  await withScanDir({ ...ok, 'chat.json': { endpoint: '', enabled: false } }, async () => {
     await assert.doesNotReject(() => build('production'));
   });
 });
