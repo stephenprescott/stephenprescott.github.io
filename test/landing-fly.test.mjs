@@ -207,14 +207,20 @@ test('a key the focused tab uses (End) does not cancel the glide', async () => {
 test('a second click restarts the glide; flyTo returns a promise that settles when it lands', async () => {
   await withPage({}, async (page) => {
     const r = await page.evaluate(async () => {
+      let gap = 0, last = performance.now(), run = true;
+      (function f() { const now = performance.now(); gap = Math.max(gap, now - last); last = now; if (run) requestAnimationFrame(f); })();
       const t0 = performance.now();
       const p = window.Landing.flyTo(600);
       const isP = p instanceof Promise;
       await p;
-      return { isP, t: performance.now() - t0, y: window.scrollY };
+      run = false;
+      return { isP, t: performance.now() - t0, y: window.scrollY, gap };
     });
     assert.equal(r.isP, true);
-    assert.ok(r.t >= 1400 && r.t <= 1800, `settled after ${Math.round(r.t)} ms`);
+    // it settles on the first frame at or after 1.5 s, so a late frame can push it past 1.8 s on a slow runner: the
+    // upper limit widens by the longest frame gap beyond 250 ms
+    assert.ok(r.t >= 1400 && r.t <= 1800 + Math.max(0, r.gap - 250),
+      `settled after ${Math.round(r.t)} ms (longest frame gap ${Math.round(r.gap)} ms)`);
     assert.equal(r.y, 600);
     const to = await target(page);
     await page.click('a[data-go="builds"]');
