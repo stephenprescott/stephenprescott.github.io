@@ -31,7 +31,7 @@ test('pack strips placeholder flags, strips HTML, and carries status, earlier ro
   const pack = buildKnowledgePack(data);
   const all = pack.sources.map((s) => s.text).join('\n');
   assert.doesNotMatch(all, /placeholder/i);
-  assert.match(all, /Status: In progress/);
+  assert.match(all, /Status: Archived/);
   assert.match(all, /Kalmar Solutions/);
   assert.match(all, /Model Context Protocol/);
   assert.ok(!Number.isNaN(Date.parse(pack.builtAt)));

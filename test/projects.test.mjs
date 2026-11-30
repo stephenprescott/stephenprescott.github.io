@@ -105,10 +105,10 @@ test('launch case studies exist in order with case-study pages', () => {
   assert.equal(launchProjects.find((p) => p.slug === 'multi-source-pipeline'), undefined);
   assert.deepEqual(launchProjects.map((p) => p.slug), ['data-central', 'task-execution', 'execution-calendar', 'jobscan-board', 'steppenwolf']);
 });
-test('steppenwolf is marked In progress and the card shows the badge', async () => {
-  assert.equal(launchProjects.find((p) => p.slug === 'steppenwolf').status, 'In progress');
+test('steppenwolf is marked Archived and the card shows the badge', async () => {
+  assert.equal(launchProjects.find((p) => p.slug === 'steppenwolf').status, 'Archived');
   const html = readFileSync(join(await build(), 'projects/index.html'), 'utf8');
-  assert.match(html, /class="ws-tag-status"[^>]*>\s*<span class="ws-tag">In progress<\/span>/);
+  assert.match(html, /class="ws-tag-status"[^>]*>\s*<span class="ws-tag">Archived<\/span>/);
 });
 test('jobscan is described plainly as a job-search tool', () => {
   const j = launchProjects.find((p) => p.slug === 'jobscan-board');
