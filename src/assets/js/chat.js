@@ -4,7 +4,8 @@
 
   var endpoint = root.getAttribute('data-endpoint');
   var siteUrl = root.getAttribute('data-site') || '';
-  var launcher = root.querySelector('[data-chat-launcher]');
+  var launcher = root.querySelector('[data-chat-launcher]'); // absent on / (chatFab): the page's AI button opens the panel
+  var openers = Array.prototype.slice.call(document.querySelectorAll('[data-chat-open]'));
   var panel = root.querySelector('[data-chat-panel]');
   var log = root.querySelector('[data-chat-log]');
   var startersEl = root.querySelector('[data-chat-starters]');
@@ -110,19 +111,25 @@
     );
   }
 
+  // aria-expanded on the launcher and on every opener button that carries it (the AI button on /)
+  function expanded(on) {
+    if (launcher) launcher.setAttribute('aria-expanded', String(on));
+    openers.forEach(function (b) { if (b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', String(on)); });
+  }
+
   function open(from) {
-    opener = from || (document.activeElement && document.activeElement !== document.body ? document.activeElement : launcher);
+    opener = from || (document.activeElement && document.activeElement !== document.body ? document.activeElement : launcher || openers[0] || null);
     panel.hidden = false;
-    launcher.setAttribute('aria-expanded', 'true');
+    expanded(true);
     input.focus();
   }
 
   function close() {
     if (panel.hidden) return;
     panel.hidden = true;
-    launcher.setAttribute('aria-expanded', 'false');
-    var back = opener && document.contains(opener) && opener.getClientRects().length ? opener : launcher;
-    back.focus();
+    expanded(false);
+    var back = opener && document.contains(opener) && opener.getClientRects().length ? opener : launcher || openers[0];
+    if (back) back.focus();
   }
 
   // Busy state keeps focus where it is: readOnly + aria-disabled instead of disabled,
@@ -204,7 +211,7 @@
   history.forEach(function (m) { addMessage(m.role, m.content); });
   renderStarters();
 
-  launcher.addEventListener('click', function () { if (panel.hidden) open(launcher); else close(); });
+  if (launcher) launcher.addEventListener('click', function () { if (panel.hidden) open(launcher); else close(); });
   closeBtn.addEventListener('click', close);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -235,10 +242,10 @@
     (e.shiftKey ? f[f.length - 1] : f[0]).focus();
   });
 
-  // Hero Ask button(s) and inline form(s), present only when the widget is.
-  Array.prototype.forEach.call(document.querySelectorAll('[data-chat-open]'), function (b) {
+  // Opener buttons (the AI button on /) and inline form(s), present only when the widget is.
+  openers.forEach(function (b) {
     b.hidden = false;
-    b.addEventListener('click', function () { open(b); });
+    b.addEventListener('click', function () { if (panel.hidden) open(b); else close(); });
   });
   Array.prototype.forEach.call(document.querySelectorAll('form[data-chat-inline]'), function (f) {
     f.hidden = false;
@@ -253,7 +260,7 @@
     });
   });
 
-  launcher.hidden = false;
+  if (launcher) launcher.hidden = false;
 
   window.StephenChat = { open: function () { open(); }, ask: ask, setStarters: setStarters };
 })();

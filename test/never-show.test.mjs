@@ -50,3 +50,16 @@ test('never-show names are absent from the built /, and "Jobscan" alone is allow
   assert.deepEqual(hits(text), []);
   assert.match(text, /\bJobscan\b/);
 });
+
+test('never-show names are absent from the built / with the chat on (panel, starters and AI button scanned)', async () => {
+  const html = readFileSync(join(await build('development', { chatEndpoint: 'https://chat.test/ask' }), 'index.html'), 'utf8');
+  const $ = cheerio.load(html);
+  assert.equal($('[data-chat-panel]').length, 1, 'the chat panel is in the page');
+  assert.equal($('button.lp-fab[data-chat-open]').length, 1, 'the AI button is in the page');
+  // the starter questions become buttons at run time: scan them too
+  const starters = JSON.parse($('[data-chat]').attr('data-starters') || '[]');
+  assert.ok(starters.length > 0, 'starters present');
+  const text = shownText(html) + '\n' + starters.join('\n');
+  assert.match(text, /Ask me about my experience/);
+  assert.deepEqual(hits(text), []);
+});
