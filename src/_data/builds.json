@@ -7,14 +7,14 @@
       {
         "tool": {
           "name": "Data Lifecycle",
-          "summary": "A short film that follows one row of synthetic patient data through the eight stages of the data lifecycle.",
+          "summary": "A short film that follows one row of synthetic patient data through eight stages, from a bedside monitor to an operations director's decision, then to its deletion ten years later. No AI: this is the baseline.",
           "open": "https://stephenprescott.github.io/data-central/journey/",
           "drawing": "pipeline"
         },
         "story": {
-          "problem": "Dashboards are visible; the steps behind them are not.",
-          "approach": "One row of a fictional hospital's data, followed through eight stages in a 3D film.",
-          "result": "A public film anyone can open, with nothing to install."
+          "problem": "A dashboard shows the last step of a long chain. Before a number reaches it, the data has been marked sensitive, checked on arrival, cleaned, tested, encrypted, catalogued and restricted by role. When one of those steps is missing, the number is wrong or exposed, and the dashboard will not show why.",
+          "approach": "One bedside-monitor reading: ten fields, five of them sensitive. Each stage is one shot of what is done to the row and what controls it: the mark set at the source, a raw copy kept as received, a quality gate, access by role, an audit log. Each stage was checked against a written research base.",
+          "result": "A public film of under six minutes, nothing to install, all data synthetic. The row ends in a decision: one clinic drives the longer wait, and the operations director approves a fix. It is archived at seven years and deleted at ten unless a legal hold applies. A companion page covers owners, rules and what breaks."
         },
         "caseStudy": {
           "name": "DLM - Baseline",
