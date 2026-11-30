@@ -372,39 +372,6 @@ test('Tab from the top into the explorer: the page glides down and each focused 
   }
 });
 
-// The reverse: Shift+Tab from the explorer back up past the link row into the cards glides to the top, so the
-// focused card link is not left faded by the hero's scroll-linked fade.
-test('Shift+Tab from the explorer into the cards: the page glides to the top and the card link is fully opaque', async () => {
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }]) {
-    await withPage({ viewport }, async (page, errors) => {
-      const at = `${viewport.width}x${viewport.height}`;
-      let a;
-      for (let i = 0; i < 25; i++) {
-        await page.keyboard.press('Tab');
-        a = await active(page);
-        if (a.build === builds[0].id && /\btb\b/.test(a.cls)) break;
-      }
-      assert.ok(a.build === builds[0].id && /\btb\b/.test(a.cls), `${at}: Tab reached the first build tab (${JSON.stringify(a)})`);
-      await settled(page);
-      assert.ok(await page.evaluate(() => window.scrollY) > 2, `${at}: the explorer is scrolled into view`);
-      const inCards = () => page.evaluate(() => {
-        const e = document.activeElement;
-        return e.tagName === 'A' && !!e.closest('#lp-cards');
-      });
-      let reached = false;
-      for (let i = 0; i < 15 && !reached; i++) {
-        await page.keyboard.press('Shift+Tab');
-        reached = await inCards();
-      }
-      assert.ok(reached, `${at}: Shift+Tab reached a card link (${JSON.stringify(await active(page))})`);
-      await settled(page);
-      assert.equal(await page.evaluate(() => window.scrollY), 0, `${at}: the page glided to the top`);
-      assert.equal(await opacity(page), 1, `${at}: the focused card link is fully opaque`);
-      assert.deepEqual(errors, []);
-    });
-  }
-});
-
 test('rapid clicks: the last build wins, the fade settles, at most one comet in flight', async () => {
   await withPage({}, async (page, errors) => {
     await toExplorer(page);

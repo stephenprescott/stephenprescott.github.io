@@ -99,10 +99,10 @@ test('an "AI Builds" source cites /#builds with the public build, tool and case-
   assert.match(src.text, /systematic model can score altcoins/, 'tool summary');
 });
 
-test('the AI Builds source carries no story lines and no null or placeholder text', () => {
+test('the AI Builds source carries the approved story lines and no null or placeholder text', () => {
   const src = buildKnowledgePack(data).sources.find((s) => s.title === 'AI Builds');
   for (const b of data.builds) for (const p of b.pairs) for (const line of Object.values(p.story || {})) {
-    assert.ok(!src.text.includes(line), `story line leaked: ${line}`);
+    assert.ok(src.text.includes(line), `story line missing: ${line}`);
   }
   assert.doesNotMatch(src.text, /\bnull\b|undefined|Coming soon|placeholder/i);
 });

@@ -13,13 +13,13 @@
 {#- The cards are the headline: no other heading above them. -#}
 <section class="lp-cards" id="lp-cards" aria-roledescription="carousel" aria-label="What I do">
 <div class="lp-deck" aria-live="off">
-{% for c in home.capabilities %}<div class="lp-card{% if loop.first %} on{% endif %}" data-card="{{ c.id }}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ loop.length }}"><h2>{{ c.title }}</h2><p>{{ c.text or "Coming soon" }} <a class="lp-prove" href="{{ site.resume }}#{{ c.anchor }}">prove it<span class="sr-only">: {{ c.title }}</span></a></p></div>
+{% for c in home.capabilities %}<div class="lp-card{% if loop.first %} on{% endif %}" data-card="{{ c.id }}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ loop.length }}"><h2>{{ c.title }}</h2><p>{{ c.text or "Coming soon" }}</p></div>
 {% endfor %}</div>
 {#- Ruling P. For screen readers while the deck rotates: the five cards once each, in a static, visually hidden list
     (landing.js unhides it and hides the rotating deck from them, so no card is replaced silently). Hidden without
     script and under reduced motion, where the deck itself is static and stacked. -#}
 <ul class="sr-only lp-sr-cards" hidden>
-{% for c in home.capabilities %}<li><h2>{{ c.title }}</h2><p>{{ c.text or "Coming soon" }} <a href="{{ site.resume }}#{{ c.anchor }}" data-card="{{ loop.index0 }}">prove it<span class="sr-only">: {{ c.title }}</span></a></p></li>
+{% for c in home.capabilities %}<li><h2>{{ c.title }}</h2><p>{{ c.text or "Coming soon" }}</p></li>
 {% endfor %}</ul>
 </section>
 </header>

@@ -18,7 +18,7 @@
         },
         "caseStudy": {
           "name": "DLM - Baseline",
-          "summary": null,
+          "summary": "A quality gate, a dead-letter queue and de-duplicated alerts hold bad rows back while production keeps its last good numbers.",
           "href": "/projects/data-central/"
         }
       },
@@ -71,7 +71,7 @@
         },
         "caseStudy": {
           "name": "Reimagined Sprint Board",
-          "summary": null,
+          "summary": "Why Agile underdelivers for many teams: the principles hold, but information flow does not.",
           "href": "/case-studies/agile-modern-tools/"
         }
       }
@@ -96,7 +96,7 @@
         },
         "caseStudy": {
           "name": "Reimagined Ops Calendar",
-          "summary": null,
+          "summary": "The split between the calendar and DevOps work tools is a documented problem; merging them is still untested.",
           "href": "/case-studies/calendar-devops-tools/"
         }
       }
@@ -117,7 +117,7 @@
         "story": null,
         "caseStudy": {
           "name": "Cognitive Grounding",
-          "summary": null,
+          "summary": "Which morning writing habit to use at work: goals have the better case for focus, gratitude for mood.",
           "href": "/case-studies/morning-journaling/"
         }
       }
@@ -138,7 +138,7 @@
         "story": null,
         "caseStudy": {
           "name": "Execution Diagnostics",
-          "summary": null,
+          "summary": "No shared end-of-day team log has been tested directly; private writing and team debriefs each have support.",
           "href": "/case-studies/end-of-day-reflection/"
         }
       }
@@ -184,7 +184,7 @@
         },
         "caseStudy": {
           "name": "Algorithmic Signal Detection",
-          "summary": null,
+          "summary": "Five generations of crypto trading rules for a small account: none worth trading, but the testing method held up.",
           "href": "/case-studies/steppenwolf/"
         }
       }
