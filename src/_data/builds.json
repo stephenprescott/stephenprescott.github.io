@@ -19,7 +19,7 @@
         "caseStudy": {
           "name": "Data Lifecycle Management - The Baseline",
           "nameHtml": "<b>D</b>ata <b>L</b>ifecycle <b>M</b>anagement - The Baseline",
-          "summary": "Each monitoring tool watches the systems connected to it. This review of 87 sources asks four questions. Do companies understand their data lifecycle end to end? Do they monitor every stage? Do their tools cover every stage? Where does it fail, and what does it cost? A documented tool exists at every stage, and each covers part of it. In the cases reviewed, the failures were data that did not reach a monitor, no clear owner, and deletion rules that were written and not followed. The review ends with a 10-question checklist.",
+          "summary": "This review of 87 sources asks whether companies monitor their data from creation to deletion. It found no survey that measures which lifecycle stages companies watch. A documented tool exists at every stage, and each covers only part of it. In the cases reviewed, the failures were data that did not reach a monitor, no clear owner, and deletion rules that were written and not followed. The review ends with a 10-question checklist.",
           "href": "/case-studies/unmonitored-lifecycle/"
         }
       },
