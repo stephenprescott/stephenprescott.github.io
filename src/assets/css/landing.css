@@ -250,6 +250,7 @@ a.tw:focus-visible{transform:translateY(-4px)}
 .dz-ca{margin-bottom:-9px}   /* the action's 44px target sits on the name's line */
 .dz-cl{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:4px;margin-top:12px}
 .dz-cn{font:500 21px/1.25 var(--sans);letter-spacing:-.018em;color:var(--ink)}
+.dz-cn b{font-weight:700;color:var(--white)}
 .dz-cn:focus{outline:none}
 .dz-cs{font-size:16px;line-height:1.55;color:var(--muted);text-wrap:pretty}
 .dz-read{display:inline-flex;align-items:center;gap:0;min-height:44px;padding:0 2px;font:400 16px/1.2 var(--sans);color:var(--accent);text-decoration:none;white-space:nowrap;transition:color .2s}

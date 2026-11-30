@@ -21,7 +21,7 @@
 {% for k in [["problem", "Problem"], ["approach", "Approach"], ["result", "Result"]] %}<div class="dz-part"><h4 class="dz-k">{{ k[1] }}</h4><p>{{ p.story[k[0]] or "Coming soon" }}</p></div>
 {% endfor %}</div>
 {% endif %}{% if c %}<div class="dz-case"{% if caseAnchor %} id="case-studies"{% endif %}>
-<div class="dz-cx"><p class="dz-ey">Case study</p><div class="dz-cl"><h3 class="dz-cn">{{ c.name }}</h3>{% if c.summary %}<p class="dz-cs">{{ c.summary }}</p>{% endif %}</div></div>
+<div class="dz-cx"><p class="dz-ey">Case study</p><div class="dz-cl"><h3 class="dz-cn">{% if c.nameHtml %}{{ c.nameHtml | safe }}{% else %}{{ c.name }}{% endif %}</h3>{% if c.summary %}<p class="dz-cs">{{ c.summary }}</p>{% endif %}</div></div>
 <div class="dz-ca">{% if c.href %}<a class="dz-read" href="{{ c.href }}">Read the case study<span class="sr-only">: {{ c.name }}</span> <span class="dz-ar" aria-hidden="true">→</span></a>{% else %}{#- tabindex="-1": the focus target of the link row's "Case Studies" (landing.js goCases) when this pair's case study has no page yet -#}<span class="dz-soon" tabindex="-1">Coming soon</span>{% endif %}</div>
 </div>
 {% endif %}</article>
