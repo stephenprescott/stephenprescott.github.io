@@ -24,9 +24,9 @@ Commands: `npm run dev` (preview), `npm run build`, `npm run build:prod` (fails 
 
 ## Phase 2 / Launch
 
-**What phase 2 adds:** landing page (hero scene, star chart, results, expertise, work, contact), five case studies under `/projects/`, `/resume/` with a PDF download, motion, `/llms.txt`, the chat knowledge pack at `/chat/knowledge.json`, the chat widget, and the contact form (Web3Forms). The site is live: the launch steps below have been done and are kept as the record of how it was set up (and what to repeat for a new Worker or a fresh deploy).
+**What phase 2 adds:** the landing page (v2, "Dossier": the name, five rotating capability cards and the link row over a black hole, then the AI Builds explorer, one build and one tool/case-study dossier at a time; `src/_includes/partials/landing.njk`, `src/assets/js/landing.js`, data in `src/_data/builds.json`), five case studies under `/projects/`, `/resume/` with a PDF download, motion, `/llms.txt`, the chat knowledge pack at `/chat/knowledge.json` and the chat widget. The site is live: the launch steps below have been done and are kept as the record of how it was set up (and what to repeat for a new Worker or a fresh deploy).
 
-**Production gate.** `npm run build:prod` refuses to build while any data node has `"placeholder": true` (none today), while `chat.json` `endpoint` is empty or not `https://`, or while `contact.json` `web3formsKey` is empty. Setting `"enabled": false` in either file skips its check; for chat that also means no chat UI renders.
+**Production gate.** `npm run build:prod` refuses to build while any data node has `"placeholder": true` (none today) or while `chat.json` `endpoint` is empty or not `https://`. Setting `"enabled": false` in `chat.json` skips that check and renders no chat UI. (No page renders a contact form any more, so there is no form key to check; the launch steps below are the record of how it was set up.)
 
 **Launch steps (Stephen, in order):**
 

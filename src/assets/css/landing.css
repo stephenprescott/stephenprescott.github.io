@@ -19,7 +19,7 @@
 :where(.sh-root) button{font:inherit;color:inherit;cursor:pointer}
 /* mouse focus shows no ring; keyboard focus keeps the shell's :focus-visible ring */
 :where(.sh-root) :focus:not(:focus-visible){outline:none}
-.sr-only,.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
 #lp-sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 #main{position:relative;overflow-x:clip}
@@ -62,7 +62,7 @@ html.lp-on .lp-bar{position:sticky}
 .lp-ql a.cv::after{content:"";position:absolute;left:15px;right:15px;bottom:9px;height:1px;background:linear-gradient(90deg,transparent,rgba(95,230,247,.85),transparent);opacity:.55;transition:opacity .2s}
 .lp-ql a.cv:hover{color:#a8f4fc;text-shadow:0 0 12px rgba(79,216,235,.8),0 0 30px rgba(79,216,235,.4)}
 .lp-ql a.cv:hover::after{opacity:1}
-@media (max-width:760px){.lp-ql a.cv::after{left:11px;right:11px}}
+@media (max-width:759.98px){.lp-ql a.cv::after{left:11px;right:11px}}
 .lp-ql li+li{position:relative}
 .lp-ql li+li::before{content:"";position:absolute;left:-1px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--tert);opacity:.7}
 .lp-vr{flex:none;width:1px;height:20px;margin:0 9px;background:rgba(154,167,187,.32)}
@@ -138,11 +138,15 @@ html.lp-on .lp-bar{position:sticky}
 .pk:hover::before{background:rgba(154,167,187,.42)}
 .pk[aria-checked="true"]::before{background:var(--accent)}
 .pn{font:500 16px/1.25 var(--sans);color:var(--muted);white-space:nowrap;transition:color .22s}
-.pc{font:400 15px/1.3 var(--sans);color:var(--tert);white-space:nowrap;transition:color .22s}
+.pc{font:400 16px/1.3 var(--sans);color:var(--tert);white-space:nowrap;transition:color .22s}
 .pk:hover .pn{color:var(--ink)}
 .pk[aria-checked="true"] .pn{color:var(--white)}
 .pk[aria-checked="true"] .pc{color:var(--muted)}
 .pk:focus-visible{outline:1.5px solid rgba(255,138,92,.7);outline-offset:4px;border-radius:6px}
+/* the picker's right edge fades while it overflows, at every width (landing.js marks it .end once scrolled to its
+   end, or when it fits) */
+.lp-pairs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.lp-pairs.end{-webkit-mask-image:none;mask-image:none}
 
 /* without the landing script the controls do nothing, so they are hidden and every build and dossier shows, stacked */
 html:not(.lp-on) .lp-tabsw,html:not(.lp-on) .lp-pairs,html:not(.lp-on) #lp-sky,html:not(.lp-on) #lp-hole{display:none}
@@ -169,6 +173,8 @@ html.lp-on .lp-stk .lp-out,html.lp-on .lp-stk .lp-build>.dz.lp-out{display:block
 a.tw:hover::before,a.tw:focus-visible::before{background:linear-gradient(90deg,rgba(255,138,92,0),rgba(255,190,160,.8),rgba(255,138,92,0))}
 .tw-bar{position:relative;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-bottom:1px solid rgba(154,167,187,.12);background:rgba(216,222,233,.025)}
 .tw-bar i{flex:none;width:7px;height:7px;border-radius:50%;background:rgba(154,167,187,.3);transition:background .3s var(--ease)}
+/* .tw-name is 13px, under the 16px type floor on purpose: it is the title bar of the tool window drawing, decorative
+   and aria-hidden (the tool's name is read from .dz-n and the link's label) */
 .tw-name{position:absolute;left:58px;right:58px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:500 13px/1 var(--sans);letter-spacing:.01em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
 .tw-name b{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:500}
 .tw-art{position:relative;display:flex;align-items:center;justify-content:center;height:144px;padding:16px 18px;background:radial-gradient(70% 85% at 50% 58%,rgba(79,216,235,.1),rgba(79,216,235,0) 72%)}
@@ -296,7 +302,7 @@ a.tw:focus-visible{transform:translateY(-4px)}
 @keyframes lp-fab-in{from{opacity:0}to{opacity:1}}
 .lp-fab:hover,.lp-fab[aria-expanded="true"]{border-color:var(--accent);color:var(--white);box-shadow:0 0 0 4px rgba(255,138,92,.08),0 0 28px rgba(255,138,92,.22),0 8px 24px rgba(0,0,0,.4)}
 .lp-fab:focus-visible{outline-offset:3px;border-radius:50%}
-.lp-tip{position:absolute;right:calc(100% + 10px);top:50%;padding:7px 11px;border-radius:8px;background:rgba(12,16,23,.94);box-shadow:0 0 0 1px var(--hair);font:400 15px/1 var(--sans);font-variant-caps:normal;letter-spacing:0;text-indent:0;color:var(--ink);white-space:nowrap;transform:translate(4px,-50%);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease)}
+.lp-tip{position:absolute;right:calc(100% + 10px);top:50%;padding:7px 11px;border-radius:8px;background:rgba(12,16,23,.94);box-shadow:0 0 0 1px var(--hair);font:400 16px/1 var(--sans);font-variant-caps:normal;letter-spacing:0;text-indent:0;color:var(--ink);white-space:nowrap;transform:translate(4px,-50%);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease)}
 .lp-fab:hover .lp-tip,.lp-fab:focus-visible .lp-tip{opacity:1;transform:translate(0,-50%)}
 .lp-fab[aria-expanded="true"] .lp-tip{opacity:0}
 
@@ -336,8 +342,6 @@ a.tw:focus-visible{transform:translateY(-4px)}
   .lp-tabsw.fl{--fa:transparent}
   .lp-tabsw.fr{--fb:transparent}
   #lp-hole{-webkit-mask-image:linear-gradient(#000 calc(100% - 160px),transparent);mask-image:linear-gradient(#000 calc(100% - 160px),transparent)}
-  .lp-pairs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
-  .lp-pairs.end{-webkit-mask-image:none;mask-image:none}
   .lp-bname{font-size:34px}
   .lp-pairs{gap:22px;margin:22px -20px 0;padding:0 20px}
   .pk{min-width:0}

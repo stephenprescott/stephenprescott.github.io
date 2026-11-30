@@ -56,17 +56,8 @@ test('Timeline, SkillGroup and ArticleList match golden', () => {
   }));
 });
 
-test('Field and ContactForm match golden', () => {
+test('Field matches golden', () => {
   assertMatchesGolden('Field', renderMacro(C + 'field.njk', 'field', { label: 'Email', name: 'email', type: 'email', required: true, hint: 'We reply within a day.' }));
-  assertMatchesGolden('ContactForm', renderMacro(C + 'contact-form.njk', 'contactForm', { action: '#', method: 'post', submitLabel: 'Send message' }));
-});
-
-test('ContactForm shipped state: submit disabled until a form service is set, mailto fallback shown', () => {
-  const html = renderMacro(C + 'contact-form.njk', 'contactForm', { action: '#', email: 'me@example.org', disabled: true });
-  assert.match(html, /<button[^>]*type="submit"[^>]*disabled/);
-  assert.match(html, /href="mailto:me@example\.org"/);
-  const noEmail = renderMacro(C + 'contact-form.njk', 'contactForm', { action: '#', disabled: true });
-  assert.doesNotMatch(noEmail, /mailto:/);
 });
 
 test('Avatar without src renders initials; image alt="" stays empty', () => {
@@ -79,24 +70,4 @@ test('macros escape HTML in text arguments', () => {
   assert.match(html, /A &amp; B/);
   assert.doesNotMatch(html, /<script>/);
   assert.ok(links.length);
-});
-
-test('ContactForm with an access key posts to Web3Forms with honeypot and enabled button', () => {
-  const html = renderMacro(C + 'contact-form.njk', 'contactForm', { accessKey: 'test-key-123', email: 'me@example.org' });
-  assert.match(html, /action="https:\/\/api\.web3forms\.com\/submit"/);
-  assert.match(html, /method="post"/);
-  assert.match(html, /<input type="hidden" name="access_key" value="test-key-123">/);
-  assert.match(html, /<input type="hidden" name="subject" value="New message from stephenprescott\.github\.io">/);
-  assert.match(html, /<div hidden aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"><\/div>/);
-  for (const n of ['name', 'email', 'message']) assert.match(html, new RegExp(`name="${n}"`));
-  assert.doesNotMatch(html, /<button[^>]*disabled/);
-  assert.doesNotMatch(html, /not connected/);
-  assert.doesNotMatch(html, /mailto:/);
-});
-
-test('ContactForm without an access key stays disabled with the mailto hint', () => {
-  const html = renderMacro(C + 'contact-form.njk', 'contactForm', { disabled: true, email: 'me@example.org' });
-  assert.match(html, /<button[^>]*disabled/);
-  assert.match(html, /not connected/);
-  assert.doesNotMatch(html, /access_key|botcheck/);
 });

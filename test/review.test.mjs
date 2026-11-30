@@ -143,6 +143,27 @@ test('phones (JS on, 390 and 320): Résumé stays in the bar beside the menu but
   assert.deepEqual(lacking, []);
 });
 
+test('phone (390): the shell menu button on /projects/ flips aria-expanded and shows, then hides, the four links', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
+  try {
+    const page = await ctx.newPage();
+    await page.goto(server.url + '/projects/');
+    const four = ['LinkedIn', 'Email', 'AI Builds', 'Case Studies'];
+    const shown = () => Promise.all(four.map((l) => page.locator('#sh-links').getByRole('link', { name: l, exact: true }).isVisible()));
+    const btn = page.locator('.sh-menu-btn');
+    assert.equal(await btn.getAttribute('aria-expanded'), 'false');
+    assert.deepEqual(await shown(), [false, false, false, false], 'closed: the four are hidden');
+    await btn.click();
+    assert.equal(await btn.getAttribute('aria-expanded'), 'true');
+    assert.deepEqual(await shown(), [true, true, true, true], 'open: the four show');
+    await btn.click();
+    assert.equal(await btn.getAttribute('aria-expanded'), 'false');
+    assert.deepEqual(await shown(), [false, false, false, false], 'closed again: the four are hidden');
+  } finally {
+    await ctx.close();
+  }
+});
+
 const W = 'Antidisestablishmentarianism'.repeat(3);
 const C = 'components/';
 const cases = {
@@ -160,7 +181,6 @@ const cases = {
   footer: () => renderMacro(C + 'footer.njk', 'footer', { brand: W, columns: [{ title: W, links: [{ label: W, href: '#' }] }], legal: W }),
   breadcrumbs: () => renderMacro(C + 'breadcrumbs.njk', 'breadcrumbs', { items: [{ label: W, href: '/' }, { label: W }] }),
   figure: () => renderMacro(C + 'figure.njk', 'figure', { src: '/x.png', alt: '', caption: W }),
-  contactForm: () => renderMacro(C + 'contact-form.njk', 'contactForm', { disabled: true, email: `${W}@example.org` }),
   projectGrid: () => renderMacro(C + 'project-grid.njk', 'projectGrid', { projects: [{ title: W, eyebrow: W, summary: W, href: '/p/', tags: [W] }] }),
 };
 

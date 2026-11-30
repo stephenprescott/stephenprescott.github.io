@@ -63,17 +63,23 @@ test('enhanced: html.lp-on, Landing.state() and Landing.flyTo, one build and one
 
 test('cards rotate every 4.32 s', async () => {
   await withPage({}, async (page) => {
-    // timed from one change to the next (card 1 -> 2): the time to page-ready under a loaded test run is not counted
-    const ms = await page.evaluate(() => new Promise((res) => {
-      let t1 = 0;
-      (function poll() {
+    // Timed from one change to the next (card 1 -> 2), so the time to page-ready is not counted. landing.js counts
+    // each frame as at most 100 ms (a long frame or a throttled tab never skips a card), so under a loaded test run
+    // the wall clock can run long: the check sums the same clamped frame times, and the wall clock is only checked
+    // for not being early.
+    const r = await page.evaluate(() => new Promise((res) => {
+      let t1 = 0, last = 0, clamped = 0;
+      (function poll(t) {
         const c = window.Landing.state().card;
-        if (c === 1 && !t1) t1 = performance.now();
-        if (c === 2) return res(performance.now() - t1);
+        if (t1) clamped += Math.min(100, t - last);
+        last = t;
+        if (c === 1 && !t1) t1 = t;
+        if (c === 2) return res({ wall: t - t1, clamped });
         requestAnimationFrame(poll);
-      })();
+      })(performance.now());
     }));
-    assert.ok(ms >= 4000 && ms <= 4700, `card 1 -> 2 took ${Math.round(ms)} ms`);
+    assert.ok(r.wall >= 4000, `card 1 -> 2 after ${Math.round(r.wall)} ms of wall clock: too early`);
+    assert.ok(r.clamped >= 4000 && r.clamped <= 4700, `card 1 -> 2 took ${Math.round(r.clamped)} ms of clamped frame time`);
   });
 });
 

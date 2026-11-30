@@ -473,6 +473,29 @@ test('phone (390 x 844): the tabs scroll sideways and the menu panel is fully on
   });
 });
 
+test('pair picker: its right edge fades whenever it overflows, at every width, and not once scrolled to its end', async () => {
+  const multi = builds.find((b) => b.pairs.length > 1);
+  if (!multi) return;
+  for (const width of [900, 1440, 390]) {
+    await withPage({ viewport: { width, height: 900 } }, async (page) => {
+      await page.evaluate((id) => window.Landing.select(id, 0, { quiet: true }), multi.id);
+      await toExplorer(page);
+      const read = () => page.evaluate((id) => {
+        const k = document.querySelector(`section.lp-build[data-build="${id}"] .lp-pairs`), cs = getComputedStyle(k);
+        return { over: k.scrollWidth > k.clientWidth + 2, mask: (cs.maskImage || cs.webkitMaskImage) !== 'none' };
+      }, multi.id);
+      const r = await read();
+      assert.equal(r.mask, r.over, `${width}: faded ${r.mask}, overflowing ${r.over}`);
+      if (r.over) {
+        await page.evaluate((id) => { const k = document.querySelector(`section.lp-build[data-build="${id}"] .lp-pairs`); k.scrollLeft = k.scrollWidth; }, multi.id);
+        await page.waitForTimeout(150);
+        assert.equal((await read()).mask, false, `${width}: no fade at its end`);
+      }
+      if (width === 900) assert.equal(r.over, true, '900: the picker overflows (the case this checks)');
+    });
+  }
+});
+
 test('after the fail-safe gives up (html.lp-off), the explorer controls do nothing', async () => {
   await withPage({}, async (page, errors) => {
     await toExplorer(page);

@@ -5,18 +5,6 @@
     "highlight": "AI",
     "post": " in the data lifecycle.",
     "body": "10+ years of enterprise reporting in healthcare, manufacturing and supply chain. I help leadership turn data into decisions and bring AI into the data lifecycle: strategy, trusted models, governed reporting and working AI tools.",
-    "ctas": [
-      {
-        "label": "Get in touch",
-        "href": "#contact",
-        "variant": "primary"
-      },
-      {
-        "label": "Ask my AI",
-        "variant": "quiet",
-        "action": "open-chat"
-      }
-    ],
     "headline": "I turn data into decisions",
     "headlineAccent": "decisions"
   },
@@ -50,48 +38,6 @@
       "title": "Autonomous Intelligence Developer",
       "text": "Building custom AI agents that automate multi-step workflows.",
       "anchor": "autonomous-intelligence"
-    }
-  ],
-  "stats": [
-    {
-      "id": "years",
-      "value": "10",
-      "suffix": "+",
-      "label": "years of enterprise reporting",
-      "proves": [
-        "analytics-and-executive-reporting"
-      ],
-      "bodyFrom": "hero.body#1"
-    },
-    {
-      "id": "audited",
-      "value": "600",
-      "suffix": "+",
-      "label": "Power BI reports audited",
-      "proves": [
-        "data-as-competitive-advantage"
-      ],
-      "bodyFrom": "expertise:data-as-competitive-advantage#1"
-    },
-    {
-      "id": "retired",
-      "value": "70",
-      "suffix": "%+",
-      "label": "retired",
-      "proves": [
-        "data-as-competitive-advantage"
-      ],
-      "bodyFrom": "expertise:data-as-competitive-advantage#1"
-    },
-    {
-      "id": "models",
-      "value": "12",
-      "suffix": "+",
-      "label": "semantic models serving four business units",
-      "proves": [
-        "data-strategy"
-      ],
-      "bodyFrom": "expertise:data-strategy"
     }
   ],
   "expertise": {
@@ -130,11 +76,6 @@
       }
     ],
     "accent": "end"
-  },
-  "work": {
-    "eyebrow": "Work",
-    "title": "What I've built with AI",
-    "accent": "AI"
   },
   "about": {
     "eyebrow": "About",
@@ -248,15 +189,5 @@
   "writing": {
     "eyebrow": "Writing",
     "title": "Articles and talks"
-  },
-  "contact": {
-    "eyebrow": "Contact",
-    "title": "Let's talk",
-    "accent": "talk"
-  },
-  "results": {
-    "eyebrow": "Results",
-    "title": "By the numbers",
-    "accent": "numbers"
   }
 }

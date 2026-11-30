@@ -111,7 +111,7 @@
     if (to != null) tabsEl.scrollTo({ left: to, behavior: RM ? 'auto' : 'smooth' });
   }
   tabsEl.addEventListener('scroll', edges, { passive: true });
-  /* the pair picker (phones) loses its edge fade once scrolled to its end */
+  /* the pair picker loses its edge fade once scrolled to its end (or when it fits) */
   function pickEnd() { var k = pairsOf(buildEls[st.b]); if (k) k.classList.toggle('end', k.scrollLeft >= k.scrollWidth - k.clientWidth - 2); }
   stk.addEventListener('scroll', pickEnd, true);
   $$('.lp-nudge', tabsW).forEach(function (n) {
