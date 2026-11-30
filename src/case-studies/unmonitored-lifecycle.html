@@ -1,0 +1,447 @@
+---
+permalink: /case-studies/unmonitored-lifecycle/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Unmonitored Lifecycle: Where Enterprise Data Management Breaks — Stephen Groff</title>
+  <meta name="description" content="An evidence review of four questions: whether companies understand their data lifecycle, whether they monitor every stage, what their tools cover, and where it fails.">
+  <link rel="stylesheet" href="/assets/css/case-study.css">
+  <style>
+    .ul-h{margin:0;font-weight:500;font-size:17px;line-height:1.35;color:var(--white)}
+    .ul-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+    .ul-p{min-width:0}
+    .ul-p+.ul-p{padding-left:28px;border-left:1px solid var(--hair)}
+    .ul p{margin:0}
+    .ul .ul-k{font-weight:500;font-size:12px;line-height:1;letter-spacing:.15em;text-transform:uppercase;color:var(--tert)}
+    .ul .ul-t{margin-top:8px;font-weight:500;font-size:15px;line-height:1.35;color:var(--white)}
+    .ul-rows{display:grid;gap:8px;margin-top:16px}
+    .ul-r{padding:10px 12px;border-radius:10px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line)}
+    .ul-r.ul-w{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--fill-accent)}
+    .ul-r.ul-c{box-shadow:inset 0 0 0 1.5px var(--cyan)}
+    .ul .ul-s{font-weight:500;font-size:13px;line-height:1.3;color:var(--white)}
+    .ul-r.ul-c .ul-s{color:var(--cyan-pale)}
+    .ul .ul-d{margin-top:4px;font-size:13px;line-height:1.4;color:var(--ink)}
+    .ul .ul-band{margin-top:14px;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.4;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+    .ul .ul-band.ul-w{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--fill-accent)}
+    .ul .ul-band.ul-c{box-shadow:inset 0 0 0 1.5px var(--cyan);color:var(--cyan-pale)}
+    .ul-cap{font-size:14px;line-height:1.5;color:var(--tert)}
+    @media (max-width:1000px){
+      .ul-grid{grid-template-columns:1fr}
+      .ul-p+.ul-p{padding-left:0;padding-top:24px;border-left:0;border-top:1px solid var(--hair)}
+    }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="home" href="/">← Stephen Groff</a>
+    <a href="/#case-studies">Case Studies</a>
+  </header>
+
+  <main id="main">
+    <div class="dz">
+      <div class="dz-h">
+        <div class="ey"><span class="k">Data Central · Case study</span></div>
+        <h1>The Unmonitored Lifecycle: Where Enterprise Data Management Breaks</h1>
+        <p class="lede">This review found no measure of how many companies watch their data from creation to deletion. The documented failures sit at both ends of that path. The page separates what is documented from what is only repeated.</p>
+        <p class="meta">Evidence review · November 2026 · 87 sources · about 22 min read</p>
+      </div>
+
+      <div class="dz-p">
+        <div class="pa">
+          <p class="gk"><span class="k">Problem</span></p>
+          <p>Each monitoring tool watches the systems connected to it. The documented failures include data that did not reach a monitor, unclear ownership and deletion rules that were not followed.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Approach</span></p>
+          <p>An evidence review of four questions across eight lifecycle stages, using regulator orders, audits, research papers, product documentation and companies' own statements. Every figure was re-checked.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Result</span></p>
+          <p>A revised thesis, a stage-by-stage monitoring table, a before-and-after diagram and a 10-question checklist, each tied to a documented finding.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside aria-label="Table of contents">
+        <nav>
+          <span class="k">Contents</span>
+          <ul>
+            <li><a href="#sec-1">1. Executive summary and thesis</a></li>
+            <li><a href="#sec-2">2. Current state</a></li>
+            <li><a href="#sec-3">3. The blind spot</a></li>
+            <li><a href="#sec-4">4. The transformation</a></li>
+            <li><a href="#sec-5">5. Conclusion and checklist</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article>
+        <section id="sec-1">
+          <h2>Executive summary and thesis</h2>
+          <p>In November 2026 France's data protection regulator, the CNIL, fined a company EUR 5 million for weak security and for keeping data too long. The company had a retention policy, a written rule for how long each kind of data is kept. The CNIL found that it "did not follow its own retention policy". It kept customer connection data past the one-year limit it had set itself, and kept contact-form data for more than 10 years<sup><a href="#src-1" aria-label="Source 1">1</a></sup>.</p>
+          <p>A Danish hotel group had the same problem. It held about 500,000 customer profiles past its own deletion deadlines, and a Danish court fined it DKK 1 million in 2023<sup><a href="#src-2" aria-label="Source 2">2</a></sup>. On paper, both companies managed their data. In practice, the rule was not followed.</p>
+          <p>This case study is about the distance between the rule and the practice. The data lifecycle is the path a record takes from creation to deletion. Data lifecycle management (DLM) is the practice of controlling each step. This review asks four questions and answers each from published evidence.</p>
+          <ul>
+            <li><strong>Do companies understand their data lifecycle end to end?</strong> This review found no measure for companies in general. Regulators have found data that its owner had lost track of or could not remove: an archive with no delete function, and retired servers with no proper inventory of the customer data on them.</li>
+            <li><strong>Do they monitor every stage and keep a working practice?</strong> This review found no survey that measures monitoring by stage. The enforcement record shows written retention rules that were not followed. It is heaviest at the end of the lifecycle, which is also where privacy regulators look hardest.</li>
+            <li><strong>Do their tools cover every stage?</strong> A documented tool exists at every stage. Each one watches the systems connected to it and covers part of the stage. Work outside a platform has to be sent in or registered.</li>
+            <li><strong>Where do they fail, and what does it cost?</strong> Unclear ownership and missing disposal keep turning up where auditors and regulators have looked. Fines and losses are documented case by case. The widely repeated cost figures, such as wasted compute and hours lost, are estimates, or have no published method.</li>
+          </ul>
+          <h3>The thesis, revised</h3>
+          <p>The starting thesis was that buying more monitoring tools does not fix a broken data lifecycle. That is an argument. This review found no study that tests it. The evidence supports a narrower claim. <strong>A monitoring tool reports on what is connected to it. In the cases reviewed here, the failures sat in three kinds of place: data that did not reach the monitor, data and systems with no clear owner, and deletion rules that were written and not followed.</strong></p>
+          <p>Three common assumptions were checked against the evidence:</p>
+          <ul>
+            <li><strong><em>If the pipeline jobs succeed, the data is healthy.</em></strong> This is false by definition. A scheduler records that a task ran, not that the data was right. This review found no measure of how often the two differ.</li>
+            <li><strong><em>Storage is cheap, so keeping everything is safe.</em></strong> The first half may be true. The second half is not: regulators have treated keeping unneeded data as a failure in its own right.</li>
+            <li><strong><em>A data catalog solves lifecycle visibility.</em></strong> A catalog shows what its connected systems report to it. The claim that catalogs go stale "within weeks" comes from vendor pages that cite no data.</li>
+          </ul>
+          <h3>How this was researched</h3>
+          <p>The review draws on 87 sources: regulator orders and court decisions, government audits, laws and standards, research papers, product documentation, companies' own statements, press, and surveys paid for by software companies. A source with a commercial interest in its own finding is marked in the Sources list.</p>
+          <p>Each figure and quotation was checked a second time against the original document or an archived copy of it. The quotation from the CNIL's November 2026 decision is this review's translation from French. The Danish findings are paraphrased. Figures that could not be read at the source were left out.</p>
+          <p>A list of cases is not a rate. The cases show what a failure looks like when it surfaces, not how common it is.</p>
+        </section>
+
+        <section id="sec-2">
+          <h2>Current state: monitoring reality and tool coverage</h2>
+          <p>Two questions are often treated as one. Is there a rule? And is the rule followed?</p>
+
+          <h3>A written rule is not a running rule</h3>
+          <p>Regulators in three European countries found companies holding data that their own rules, or the law, said should be gone. In the United States the Federal Trade Commission (FTC) made the same charge in two settled cases.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Case</th><th>The rule</th><th>What the regulator found or alleged</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Case">Taxa 4x35, Denmark<sup><a href="#src-3" aria-label="Source 3">3</a> <a href="#src-4" aria-label="Source 4">4</a></sup></td><td data-h="The rule">The taxi company said it anonymised trip data after two years</td><td data-h="What the regulator found or alleged">It deleted the customer's name and kept the phone number for five years. 8,873,333 trips stayed traceable to a person</td><td data-h="Outcome">The regulator recommended DKK 1.2 million in 2019. The Danish high court set the fine at DKK 250,000 in April 2025</td></tr>
+              <tr><td data-h="Case">Arp-Hansen Hotel Group, Denmark<sup><a href="#src-2" aria-label="Source 2">2</a></sup></td><td data-h="The rule">The group's own deletion deadlines</td><td data-h="What the regulator found or alleged">About 500,000 customer profiles kept past those deadlines</td><td data-h="Outcome">DKK 1 million court fine, 2023</td></tr>
+              <tr><td data-h="Case">A company the CNIL did not name, France<sup><a href="#src-1" aria-label="Source 1">1</a></sup></td><td data-h="The rule">Its own one-year limit for customer connection data</td><td data-h="What the regulator found or alleged">Data kept past the limit. Contact-form data kept for more than 10 years</td><td data-h="Outcome">EUR 5 million in November 2026. One fine covers security and retention together</td></tr>
+              <tr><td data-h="Case">Deutsche Wohnen, Germany<sup><a href="#src-5" aria-label="Source 5">5</a> <a href="#src-6" aria-label="Source 6">6</a></sup></td><td data-h="The rule">The EU's data protection law: keep personal data no longer than needed</td><td data-h="What the regulator found or alleged">A tenant archive that "did not provide the possibility of removing data that was no longer required". More than a year and a half after the first inspection, the company could not show that it had cleaned it up</td><td data-h="Outcome">About EUR 14.5 million in 2019. In June 2026 a Berlin court set the fine at EUR 900,000. That judgment was not final at the time of writing</td></tr>
+              <tr><td data-h="Case">Blackbaud, United States<sup><a href="#src-7" aria-label="Source 7">7</a></sup></td><td data-h="The rule">The software company's own retention policies</td><td data-h="What the regulator found or alleged">The FTC alleged that the policies were not enforced, and that data from former and potential customers was kept "for years longer than was necessary"</td><td data-h="Outcome">A 2024 order with no fine and no admission. Blackbaud must delete data it does not need and publish a retention schedule</td></tr>
+              <tr><td data-h="Case">Amazon Alexa, United States<sup><a href="#src-8" aria-label="Source 8">8</a></sup></td><td data-h="The rule">Recordings deleted when a parent asks</td><td data-h="What the regulator found or alleged">The FTC alleged that Amazon "failed to delete transcripts of what kids said from all its databases"</td><td data-h="Outcome">A USD 25 million civil penalty, 2023</td></tr>
+            </tbody>
+          </table></div>
+          <p>The Berlin regulator added in 2019: "We frequently come across data graveyards like the one we found at Deutsche Wohnen SE"<sup><a href="#src-5" aria-label="Source 5">5</a></sup>. That is one regulator's experience, not a count.</p>
+          <p>Government audits show the same gap. US auditors reviewed 17 federal agencies in 2020. Three had no records management program. Many of the rest "did not have policies and procedures to fully incorporate recordkeeping functionalities into electronic systems"<sup><a href="#src-9" aria-label="Source 9">9</a></sup>.</p>
+          <p>The evidence runs the other way too. About a quarter of the organizations in a 2026 industry benchmark rated their data management operations Achieved or Enhanced<sup><a href="#src-10" aria-label="Source 10">10</a></sup>. The US National Archives reported for 2024 that high-risk levels among federal agencies fell<sup><a href="#src-11" aria-label="Source 11">11</a></sup>. The companion review, <a href="/case-studies/ai-readiness-gap/">The AI Readiness Gap</a>, covers those measured groups in detail.</p>
+
+          <h3>Stage by stage: what the tools watch</h3>
+          <p>This review found no survey that measures which lifecycle stages companies monitor. The table below shows something narrower. It lists what named tools watch, according to their documentation as read on 30 November 2026, and what that documentation leaves out or does not mention. It does not show how many companies use them.</p>
+          <p>Five terms recur. A pipeline is a chain of jobs that moves and changes data. A schema is the shape of a data set: its column names and types. Lineage is the record of where data came from and where it went. A data catalog is a searchable list of data sets. A data contract is a formal agreement between the team that produces data and the teams that use it.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Stage</th><th>What a named tool watches</th><th>What its documentation leaves out</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Stage">1. Generation</td><td data-h="What a named tool watches">Confluent Schema Registry checks each new schema against the previous one before accepting it. A data contract adds rules that the producer of the data enforces<sup><a href="#src-12" aria-label="Source 12">12</a> <a href="#src-13" aria-label="Source 13">13</a></sup></td><td data-h="What its documentation leaves out">The rules need a paid tier, and some Confluent services do not run them. The pages cover streaming data, not the applications behind it</td></tr>
+              <tr><td data-h="Stage">2. Ingestion</td><td data-h="What a named tool watches">Apache Airflow records whether each task ran. Monte Carlo watches a table's freshness, size and schema changes. AWS Glue Data Quality runs rules on Glue jobs and catalog tables<sup><a href="#src-14" aria-label="Source 14">14</a> <a href="#src-15" aria-label="Source 15">15</a> <a href="#src-16" aria-label="Source 16">16</a> <a href="#src-17" aria-label="Source 17">17</a> <a href="#src-18" aria-label="Source 18">18</a></sup></td><td data-h="What its documentation leaves out">Airflow's "success" means "The task finished running without errors". Glue Data Quality works on Glue's own jobs and catalog</td></tr>
+              <tr><td data-h="Stage">3. Processing</td><td data-h="What a named tool watches">dbt data tests check conditions a person wrote. dbt model contracts check column names and types before a model builds. Databricks Unity Catalog, Snowflake and Google's Knowledge Catalog record lineage for work run inside them<sup><a href="#src-19" aria-label="Source 19">19</a> <a href="#src-20" aria-label="Source 20">20</a> <a href="#src-21" aria-label="Source 21">21</a> <a href="#src-22" aria-label="Source 22">22</a> <a href="#src-23" aria-label="Source 23">23</a></sup></td><td data-h="What its documentation leaves out">dbt contracts apply to models, not to the raw sources they read. Snowflake's lineage "cannot track the movement of data that results from separate, disjointed queries". Google keeps lineage "for only 30 days"</td></tr>
+              <tr><td data-h="Stage">4. Storage</td><td data-h="What a named tool watches">Snowflake data metric functions and Databricks data quality monitoring check tables on a schedule, for freshness and for volume or completeness. Amazon S3 Storage Lens reports storage size, growth and activity<sup><a href="#src-24" aria-label="Source 24">24</a> <a href="#src-25" aria-label="Source 25">25</a> <a href="#src-26" aria-label="Source 26">26</a></sup></td><td data-h="What its documentation leaves out">Each covers tables registered in its own platform. Storage Lens reports on storage and describes no check of the content</td></tr>
+              <tr><td data-h="Stage">5. Governance</td><td data-h="What a named tool watches">Amazon Macie finds sensitive data in Amazon S3. Snowflake's ACCESS_HISTORY records which query read or wrote which table and column. Microsoft Purview's classic catalog collects lineage that connected systems report<sup><a href="#src-27" aria-label="Source 27">27</a> <a href="#src-28" aria-label="Source 28">28</a> <a href="#src-29" aria-label="Source 29">29</a></sup></td><td data-h="What its documentation leaves out">Macie covers S3 only. ACCESS_HISTORY covers queries inside Snowflake and needs Enterprise Edition. Purview's classic data governance is in maintenance mode through 12 November 2027</td></tr>
+              <tr><td data-h="Stage">6. Analysis and AI</td><td data-h="What a named tool watches">Databricks profiles tables that hold a model's inputs and predictions. Snowflake's lineage covers models and Cortex Agents<sup><a href="#src-22" aria-label="Source 22">22</a> <a href="#src-25" aria-label="Source 25">25</a></sup></td><td data-h="What its documentation leaves out">Snowflake: "Column lineage isn't available for agents." No documentation page read for this review describes lineage into a vector index, the kind of search index that finds documents by meaning</td></tr>
+              <tr><td data-h="Stage">7. Visualization</td><td data-h="What a named tool watches">Power BI's lineage view shows the items in one workspace. Tableau Catalog shows lineage for Tableau content<sup><a href="#src-30" aria-label="Source 30">30</a> <a href="#src-31" aria-label="Source 31">31</a></sup></td><td data-h="What its documentation leaves out">Power BI shows one workspace at a time. Tableau needs a Data Management license, and lineage for custom SQL "might not be complete". Whether the number on the dashboard is right is outside both pages</td></tr>
+              <tr><td data-h="Stage">8. Retirement</td><td data-h="What a named tool watches">Amazon S3 Lifecycle rules move or delete objects by age. BigQuery deletes a table when its expiration time passes<sup><a href="#src-32" aria-label="Source 32">32</a> <a href="#src-33" aria-label="Source 33">33</a></sup></td><td data-h="What its documentation leaves out">A BigQuery default expiration set later applies to "only new tables". Neither page describes checking what depends on an object before it is deleted</td></tr>
+            </tbody>
+          </table></div>
+          <p>Two things stand out. A documented tool exists at every stage, including both ends. And each one answers a narrow question about the systems connected to it.</p>
+          <p>The platforms are widening their reach. Snowflake and Databricks both document ways to bring outside systems into their lineage<sup><a href="#src-34" aria-label="Source 34">34</a> <a href="#src-35" aria-label="Source 35">35</a></sup>. The connecting is the customer's job.</p>
+
+          <h3>When the data was wrong or missing</h3>
+          <p>Apache Airflow, an open-source scheduler, marks a task as a success when "The task finished running without errors"<sup><a href="#src-14" aria-label="Source 14">14</a></sup>. That state says nothing about the data the task moved.</p>
+          <p>Four public incidents show data going wrong or missing inside working systems. None of the sources says what the scheduler or the monitoring showed at the time.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Incident</th><th>What went wrong</th><th>Cost</th><th>How it was found</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Incident">Public Health England, 2020<sup><a href="#src-36" aria-label="Source 36">36</a></sup></td><td data-h="What went wrong">15,841 COVID-19 cases were left out of England's daily figures. Some files of test results "exceeded the maximum file size" in the automated load. The process already had "a number of automated and manual checks"</td><td data-h="Cost">Not stated. The missed cases were passed to contact tracing by 1am on 3 October</td><td data-h="How it was found">The statement does not say</td></tr>
+              <tr><td data-h="Incident">Unity Software, 2022<sup><a href="#src-37" aria-label="Source 37">37</a></sup></td><td data-h="What went wrong">The company told investors it had lost the value of part of its training data "due, in part, to us ingesting bad data from a large customer"</td><td data-h="Cost">"Approximately $110 million in 2022", together with a separate platform fault</td><td data-h="How it was found">The remarks do not say</td></tr>
+              <tr><td data-h="Incident">Equifax, 2022<sup><a href="#src-38" aria-label="Source 38">38</a></sup></td><td data-h="What went wrong">A coding issue in an older server environment changed how some US credit scores were calculated for three weeks. Fewer than 300,000 consumers saw a shift of 25 points or more</td><td data-h="Cost">Not stated</td><td data-h="How it was found">"Equifax identified" it. The statement does not say how</td></tr>
+              <tr><td data-h="Incident">JPMorgan Chase, 2014 to 2023<sup><a href="#src-39" aria-label="Source 39">39</a> <a href="#src-40" aria-label="Source 40">40</a> <a href="#src-41" aria-label="Source 41">41</a></sup></td><td data-h="What went wrong">The bank failed to watch "billions of instances" of trading on "at least 30 global trading venues". Its own annual report says some trading and order data "was not feeding into its trade surveillance platforms"</td><td data-h="Cost">USD 250 million and about USD 98.2 million in 2024 penalties from two US bank regulators, the Office of the Comptroller of the Currency (OCC) and the Federal Reserve</td><td data-h="How it was found">The bank says it "self-identified" the gap</td></tr>
+            </tbody>
+          </table></div>
+          <p>The JPMorgan case is the closest fit to the thesis. The regulators describe gaps in venue coverage and weak data controls. The OCC lifted its companion cease and desist order in March 2026<sup><a href="#src-42" aria-label="Source 42">42</a></sup>.</p>
+          <p>Monitoring was part of the fix in two cases. Unity said it was "deploying monitoring, alerting and recovery systems". Equifax said its move to the cloud would "provide additional controls and monitoring"<sup><a href="#src-37" aria-label="Source 37">37</a> <a href="#src-38" aria-label="Source 38">38</a></sup>.</p>
+        </section>
+
+        <section id="sec-3">
+          <h2>The blind spot: where it fails and what it costs</h2>
+          <p>Where auditors, regulators and researchers have looked, two things keep turning up: unclear ownership and missing disposal. This review found no study that ranks them against other causes.</p>
+
+          <h3>Failure 1: no clear owner</h3>
+          <ul>
+            <li><strong>European banks:</strong> inspectors from the European Central Bank reported in 2025 that at the banks they visited, "data ownership is inappropriately assigned"<sup><a href="#src-43" aria-label="Source 43">43</a></sup>.</li>
+            <li><strong>Citibank:</strong> the OCC fined the bank USD 400 million in 2020, citing "data quality errors" and "an absence of clearly defined roles and responsibilities". It added USD 75 million in 2024 and found that "the Bank lacks processes to monitor the impact of data quality concerns on regulatory reporting"<sup><a href="#src-44" aria-label="Source 44">44</a> <a href="#src-45" aria-label="Source 45">45</a> <a href="#src-46" aria-label="Source 46">46</a> <a href="#src-47" aria-label="Source 47">47</a></sup>.</li>
+            <li><strong>UK government:</strong> the National Audit Office found in 2019 "a culture of tolerating and working around poor-quality data"<sup><a href="#src-48" aria-label="Source 48">48</a></sup>.</li>
+            <li><strong>Morgan Stanley (oversight of a vendor):</strong> two of its banks paid USD 60 million in 2020 over the closure of two data centers. The OCC found they "failed to maintain appropriate inventory of customer data stored on the decommissioned hardware devices". In a related 2022 case, Morgan Stanley Smith Barney agreed to pay USD 35 million. It had hired a moving company "with no experience or expertise in data destruction services". Neither case involved an admission<sup><a href="#src-49" aria-label="Source 49">49</a> <a href="#src-50" aria-label="Source 50">50</a> <a href="#src-51" aria-label="Source 51">51</a></sup>.</li>
+          </ul>
+          <p>A second Google study, in 2021, interviewed 53 AI practitioners. 92% reported a data problem that grew worse downstream. But handoffs were not the main trigger. Missing documentation between organizations or teams set off the problem for about one in five (20.8%), the least common of the four triggers the study named<sup><a href="#src-52" aria-label="Source 52">52</a></sup>.</p>
+          <p>So unclear ownership keeps turning up where auditors look. The evidence does not show that most failures happen at handoffs.</p>
+
+          <h3>Failure 2: keeping everything</h3>
+          <p>Storage may be cheap. Keeping data that is no longer needed is not safe.</p>
+          <ul>
+            <li><strong>Blackbaud, 2024:</strong> the FTC charged unfair data retention as a separate count. It said the failure to enforce retention policies "further exacerbated the severity of the breach"<sup><a href="#src-7" aria-label="Source 7">7</a></sup>.</li>
+            <li><strong>Free Mobile, 2026:</strong> France's CNIL fined the mobile operator for weak security in January 2026. It also found that Free Mobile had kept "millions of pieces of data regarding its subscribers without justification for an excessive period of time"<sup><a href="#src-53" aria-label="Source 53">53</a></sup>.</li>
+          </ul>
+          <p>Why companies keep everything is less clear, and the best evidence is old. In a 2010 survey run by an industry council that a software vendor's chief executive founded, 22% of large companies said they were able to dispose of data<sup><a href="#src-54" aria-label="Source 54">54</a></sup>. The survey did not publish its sample size. This review found no survey that asks whether missing lineage is the reason teams avoid deleting.</p>
+          <p>Deleting carries its own risk. In April 2022 Atlassian deleted 883 customer sites in 23 minutes because of "a communication gap between the team that requested the deletion and the team that ran the deletion"<sup><a href="#src-55" aria-label="Source 55">55</a></sup>. US federal agencies reported 86 cases of records destroyed or removed without authority in 2024<sup><a href="#src-11" aria-label="Source 11">11</a></sup>.</p>
+          <p>This review found no independent measurement of how much data goes unused. Three figures are quoted here. Each is an estimate by the people surveyed, and each uses a different term or definition.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Survey</th><th>Who estimated</th><th>The figure and what it means</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Survey">Veritas, 2016<sup><a href="#src-56" aria-label="Source 56">56</a></sup></td><td data-h="Who estimated">2,550 IT decision makers in 22 countries</td><td data-h="The figure and what it means">52% of stored data is "dark", meaning its value is unknown. It may be useless or valuable</td></tr>
+              <tr><td data-h="Survey">Splunk, 2019<sup><a href="#src-57" aria-label="Source 57">57</a></sup></td><td data-h="Who estimated">More than 1,300 business and IT managers in seven countries</td><td data-h="The figure and what it means">55% of data is "dark", meaning it is not being used</td></tr>
+              <tr><td data-h="Survey">Seagate with IDC, 2020<sup><a href="#src-58" aria-label="Source 58">58</a></sup></td><td data-h="Who estimated">1,500 enterprise leaders</td><td data-h="The figure and what it means">68% of available data is "unleveraged". The release does not define the word</td></tr>
+            </tbody>
+          </table></div>
+          <p>All three surveys were paid for by companies that sell storage or data software.</p>
+          <p>The cost of unused data is the weakest part of the record. This review found no published count of warehouse tables that go unread, or of what they cost to keep refreshing. Two nearby figures exist:</p>
+          <ul>
+            <li><strong>Cloud waste, estimated:</strong> 759 cloud decision-makers and users surveyed by Flexera estimated that 27% of their spend on cloud infrastructure and platform services was wasted in 2025. The estimate covers all cloud use. Flexera sells cloud cost software<sup><a href="#src-59" aria-label="Source 59">59</a></sup>.</li>
+            <li><strong>Unused pipeline output, measured:</strong> a 2021 study of 3,000 machine-learning pipelines at Google found that only one in four retraining runs produced a model that was deployed. The authors call the rest "wasted computation". This is one company and one kind of pipeline<sup><a href="#src-60" aria-label="Source 60">60</a></sup>.</li>
+          </ul>
+
+          <h3>Failure 3: time lost to data problems</h3>
+          <p>This review found no source that measures the time engineers spend tracing lineage by hand. The figures that circulate measure something else, or nothing.</p>
+          <div class="tw"><table>
+            <thead><tr><th>The claim as usually repeated</th><th>What it really is</th></tr></thead>
+            <tbody>
+              <tr><td data-h="The claim as usually repeated">Data scientists spend 80% of their time cleaning data</td><td data-h="What it really is">The top of a range, "from 50 percent to 80 percent", in a 2014 New York Times article based on interviews. It was not a study<sup><a href="#src-61" aria-label="Source 61">61</a></sup></td></tr>
+              <tr><td data-h="The claim as usually repeated">45% of time goes to loading and cleaning</td><td data-h="What it really is">The average of what 1,099 practitioners reported about their own time in the 2020 survey by Anaconda, which sells data science software: 19% loading data and 26% cleaning it<sup><a href="#src-62" aria-label="Source 62">62</a></sup></td></tr>
+              <tr><td data-h="The claim as usually repeated">40% of the workday goes to data quality</td><td data-h="What it really is">An estimate by 300 data professionals in a 2022 survey paid for by Monte Carlo<sup><a href="#src-63" aria-label="Source 63">63</a></sup></td></tr>
+              <tr><td data-h="The claim as usually repeated">Bad data costs a company USD 12.9 million a year</td><td data-h="What it really is">One sentence in a 2021 Gartner article. No method was published with it<sup><a href="#src-64" aria-label="Source 64">64</a></sup></td></tr>
+              <tr><td data-h="The claim as usually repeated">Bad data costs the US USD 3.1 trillion a year</td><td data-h="What it really is">A line in an IBM marketing infographic that was online by 2013. No method was published with it<sup><a href="#src-65" aria-label="Source 65">65</a></sup></td></tr>
+            </tbody>
+          </table></div>
+          <p>The supported statement is modest. Practitioners report spending a large share of their time preparing and checking data. This review found no independent study that timed it.</p>
+
+          <h3>Failure 4: old and overshared documents reach Copilot</h3>
+          <p>Microsoft says Copilot only reaches content a user is already allowed to open. Old and overshared files that a user can open are within its reach<sup><a href="#src-66" aria-label="Source 66">66</a></sup>.</p>
+          <ul>
+            <li><strong>Outdated documents:</strong> in a 2025 benchmark of 96,124 questions, the presence of outdated documents next to current ones cut the accuracy of mainstream language models by at least 20%. The test used public facts, not company file shares<sup><a href="#src-67" aria-label="Source 67">67</a></sup>.</li>
+            <li><strong>Overshared sites:</strong> Microsoft's Restricted Content Discovery hides a SharePoint site from Copilot and from organization-wide search without changing who can open the files. Microsoft describes it as a temporary control<sup><a href="#src-68" aria-label="Source 68">68</a></sup>.</li>
+          </ul>
+          <p><a href="/case-studies/ai-readiness-gap/">The AI Readiness Gap</a> covers it in depth, including why deleting a record does not always reach the copies held in search indexes.</p>
+        </section>
+
+        <section id="sec-4">
+          <h2>The transformation: from separate tools to checks at each end</h2>
+          <p>The usual picture is a move from separate tools to one unified system. The evidence does not show a unified system. It shows three mechanisms aimed at specific gaps, each with stated limits.</p>
+
+          <div class="ul" role="img" aria-label="Before and after diagram in two panels, each with four rows covering the eight lifecycle stages in pairs. Before, what the record shows. Stages 1 and 2, generation and ingestion, marked as a documented gap: data that did not reach the monitor at JPMorgan, and a load that left out records at Public Health England. Stages 3 and 4, processing and storage: each platform records its own work, and outside systems have to be sent in or registered. Stages 5 and 6, governance, analysis and AI, marked as a documented gap: ownership unclear at European banks and Citibank, and outdated documents cutting model accuracy in a benchmark. Stages 7 and 8, visualization and retirement, marked as a documented gap: retention rules that were not followed in France and Denmark, and hardware retired without a proper inventory at Morgan Stanley; no visualization case was found. Summary: each tool reports on what is connected to it; in the cases reviewed, the failures were data that did not reach a monitor, unclear ownership and rules that were not followed. After, what the mechanisms do and where they stop. Stages 1 and 2: schema checks at the source with Confluent Schema Registry, which checks shape, not meaning. Stages 3 and 4: lineage recorded by the platform in Snowflake, Databricks and Google, and dbt contracts when a model builds; inside the platform only, unless sent in. Stages 5 and 6: a named owner, and limits on Copilot search; contract formats have fields for team and roles, and Restricted Content Discovery hides sites from Copilot search while permissions are fixed. Stages 7 and 8: expiry rules that run on their own, such as S3 Lifecycle and BigQuery expiration; one copy at a time, and recovery copies last days longer. Summary: documented as mechanisms, with no independent measure of the results found." style="background: var(--panel); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 16px; padding: 24px; margin-top: 24px;">
+            <p class="ul-h">Before and after: the same eight stages, with checks added at each end</p>
+            <div class="ul-grid">
+              <div class="ul-p">
+                <p class="ul-k">Before</p>
+                <p class="ul-t">What the record shows</p>
+                <div class="ul-rows">
+                  <div class="ul-r ul-w"><p class="ul-s">1 and 2. Generation and ingestion</p><p class="ul-d">Data that did not reach the monitor (JPMorgan). A load that left out records (Public Health England).</p></div>
+                  <div class="ul-r"><p class="ul-s">3 and 4. Processing and storage</p><p class="ul-d">Each platform records its own work. Outside systems have to be sent in or registered.</p></div>
+                  <div class="ul-r ul-w"><p class="ul-s">5 and 6. Governance, analysis and AI</p><p class="ul-d">Ownership unclear (European banks, Citibank). Outdated documents cut model accuracy (benchmark).</p></div>
+                  <div class="ul-r ul-w"><p class="ul-s">7 and 8. Visualization and retirement</p><p class="ul-d">Retention rules that were not followed (France, Denmark). Hardware retired without a proper inventory (Morgan Stanley). No visualization case was found.</p></div>
+                </div>
+                <p class="ul-band ul-w">Each tool reports on what is connected to it. In the cases reviewed, the failures were data that did not reach a monitor, unclear ownership and rules that were not followed.</p>
+              </div>
+              <div class="ul-p">
+                <p class="ul-k">After</p>
+                <p class="ul-t">What the mechanisms do, and where they stop</p>
+                <div class="ul-rows">
+                  <div class="ul-r ul-c"><p class="ul-s">1 and 2. Schema checks at the source</p><p class="ul-d">Confluent Schema Registry. It checks shape, not meaning.</p></div>
+                  <div class="ul-r"><p class="ul-s">3 and 4. Lineage recorded by the platform</p><p class="ul-d">Snowflake, Databricks, Google, and dbt contracts when a model builds. Inside the platform only, unless sent in.</p></div>
+                  <div class="ul-r ul-c"><p class="ul-s">5 and 6. A named owner, and limits on Copilot search</p><p class="ul-d">Contract formats have fields for team and roles. Restricted Content Discovery hides sites from Copilot search while permissions are fixed.</p></div>
+                  <div class="ul-r ul-c"><p class="ul-s">7 and 8. Expiry rules that run on their own</p><p class="ul-d">S3 Lifecycle, BigQuery expiration. One copy at a time. Recovery copies last days longer.</p></div>
+                </div>
+                <p class="ul-band ul-c">Documented as mechanisms. This review found no independent measure of the results.</p>
+              </div>
+            </div>
+          </div>
+          <p class="ul-cap">Orange marks a gap documented in sections 2 and 3. Cyan marks a mechanism documented in section 3 or in the shifts that follow.</p>
+
+          <h3>Shift 1: checks at the source</h3>
+          <p>A data contract covers the structure and the meaning of the data a system sends. The software checks described here enforce the structure.</p>
+          <ul>
+            <li><strong>Confluent Schema Registry:</strong> it checks a new schema against the previous one before accepting it. The check can be switched off<sup><a href="#src-12" aria-label="Source 12">12</a></sup>.</li>
+            <li><strong>dbt model contracts:</strong> a contract fixes the column names and data types a model must return. If the model does not match, it does not build<sup><a href="#src-20" aria-label="Source 20">20</a></sup>.</li>
+            <li><strong>Open Data Contract Standard:</strong> an open file format for contracts, with sections for schema, data quality, team and roles. It grew out of PayPal's template<sup><a href="#src-69" aria-label="Source 69">69</a> <a href="#src-70" aria-label="Source 70">70</a></sup>.</li>
+          </ul>
+          <p>Two company accounts are quoted here. In 2022, six months in, GoCardless had about 30 contracts covering about 60% of the asynchronous events passed between its services. Its author wrote that data quality "has started to improve" and gave no figure<sup><a href="#src-71" aria-label="Source 71">71</a></sup>. Whatnot wrote in 2023 that it keeps monitoring its warehouse as well, because enforcement "won't be perfect"<sup><a href="#src-72" aria-label="Source 72">72</a></sup>.</p>
+          <p>There is indirect support. In a 2023 study of open-source data pipeline projects, wrong data types were the largest single cause of data problems, at 33%<sup><a href="#src-73" aria-label="Source 73">73</a></sup>.</p>
+          <p>Two limits apply. These checks cover shape: none of them claims to catch a value whose meaning changed. And this review found no independent study that counts data incidents before and after contracts.</p>
+
+          <h3>Shift 2: metadata the systems report themselves</h3>
+          <p>Metadata is data about data: what a table holds, who used it, where it came from. The shift is from descriptions that people type into a catalog to records the platform writes as it works.</p>
+          <ul>
+            <li><strong>Snowflake:</strong> ACCESS_HISTORY keeps one record per SQL statement showing what was read and written. Not every query appears in it<sup><a href="#src-28" aria-label="Source 28">28</a></sup>.</li>
+            <li><strong>Databricks Unity Catalog:</strong> it captures lineage automatically for queries run on Databricks, down to the column<sup><a href="#src-21" aria-label="Source 21">21</a></sup>.</li>
+            <li><strong>Google:</strong> lineage is recorded automatically and kept "for only 30 days"<sup><a href="#src-23" aria-label="Source 23">23</a></sup>.</li>
+          </ul>
+          <p>Two large companies explain why they collect metadata automatically. Google's internal catalog indexed more than 26 billion data sets in 2016, and more than 5% of them were deleted every day<sup><a href="#src-74" aria-label="Source 74">74</a></sup>. LinkedIn wrote in 2019 that it rebuilt its metadata system so that each source pushes its own records, after finding that a central fleet of crawlers "quickly becomes a nightmare"<sup><a href="#src-75" aria-label="Source 75">75</a></sup>.</p>
+          <p>The limits are concrete. Each platform records its own work. Microsoft is retiring the classic Purview data catalog and moving data governance into Microsoft Fabric<sup><a href="#src-29" aria-label="Source 29">29</a></sup>. This review found no measurement of how fast a hand-kept catalog goes out of date, or of the benefit of the automatic kind.</p>
+
+          <h3>Shift 3: expiry rules that run on their own</h3>
+          <p>The storage systems reviewed here can delete or expire data after a set time. Some do it on their own. Delta Lake needs the command to be run. Each setting removes one copy. Other copies stay for a while.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Mechanism</th><th>What it does</th><th>What it leaves</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Mechanism">Amazon S3 Lifecycle<sup><a href="#src-32" aria-label="Source 32">32</a></sup></td><td data-h="What it does">Deletes expired objects on its own. A bucket policy cannot stop it</td><td data-h="What it leaves">The page describes no check of what depends on the object</td></tr>
+              <tr><td data-h="Mechanism">BigQuery table expiration<sup><a href="#src-33" aria-label="Source 33">33</a> <a href="#src-76" aria-label="Source 76">76</a></sup></td><td data-h="What it does">Deletes the table and its data when the time passes</td><td data-h="What it leaves">The table can be restored for up to seven days, and is held for seven more</td></tr>
+              <tr><td data-h="Mechanism">Snowflake Time Travel<sup><a href="#src-77" aria-label="Source 77">77</a></sup></td><td data-h="What it does">Keeps deleted or changed rows recoverable</td><td data-h="What it leaves">1 to 90 days of recovery, then 7 more days of Fail-safe</td></tr>
+              <tr><td data-h="Mechanism">Delta Lake VACUUM<sup><a href="#src-78" aria-label="Source 78">78</a></sup></td><td data-h="What it does">Removes data files older than a threshold, seven days by default</td><td data-h="What it leaves">It does not run by itself</td></tr>
+              <tr><td data-h="Mechanism">Microsoft Purview retention<sup><a href="#src-79" aria-label="Source 79">79</a></sup></td><td data-h="What it does">Applies retention and deletion rules to content. By default, retention wins over deletion</td><td data-h="What it leaves">A disposition review lets a person check content before it is permanently deleted</td></tr>
+            </tbody>
+          </table></div>
+          <p>One company has published its own results at scale. Meta wrote in 2020 that its deletion framework, DELF, runs billions of deletions a day and depends on developers labelling their data correctly<sup><a href="#src-80" aria-label="Source 80">80</a> <a href="#src-81" aria-label="Source 81">81</a></sup>. In 2023 it described a second system that removed petabytes of unused data in one year. That system cannot remove data that any code still refers to<sup><a href="#src-82" aria-label="Source 82">82</a></sup>.</p>
+          <p>The law asks for more than a setting. The EU's data protection law requires that personal data be kept no longer than necessary and that the company be able to demonstrate it<sup><a href="#src-83" aria-label="Source 83">83</a></sup>.</p>
+
+          <h3>What the evidence cannot yet tell us</h3>
+          <p>This review found no answer to six questions:</p>
+          <ul>
+            <li><strong>Coverage:</strong> how many companies monitor every lifecycle stage.</li>
+            <li><strong>Detection:</strong> how the incidents in section 2 were found.</li>
+            <li><strong>Contracts:</strong> whether data contracts reduce incidents.</li>
+            <li><strong>Catalogs:</strong> how quickly a hand-kept catalog goes out of date.</li>
+            <li><strong>Unused tables:</strong> how many warehouse tables are never read, and what they cost.</li>
+            <li><strong>Lineage:</strong> how much time goes to tracing it, and whether teams avoid deleting because it is missing.</li>
+          </ul>
+        </section>
+
+        <section id="sec-5">
+          <h2>Conclusion: a lifecycle monitoring checklist</h2>
+          <p>This review proposes an order of work. It is reasoning, not a finding, and this review found no study that compares one order with another.</p>
+          <p>Two standards point in different directions. The Basel Committee's 2013 principles for banks call governance, data architecture and IT infrastructure "preconditions" for the other principles, and its 2023 review told banks to designate data owners<sup><a href="#src-84" aria-label="Source 84">84</a> <a href="#src-85" aria-label="Source 85">85</a></sup>. The US cybersecurity framework of 2024 says its functions "should be addressed concurrently"<sup><a href="#src-86" aria-label="Source 86">86</a></sup>.</p>
+          <ul>
+            <li><strong>1. Name owners:</strong> one accountable person for each data set and each system.</li>
+            <li><strong>2. Connect the unwatched edges:</strong> source systems, loads from outside parties, and hardware about to be retired.</li>
+            <li><strong>3. Limit what Copilot and similar search tools can reach:</strong> until old and overshared content is sorted.</li>
+            <li><strong>4. Automate expiry:</strong> and check every copy, not only the first.</li>
+          </ul>
+          <p>Each question in the checklist is tied to a finding on this page. They are questions to ask, not requirements of any one standard.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Question to ask</th><th>Why it is on the list</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Question to ask">1. Does every data set have a named owner?</td><td data-h="Why it is on the list">ECB inspectors found ownership "inappropriately assigned" in 2025. The OCC cited Citibank in 2020 for "an absence of clearly defined roles and responsibilities"<sup><a href="#src-43" aria-label="Source 43">43</a> <a href="#src-45" aria-label="Source 45">45</a></sup></td></tr>
+              <tr><td data-h="Question to ask">2. Does every source that should feed a monitor actually feed it?</td><td data-h="Why it is on the list">JPMorgan failed to watch trading on at least 30 venues. By its own account, some data was not feeding into its surveillance platforms<sup><a href="#src-39" aria-label="Source 39">39</a> <a href="#src-41" aria-label="Source 41">41</a></sup></td></tr>
+              <tr><td data-h="Question to ask">3. When a load finishes, does anything check that all the records arrived and are usable?</td><td data-h="Why it is on the list">Public Health England's load left out 15,841 cases in 2020. Unity ingested bad data from a customer in 2022. A scheduler's "success" means the task ran<sup><a href="#src-14" aria-label="Source 14">14</a> <a href="#src-36" aria-label="Source 36">36</a> <a href="#src-37" aria-label="Source 37">37</a></sup></td></tr>
+              <tr><td data-h="Question to ask">4. Is the shape of incoming data checked before it is accepted?</td><td data-h="Why it is on the list">Wrong data types were the largest single cause of data problems, at 33%, in a 2023 study of open-source pipeline projects<sup><a href="#src-73" aria-label="Source 73">73</a></sup></td></tr>
+              <tr><td data-h="Question to ask">5. Is lineage recorded for systems outside your main platform?</td><td data-h="Why it is on the list">Snowflake and Databricks record their own work automatically. Outside systems must be sent in or registered<sup><a href="#src-34" aria-label="Source 34">34</a> <a href="#src-35" aria-label="Source 35">35</a></sup></td></tr>
+              <tr><td data-h="Question to ask">6. Does each retention rule have a system that runs it, and a report that shows it ran?</td><td data-h="Why it is on the list">Regulators found two companies, in France and Denmark, keeping data past their own deadlines. Both were fined. The French fine also covered weak security<sup><a href="#src-1" aria-label="Source 1">1</a> <a href="#src-2" aria-label="Source 2">2</a></sup></td></tr>
+              <tr><td data-h="Question to ask">7. When a record expires, which copies remain, and for how long?</td><td data-h="Why it is on the list">BigQuery and Snowflake keep recovery copies for days after deletion. In a 2025 European review of 764 organizations, many had no procedure for handling deletion requests in backups. The sample was not representative<sup><a href="#src-76" aria-label="Source 76">76</a> <a href="#src-77" aria-label="Source 77">77</a> <a href="#src-87" aria-label="Source 87">87</a></sup></td></tr>
+              <tr><td data-h="Question to ask">8. Is there an inventory of the data on a system before it is retired?</td><td data-h="Why it is on the list">Morgan Stanley's banks had no proper inventory of customer data on retired hardware<sup><a href="#src-49" aria-label="Source 49">49</a></sup></td></tr>
+              <tr><td data-h="Question to ask">9. Can a deletion be undone for a set period?</td><td data-h="Why it is on the list">Atlassian deleted 883 customer sites by mistake in 2022. Its fix was to require a reversible soft delete first<sup><a href="#src-55" aria-label="Source 55">55</a></sup></td></tr>
+              <tr><td data-h="Question to ask">10. Do you know which document stores Copilot or a similar tool can search, and how old content leaves them?</td><td data-h="Why it is on the list">Outdated documents cut language-model accuracy by at least 20% in a 2025 benchmark<sup><a href="#src-67" aria-label="Source 67">67</a></sup></td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>Where human judgment stays mandatory</h3>
+          <ul>
+            <li><strong>Ownership:</strong> a tool can record who owns a data set. A person has to accept the job.</li>
+            <li><strong>Meaning:</strong> schema checks cover shape. What a value means, and when that meaning changes, is decided by people.</li>
+            <li><strong>Legal holds:</strong> the EU's right to erasure does not apply where data is needed for a legal obligation or a legal claim<sup><a href="#src-83" aria-label="Source 83">83</a></sup>. Someone has to decide when that is the case.</li>
+            <li><strong>Deletion approval:</strong> this is a design choice, not a universal rule. Microsoft Purview offers a review by a person before permanent deletion<sup><a href="#src-79" aria-label="Source 79">79</a></sup>. Meta removes unused data after a notice and a waiting period, without waiting for sign-off<sup><a href="#src-82" aria-label="Source 82">82</a></sup>.</li>
+          </ul>
+          <p>A documented tool exists at every stage, though none covers a whole stage. In the cases reviewed here, the gap was a part that no one connected or no one was named to own.</p>
+          <p>Closing it is ordinary work: a name on each data set, a check at each end, and a rule that runs without being asked. The case for that work is documented. How well each fix works has not yet been independently measured.</p>
+        </section>
+
+        <section id="sources">
+          <h2>Sources</h2>
+          <ol class="src">
+            <li id="src-1"><a href="https://www.cnil.fr/fr/conservation-des-mots-de-passe-sanction-5-millions-deuros"><span>Conservation des mots de passe clients en clair : la CNIL prononce une sanction de 5 millions d'euros</span> — cnil.fr</a></li>
+            <li id="src-2"><a href="https://www.datatilsynet.dk/afgoerelser/afgoerelser/2020/jul/arp-hansen-hotel-group-a/s-indstilles-til-boede"><span>Arp-Hansen Hotel Group A/S indstilles til bøde</span> — datatilsynet.dk</a></li>
+            <li id="src-3"><a href="https://www.datatilsynet.dk/afgoerelser/afgoerelser/2019/mar/datatilsynet-indstiller-taxaselskab-til-boede-paa-12-mio-kr"><span>Datatilsynet indstiller taxaselskab til bøde på 1,2 mio. kr.</span> — datatilsynet.dk</a></li>
+            <li id="src-4"><a href="https://domsdatabasen.dk/#/sag/9601/11193"><span>Østre Landsret, judgment of 28 April 2025 (Danish courts' judgment database)</span> — domsdatabasen.dk</a></li>
+            <li id="src-5"><a href="https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/pressemitteilungen/2019/20191105-PR-Translation-Fine_DW.pdf"><span>Berlin Commissioner for Data Protection Imposes Fine on Real Estate Company (press release, English translation, 5 November 2019)</span> — datenschutz-berlin.de</a></li>
+            <li id="src-6"><a href="https://www.berlin.de/gerichte/presse/pressemitteilungen-der-ordentlichen-gerichtsbarkeit/2026/pressemitteilung.1679703.php"><span>Landgericht Berlin I verhängt Bußgeld gegen die Deutsche Wohnen wegen Verstößen gegen die Datenschutz-Grundverordnung (PM 24/2026)</span> — berlin.de</a></li>
+            <li id="src-7"><a href="https://www.ftc.gov/legal-library/browse/cases-proceedings/2023181-blackbaud-inc"><span>Blackbaud, Inc., In the Matter of (complaint and final order)</span> — ftc.gov</a></li>
+            <li id="src-8"><a href="https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-doj-charge-amazon-violating-childrens-privacy-law-keeping-kids-alexa-voice-recordings-forever"><span>FTC and DOJ Charge Amazon with Violating Children's Privacy Law by Keeping Kids' Alexa Voice Recordings Forever and Undermining Parents' Deletion Requests</span> — ftc.gov</a></li>
+            <li id="src-9"><a href="https://www.gao.gov/products/gao-20-59"><span>Information Management: Selected Agencies Need to Fully Address Federal Electronic Recordkeeping Requirements (GAO-20-59)</span> — gao.gov</a></li>
+            <li id="src-10"><a href="https://edmcouncil.org/wp-content/uploads/2026/05/EDMA-Global-Data-Management-Benchmark-Report_2026.pdf"><span>Global Data Management Benchmark Report 2026</span> — edmcouncil.org</a> · industry association that sells its own maturity framework</li>
+            <li id="src-11"><a href="https://www.archives.gov/files/records-mgmt/resources/federal-agency-records-management-report-2024.pdf"><span>Federal Agency Records Management 2024 Annual Report</span> — archives.gov</a> · agencies' self-assessments, part validated</li>
+            <li id="src-12"><a href="https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html"><span>Schema Evolution and Compatibility for Schema Registry on Confluent Platform</span> — docs.confluent.io</a> · vendor documentation</li>
+            <li id="src-13"><a href="https://docs.confluent.io/platform/current/schema-registry/fundamentals/data-contracts.html"><span>Data Contracts for Schema Registry on Confluent Platform</span> — docs.confluent.io</a> · vendor documentation</li>
+            <li id="src-14"><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/tasks.html"><span>Tasks (Apache Airflow documentation)</span> — airflow.apache.org</a> · open-source project documentation</li>
+            <li id="src-15"><a href="https://docs.getmontecarlo.com/docs/freshness"><span>Freshness (Monte Carlo documentation)</span> — docs.getmontecarlo.com</a> · vendor documentation</li>
+            <li id="src-16"><a href="https://docs.getmontecarlo.com/docs/volume"><span>Volume (Monte Carlo documentation)</span> — docs.getmontecarlo.com</a> · vendor documentation</li>
+            <li id="src-17"><a href="https://docs.getmontecarlo.com/docs/schema-change"><span>Schema Change (Monte Carlo documentation)</span> — docs.getmontecarlo.com</a> · vendor documentation</li>
+            <li id="src-18"><a href="https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html"><span>AWS Glue Data Quality</span> — docs.aws.amazon.com</a> · vendor documentation</li>
+            <li id="src-19"><a href="https://docs.getdbt.com/docs/build/data-tests"><span>Add data tests to your DAG</span> — docs.getdbt.com</a> · vendor documentation</li>
+            <li id="src-20"><a href="https://docs.getdbt.com/docs/mesh/govern/model-contracts"><span>Model contracts</span> — docs.getdbt.com</a> · vendor documentation</li>
+            <li id="src-21"><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-lineage"><span>Lineage in Unity Catalog</span> — docs.databricks.com</a> · vendor documentation</li>
+            <li id="src-22"><a href="https://docs.snowflake.com/en/user-guide/ui-snowsight-lineage"><span>Data lineage</span> — docs.snowflake.com</a> · vendor documentation</li>
+            <li id="src-23"><a href="https://docs.cloud.google.com/knowledge-catalog/docs/about-data-lineage"><span>About data lineage</span> — docs.cloud.google.com</a> · vendor documentation</li>
+            <li id="src-24"><a href="https://docs.snowflake.com/en/user-guide/data-quality-intro"><span>Introduction to data quality checks</span> — docs.snowflake.com</a> · vendor documentation</li>
+            <li id="src-25"><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring"><span>Data quality monitoring</span> — docs.databricks.com</a> · vendor documentation</li>
+            <li id="src-26"><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html"><span>Monitoring your storage activity and usage with Amazon S3 Storage Lens</span> — docs.aws.amazon.com</a> · vendor documentation</li>
+            <li id="src-27"><a href="https://docs.aws.amazon.com/macie/latest/user/discovery-supported-storage.html"><span>Supported storage classes and formats (Amazon Macie)</span> — docs.aws.amazon.com</a> · vendor documentation</li>
+            <li id="src-28"><a href="https://docs.snowflake.com/en/user-guide/access-history"><span>Access History</span> — docs.snowflake.com</a> · vendor documentation</li>
+            <li id="src-29"><a href="https://learn.microsoft.com/en-us/purview/data-gov-classic-lineage"><span>Data lineage in classic Microsoft Purview Data Catalog</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-30"><a href="https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-data-lineage"><span>Data lineage (Power BI)</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-31"><a href="https://help.tableau.com/current/server/en-us/dm_lineage.htm"><span>Use Lineage for Impact Analysis</span> — help.tableau.com</a> · vendor documentation</li>
+            <li id="src-32"><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"><span>Managing the lifecycle of objects</span> — docs.aws.amazon.com</a> · vendor documentation</li>
+            <li id="src-33"><a href="https://docs.cloud.google.com/bigquery/docs/best-practices-storage"><span>Optimize storage for query performance</span> — docs.cloud.google.com</a> · vendor documentation</li>
+            <li id="src-34"><a href="https://docs.snowflake.com/en/user-guide/external-lineage"><span>External lineage</span> — docs.snowflake.com</a> · vendor documentation</li>
+            <li id="src-35"><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/external-lineage"><span>External lineage</span> — docs.databricks.com</a> · vendor documentation</li>
+            <li id="src-36"><a href="https://www.gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases"><span>PHE statement on delayed reporting of COVID-19 cases</span> — gov.uk</a></li>
+            <li id="src-37"><a href="https://s205.q4cdn.com/200788659/files/doc_events/2022/05/Q1-2022-Prepared-Remarks.pdf"><span>Unity Software Inc. 1Q22 Prepared Remarks</span> — s205.q4cdn.com</a> · company statement to investors</li>
+            <li id="src-38"><a href="https://www.equifax.com/newsroom/all-news/-/story/equifax-statement-on-recent-coding-issue"><span>Equifax Statement on Recent Coding Issue</span> — equifax.com</a> · company statement</li>
+            <li id="src-39"><a href="https://www.occ.gov/static/enforcement-actions/eaAA-EC-2023-49.pdf"><span>Consent Order AA-EC-2023-49, JPMorgan Chase Bank, N.A., 14 March 2024</span> — occ.gov</a></li>
+            <li id="src-40"><a href="https://www.federalreserve.gov/newsevents/pressreleases/enforcement20240314a.htm"><span>Federal Reserve Board issues enforcement action against JPMorgan Chase &amp; Co. and fines the firm approximately $98.2 million for an inadequate program to monitor firm and client trading activities for market misconduct</span> — federalreserve.gov</a></li>
+            <li id="src-41"><a href="https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/annualreport-2023.pdf"><span>JPMorgan Chase &amp; Co. Annual Report 2023 (Form 10-K, Note 30)</span> — jpmorganchase.com</a> · company filing</li>
+            <li id="src-42"><a href="https://www.occ.gov/static/enforcement-actions/eaAA-ENF-2026-17.pdf"><span>Order terminating the consent order, JPMorgan Chase Bank, N.A. (AA-ENF-2026-17)</span> — occ.gov</a></li>
+            <li id="src-43"><a href="https://www.bankingsupervision.europa.eu/press/supervisory-newsletters/newsletter/2025/html/ssm.nl250219.en.html"><span>Sound risk data reporting: key to better decision-making and resilience</span> — bankingsupervision.europa.eu</a></li>
+            <li id="src-44"><a href="https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-132.html"><span>OCC Assesses $400 Million Civil Money Penalty Against Citibank</span> — occ.gov</a></li>
+            <li id="src-45"><a href="https://www.occ.gov/static/enforcement-actions/ea2020-057.pdf"><span>Consent Order AA-EC-2020-65, Citibank, N.A., 7 October 2020</span> — occ.gov</a></li>
+            <li id="src-46"><a href="https://www.occ.gov/news-issuances/news-releases/2024/nr-occ-2024-76.html"><span>OCC Amends Enforcement Action Against Citibank, Assesses $75 Million Civil Money Penalty</span> — occ.gov</a></li>
+            <li id="src-47"><a href="https://www.occ.gov/static/enforcement-actions/eaAA-ENF-2024-51.pdf"><span>Consent Order AA-ENF-2024-51, Citibank, N.A., 10 July 2024</span> — occ.gov</a></li>
+            <li id="src-48"><a href="https://www.nao.org.uk/wp-content/uploads/2019/06/Challenges-in-using-data-across-government.pdf"><span>Challenges in using data across government (HC 2220)</span> — nao.org.uk</a></li>
+            <li id="src-49"><a href="https://occ.gov/news-issuances/news-releases/2020/nr-occ-2020-134.html"><span>OCC Assesses $60 Million Civil Money Penalty Against Morgan Stanley</span> — occ.gov</a></li>
+            <li id="src-50"><a href="https://www.occ.gov/static/enforcement-actions/ea2020-058.pdf"><span>Consent Order AA-EC-20-66, Morgan Stanley, 8 October 2020</span> — occ.gov</a></li>
+            <li id="src-51"><a href="https://www.sec.gov/newsroom/press-releases/2022-168"><span>Morgan Stanley Smith Barney to Pay $35 Million for Extensive Failures to Safeguard Personal Information of Millions of Customers</span> — sec.gov</a></li>
+            <li id="src-52"><a href="https://web.archive.org/web/20231215032458/https://storage.googleapis.com/pub-tools-public-publication-data/pdf/0d556e45afc54afeb2eb6b51a9bc1827b9961ff4.pdf"><span>"Everyone wants to do the model work, not the data work": Data Cascades in High-Stakes AI (full paper, archived copy)</span> — research.google</a> · authors at Google Research</li>
+            <li id="src-53"><a href="https://www.cnil.fr/en/sanction-free-2026"><span>Data breach: FREE MOBILE and FREE fined €42 million</span> — cnil.fr</a></li>
+            <li id="src-54"><a href="https://public.dhe.ibm.com/software/data/sw-library/ecm-programs/CGOC_IG_Benchmark_Report_OCT2010.pdf"><span>Information Governance Benchmark Report in Global 1000 Companies (October 2010)</span> — public.dhe.ibm.com</a> · industry council founded by a software vendor's CEO</li>
+            <li id="src-55"><a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage"><span>Post-Incident Review on the Atlassian April 2022 outage</span> — atlassian.com</a> · company account of its own failure</li>
+            <li id="src-56"><a href="https://web.archive.org/web/20161121171623/https://www.veritas.com/news-releases/2016-03-15-veritas-global-databerg-report-finds-85-percent-of-stored-data"><span>Veritas Global Databerg Report Finds 85% of Stored Data Is Either Dark or Redundant, Obsolete, or Trivial (ROT) (archived copy)</span> — veritas.com</a> · vendor (storage and backup software)</li>
+            <li id="src-57"><a href="https://www.splunk.com/content/dam/splunk2/en_us/gated/white-paper/the-state-of-dark-data.pdf"><span>The State of Dark Data</span> — splunk.com</a> · vendor</li>
+            <li id="src-58"><a href="https://www.seagate.com/stories/articles/seagates-rethink-data-report-reveals-that-68-percent-of-data-available-to-businesses-goes-unleveraged-pr-master/"><span>Seagate's "Rethink Data" Report Reveals That 68% of Data Available to Businesses Goes Unleveraged</span> — seagate.com</a> · vendor (storage hardware)</li>
+            <li id="src-59"><a href="https://resources.flexera.com/web/pdf/Flexera-State-of-the-Cloud-Report-2025.pdf"><span>2025 State of the Cloud Report</span> — flexera.com</a> · vendor (cloud cost software)</li>
+            <li id="src-60"><a href="https://arxiv.org/abs/2103.16007"><span>Production Machine Learning Pipelines: Empirical Analysis and Optimization Opportunities</span> — arxiv.org</a> · authors at Google and UC Berkeley</li>
+            <li id="src-61"><a href="https://www.nytimes.com/2014/08/18/technology/for-big-data-scientists-hurdle-to-insights-is-janitor-work.html"><span>For Big-Data Scientists, 'Janitor Work' Is Key Hurdle to Insights</span> — nytimes.com</a> · press</li>
+            <li id="src-62"><a href="https://know.anaconda.com/rs/387-XNW-688/images/Anaconda-SODS-Report-2020-Final.pdf"><span>2020 State of Data Science</span> — anaconda.com</a> · vendor</li>
+            <li id="src-63"><a href="https://tdwi.org/articles/2022/08/09/data-engineers-and-bad-data-survey.aspx"><span>Data Engineers Spend Two Days Per Week Firefighting Bad Data, Survey Says</span> — tdwi.org</a> · reports a vendor-commissioned survey (Monte Carlo)</li>
+            <li id="src-64"><a href="https://web.archive.org/web/20221231032314/https://www.gartner.com/smarterwithgartner/how-to-improve-your-data-quality"><span>How to Improve Your Data Quality (archived copy, 14 July 2021)</span> — gartner.com</a> · analyst firm that sells data-quality research</li>
+            <li id="src-65"><a href="https://web.archive.org/web/20161119070916/http://www.ibmbigdatahub.com/infographic/four-vs-big-data"><span>The Four V's of Big Data (infographic, archived copy)</span> — ibmbigdatahub.com</a> · vendor marketing</li>
+            <li id="src-66"><a href="https://learn.microsoft.com/en-us/copilot/plan/security-microsoft-copilot"><span>Security for Microsoft Copilot</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-67"><a href="https://arxiv.org/abs/2503.04800"><span>HoH: A Dynamic Benchmark for Evaluating the Impact of Outdated Information on Retrieval-Augmented Generation</span> — arxiv.org</a> · preprint</li>
+            <li id="src-68"><a href="https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery"><span>Restrict discovery of SharePoint sites and content</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-69"><a href="https://bitol-io.github.io/open-data-contract-standard/latest/"><span>Open Data Contract Standard (ODCS)</span> — bitol-io.github.io</a> · open standard documentation</li>
+            <li id="src-70"><a href="https://github.com/paypal/data-contract-template"><span>PayPal data contract template (README)</span> — github.com</a> · company open source</li>
+            <li id="src-71"><a href="https://montecarlo.ai/blog-data-contracts"><span>7 Lessons From GoCardless' Implementation of Data Contracts</span> — montecarlo.ai</a> · company account on a vendor's blog</li>
+            <li id="src-72"><a href="https://www.whatnot.com/engineering/data-contracts-in-the-modern-data-stack"><span>Data Contracts in the Modern Data Stack</span> — whatnot.com</a> · company account</li>
+            <li id="src-73"><a href="https://arxiv.org/abs/2309.07067"><span>Data Pipeline Quality: Influencing Factors, Root Causes of Data-related Issues, and Processing Problem Areas for Developers</span> — arxiv.org</a></li>
+            <li id="src-74"><a href="https://research.google/pubs/goods-organizing-googles-datasets/"><span>Goods: Organizing Google's Datasets</span> — research.google</a> · authors at Google</li>
+            <li id="src-75"><a href="https://www.linkedin.com/blog/engineering/archive/data-hub"><span>DataHub: A generalized metadata search &amp; discovery tool</span> — linkedin.com</a> · company account</li>
+            <li id="src-76"><a href="https://docs.cloud.google.com/bigquery/docs/time-travel"><span>Data retention with time travel and fail-safe</span> — docs.cloud.google.com</a> · vendor documentation</li>
+            <li id="src-77"><a href="https://docs.snowflake.com/en/user-guide/data-time-travel"><span>Understanding &amp; using Time Travel</span> — docs.snowflake.com</a> · vendor documentation</li>
+            <li id="src-78"><a href="https://docs.delta.io/delta-utility/"><span>Table utility commands (Delta Lake documentation)</span> — docs.delta.io</a> · open-source project documentation</li>
+            <li id="src-79"><a href="https://learn.microsoft.com/en-us/purview/retention"><span>Learn about retention policies and retention labels</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-80"><a href="https://www.usenix.org/conference/usenixsecurity20/presentation/cohn-gordon"><span>DELF: Safeguarding deletion correctness in Online Social Networks</span> — usenix.org</a> · authors at Facebook, describing their own system</li>
+            <li id="src-81"><a href="https://engineering.fb.com/2020/08/12/security/delf/"><span>DELF: Safeguarding deletion correctness</span> — engineering.fb.com</a> · company account</li>
+            <li id="src-82"><a href="https://engineering.fb.com/2023/10/31/data-infrastructure/automating-data-removal/"><span>Automating data removal</span> — engineering.fb.com</a> · company account</li>
+            <li id="src-83"><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"><span>Regulation (EU) 2016/679 (General Data Protection Regulation), Articles 5 and 17</span> — eur-lex.europa.eu</a></li>
+            <li id="src-84"><a href="https://www.bis.org/publications/201301-guidelines-principles-effective-risk-data-aggregation-and-risk-reporting"><span>Principles for effective risk data aggregation and risk reporting</span> — bis.org</a></li>
+            <li id="src-85"><a href="https://www.bis.org/publications/202311-implementation-reports-progress-adopting-principles-effective-risk-data-aggregation-and-risk-reporting.pdf"><span>Progress in adopting the Principles for effective risk data aggregation and risk reporting</span> — bis.org</a></li>
+            <li id="src-86"><a href="https://doi.org/10.6028/NIST.CSWP.29"><span>The NIST Cybersecurity Framework (CSF) 2.0</span> — nist.gov</a></li>
+            <li id="src-87"><a href="https://www.edpb.europa.eu/system/files/documents/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf"><span>2025 Coordinated Enforcement Action: Implementation of the right to erasure by controllers</span> — edpb.europa.eu</a></li>
+          </ol>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Stephen Groff.</p>
+  </footer>
+</body>
+</html>
