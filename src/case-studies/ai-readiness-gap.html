@@ -1,0 +1,493 @@
+---
+permalink: /case-studies/ai-readiness-gap/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The AI Readiness Gap: How Artificial Intelligence is Reshaping the Enterprise Data Lifecycle — Stephen Groff</title>
+  <meta name="description" content="An evidence review of three questions: whether companies use AI in their data lifecycle, whether they understand that lifecycle, and how AI will change it.">
+  <link rel="stylesheet" href="/assets/css/case-study.css">
+  <style>
+    .rg-h{margin:0;font-weight:500;font-size:17px;line-height:1.35;color:var(--white)}
+    .rg-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+    .rg-p{min-width:0}
+    .rg-p+.rg-p{padding-left:28px;border-left:1px solid var(--hair)}
+    .rg p{margin:0}
+    .rg .rg-k{font-weight:500;font-size:12px;line-height:1;letter-spacing:.15em;text-transform:uppercase;color:var(--tert)}
+    .rg .rg-t{margin-top:8px;font-weight:500;font-size:15px;line-height:1.35;color:var(--white)}
+    .rg-loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+    .rg-s{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 4px;border-radius:10px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.25;text-align:center;color:var(--white)}
+    .rg-s:nth-child(4){grid-area:2/3}
+    .rg-s:nth-child(5){grid-area:2/2}
+    .rg-s:nth-child(6){grid-area:2/1}
+    .rg-s::after{position:absolute;font-size:13px;line-height:1;color:var(--muted)}
+    .rg-s:nth-child(1)::after,.rg-s:nth-child(2)::after{content:"\2192";right:-16px;top:50%;margin-top:-7px}
+    .rg-s:nth-child(3)::after{content:"\2193";left:50%;bottom:-16px;margin-left:-4px}
+    .rg-s:nth-child(4)::after,.rg-s:nth-child(5)::after{content:"\2190";left:-16px;top:50%;margin-top:-7px}
+    .rg-s:nth-child(6)::after{content:"\2191";left:50%;top:-16px;margin-left:-4px}
+    .rg-s.rg-w{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--fill-accent)}
+    .rg .rg-note{margin-top:10px;font-size:13px;line-height:1.4;color:var(--muted)}
+    .rg .rg-band{margin-top:14px;padding:8px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.4;text-align:center;color:var(--ink)}
+    .rg .rg-band.rg-w{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--fill-accent)}
+    .rg-list{display:grid;gap:6px;margin-top:14px}
+    .rg-list p{position:relative;padding-left:14px;font-size:13px;line-height:1.4}
+    .rg-list p::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%}
+    .rg-gap p{color:var(--accent)}
+    .rg-gap p::before{background:var(--accent)}
+    .rg-copies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+    .rg-c{display:flex;align-items:center;justify-content:center;min-height:42px;padding:6px;border-radius:10px;background:var(--fill);box-shadow:inset 0 0 0 1.5px var(--cyan);font-size:13px;line-height:1.25;text-align:center;color:var(--cyan-pale)}
+    .rg-ai p{color:var(--cyan-hi)}
+    .rg-ai p::before{background:var(--cyan)}
+    .rg-cap{font-size:14px;line-height:1.5;color:var(--tert)}
+    @media (max-width:1000px){
+      .rg-grid{grid-template-columns:1fr}
+      .rg-p+.rg-p{padding-left:0;padding-top:24px;border-left:0;border-top:1px solid var(--hair)}
+    }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="home" href="/">← Stephen Groff</a>
+    <a href="/#case-studies">Case Studies</a>
+  </header>
+
+  <main id="main">
+    <div class="dz">
+      <div class="dz-h">
+        <div class="ey"><span class="k">Data Central · Case study</span></div>
+        <h1>The AI Readiness Gap: How Artificial Intelligence is Reshaping the Enterprise Data Lifecycle</h1>
+        <p class="lede">AI adds new copies of company data: search indexes, caches, assistant memory and trained models. This review asks whether the data lifecycle underneath is ready for them, and corrects the popular claims the evidence does not support.</p>
+        <p class="meta">Evidence review · November 2026 · 68 sources · about 21 min read</p>
+      </div>
+
+      <div class="dz-p">
+        <div class="pa">
+          <p class="gk"><span class="k">Problem</span></p>
+          <p>AI tools copy company data into indexes, caches, memory and models. Where ownership, lineage and deletion have been measured, they are often incomplete.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Approach</span></p>
+          <p>An evidence review of three questions, using official statistics, regulator reports, research papers and product documentation. Every figure was re-checked.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Result</span></p>
+          <p>A revised thesis, a before-and-after lifecycle diagram and a 12-question readiness checklist, each tied to a documented finding.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside aria-label="Table of contents">
+        <nav>
+          <span class="k">Contents</span>
+          <ul>
+            <li><a href="#sec-1">1. Executive summary and thesis</a></li>
+            <li><a href="#sec-2">2. Current state</a></li>
+            <li><a href="#sec-3">3. The blind spot</a></li>
+            <li><a href="#sec-4">4. The transformation</a></li>
+            <li><a href="#sec-5">5. Conclusion and checklist</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article>
+        <section id="sec-1">
+          <h2>Executive summary and thesis</h2>
+          <p>In a 2025 survey of 505 data and analytics leaders at large enterprises, 88% reported that their data was ready for AI. In the same survey, 43% named data readiness as their biggest obstacle to AI<sup><a href="#src-1" aria-label="Source 1">1</a></sup>. Both answers came from the same group of people.</p>
+          <p>That contradiction is the subject of this case study. Companies are putting AI to work on data they manage with uneven care, and AI adds new places for that data to be stored. This review asks three questions and answers each one from published evidence.</p>
+          <ul>
+            <li><strong>Are companies using AI in their data lifecycle?</strong> Yes, for a few narrow jobs: tagging sensitive columns, drafting table descriptions and writing pipeline code. A person usually approves the result. No survey measures how widespread this is.</li>
+            <li><strong>Do companies understand their data lifecycle?</strong> Where it has been measured, complete data management is the exception. Many measured organizations sit in the middle: the basics are in place and the work is unfinished.</li>
+            <li><strong>How will AI change the data lifecycle?</strong> It adds copies, and it feeds its own output back in. Search indexes, caches, assistant memory and fine-tuned models each hold company data. Each one needs an owner, a lineage record (where the data came from and where it went) and a deletion rule.</li>
+          </ul>
+          <h3>The thesis, revised</h3>
+          <p>The starting thesis was that AI does not fix a broken data lifecycle; it exposes and accelerates its flaws. The evidence supports a narrower claim. <strong>AI does not replace the data lifecycle. It adds new copies and new inputs to it, and the automation that works today runs on tags, rules and definitions that people wrote first.</strong></p>
+          <p>Three popular claims did not survive the checking:</p>
+          <ul>
+            <li><strong>"Most AI projects stall before production."</strong> The surveys disagree with each other, and the best-known figures are estimates.</li>
+            <li><strong>"The data is the reason AI fails."</strong> Data is one leading cause. Leadership ranks first in the best study, and model quality is still on the list.</li>
+            <li><strong>"The data lifecycle used to be a straight line."</strong> The published lifecycle models were loops, or stages that overlap, long before generative AI.</li>
+          </ul>
+          <h3>How this was researched</h3>
+          <p>The review draws on 68 sources of five kinds: official statistics, regulator and audit reports, research papers, product documentation, and surveys run by software companies, consultancies and investors. A source with a commercial interest in its own finding is marked in the Sources list.</p>
+          <p>Each figure was checked a second time against the original document. In one case, the S&amp;P Global survey, the check was against press coverage of the original. Figures that could not be read at the source were left out.</p>
+        </section>
+
+        <section id="sec-2">
+          <h2>Current state: are companies using AI in their data lifecycle?</h2>
+          <p>Two different things share the phrase "AI and data". The first is <strong>data for AI</strong>: feeding company data into an AI application, such as a chatbot that searches company documents. The second is <strong>AI on data</strong>: using AI to do the data management work itself, such as classifying, cataloging, cleaning and monitoring data.</p>
+          <p>The first is well measured. The second is not.</p>
+
+          <h3>How many companies use AI at all</h3>
+          <p>The answer depends on who is counted. Official statistics that sample all businesses put AI use near one in five. Surveys of large-company panels put it near nine in ten.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Source</th><th>Who was counted</th><th>Share using AI</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Source">US Census Bureau, May 2026<sup><a href="#src-2" aria-label="Source 2">2</a></sup></td><td data-h="Who was counted">All US businesses</td><td data-h="Share using AI">19.8% (37% of firms with 250 or more employees)</td></tr>
+              <tr><td data-h="Source">Eurostat, 2025<sup><a href="#src-3" aria-label="Source 3">3</a></sup></td><td data-h="Who was counted">EU enterprises with 10 or more employees</td><td data-h="Share using AI">19.95% (55.03% of large enterprises)</td></tr>
+              <tr><td data-h="Source">Stanford AI Index, 2026<sup><a href="#src-4" aria-label="Source 4">4</a></sup></td><td data-h="Who was counted">Organizations in a survey panel the report does not name</td><td data-h="Share using AI">88%</td></tr>
+              <tr><td data-h="Source">BARC, 2026<sup><a href="#src-5" aria-label="Source 5">5</a></sup></td><td data-h="Who was counted">234 data, AI, IT and business leaders, in a study sponsored by software companies</td><td data-h="Share using AI">97% with at least one AI use case in production</td></tr>
+            </tbody>
+          </table></div>
+          <p>Where firms use AI, most of the work is in the front office. Among US firms that use AI, the most common functions are sales and marketing (52%), strategy and business development (45%) and IT (41%). In 57% of those firms, AI is used in three or fewer functions<sup><a href="#src-6" aria-label="Source 6">6</a></sup>.</p>
+          <p>Among EU enterprises that use AI, the leading purposes are marketing or sales (34.70%) and business administration or management (31.05%)<sup><a href="#src-3" aria-label="Source 3">3</a></sup>.</p>
+
+          <h3>What AI does inside the data lifecycle today</h3>
+          <p>No representative survey measures how many companies use AI for data management work. The evidence is of two kinds: documented cases at named companies, and small surveys that software companies ran in their own communities.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Job</th><th>What is documented</th><th>Who checks the result</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Job">Tagging sensitive fields</td><td data-h="What is documented">Uber's DataK9 tags fields across more than 400,000 datasets, using hand-written rules and classic machine learning<sup><a href="#src-7" aria-label="Source 7">7</a></sup></td><td data-h="Who checks the result">During rollout, each tag opened a review ticket for the dataset's owner</td></tr>
+              <tr><td data-h="Job">Tagging sensitive columns</td><td data-h="What is documented">Grab's LLM tagging service, later named Metasense, tagged more than 20,000 data entities in its first month<sup><a href="#src-8" aria-label="Source 8">8</a></sup></td><td data-h="Who checks the result">Data owners are asked every week to verify the tags</td></tr>
+              <tr><td data-h="Job">Drafting table descriptions</td><td data-h="What is documented">Databricks AI-generated comments produce most new table documentation in Unity Catalog. Databricks gives no number and no counting method<sup><a href="#src-9" aria-label="Source 9">9</a></sup></td><td data-h="Who checks the result">Not measured</td></tr>
+              <tr><td data-h="Job">Writing pipeline code</td><td data-h="What is documented">72% of 363 data practitioners and leaders named AI-assisted coding a priority<sup><a href="#src-10" aria-label="Source 10">10</a></sup></td><td data-h="Who checks the result">Not measured</td></tr>
+              <tr><td data-h="Job">Testing and monitoring pipelines</td><td data-h="What is documented">24% of the same 363 named AI-assisted pipeline management a priority<sup><a href="#src-10" aria-label="Source 10">10</a></sup></td><td data-h="Who checks the result">Not measured</td></tr>
+              <tr><td data-h="Job">Preparing and cleaning data</td><td data-h="What is documented">30% of more than 540 members of a data community use AI for automated data preparation. The survey does not define the term<sup><a href="#src-11" aria-label="Source 11">11</a></sup></td><td data-h="Who checks the result">Not measured</td></tr>
+            </tbody>
+          </table></div>
+          <p>The two company cases share a pattern: a narrow job, done at high volume, with a person checking. Uber labeled under 1% of its datasets by hand as a baseline and left the rest to DataK9<sup><a href="#src-7" aria-label="Source 7">7</a></sup>. At Grab, owners changed on average less than one tag on each table they reviewed<sup><a href="#src-8" aria-label="Source 8">8</a></sup>.</p>
+          <p>Both cases are the companies' own reports. Grab's estimated saving of about 360 working days a year rests on an assumption of two minutes of manual work per entity.</p>
+          <p>No source measures how much of the cleaning, mapping and governing of data is still done by hand. The claim that this work "remains largely manual" is unmeasured, so it is not made here.</p>
+
+          <h3>Build or buy</h3>
+          <p>Buying is now the common route for AI in general. In a November 2025 survey of 495 US enterprise AI decision-makers, 76% of AI use cases were purchased, up from 53% a year earlier<sup><a href="#src-12" aria-label="Source 12">12</a></sup>. The survey was run by Menlo Ventures, an investor in AI companies.</p>
+          <p>Inside the data lifecycle, both routes are documented. Uber and Grab built their own tagging systems. Snowflake, Databricks and Amazon Web Services build tagging, masking and access features into their data platforms; section 4 describes them.</p>
+          <p>This review found no study that compares how often each route succeeds for data management work. It also found no documented case of a custom-built AI agent managing data with no person approving.</p>
+
+          <h3>Do AI projects stall, and is the data to blame?</h3>
+          <p>The claim that most AI projects stall before production is repeated widely. The surveys do not agree.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Source</th><th>Who was asked</th><th>Finding</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Source">S&amp;P Global Market Intelligence, as reported by CIO Dive, 2025<sup><a href="#src-13" aria-label="Source 13">13</a></sup></td><td data-h="Who was asked">More than 1,000 companies in North America and Europe</td><td data-h="Finding">42% had abandoned most of their AI initiatives. The average company scrapped 46% of its proofs of concept</td></tr>
+              <tr><td data-h="Source">MIT NANDA, 2025, preliminary<sup><a href="#src-14" aria-label="Source 14">14</a></sup></td><td data-h="Who was asked">52 organizations interviewed and 153 leaders surveyed at conferences</td><td data-h="Finding">About 5% of custom enterprise AI tools reached production with measurable impact</td></tr>
+              <tr><td data-h="Source">Menlo Ventures, 2025<sup><a href="#src-12" aria-label="Source 12">12</a></sup></td><td data-h="Who was asked">495 US enterprise AI decision-makers</td><td data-h="Finding">47% of AI purchase deals reached production, against 25% for traditional software-as-a-service deals</td></tr>
+              <tr><td data-h="Source">Wharton and GBK Collective, 2025<sup><a href="#src-15" aria-label="Source 15">15</a></sup></td><td data-h="Who was asked">801 senior decision-makers at large US firms</td><td data-h="Finding">74% reported a positive return on generative AI</td></tr>
+            </tbody>
+          </table></div>
+          <p>Every figure in the table is self-reported, and three of the four sources have a commercial interest in the answer. The widely quoted figure that more than 80% of AI projects fail appears in a RAND report as an outside estimate. RAND did not measure it<sup><a href="#src-16" aria-label="Source 16">16</a></sup>.</p>
+          <p>On causes, the most careful evidence is RAND's own: interviews with 65 experienced data scientists and engineers, published in 2024<sup><a href="#src-16" aria-label="Source 16">16</a></sup>. Among the 50 who worked in industry, 84% named a leadership failure as the primary reason AI projects fail. Data problems were the second most common reason, and 30 of the 50 described persistent data quality issues.</p>
+          <p>The report flags its own limit. Most interviewees were engineers, not managers, which may tilt the result toward blaming leadership.</p>
+          <p>The model itself is still on the list. RAND's fifth cause is technology that is not yet mature enough for the task, and the MIT NANDA report lists concerns about model output quality among its five top barriers<sup><a href="#src-16" aria-label="Source 16">16</a> <a href="#src-14" aria-label="Source 14">14</a></sup>. Data is a leading cause of failure. It is not the only one.</p>
+        </section>
+
+        <section id="sec-3">
+          <h2>The blind spot: do companies understand their data lifecycle?</h2>
+          <p>No study measures whether a company understands its data lifecycle. What has been measured is narrower: how organizations rate their own capability, and whether they comply with a regulator's rules. Three groups have been measured well.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Who was measured</th><th>Result</th><th>Limit</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Who was measured">The 31 largest global banks, Basel Committee, 2023<sup><a href="#src-17" aria-label="Source 17">17</a></sup></td><td data-h="Result">Two fully complied with the risk data principles issued in 2013, judged on mid-2022 data</td><td data-h="Limit">In the 2020 review none complied, so two is an improvement</td></tr>
+              <tr><td data-h="Who was measured">More than 435 organizations, EDM Association benchmark, 2026<sup><a href="#src-18" aria-label="Source 18">18</a></sup></td><td data-h="Result">25.4% rated their data management operations Achieved or Enhanced. 48.1% rated them Developmental or Defined. 26.5% had not started or had only a concept</td><td data-h="Limit">Respondents chose to take part and were scored on the association's own scale</td></tr>
+              <tr><td data-h="Who was measured">US federal agencies, National Archives, 2024 data<sup><a href="#src-19" aria-label="Source 19">19</a></sup></td><td data-h="Result">34% had fully implemented electronic recordkeeping systems. 61% scored low risk on managing electronic records</td><td data-h="Limit">Self-assessment, partly validated by the National Archives</td></tr>
+            </tbody>
+          </table></div>
+          <p>The picture is unfinished work, not darkness. About half of the organizations in the benchmark sit in the middle bands. The banks and the federal agencies both improved between reports.</p>
+          <p>Leaders' own answers contradict each other. In the survey that opened this page, 88% reported data readiness and 43% named it their biggest obstacle<sup><a href="#src-1" aria-label="Source 1">1</a></sup>. In an October 2025 survey of more than 230 people involved in AI data decisions, 7% reported that their organization's data was completely ready for AI<sup><a href="#src-20" aria-label="Source 20">20</a></sup>. Both surveys were sponsored by companies that sell data software.</p>
+
+          <h3>Unstructured data: the famous number has no source</h3>
+          <p>Unstructured data is content that does not sit in rows and columns: documents, emails and transcripts. The often-quoted claim that it makes up 80% of company data has been repeated since at least 1998. No one has traced it to a study<sup><a href="#src-21" aria-label="Source 21">21</a> <a href="#src-22" aria-label="Source 22">22</a></sup>.</p>
+          <p>The only survey numbers are guesses by the people asked. The answer depends on who was asked.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Survey</th><th>Who guessed</th><th>Average guess</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Survey">TDWI, 2006<sup><a href="#src-23" aria-label="Source 23">23</a></sup></td><td data-h="Who guessed">Data warehouse professionals (sample size not published)</td><td data-h="Average guess">31% of company information is unstructured</td></tr>
+              <tr><td data-h="Survey">AIIM, 2018<sup><a href="#src-22" aria-label="Source 22">22</a></sup></td><td data-h="Who guessed">500 senior executives</td><td data-h="Average guess">63% is unstructured</td></tr>
+              <tr><td data-h="Survey">Splunk-sponsored survey, 2019<sup><a href="#src-24" aria-label="Source 24">24</a></sup></td><td data-h="Who guessed">More than 1,300 business and IT managers in seven countries</td><td data-h="Average guess">55% of data is "dark", defined as data that is not being used</td></tr>
+            </tbody>
+          </table></div>
+          <p>None of these is a measurement. What is measured is the difficulty. In a 2026 survey of 300 storage and IT executives at large US companies, 56% named classifying and tagging unstructured data as their top challenge in preparing for AI, up from 41% in 2024<sup><a href="#src-25" aria-label="Source 25">25</a></sup>. The survey was run by Komprise, which sells software for managing unstructured data.</p>
+          <p>A common claim is that unmapped data silently breaks AI models. No study shows that, and data that nobody uses does not reach a model. The documented risk is a different one: an outdated document that <em>is</em> retrieved changes the answer.</p>
+          <p>A 2026 benchmark study, not yet peer reviewed, tested 317 cases in which an accepted fact had been reversed, in medicine, law, software and platform policy<sup><a href="#src-26" aria-label="Source 26">26</a></sup>. A single outdated document flipped 30% to 37% of the answers that two open models, Llama and Qwen, got right without it. Some models recognized a document as outdated and followed it anyway.</p>
+          <p>The study's own limit applies: a benchmark does not establish how deployed company systems behave.</p>
+
+          <h3>Ownership: where the handoffs fail</h3>
+          <p>Regulators and auditors who inspect data management keep finding a gap between the systems that hold data and the people accountable for it.</p>
+          <ul>
+            <li><strong>European banks:</strong> ECB inspectors visited about one third of the banks the ECB supervises directly. Their 2025 summary: "Data lineage and data taxonomies are insufficient, and data ownership is inappropriately assigned."<sup><a href="#src-27" aria-label="Source 27">27</a></sup></li>
+            <li><strong>US federal agencies:</strong> 11% of system owners were not aware of their responsibilities for managing permanent electronic records<sup><a href="#src-19" aria-label="Source 19">19</a></sup>.</li>
+            <li><strong>Government agencies in Victoria, Australia:</strong> most of the 11 agencies audited in 2025 had no clear, documented approach to identifying and registering their critical data assets<sup><a href="#src-28" aria-label="Source 28">28</a></sup>.</li>
+            <li><strong>Data teams:</strong> 41% of 363 data practitioners and leaders named ambiguous data ownership as a governance obstacle. This is the dbt Labs survey of its own community<sup><a href="#src-10" aria-label="Source 10">10</a></sup>.</li>
+          </ul>
+          <p>Enforcement cases show what a failed handoff costs.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Case</th><th>What went wrong at the handoff</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Case">Morgan Stanley Smith Barney, US SEC, 2022<sup><a href="#src-29" aria-label="Source 29">29</a></sup></td><td data-h="What went wrong at the handoff">Retired hardware was given to a moving and storage company with no experience in data destruction. 42 servers went missing</td><td data-h="Outcome">$35 million penalty. About 15 million customers' information was involved. The firm neither admitted nor denied the findings</td></tr>
+              <tr><td data-h="Case">Capita, UK ICO, 2025<sup><a href="#src-30" aria-label="Source 30">30</a></sup></td><td data-h="What went wrong at the handoff">Findings from penetration tests stayed siloed within business units</td><td data-h="Outcome">£14 million in fines after the personal information of 6.6 million people was stolen</td></tr>
+              <tr><td data-h="Case">Citibank, US OCC, 2024<sup><a href="#src-31" aria-label="Source 31">31</a></sup></td><td data-h="What went wrong at the handoff">The bank did not make sufficient progress on a 2020 order covering data governance</td><td data-h="Outcome">$75 million penalty added in 2024</td></tr>
+            </tbody>
+          </table></div>
+          <p>These are single cases. They show what the gap looks like when it surfaces, not how common it is. The Capita case is a security case, and the regulator made no finding about retention.</p>
+
+          <h3>Governance: incomplete, but not proven reactive</h3>
+          <p>A common claim is that most organizations trace lineage only after a failure or an audit. No study measures when lineage is traced. What is measured is how much lineage exists.</p>
+          <ul>
+            <li><strong>Largest banks:</strong> the Basel Committee reported in 2023 that several of the 31 banks still lacked complete data lineage<sup><a href="#src-17" aria-label="Source 17">17</a></sup>.</li>
+            <li><strong>Cloud environments:</strong> in a 2023 survey of more than 250 data professionals, 39% had not implemented a lineage control in the cloud, and 7% rated their lineage capability as achieved<sup><a href="#src-32" aria-label="Source 32">32</a></sup>.</li>
+          </ul>
+          <p>The enforcement cases in the table came to light after an incident. That is a fact about those cases. It does not show what most organizations do.</p>
+
+          <h3>Retention and deletion</h3>
+          <p>The record on deleting data is mixed, and the failures run in both directions.</p>
+          <ul>
+            <li><strong>Deletion requests in Europe:</strong> 32 data protection authorities reviewed how 764 organizations handle the right to erasure<sup><a href="#src-33" aria-label="Source 33">33</a></sup>. Almost two thirds of the authorities rated compliance as average. Half raised concerns about deleting personal data from backups, and many organizations had no specific procedure for it. Each authority chose which organizations to review, so the 764 are not a representative sample.</li>
+            <li><strong>Data kept too long:</strong> France's CNIL found that Free Mobile had kept millions of former subscribers' records for an excessive period without justification, and ordered the data sorted and purged within six months<sup><a href="#src-34" aria-label="Source 34">34</a></sup>. The fines in that case, €42 million in total, were given for security failures. The US FTC ordered Blackbaud to delete data it no longer needed and to adopt a retention schedule, with no monetary penalty<sup><a href="#src-35" aria-label="Source 35">35</a></sup>.</li>
+            <li><strong>Data deleted too soon:</strong> the US National Archives handled 86 cases of unauthorized disposal of federal records in 2024, involving 47 agencies<sup><a href="#src-19" aria-label="Source 19">19</a></sup>.</li>
+          </ul>
+          <p>The backup finding matters for the next section. Deletion already misses backup copies in ordinary systems. AI adds more kinds of copy.</p>
+        </section>
+
+        <section id="sec-4">
+          <h2>The transformation: how AI will change the lifecycle</h2>
+          <p>The usual picture shows the old data lifecycle as a straight line and the AI lifecycle as a loop. The published models do not support the first half.</p>
+          <ul>
+            <li><strong>CRISP-DM:</strong> the data mining process published in 2000 describes itself as cyclical<sup><a href="#src-36" aria-label="Source 36">36</a></sup>.</li>
+            <li><strong>UK Data Service:</strong> six stages that end in reuse, and that may overlap or be revisited<sup><a href="#src-37" aria-label="Source 37">37</a></sup>.</li>
+            <li><strong>US Geological Survey:</strong> six stages, with activities such as quality management performed continuously across all of them<sup><a href="#src-38" aria-label="Source 38">38</a></sup>.</li>
+            <li><strong>Digital Curation Centre:</strong> a ring diagram with the data at the centre<sup><a href="#src-39" aria-label="Source 39">39</a></sup>.</li>
+          </ul>
+          <p>So the diagram starts from a loop with governance alongside. The change AI makes is to add copies.</p>
+
+          <div class="rg" role="img" aria-label="Before and after diagram. Before AI: the data lifecycle as published is a loop of six stages: plan, collect, process, analyze, share, and keep or delete, after which reuse starts the loop again. Governance runs alongside every stage. Four documented gaps are marked in orange: unstructured files are hard to classify at the collect stage, lineage is incomplete at the process stage, deletion misses backup copies at the keep or delete stage, and ownership is unclear in governance. After AI: the same six-stage loop, plus four kinds of copy that AI adds, marked in cyan: search and vector indexes, caches, assistant memory and fine-tuned models. Each copy needs a lineage record and a deletion rule. AI-written output can return as input. No single tool yet deletes across every copy. People approve and fixed rules enforce." style="background: var(--panel); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 16px; padding: 24px; margin-top: 24px;">
+            <p class="rg-h">Before and after: the same loop, with more copies</p>
+            <div class="rg-grid">
+              <div class="rg-p">
+                <p class="rg-k">Before AI</p>
+                <p class="rg-t">The lifecycle as published, with its documented gaps</p>
+                <div class="rg-loop">
+                  <span class="rg-s">Plan</span>
+                  <span class="rg-s rg-w">Collect</span>
+                  <span class="rg-s rg-w">Process</span>
+                  <span class="rg-s">Analyze</span>
+                  <span class="rg-s">Share</span>
+                  <span class="rg-s rg-w">Keep or delete</span>
+                </div>
+                <p class="rg-note">Reuse starts the loop again.</p>
+                <p class="rg-band rg-w">Governance runs alongside every stage</p>
+                <div class="rg-list rg-gap">
+                  <p>Collect: unstructured files are hard to classify</p>
+                  <p>Process: lineage is incomplete</p>
+                  <p>Keep or delete: deletion misses backup copies</p>
+                  <p>Governance: ownership is unclear</p>
+                </div>
+              </div>
+              <div class="rg-p">
+                <p class="rg-k">After AI</p>
+                <p class="rg-t">The same loop, plus the copies AI adds</p>
+                <div class="rg-loop">
+                  <span class="rg-s">Plan</span>
+                  <span class="rg-s">Collect</span>
+                  <span class="rg-s">Process</span>
+                  <span class="rg-s">Analyze</span>
+                  <span class="rg-s">Share</span>
+                  <span class="rg-s">Keep or delete</span>
+                </div>
+                <p class="rg-note">The gaps on the Before side carry over.</p>
+                <div class="rg-copies">
+                  <span class="rg-c">Search and vector indexes</span>
+                  <span class="rg-c">Caches</span>
+                  <span class="rg-c">Assistant memory</span>
+                  <span class="rg-c">Fine-tuned models</span>
+                </div>
+                <div class="rg-list rg-ai">
+                  <p>Each copy needs a lineage record and a deletion rule</p>
+                  <p>AI-written output can return as input</p>
+                  <p>No single tool yet deletes across every copy</p>
+                </div>
+                <p class="rg-band">People approve. Fixed rules enforce.</p>
+              </div>
+            </div>
+          </div>
+          <p class="rg-cap">Stage names are a composite of the published models, which differ in detail. The UK Data Service model, for one, has no deletion stage. Gaps in orange are documented in section 3. Copies in cyan are documented in the shifts that follow.</p>
+
+          <h3>Shift 1: AI output becomes input</h3>
+          <p>AI systems now write things that are stored and read again. Microsoft 365 Copilot saves memories generated from a user's chats in a hidden folder in that user's mailbox<sup><a href="#src-40" aria-label="Source 40">40</a></sup>. When stored AI output is later retrieved or used for training, the loop feeds itself.</p>
+          <ul>
+            <li><strong>What works today:</strong> Keeping the original human-made data is the documented protection. In two related studies, models trained on their own output degraded when each round replaced the real data, and stayed stable when synthetic data was added alongside the real data<sup><a href="#src-41" aria-label="Source 41">41</a> <a href="#src-42" aria-label="Source 42">42</a></sup>. The NIST Generative AI Profile lists two matching actions: assess the share of synthetic data in training sets, and track changes to datasets, including deletions<sup><a href="#src-43" aria-label="Source 43">43</a></sup>.</li>
+            <li><strong>Limits:</strong> A 2024 study in Nature showed that training repeatedly on model-generated content causes irreversible defects in the resulting models, and that it is unclear how such content can be tracked at scale<sup><a href="#src-44" aria-label="Source 44">44</a></sup>. A 2026 peer-reviewed paper reports that LLM-generated text may harm retrieval, and that standard detectors of such text have key limitations<sup><a href="#src-45" aria-label="Source 45">45</a></sup>.</li>
+            <li><strong>Where people must decide:</strong> How much AI-generated material is acceptable in a training set or a document collection, and who checks AI-written content before it is stored as a source.</li>
+          </ul>
+
+          <h3>Shift 2: pipelines plus written context</h3>
+          <p>A semantic layer is a set of written business definitions that sits between the data and whoever asks questions of it. It records once what "revenue" or "active customer" means. In every test found, AI tools answer data questions more accurately with written definitions than without.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Test</th><th>Size</th><th>Accuracy without definitions</th><th>Accuracy with definitions</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Test">data.world, 2023<sup><a href="#src-46" aria-label="Source 46">46</a></sup></td><td data-h="Size">GPT-4 on one insurance database, with a knowledge graph as the definitions</td><td data-h="Accuracy without definitions">16%</td><td data-h="Accuracy with definitions">54%</td></tr>
+              <tr><td data-h="Test">dbt Labs, 2026<sup><a href="#src-47" aria-label="Source 47">47</a></sup></td><td data-h="Size">11 questions, each run 20 times</td><td data-h="Accuracy without definitions">90.0% (Claude Sonnet 4.6) and 84.1% (GPT-5.3-Codex)</td><td data-h="Accuracy with definitions">98.2% and 100.0%</td></tr>
+              <tr><td data-h="Test">Rumiantsau and Fokeev, 2026, preprint<sup><a href="#src-48" aria-label="Source 48">48</a></sup></td><td data-h="Size">100 questions on retail data, three models</td><td data-h="Accuracy without definitions">45.5% to 50.5%</td><td data-h="Accuracy with definitions">67.7% to 68.7%</td></tr>
+              <tr><td data-h="Test">AtScale, 2026<sup><a href="#src-49" aria-label="Source 49">49</a></sup></td><td data-h="Size">410 questions, seven models</td><td data-h="Accuracy without definitions">21.5% to 36.1%</td><td data-h="Accuracy with definitions">44.6% to 62.2%</td></tr>
+              <tr><td data-h="Test">Anthropic, 2026<sup><a href="#src-50" aria-label="Source 50">50</a></sup></td><td data-h="Size">Internal tests of its own analytics agent, size not published</td><td data-h="Accuracy without definitions">No higher than 21%</td><td data-h="Accuracy with definitions">Above 95%</td></tr>
+            </tbody>
+          </table></div>
+          <ul>
+            <li><strong>What works today:</strong> Written definitions raised accuracy in all five tests. In the dbt Labs test, the dbt Semantic Layer reported that it had no answer instead of returning invalid data, while plain text-to-SQL returned wrong numbers<sup><a href="#src-47" aria-label="Source 47">47</a></sup>.</li>
+            <li><strong>Limits:</strong> Every test is small or was run by a company that sells the product. AtScale gave its own product the best of three runs and gave the comparison a single run<sup><a href="#src-49" aria-label="Source 49">49</a></sup>. Real company data is harder than public test data: language models that scored 0.95 to 0.99, on a scale of 0 to 1, at labeling column types in a public benchmark scored 0.07 to 0.34 on SAP customer data. That academic study has an SAP co-author<sup><a href="#src-51" aria-label="Source 51">51</a></sup>. Written context also goes out of date: Anthropic measured its own analytics agent drifting from about 95% accuracy at launch to about 65% over one month<sup><a href="#src-50" aria-label="Source 50">50</a></sup>.</li>
+            <li><strong>Where people must decide:</strong> What each business term means, and who keeps the definitions current. In the preprint test, the semantic layer was a four-kilobyte document written by hand<sup><a href="#src-48" aria-label="Source 48">48</a></sup>.</li>
+          </ul>
+          <p>No test shows definitions replacing the pipelines that move and shape data. The dbt Labs test needed three new data models before the dbt Semantic Layer could answer every question<sup><a href="#src-47" aria-label="Source 47">47</a></sup>.</p>
+
+          <h3>Shift 3: rules the platform enforces, written by people</h3>
+          <p>Policy as code means writing an access or privacy rule once, in a form the data platform enforces by itself. This works today for access and masking.</p>
+          <ul>
+            <li><strong>What works today:</strong> Snowflake tag-based masking attaches a masking policy to a tag. New tables and views under a tagged database or schema are then protected automatically<sup><a href="#src-52" aria-label="Source 52">52</a></sup>. Databricks Unity Catalog applies row-filter and column-mask policies to any table that carries the targeted tag<sup><a href="#src-53" aria-label="Source 53">53</a></sup>. In AWS Lake Formation, tables inherit tags from their database and columns inherit tags from their table<sup><a href="#src-54" aria-label="Source 54">54</a></sup>. Databricks Data Classification uses a large language model to help classify sensitive columns<sup><a href="#src-55" aria-label="Source 55">55</a></sup>.</li>
+            <li><strong>Limits:</strong> The enforcement step is a fixed rule, and people write every policy and tag. Parts are unfinished: in Databricks Unity Catalog, five related features, including policies on views and DENY policies, are still labeled Beta<sup><a href="#src-53" aria-label="Source 53">53</a></sup>. Enforcement also fails. In January 2026 a bug let Microsoft 365 Copilot Chat return content from emails labeled confidential in the Sent Items and Drafts folders, until Microsoft deployed a fix<sup><a href="#src-56" aria-label="Source 56">56</a></sup>. In 2025, EchoLeak, a flaw in Microsoft 365 Copilot, allowed data to be extracted remotely with a single crafted email<sup><a href="#src-57" aria-label="Source 57">57</a></sup>.</li>
+            <li><strong>Where people must decide:</strong> Which data is sensitive, who may see it, and whether the rule still works after the platform changes. The EU AI Act requires high-risk AI systems to be built so that people can oversee them and can decide not to use them, or can override their output<sup><a href="#src-58" aria-label="Source 58">58</a></sup>.</li>
+          </ul>
+          <p>No source measures review committees being replaced by automated rules. The nearest statement is a Gartner forecast, published with no stated basis: by 2030, half of organizations will use AI agents to turn governance policies into data contracts a machine can verify<sup><a href="#src-59" aria-label="Source 59">59</a></sup>.</p>
+
+          <h3>Shift 4: deletion gets harder, and the job titles have not changed</h3>
+          <p>Each kind of AI copy has its own deletion behavior, described in its own product documentation.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Copy</th><th>What the tool does</th><th>Limit</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Copy">Search index</td><td data-h="What the tool does">An Azure AI Search indexer does not track deletions in the data source unless a deletion policy is set<sup><a href="#src-60" aria-label="Source 60">60</a></sup></td><td data-h="Limit">Documents deleted before the policy was set stay in the index</td></tr>
+              <tr><td data-h="Copy">Vector store</td><td data-h="What the tool does">Pinecone marks deleted data, makes it inaccessible, and deletes it permanently within 90 days<sup><a href="#src-61" aria-label="Source 61">61</a></sup></td><td data-h="Limit">The page does not confirm that a single deleted record follows the same 90-day window</td></tr>
+              <tr><td data-h="Copy">Assistant memory</td><td data-h="What the tool does">Administrators can search for and delete Microsoft 365 Copilot memories<sup><a href="#src-40" aria-label="Source 40">40</a></sup></td><td data-h="Limit">Purview retention policies do not apply to Copilot memory. Deleting a chat does not delete the memories made from it. Memory actions create no audit log entry. The feature is in preview</td></tr>
+              <tr><td data-h="Copy">Trained or fine-tuned model</td><td data-h="What the tool does">Retraining is the most effective way to remove a person's data, in the CNIL's January 2026 recommendations<sup><a href="#src-62" aria-label="Source 62">62</a></sup></td><td data-h="Limit">Identifying one person's data inside a model is not possible today in the general case</td></tr>
+            </tbody>
+          </table></div>
+          <ul>
+            <li><strong>What works today:</strong> Deletion inside one product. Each tool in the table documents how to delete its own copy. Entries in a vector database are directly addressable, so personal data in them can be deleted one entry at a time<sup><a href="#src-63" aria-label="Source 63">63</a></sup>.</li>
+            <li><strong>Limits:</strong> This review found no documented tool that carries one deletion through every copy. Research on making a trained model forget shows suppression more than removal. In one study the forgotten behavior was restored by minimal fine-tuning. In another, a model that retained 21% of the targeted knowledge retained 83% after it was compressed to 4-bit precision<sup><a href="#src-64" aria-label="Source 64">64</a> <a href="#src-65" aria-label="Source 65">65</a></sup>. A 2026 preprint recovered deleted vectors from the raw index files of three vector index implementations, given access to the storage layer<sup><a href="#src-66" aria-label="Source 66">66</a></sup>.</li>
+            <li><strong>Where people must decide:</strong> What to tell a person whose data is still inside a model, and whether retraining is proportionate. The CNIL accepts output filtering in place of retraining only where the filter is shown to be effective and robust<sup><a href="#src-62" aria-label="Source 62">62</a></sup>.</li>
+          </ul>
+          <p>A popular prediction is that data teams will become "context architects". The work is real: someone has to write and maintain the business definitions in Shift 2. The job title is rare.</p>
+          <ul>
+            <li><strong>Job titles:</strong> in a July 2026 snapshot of 115,348 job postings, the title "context engineer" appeared 2 times and "prompt engineer" 4 times<sup><a href="#src-67" aria-label="Source 67">67</a></sup>.</li>
+            <li><strong>Skills named in listings:</strong> on 30 November 2026, 638 of 431,479 listings on another job site mentioned context engineering, about 0.1%<sup><a href="#src-68" aria-label="Source 68">68</a></sup>.</li>
+          </ul>
+
+          <h3>What the evidence cannot yet tell us</h3>
+          <ul>
+            <li><strong>How widely AI is used on data:</strong> no representative survey covers AI used for cataloging, cleaning, classifying or governing data. No source measures how much of that work is done by hand.</li>
+            <li><strong>How much data is unstructured or unused:</strong> every number is an estimate by survey respondents.</li>
+            <li><strong>When lineage is traced:</strong> no study measures whether organizations trace lineage before or after a failure.</li>
+            <li><strong>How large the semantic layer benefit is:</strong> no independent, large test exists. The five tests found are small or run by the seller.</li>
+            <li><strong>Whether the feedback loop harms real companies:</strong> no study measures AI-written content building up in a real company's document collection, or model collapse in a company's own fine-tuned model.</li>
+            <li><strong>Whether one deletion reaches every copy:</strong> no product documentation found describes it. The retention terms of AI caches were not re-checked for this review, so the page makes no claim about them.</li>
+            <li><strong>Whether roles and review committees are changing:</strong> no measured shift was found in either.</li>
+          </ul>
+        </section>
+
+        <section id="sec-5">
+          <h2>Conclusion: a lifecycle-first readiness checklist</h2>
+          <p>The evidence supports a plain order of work. Know where the data and its copies are. Name who owns them. Then let fixed rules and AI tools do the repetitive part.</p>
+          <p>Each question in the checklist is tied to a finding on this page. They are questions to ask, not requirements of any one standard. The timing words in them, such as "on a schedule", are this review's advice.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Question to ask</th><th>Why it is on the list</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Question to ask">1. Can you list every place a deleted record could still be stored, including indexes, assistant memory and backups?</td><td data-h="Why it is on the list">Many organizations in the European erasure review excluded backups by default. Purview retention policies do not reach Copilot memory<sup><a href="#src-33" aria-label="Source 33">33</a> <a href="#src-40" aria-label="Source 40">40</a></sup></td></tr>
+              <tr><td data-h="Question to ask">2. Is a named person responsible for the written business definitions?</td><td data-h="Why it is on the list">Anthropic's agent lost about 30 points of accuracy in a month. 41% in the dbt Labs survey named ambiguous ownership<sup><a href="#src-50" aria-label="Source 50">50</a> <a href="#src-10" aria-label="Source 10">10</a></sup></td></tr>
+              <tr><td data-h="Question to ask">3. Does your AI query tool decline to answer when a term is undefined?</td><td data-h="Why it is on the list">The dbt Semantic Layer reported that it had no answer, while text-to-SQL returned wrong numbers<sup><a href="#src-47" aria-label="Source 47">47</a></sup></td></tr>
+              <tr><td data-h="Question to ask">4. Does a person review AI-written tags and descriptions before they are trusted?</td><td data-h="Why it is on the list">Uber and Grab kept the data owner's review. Language models scored 0.07 to 0.34 on SAP columns<sup><a href="#src-7" aria-label="Source 7">7</a> <a href="#src-8" aria-label="Source 8">8</a> <a href="#src-51" aria-label="Source 51">51</a></sup></td></tr>
+              <tr><td data-h="Question to ask">5. Is every document recorded with its source, so a deleted source can be removed everywhere it was copied?</td><td data-h="Why it is on the list">The NIST Generative AI Profile asks for dataset changes and deletions to be tracked. Vector database entries can be deleted one at a time<sup><a href="#src-43" aria-label="Source 43">43</a> <a href="#src-63" aria-label="Source 63">63</a></sup></td></tr>
+              <tr><td data-h="Question to ask">6. Do you know the share of AI-generated material in data used to train or fine-tune a model?</td><td data-h="Why it is on the list">The NIST Generative AI Profile lists this check for training data<sup><a href="#src-43" aria-label="Source 43">43</a></sup></td></tr>
+              <tr><td data-h="Question to ask">7. Do you test that labels and masking rules still block access after a platform change?</td><td data-h="Why it is on the list">The Microsoft 365 Copilot Chat bug and EchoLeak both got past controls that were switched on<sup><a href="#src-56" aria-label="Source 56">56</a> <a href="#src-57" aria-label="Source 57">57</a></sup></td></tr>
+              <tr><td data-h="Question to ask">8. Who switches on AI-assisted tagging, and who owns the masking policy that a tag triggers?</td><td data-h="Why it is on the list">In Snowflake and Databricks Unity Catalog, a policy applies automatically once the tag is present<sup><a href="#src-52" aria-label="Source 52">52</a> <a href="#src-53" aria-label="Source 53">53</a></sup></td></tr>
+              <tr><td data-h="Question to ask">9. Does each class of data have a retention period and a rule that enforces it?</td><td data-h="Why it is on the list">Some organizations in the European review had difficulty defining retention periods. The FTC required Blackbaud to adopt a retention schedule<sup><a href="#src-33" aria-label="Source 33">33</a> <a href="#src-35" aria-label="Source 35">35</a></sup></td></tr>
+              <tr><td data-h="Question to ask">10. Is there a written erasure procedure that covers backups and AI copies, and records what you are unable to remove from a model?</td><td data-h="Why it is on the list">Backups were the weak point in the European review. Removal from a trained model is not reliable today<sup><a href="#src-33" aria-label="Source 33">33</a> <a href="#src-62" aria-label="Source 62">62</a> <a href="#src-63" aria-label="Source 63">63</a></sup></td></tr>
+              <tr><td data-h="Question to ask">11. Which decisions stay with a person, by law or by policy?</td><td data-h="Why it is on the list">The EU AI Act requires human oversight of high-risk AI systems<sup><a href="#src-58" aria-label="Source 58">58</a></sup></td></tr>
+              <tr><td data-h="Question to ask">12. Is accuracy measured again on real questions, on a schedule?</td><td data-h="Why it is on the list">Anthropic's agent drifted from about 95% to about 65% accuracy within a month of launch<sup><a href="#src-50" aria-label="Source 50">50</a></sup></td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>Where human judgment stays mandatory</h3>
+          <ul>
+            <li><strong>Meaning:</strong> People decide what a business term means. In the Shift 2 tests, the definitions were written down before the AI tool answered.</li>
+            <li><strong>Approval of AI-written metadata:</strong> Uber and Grab both kept the data owner's review of AI-assigned tags<sup><a href="#src-7" aria-label="Source 7">7</a> <a href="#src-8" aria-label="Source 8">8</a></sup>.</li>
+            <li><strong>Erasure:</strong> People decide what to do when data is still inside a trained model, because no method removes it reliably.</li>
+            <li><strong>Oversight of high-risk AI:</strong> The EU AI Act makes human oversight a legal duty for high-risk systems.</li>
+          </ul>
+          <p>The readiness gap is real, but it is not the one usually described. It is not a gap between old pipelines and new models. It is the distance between the places company data is now stored and the places a company can account for.</p>
+          <p>Closing it is ordinary data management work: owners, lineage, retention and deletion, extended to every copy an AI tool makes. That work comes before the AI tool is switched on.</p>
+        </section>
+
+        <section id="sources">
+          <h2>Sources</h2>
+          <ol class="src">
+            <li id="src-1"><a href="https://www.lebow.drexel.edu/sites/default/files/2026-01/lebow-precisely-state-data-integrity-ai-readiness-2026.pdf"><span>2026 State of Data Integrity and AI Readiness (Drexel LeBow with Precisely)</span> — lebow.drexel.edu</a> · co-produced with a vendor (Precisely)</li>
+            <li id="src-2"><a href="https://www.census.gov/library/stories/2026/05/ai-use-businesses.html"><span>Large Firms With at Least 20 Employees Biggest AI Users</span> — census.gov</a></li>
+            <li id="src-3"><a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises"><span>Use of artificial intelligence in enterprises</span> — ec.europa.eu</a></li>
+            <li id="src-4"><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/economy"><span>AI Index Report 2026: Economy</span> — hai.stanford.edu</a></li>
+            <li id="src-5"><a href="https://barc.com/news/ai-is-in-production-at-97-of-organizations-but-no-control/"><span>AI is in production at 97% of organizations</span> — barc.com</a> · analyst firm, vendor-sponsored study</li>
+            <li id="src-6"><a href="https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html"><span>The Microstructure of AI Diffusion: Evidence from Firms, Business Functions, and Worker Tasks</span> — census.gov</a></li>
+            <li id="src-7"><a href="https://www.uber.com/de/en/blog/auto-categorizing-data-through-ai-ml/"><span>DataK9: Auto-categorizing an exabyte of data at field level through AI/ML</span> — uber.com</a> · company's own report</li>
+            <li id="src-8"><a href="https://engineering.grab.com/llm-powered-data-classification"><span>LLM-powered data classification</span> — engineering.grab.com</a> · company's own report</li>
+            <li id="src-9"><a href="https://www.databricks.com/blog/how-we-improved-databricksiq-llm-quality-ai-generated-table-comments"><span>How we improved DatabricksIQ LLM quality for AI-generated table comments</span> — databricks.com</a> · vendor</li>
+            <li id="src-10"><a href="https://www.getdbt.com/blog/new-dbt-labs-report-finds-ai-driven-acceleration-is-outpacing-trust-and-governance"><span>New dbt Labs report finds AI-driven acceleration is outpacing trust and governance</span> — getdbt.com</a> · vendor</li>
+            <li id="src-11"><a href="https://moderndata101.substack.com/p/modern-data-report-2026"><span>Modern Data Report 2026</span> — moderndata101.substack.com</a> · vendor-affiliated community survey</li>
+            <li id="src-12"><a href="https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/"><span>2025: The State of Generative AI in the Enterprise</span> — menlovc.com</a> · investor in AI companies</li>
+            <li id="src-13"><a href="https://www.ciodive.com/news/AI-project-fail-data-SPGlobal/742590/"><span>AI project failure rates are on the rise: report</span> — ciodive.com</a> · trade press reporting a research seller's survey</li>
+            <li id="src-14"><a href="https://storage.ghost.io/c/44/95/449506ca-034e-480f-9725-fcde08ef1cc1/content/files/2025/09/The-GenAI-Divide-STATE-OF-AI-IN-BUSINESS-2025.pdf"><span>The GenAI Divide: State of AI in Business 2025 (preliminary findings)</span> — storage.ghost.io</a> · third-party copy; the authors' project builds AI agent infrastructure</li>
+            <li id="src-15"><a href="https://ai.wharton.upenn.edu/wp-content/uploads/2025/10/2025-Wharton-GBK-AI-Adoption-Report_Full-Report.pdf"><span>2025 Wharton-GBK AI Adoption Report</span> — ai.wharton.upenn.edu</a></li>
+            <li id="src-16"><a href="https://www.rand.org/pubs/research_reports/RRA2680-1.html"><span>The Root Causes of Failure for Artificial Intelligence Projects and How They Can Succeed: Avoiding the Anti-Patterns of AI</span> — rand.org</a></li>
+            <li id="src-17"><a href="https://www.bis.org/publications/202311-implementation-reports-progress-adopting-principles-effective-risk-data-aggregation-and-risk-reporting.pdf"><span>Progress in adopting the Principles for effective risk data aggregation and risk reporting</span> — bis.org</a></li>
+            <li id="src-18"><a href="https://edmcouncil.org/wp-content/uploads/2026/05/EDMA-Global-Data-Management-Benchmark-Report_2026.pdf"><span>Global Data Management Benchmark Report 2026</span> — edmcouncil.org</a> · industry association that sells its own maturity framework</li>
+            <li id="src-19"><a href="https://www.archives.gov/files/records-mgmt/resources/federal-agency-records-management-report-2024.pdf"><span>Federal Agency Records Management 2024 Annual Report</span> — archives.gov</a></li>
+            <li id="src-20"><a href="https://www.cloudera.com/about/news-and-blogs/press-releases/2026-03-05-only-7-percent-of-enterprises-say-their-data-is-completely-ready-for-ai-according-to-new-report-from-cloudera-and-harvard-business-review-analytic-services-reveals.html"><span>Only 7% of enterprises say their data is completely ready for AI</span> — cloudera.com</a> · vendor</li>
+            <li id="src-21"><a href="https://en.wikipedia.org/wiki/Unstructured_data"><span>Unstructured data</span> — en.wikipedia.org</a></li>
+            <li id="src-22"><a href="https://www.cmswire.com/information-management/deconstructing-a-content-management-urban-legend"><span>Deconstructing a Content Management Urban Legend</span> — cmswire.com</a> · press; author then led an industry association</li>
+            <li id="src-23"><a href="https://tdwi.org/articles/2007/09/05/unstructured-data-attacking-a-myth.aspx"><span>Unstructured Data: Attacking a Myth</span> — tdwi.org</a> · training and research firm</li>
+            <li id="src-24"><a href="https://www.splunk.com/content/dam/splunk2/en_us/gated/white-paper/the-state-of-dark-data.pdf"><span>The State of Dark Data</span> — splunk.com</a> · vendor</li>
+            <li id="src-25"><a href="https://www.komprise.com/report"><span>Komprise State of Unstructured Data Management Report 2026</span> — komprise.com</a> · vendor</li>
+            <li id="src-26"><a href="https://arxiv.org/html/2609.31342v1"><span>Stale-Document Poisoning: When Outdated Retrieval Overrides Correct Model Answers</span> — arxiv.org</a></li>
+            <li id="src-27"><a href="https://www.bankingsupervision.europa.eu/press/supervisory-newsletters/newsletter/2025/html/ssm.nl250219.en.html"><span>Sound risk data reporting: key to better decision-making and resilience</span> — bankingsupervision.europa.eu</a></li>
+            <li id="src-28"><a href="https://www.audit.vic.gov.au/report/quality-victorias-critical-data-assets"><span>Quality of Victoria's Critical Data Assets</span> — audit.vic.gov.au</a></li>
+            <li id="src-29"><a href="https://www.sec.gov/news/press-release/2022-168"><span>Morgan Stanley Smith Barney to Pay $35 Million for Extensive Failures to Safeguard Personal Information of Millions of Customers</span> — sec.gov</a></li>
+            <li id="src-30"><a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/10/capita-fined-14m-for-data-breach-affecting-over-6m-people"><span>Capita fined £14m for data breach affecting over 6m people</span> — ico.org.uk</a></li>
+            <li id="src-31"><a href="https://occ.gov/news-issuances/news-releases/2024/nr-occ-2024-76.html"><span>OCC Amends Enforcement Action Against Citibank, Assesses $75 Million Civil Money Penalty</span> — occ.gov</a></li>
+            <li id="src-32"><a href="https://edmcouncil.org/wp-content/uploads/2023/06/EDMC_Cloud-Data-Management-Benchmark-Report_2023.pdf"><span>Cloud Data Management Benchmark Report 2023</span> — edmcouncil.org</a> · industry association that sells its own maturity framework</li>
+            <li id="src-33"><a href="https://www.edpb.europa.eu/system/files/documents/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf"><span>Coordinated Enforcement Action 2025: implementation of the right to erasure</span> — edpb.europa.eu</a></li>
+            <li id="src-34"><a href="https://www.cnil.fr/en/sanction-free-2026"><span>Sanction against Free Mobile and Free, January 2026</span> — cnil.fr</a></li>
+            <li id="src-35"><a href="https://www.ftc.gov/news-events/news/press-releases/2024/05/ftc-finalizes-order-blackbaud-related-allegations-firms-security-failures-led-data-breach"><span>FTC Finalizes Order with Blackbaud Related to Allegations the Firm's Security Failures Led to Data Breach</span> — ftc.gov</a></li>
+            <li id="src-36"><a href="https://www.kde.cs.uni-kassel.de/wp-content/uploads/lehre/ws2012-13/kdd/files/CRISPWP-0800.pdf"><span>CRISP-DM 1.0: Step-by-step data mining guide</span> — kde.cs.uni-kassel.de (university copy)</a></li>
+            <li id="src-37"><a href="https://ukdataservice.ac.uk/learning-hub/data-producer-support/foundations-of-research-data-management/data-lifecycle/"><span>Data lifecycle</span> — ukdataservice.ac.uk</a></li>
+            <li id="src-38"><a href="https://www.usgs.gov/data-management/data-lifecycle"><span>Science Data Lifecycle Model</span> — usgs.gov</a></li>
+            <li id="src-39"><a href="https://www.dcc.ac.uk/guidance/curation-lifecycle-model"><span>Curation Lifecycle Model</span> — dcc.ac.uk</a></li>
+            <li id="src-40"><a href="https://learn.microsoft.com/en-us/copilot/manage/copilot-personalization-memory"><span>Copilot personalization and memory</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-41"><a href="https://arxiv.org/abs/2404.01413"><span>Is Model Collapse Inevitable? (arXiv:2404.01413)</span> — arxiv.org</a></li>
+            <li id="src-42"><a href="https://arxiv.org/abs/2410.16713"><span>Collapse or Thrive? (arXiv:2410.16713)</span> — arxiv.org</a></li>
+            <li id="src-43"><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"><span>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)</span> — nvlpubs.nist.gov</a></li>
+            <li id="src-44"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11269175/"><span>AI models collapse when trained on recursively generated data (Nature, 2024)</span> — pmc.ncbi.nlm.nih.gov</a></li>
+            <li id="src-45"><a href="https://aclanthology.org/2026.acl-long.1475/"><span>LLM-Generated Text May Harm Your Retrieval! A Robust Detection Strategy for Retrieval-Augmented Generation</span> — aclanthology.org</a></li>
+            <li id="src-46"><a href="https://arxiv.org/abs/2311.07509"><span>A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model's Accuracy for Question Answering on Enterprise SQL Databases</span> — arxiv.org</a> · vendor-authored (data.world)</li>
+            <li id="src-47"><a href="https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026"><span>Semantic Layer vs. text-to-SQL: 2026 benchmark</span> — docs.getdbt.com</a> · vendor</li>
+            <li id="src-48"><a href="https://arxiv.org/abs/2604.25149"><span>Semantic Layers for Reliable LLM-Powered Data Analytics: A Paired Benchmark of Accuracy and Hallucination Across Three Frontier Models</span> — arxiv.org</a> · authors' affiliation not stated</li>
+            <li id="src-49"><a href="https://www.atscale.com/blog/semantic-layer-text-to-sql-accuracy/"><span>A better LLM isn't the biggest upgrade for Text-to-SQL</span> — atscale.com</a> · vendor</li>
+            <li id="src-50"><a href="https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude"><span>How Anthropic enables self-service data analytics with Claude</span> — claude.com</a> · vendor, measuring its own product</li>
+            <li id="src-51"><a href="https://arxiv.org/html/2504.10950v2"><span>Unveiling Challenges for LLMs in Enterprise Data Engineering (arXiv:2504.10950)</span> — arxiv.org</a> · academic study with an SAP co-author</li>
+            <li id="src-52"><a href="https://docs.snowflake.com/en/user-guide/tag-based-masking-policies"><span>Tag-based masking policies</span> — docs.snowflake.com</a> · vendor documentation</li>
+            <li id="src-53"><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/"><span>Unity Catalog attribute-based access control (ABAC)</span> — docs.databricks.com</a> · vendor documentation</li>
+            <li id="src-54"><a href="https://docs.aws.amazon.com/lake-formation/latest/dg/tag-based-access-control.html"><span>Lake Formation tag-based access control</span> — docs.aws.amazon.com</a> · vendor documentation</li>
+            <li id="src-55"><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-classification"><span>Data Classification</span> — docs.databricks.com</a> · vendor documentation</li>
+            <li id="src-56"><a href="https://www.itpro.com/technology/artificial-intelligence/microsoft-copilot-bug-saw-ai-snoop-on-confidential-emails-after-it-was-told-not-to"><span>Microsoft Copilot bug saw AI snoop on confidential emails after it was told not to</span> — itpro.com</a> · press</li>
+            <li id="src-57"><a href="https://arxiv.org/abs/2509.10540"><span>EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System</span> — arxiv.org</a></li>
+            <li id="src-58"><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"><span>Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 14: Human oversight</span> — eur-lex.europa.eu</a></li>
+            <li id="src-59"><a href="https://www.gartner.com/en/newsroom/press-releases/2026-03-11-gartner-announces-top-predictions-for-data-and-analytics-in-2026"><span>Gartner Announces Top Predictions for Data and Analytics in 2026</span> — gartner.com</a> · analyst firm</li>
+            <li id="src-60"><a href="https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted"><span>Change and delete detection for indexers in Azure AI Search</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-61"><a href="https://docs.pinecone.io/guides/production/data-deletion"><span>Data deletion</span> — docs.pinecone.io</a> · vendor documentation</li>
+            <li id="src-62"><a href="https://cnil.fr/en/ensuring-and-facilitating-exercise-data-subjects-rights"><span>Ensuring and facilitating the exercise of data subjects' rights</span> — cnil.fr</a></li>
+            <li id="src-63"><a href="https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/publikationen/DSK/orientierungshilfen/2025-DSK-OH_RAG.pdf"><span>Orientierungshilfe zu datenschutzrechtlichen Besonderheiten generativer KI-Systeme mit RAG-Methode</span> — datenschutz-berlin.de</a></li>
+            <li id="src-64"><a href="https://arxiv.org/abs/2505.16831"><span>Unlearning Isn't Deletion (arXiv:2505.16831)</span> — arxiv.org</a></li>
+            <li id="src-65"><a href="https://arxiv.org/abs/2410.16454"><span>Catastrophic Failure of LLM Unlearning via Quantization (arXiv:2410.16454)</span> — arxiv.org</a></li>
+            <li id="src-66"><a href="https://arxiv.org/abs/2606.18497"><span>Ghost Vectors (preprint, arXiv:2606.18497)</span> — arxiv.org</a></li>
+            <li id="src-67"><a href="https://www.landed.jobs/reports/state-of-ai-native-jobs"><span>The State of AI-Native Jobs 2026</span> — landed.jobs</a> · job board</li>
+            <li id="src-68"><a href="https://www.velza.com/jobs/skills/context-engineering/"><span>Context engineering jobs</span> — velza.com</a> · job aggregator</li>
+          </ol>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Stephen Groff.</p>
+  </footer>
+</body>
+</html>
