@@ -119,6 +119,63 @@ test('reduced motion: no rotation and a still hole', async () => {
   });
 });
 
+// Ruling P: reduced motion shows all five cards stacked, as without script; nothing rotates, every "prove it" is reachable.
+test('reduced motion: all five cards show, stacked, and Tab reaches all five "prove it" links', async () => {
+  await withPage({ reducedMotion: 'reduce' }, async (page, errors) => {
+    const r = await page.evaluate(() => {
+      const op = (node) => { let o = 1; for (let e = node; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return o; };
+      const cards = [...document.querySelectorAll('.lp-card')];
+      const b = cards.map((e) => e.getBoundingClientRect());
+      return {
+        n: cards.length,
+        shown: cards.filter((e) => e.getClientRects().length && op(e) === 1 && getComputedStyle(e).visibility === 'visible').length,
+        overlaps: b.flatMap((x, i) => b.slice(i + 1).filter((y) => x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom)).length,
+      };
+    });
+    assert.deepEqual(r, { n: 5, shown: 5, overlaps: 0 });
+    const reached = new Set();
+    for (let i = 0; i < 20; i++) {
+      await page.keyboard.press('Tab');
+      const a = await page.evaluate(() => {
+        const e = document.activeElement, c = e.closest('.lp-card');
+        return { prove: e.matches('a.lp-prove') && !!c, card: c ? c.dataset.card : null, text: e.textContent.trim(), visible: e.getClientRects().length > 0 };
+      });
+      if (a.prove && a.visible) reached.add(a.card);
+      if (a.text === 'Résumé') break;
+    }
+    assert.equal(reached.size, 5, `"prove it" links reached: ${[...reached].join(', ')}`);
+    assert.deepEqual(errors, []);
+  });
+});
+
+// Ruling P: with motion, screen readers get one static list of the five cards; the rotating deck is hidden from them.
+test('motion on: a static list of the five cards for screen readers, and the rotating deck is aria-hidden', async () => {
+  await withPage({}, async (page, errors) => {
+    assert.equal(await page.getAttribute('#lp-cards .lp-deck', 'aria-hidden'), 'true');
+    const cards = page.locator('#lp-cards');
+    assert.equal(await cards.getByRole('listitem').count(), 5, 'five items in the accessibility tree');
+    const links = cards.getByRole('link');
+    assert.equal(await links.count(), 5, 'five links in the accessibility tree (none from the deck)');
+    const titles = await page.$$eval('.lp-deck .lp-card h2', (hs) => hs.map((h) => h.textContent.trim()));
+    for (const [i, t] of titles.entries()) {
+      assert.equal(await links.nth(i).getAttribute('href'), await page.locator('.lp-deck a.lp-prove').nth(i).getAttribute('href'));
+      assert.match(await links.nth(i).textContent(), new RegExp(`prove it: ${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+    }
+    assert.match(await cards.ariaSnapshot(), /listitem/);
+    // keyboard focus on a list link shows its card, with the ring on that card's own "prove it"
+    for (let i = 0; i < 6; i++) {
+      await page.keyboard.press('Tab');
+      if (await page.evaluate(() => document.activeElement.matches('.lp-sr-cards a[data-card="2"]'))) break;
+    }
+    const f = await page.evaluate(() => {
+      const on = document.querySelector('.lp-card.on'), a = on.querySelector('a.lp-prove'), cs = getComputedStyle(a);
+      return { card: window.Landing.state().card, kf: a.classList.contains('kf'), ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 };
+    });
+    assert.deepEqual(f, { card: 2, kf: true, ring: true });
+    assert.deepEqual(errors, []);
+  });
+});
+
 test('disk size: about 420px across at 1440 x 900', async () => {
   await withPage({}, async (page) => {
     const d = await page.evaluate(() => window.Landing._hole().coreRect().disk * 2);
