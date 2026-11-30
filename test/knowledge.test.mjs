@@ -9,8 +9,11 @@ const root = resolve(import.meta.dirname, '..');
 const load = (n) => JSON.parse(readFileSync(join(root, 'src/_data', `${n}.json`), 'utf8'));
 const data = {
   site: load('site'), home: load('home'), experience: load('experience'),
-  resume: load('resume'), projects: load('projects'),
+  resume: load('resume'), projects: load('projects'), builds: load('builds'),
 };
+// The names that never show on the site (spec, "Never show"); the pack uses the public names instead.
+const BANNED = ['Kyber Praxis', 'Praxis Fasti', 'Steppenwolf', 'Sprint Telemetry', 'Jobscan Board', 'Journal'];
+const banned = new RegExp(`\\b(${BANNED.join('|')})\\b`, 'i');
 
 test('pack has sequential ids, absolute urls, and plain text', () => {
   const pack = buildKnowledgePack(data);
@@ -77,7 +80,45 @@ test('every source url resolves to a built page, and its #fragment matches an id
   }
 });
 
-test('expertise source cites the #expertise section, not the projects grid', () => {
+test('expertise source cites the résumé (the landing page has no #expertise section)', () => {
   const src = buildKnowledgePack(data).sources.find((s) => s.title === data.home.expertise.title);
-  assert.equal(src.url, `${data.site.url}/#expertise`);
+  assert.equal(src.url, `${data.site.url}/resume/`);
+});
+
+test('profile (with the hero facts) cites the résumé', () => {
+  const src = buildKnowledgePack(data).sources.find((s) => s.title === 'Profile');
+  assert.equal(src.url, `${data.site.url}/resume/`);
+  assert.match(src.text, /10\+ years of enterprise reporting/);
+});
+
+test('an "AI Builds" source cites /#builds with the public build, tool and case-study names and summaries', () => {
+  const src = buildKnowledgePack(data).sources.find((s) => s.title === 'AI Builds');
+  assert.ok(src, 'AI Builds source');
+  assert.equal(src.url, `${data.site.url}/#builds`);
+  for (const n of ['Task Telemetry', 'Quant Radar', 'Ops Telemetry', 'Jobscan', 'Reimagined Sprint Board', 'Algorithmic Signal Detection']) assert.ok(src.text.includes(n), n);
+  assert.match(src.text, /systematic model can score altcoins/, 'tool summary');
+});
+
+test('the AI Builds source carries no story lines and no null or placeholder text', () => {
+  const src = buildKnowledgePack(data).sources.find((s) => s.title === 'AI Builds');
+  for (const b of data.builds) for (const p of b.pairs) for (const line of Object.values(p.story || {})) {
+    assert.ok(!src.text.includes(line), `story line leaked: ${line}`);
+  }
+  assert.doesNotMatch(src.text, /\bnull\b|undefined|Coming soon|placeholder/i);
+});
+
+test('project sources use the public names; no source title or text has a never-show name', () => {
+  const pack = buildKnowledgePack(data);
+  const titles = pack.sources.map((s) => s.title);
+  for (const t of ['Project: Task Telemetry', 'Project: Ops Telemetry', 'Project: Quant Radar', 'Project: Jobscan']) assert.ok(titles.includes(t), t);
+  for (const s of pack.sources) {
+    assert.doesNotMatch(s.title, banned, s.title);
+    assert.doesNotMatch(s.text, banned, `${s.title} text`);
+  }
+});
+
+test('build passes the builds data to /chat/knowledge.json', async () => {
+  const out = await build();
+  const pack = JSON.parse(readFileSync(join(out, 'chat/knowledge.json'), 'utf8'));
+  assert.ok(pack.sources.some((s) => s.title === 'AI Builds' && s.url.endsWith('/#builds')));
 });
