@@ -58,12 +58,14 @@ const record = (page) => page.evaluate(() => {
   const log = (window.__fly = []), t0 = performance.now();
   (function f() { log.push({ t: performance.now() - t0, y: window.scrollY }); if (log.length < 2000) requestAnimationFrame(f); })();
 });
-// The first and last frame on which scrollY changed.
+// The first and last frame on which scrollY changed, and the longest gap between two recorded frames from the one
+// before the first change to the last change (a slow machine can drop frames mid-glide).
 const moved = (page) => page.evaluate(() => {
   const L = window.__fly;
-  let first = -1, last = -1;
-  for (let i = 1; i < L.length; i++) if (L[i].y !== L[i - 1].y) { if (first < 0) first = L[i].t; last = L[i].t; }
-  return { first, last, end: L[L.length - 1].y };
+  let first = -1, last = -1, i0 = -1, i1 = -1, gap = 0;
+  for (let i = 1; i < L.length; i++) if (L[i].y !== L[i - 1].y) { if (first < 0) { first = L[i].t; i0 = i - 1; } last = L[i].t; i1 = i; }
+  for (let i = i0 + 1; i0 >= 0 && i <= i1; i++) gap = Math.max(gap, L[i].t - L[i - 1].t);
+  return { first, last, end: L[L.length - 1].y, gap };
 });
 // Is the element's whole box inside the viewport, below the sticky bar?
 const inView = (page, sel) => page.evaluate((sel) => {
@@ -86,10 +88,19 @@ test('AI Builds glides for 1.5 s and lands on the build tabs, focus on the selec
       await page.click('a[data-go="builds"]');
       await page.waitForTimeout(500);
       assert.equal(await page.evaluate(() => document.documentElement.style.scrollBehavior), 'auto', 'smooth scrolling is off during the flight');
-      await page.waitForTimeout(1600);
+      // wait for the glide to end (it restores scroll-behavior), then two more recorded frames so its last move is logged
+      await page.waitForFunction(() => document.documentElement.style.scrollBehavior === '', null, { timeout: 6000 });
+      const n = await page.evaluate(() => window.__fly.length);
+      await page.waitForFunction((n) => window.__fly.length >= n + 2, n);
       const m = await moved(page);
       const dur = m.last - m.first;
-      assert.ok(dur >= 1200 && dur <= 1600, `${vp.width}: the scroll moved for ${Math.round(dur)} ms`);
+      // The glide follows the clock, not frames: it lands on the first frame at or after 1.5 s, and its eased start and
+      // end move under a pixel for a few frames, so with smooth frames the moves seen span about 1.35-1.5 s (window
+      // 1200-1600 ms). A late frame can stretch or shrink that by up to one frame gap at each end, so on a slow runner
+      // (CI once measured 1664 ms) the window widens by the longest gap seen beyond 50 ms.
+      const slack = Math.max(0, m.gap - 50);
+      assert.ok(dur >= 1200 - 2 * slack && dur <= 1600 + slack,
+        `${vp.width}: the scroll moved for ${Math.round(dur)} ms (longest frame gap ${Math.round(m.gap)} ms)`);
       assert.ok(Math.abs(m.end - to) <= 1, `${vp.width}: landed at ${m.end}, target ${to}`);
       assert.equal(await page.evaluate(() => document.documentElement.style.scrollBehavior), '', 'restored after the flight');
       const tabs = await inView(page, '.lp-tabs');
