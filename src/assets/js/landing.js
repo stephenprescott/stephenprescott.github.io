@@ -467,6 +467,30 @@
   cardsEl.addEventListener('focusout', function (e) { if (!cardsEl.contains(e.relatedTarget)) focusP = false; });
   requestAnimationFrame(tick);
 
+  /* Ruling P. While the deck rotates it is hidden from screen readers and its links leave the tab order; the static,
+     visually hidden list (partials/landing.njk) stands for it, each card read once and none replaced silently.
+     Keyboard focus on one of the list's links shows its card, with the ring drawn on that card's own "prove it"
+     (.kf), so focus is never invisible. Under reduced motion nothing rotates: all five cards show, stacked
+     (landing.css), and the list is hidden again. */
+  var srList = $('.lp-sr-cards', cardsEl), deckLinks = $$('a.lp-prove', deck);
+  function deckA11y() {
+    if (!srList) return;
+    var rot = !RM && NC > 1;
+    srList.hidden = !rot;
+    if (rot) deck.setAttribute('aria-hidden', 'true'); else deck.removeAttribute('aria-hidden');
+    deckLinks.forEach(function (a) { if (rot) a.tabIndex = -1; else a.removeAttribute('tabindex'); });
+  }
+  if (srList) {
+    srList.addEventListener('focusin', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-card]');
+      if (!a) return;
+      var i = +a.dataset.card;
+      showCard(i);
+      deckLinks.forEach(function (d, k) { d.classList.toggle('kf', k === i && a.matches(':focus-visible')); });
+    });
+    srList.addEventListener('focusout', function () { deckLinks.forEach(function (d) { d.classList.remove('kf'); }); });
+  }
+
   /* ============ fly: the 1.5 s glide, the orange links, arriving hashes ============ */
   /* exactly 1.5 s, eased in and out, driven frame by frame (the descent is scroll-linked, so it follows). The root's
      smooth scroll-behavior is switched off while it flies so the two never fight; the visitor's own scrolling cancels it. */
@@ -583,10 +607,13 @@
   reduceMQ.addEventListener && reduceMQ.addEventListener('change', function (e) {
     RM = e.matches;
     if (RM) { hero.style.opacity = ''; lists.style.opacity = ''; if (cue) cue.style.opacity = ''; }
-    layout();
+    layout(); deckA11y();
   });
 
   layout();
+  /* after the first layout, so the fail-safe (which ignores errors once window.Landing is set) can't strand the
+     deck hidden from screen readers */
+  deckA11y();
   /* window.Landing is the ready signal: from here on the fail-safe in layouts/landing.njk ignores script errors */
   window.Landing = {
     state: function () {

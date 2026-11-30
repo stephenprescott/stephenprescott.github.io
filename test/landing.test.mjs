@@ -231,6 +231,9 @@ test('data is escaped: HTML in names renders as text, in attributes and in the J
   assert.equal($('a.tw').first().attr('aria-label'), `Open the tool: ${evil} tool 1 (opens in a new tab)`);
   assert.equal($('a.tw').first().attr('href'), 'https://example.org/?a=1&b="2"');
   assert.equal(text($('.lp-card').first().find('.lp-prove .sr-only')), `: ${evil}`);
+  // the screen readers' static list of the cards
+  assert.equal(text($('.lp-sr-cards li').first().find('h2')), evil);
+  assert.equal(text($('.lp-sr-cards li').first().find('a .sr-only')), `: ${evil}`);
   const json = $('script#lp-builds').html();
   assert.doesNotMatch(json, /[<>]/);
   assert.doesNotMatch(json, /<\/script/i);
