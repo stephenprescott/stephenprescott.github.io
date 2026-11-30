@@ -7,7 +7,7 @@ import { build } from './helpers/build.mjs';
 
 // Size budgets for the landing page (v2, "Dossier"), on the built, unminified files.
 // Each limit is the measured size x 1.15, rounded up to the next KB. Measured 2026-11-29 (bytes): universe.js 62028,
-// landing.js 33719, landing.css 32077 + shell.css 8232 = 40309, chat-shell.css 3278.
+// landing.js 33719, landing.css 32171 + shell.css 8232 = 40403, chat-shell.css 3278.
 const KB = 1024;
 const BUDGET = {
   'universe.js': 70 * KB,
