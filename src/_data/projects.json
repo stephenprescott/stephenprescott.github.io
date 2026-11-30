@@ -25,7 +25,7 @@
         },
         {
           "label": "Live demo",
-          "value": "https://groffia.github.io/data-central/journey/"
+          "value": "https://stephenprescott.github.io/data-central/ai-journey/"
         }
       ],
       "problem": "A data platform is hard to explain: the dashboard is visible, but the steps behind it, and what protects the numbers when bad data arrives, are not.",
@@ -134,10 +134,6 @@
         {
           "label": "Timeline",
           "value": "2026"
-        },
-        {
-          "label": "Sample-data demo",
-          "value": "https://groffia.github.io/pipeline-demo/"
         }
       ],
       "problem": "Searching for a job means checking many sources, seeing the same postings again and judging each against the same criteria by hand.",

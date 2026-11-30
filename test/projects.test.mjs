@@ -116,5 +116,8 @@ test('jobscan is described plainly as a job-search tool', () => {
 });
 test('data central links to the live journey', () => {
   const d = launchProjects.find((p) => p.slug === 'data-central');
-  assert.match(JSON.stringify(d), /groffia\.github\.io\/data-central\/journey\//);
+  assert.match(JSON.stringify(d), /stephenprescott\.github\.io\/data-central\/ai-journey\//);
+});
+test('no project mentions the Groffia account', () => {
+  assert.doesNotMatch(JSON.stringify(launchProjects), /groffia/i);
 });
