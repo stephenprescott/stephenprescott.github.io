@@ -20,6 +20,10 @@ const home = data('home.json');
 const builds = data('builds.json');
 const buildsData = buildBuildsData(builds);
 const caps = home.capabilities;
+// Everything about the builds below is read from builds.json, so editing its content never fails these tests.
+const allPairs = buildsData.all.flatMap((b) => b.pairs);
+const toolLinks = allPairs.filter((p) => p.tool.open).length;
+const caseLinks = allPairs.filter((p) => p.caseStudy && p.caseStudy.href).length;
 
 const text = (el) => el.text().replace(/\s+/g, ' ').trim();
 // Text a sighted visitor reads: screen-reader-only spans left out.
@@ -106,11 +110,11 @@ test('tabs: the five main builds, then "Other projects" with its menu', async ()
   const other = list.find('button.tb.tb-other[role=tab][aria-haspopup=menu]');
   assert.equal(other.length, 1);
   const menu = $('#builds ul#lp-other[role=menu]');
-  assert.deepEqual(menu.find('li[role=menuitemradio]').map((_, li) => text($(li))).get(), ['Role Telemetry', 'Pulse Ledger']);
-  assert.deepEqual(menu.find('li[role=menuitemradio]').map((_, li) => li.attribs['data-build']).get(), ['role-telemetry', 'pulse-ledger']);
+  assert.deepEqual(menu.find('li[role=menuitemradio]').map((_, li) => text($(li))).get(), buildsData.other.map((b) => b.name));
+  assert.deepEqual(menu.find('li[role=menuitemradio]').map((_, li) => li.attribs['data-build']).get(), buildsData.other.map((b) => b.id));
 });
 
-test('every build rendered: seven sections in data order', async () => {
+test('every build rendered: one section per build, in data order', async () => {
   const $ = await page();
   assert.deepEqual($('#builds section.lp-build').map((_, s) => s.attribs['data-build']).get(), buildsData.all.map((b) => b.id));
   assert.deepEqual($('section.lp-build h2.lp-bname').map((_, h) => text($(h))).get(), buildsData.all.map((b) => b.name));
@@ -120,21 +124,26 @@ test('every build rendered: seven sections in data order', async () => {
     assert.deepEqual(s.find('article.dz').map((_, a) => a.attribs['data-pair']).get(), b.pairs.map((_, i) => String(i)));
     assert.equal(s.find('.lp-pairs button.pk').length, b.pairs.length > 1 ? b.pairs.length : 0, b.name);
   }
-  const dc = section($, 'Data Central');
-  assert.deepEqual(dc.find('button.pk').map((_, b) => b.attribs['data-pair']).get(), ['0', '1', '2']);
+  const multi = buildsData.all.find((b) => b.pairs.length > 1);
+  if (multi) assert.deepEqual(section($, multi.name).find('button.pk').map((_, b) => b.attribs['data-pair']).get(), multi.pairs.map((_, i) => String(i)));
 });
 
 test('tool window: one link per tool, opening in a new tab; tools without a URL say "Tool coming soon"', async () => {
   const $ = await page();
-  const dl = dossier($, 'Data Lifecycle');
-  const tw = dl.find('a.tw');
-  assert.equal(tw.attr('href'), 'https://groffia.github.io/data-central/journey/');
-  assert.equal(tw.attr('target'), '_blank');
-  assert.equal(tw.attr('rel'), 'noopener');
-  assert.match(text(tw), /Open the tool/);
-  const soon = dossier($, 'AI Data Lifecycle');
-  assert.equal(soon.find('a.tw').length, 0);
-  assert.match(text(soon.find('div.tw.tw-soon')), /Tool coming soon/);
+  const live = allPairs.find((p) => p.tool.open), none = allPairs.find((p) => !p.tool.open);
+  const dl = dossier($, (live || allPairs[0]).tool.name);
+  if (live) {
+    const tw = dl.find('a.tw');
+    assert.equal(tw.attr('href'), live.tool.open);
+    assert.equal(tw.attr('target'), '_blank');
+    assert.equal(tw.attr('rel'), 'noopener');
+    assert.match(text(tw), /Open the tool/);
+  }
+  if (none) {
+    const soon = dossier($, none.tool.name);
+    assert.equal(soon.find('a.tw').length, 0);
+    assert.match(text(soon.find('div.tw.tw-soon')), /Tool coming soon/);
+  }
   $('article.dz').each((_, a) => {
     const tool = text($(a).find('.dz-n').first());
     const pair = builds.flatMap((b) => b.pairs).find((p) => p.tool.name === tool);
@@ -146,18 +155,27 @@ test('tool window: one link per tool, opening in a new tab; tools without a URL 
 
 test('case-study foot: a real page links, a missing one says "Coming soon", none means no foot', async () => {
   const $ = await page();
-  const cal = dossier($, 'Ops Telemetry').find('.dz-case');
-  assert.equal(text(cal.find('.dz-cn')), 'Reimagined Ops Calendar');
-  const read = cal.find('a.dz-read');
-  assert.equal(read.attr('href'), '/case-studies/calendar-devops-tools/');
-  assert.equal(seen($, read), 'Read the case study →');
-  const dlm = dossier($, 'AI Data Lifecycle').find('.dz-case');
-  assert.equal(dlm.find('a.dz-read').length, 0);
-  assert.equal(text(dlm.find('span.dz-soon')), 'Coming soon');
+  for (const p of allPairs) {
+    const foot = dossier($, p.tool.name).find('.dz-case');
+    if (!p.caseStudy) { assert.equal(foot.length, 0, `${p.tool.name}: no foot`); continue; }
+    assert.equal(text(foot.find('.dz-cn')), p.caseStudy.name);
+    if (p.caseStudy.href) {
+      const read = foot.find('a.dz-read');
+      assert.equal(read.attr('href'), p.caseStudy.href);
+      assert.equal(seen($, read), 'Read the case study →');
+    } else {
+      assert.equal(foot.find('a.dz-read').length, 0, p.tool.name);
+      assert.equal(text(foot.find('span.dz-soon')), 'Coming soon');
+    }
+  }
+  // Role Telemetry has no case study (a rule Stephen fixed)
   assert.equal(section($, 'Role Telemetry').find('.dz-case').length, 0);
-  assert.equal(dossier($, 'Data Lifecycle').find('.dz-story > *').length, 3);
-  assert.deepEqual(dossier($, 'Data Lifecycle').find('.dz-story h4').map((_, h) => text($(h))).get(), ['Problem', 'Approach', 'Result']);
-  assert.equal(dossier($, 'Ontology').find('.dz-story').length, 0, 'no story when story is null');
+  for (const p of allPairs) {
+    const story = dossier($, p.tool.name).find('.dz-story');
+    if (!p.story) { assert.equal(story.length, 0, `${p.tool.name}: no story when story is null`); continue; }
+    assert.equal(story.children().length, 3, p.tool.name);
+    assert.deepEqual(story.find('h4').map((_, h) => text($(h))).get(), ['Problem', 'Approach', 'Result']);
+  }
 });
 
 test('removed sections: no results, expertise, work, contact, stats, forms or inline chat', async () => {
@@ -294,12 +312,12 @@ test('no-JS completeness: all cards, every build and every tool and case-study l
         assert.equal(overlap, false, `cards ${i} and ${j} overlap`);
       }
     }
-    assert.equal(await visible('section.lp-build'), 7);
-    assert.equal(await visible('article.dz'), 9);
-    assert.equal(await visible('.dz-tool .dz-n'), 9);
-    assert.equal(await visible('a.tw'), 3);
-    assert.equal(await visible('div.tw.tw-soon'), 6);
-    assert.equal(await visible('a.dz-read'), 5);
+    assert.equal(await visible('section.lp-build'), buildsData.all.length);
+    assert.equal(await visible('article.dz'), allPairs.length);
+    assert.equal(await visible('.dz-tool .dz-n'), allPairs.length);
+    assert.equal(await visible('a.tw'), toolLinks);
+    assert.equal(await visible('div.tw.tw-soon'), allPairs.length - toolLinks);
+    assert.equal(await visible('a.dz-read'), caseLinks);
     assert.equal(await visible('#lp-links a'), 5);
   } finally {
     await browser.close();
@@ -312,7 +330,8 @@ test('a new bare build renders: its tab sits before "Other projects", "Tool comi
     id: 'new-build', name: 'New Build', group: 'main',
     pairs: [{ tool: { name: 'New Tool', summary: null, open: null, drawing: 'graph' }, story: null, caseStudy: null }],
   };
-  const all = [...builds.slice(0, 5), extra, ...builds.slice(5)];
+  const lastMain = builds.map((b) => b.group).lastIndexOf('main');
+  const all = [...builds.slice(0, lastMain + 1), extra, ...builds.slice(lastMain + 1)];
   const out = await build('development', { buildsData: buildBuildsData(all) });
   const $ = cheerio.load(readFileSync(join(out, 'index.html'), 'utf8'));
   const tabs = $('.tb').map((_, b) => text($(b))).get();

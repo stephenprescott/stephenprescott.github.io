@@ -8,53 +8,42 @@ const home = JSON.parse(readFileSync(new URL('../src/_data/home.json', import.me
 const pairs = () => builds.flatMap((b) => b.pairs);
 const clone = () => JSON.parse(JSON.stringify(builds));
 
+// Expectations come from builds.json itself, so editing its content never fails the suite: only its shape and the
+// rules Stephen fixed are checked (Role Telemetry and Pulse Ledger sit in "Other projects", Role Telemetry has no
+// case study, no placeholder text, tool links null or https://, case-study links null or site paths).
 test('buildBuildsData splits main and other in file order', () => {
   const d = buildBuildsData(builds);
-  assert.deepEqual(d.main.map((b) => b.name), ['Data Central', 'Task Telemetry', 'Ops Telemetry', 'Baseline Telemetry', 'Telemetry Debrief']);
-  assert.deepEqual(d.other.map((b) => b.name), ['Role Telemetry', 'Pulse Ledger']);
-  assert.deepEqual(d.all.map((b) => b.index), [0, 1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(d.main.map((b) => b.id), builds.filter((b) => b.group === 'main').map((b) => b.id));
+  assert.deepEqual(d.other.map((b) => b.id), builds.filter((b) => b.group === 'other').map((b) => b.id));
+  assert.equal(d.main.length + d.other.length, builds.length);
+  assert.deepEqual(d.all.map((b) => b.index), builds.map((_, i) => i));
   assert.deepEqual(d.all.map((b) => b.slug), builds.map((b) => b.id));
 });
 
-test('Data Central has three pairs', () => {
-  const dc = builds.find((b) => b.name === 'Data Central');
-  assert.deepEqual(dc.pairs.map((p) => p.tool.name), ['Data Lifecycle', 'AI Data Lifecycle', 'Ontology']);
-  assert.deepEqual(dc.pairs.map((p) => p.caseStudy.name), ['DLM - Baseline', 'AI DLM - Autonomous DLM', 'Agentic Ontology']);
+test('Role Telemetry and Pulse Ledger are "Other projects", in that order', () => {
+  const other = buildBuildsData(builds).other.map((b) => b.name);
+  const [rt, pl] = [other.indexOf('Role Telemetry'), other.indexOf('Pulse Ledger')];
+  assert.ok(rt >= 0 && pl >= 0, other.join(', '));
+  assert.ok(rt < pl, other.join(', '));
 });
 
-test('case-study links follow the spec table', () => {
-  const hrefs = Object.fromEntries(pairs().filter((p) => p.caseStudy).map((p) => [p.caseStudy.name, p.caseStudy.href]));
-  assert.deepEqual(hrefs, {
-    'DLM - Baseline': '/projects/data-central/',
-    'AI DLM - Autonomous DLM': null,
-    'Agentic Ontology': null,
-    'Reimagined Sprint Board': '/case-studies/agile-modern-tools/',
-    'Reimagined Ops Calendar': '/case-studies/calendar-devops-tools/',
-    'Cognitive Grounding': '/case-studies/morning-journaling/',
-    'Execution Diagnostics': '/case-studies/end-of-day-reflection/',
-    'Algorithmic Signal Detection': null,
-  });
+test('every tool link is null or https://', () => {
+  for (const p of pairs()) {
+    assert.ok(p.tool.open === null || (typeof p.tool.open === 'string' && p.tool.open.startsWith('https://')), `${p.tool.name}: ${p.tool.open}`);
+  }
 });
 
-test('tool links follow the spec table', () => {
-  const opens = Object.fromEntries(pairs().map((p) => [p.tool.name, p.tool.open]));
-  assert.deepEqual(opens, {
-    'Data Lifecycle': 'https://groffia.github.io/data-central/journey/',
-    'AI Data Lifecycle': null,
-    Ontology: null,
-    'Task Telemetry': null,
-    'Ops Telemetry': 'https://claude.ai/artifact/GAGR9k39PRJhTpa1KSDhQG',
-    ZeroPoint: null,
-    MirrorLog: null,
-    Jobscan: 'https://groffia.github.io/pipeline-demo/',
-    'Quant Radar': null,
-  });
+test('every case-study link is null or a site path starting with /', () => {
+  for (const p of pairs().filter((x) => x.caseStudy)) {
+    const h = p.caseStudy.href;
+    assert.ok(h === null || (typeof h === 'string' && h.startsWith('/')), `${p.caseStudy.name}: ${h}`);
+  }
 });
 
 test('Role Telemetry has no case study', () => {
   const rt = builds.find((b) => b.name === 'Role Telemetry');
-  assert.equal(rt.pairs.length, 1);
-  assert.equal(rt.pairs[0].caseStudy, null);
+  assert.ok(rt.pairs.length >= 1);
+  for (const p of rt.pairs) assert.equal(p.caseStudy, null, p.tool.name);
 });
 
 test('assertBuilds accepts the real data', () => {
@@ -66,7 +55,7 @@ test('assertBuilds rejects bad data', () => {
     'duplicate ids': (b) => { b[1].id = b[0].id; },
     'group not main|other': (b) => { b[0].group = 'side'; },
     'zero pairs': (b) => { b[0].pairs = []; },
-    'caseStudy.href not starting with /': (b) => { b[1].pairs[0].caseStudy.href = 'case-studies/x/'; },
+    'caseStudy.href not starting with /': (b) => { b.flatMap((x) => x.pairs).find((p) => p.caseStudy).caseStudy.href = 'case-studies/x/'; },
     'non-https open': (b) => { b[0].pairs[0].tool.open = 'http://example.com/'; },
   };
   for (const [label, mutate] of Object.entries(cases)) {
