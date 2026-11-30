@@ -63,11 +63,17 @@ test('enhanced: html.lp-on, Landing.state() and Landing.flyTo, one build and one
 
 test('cards rotate every 4.32 s', async () => {
   await withPage({}, async (page) => {
+    // timed from one change to the next (card 1 -> 2): the time to page-ready under a loaded test run is not counted
     const ms = await page.evaluate(() => new Promise((res) => {
-      const t0 = performance.now();
-      (function poll() { if (window.Landing.state().card === 1) res(performance.now() - t0); else requestAnimationFrame(poll); })();
+      let t1 = 0;
+      (function poll() {
+        const c = window.Landing.state().card;
+        if (c === 1 && !t1) t1 = performance.now();
+        if (c === 2) return res(performance.now() - t1);
+        requestAnimationFrame(poll);
+      })();
     }));
-    assert.ok(ms >= 4000 && ms <= 4700, `card 0 -> 1 took ${Math.round(ms)} ms`);
+    assert.ok(ms >= 4000 && ms <= 4700, `card 1 -> 2 took ${Math.round(ms)} ms`);
   });
 });
 

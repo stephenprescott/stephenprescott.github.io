@@ -300,8 +300,13 @@ a.tw:focus-visible{transform:translateY(-4px)}
 .lp-fab:hover .lp-tip,.lp-fab:focus-visible .lp-tip{opacity:1;transform:translate(0,-50%)}
 .lp-fab[aria-expanded="true"] .lp-tip{opacity:0}
 
+/* ---------- the footer: the legal line only, inside the stage (the mockup's footer; overrides shell.css .sh-foot) ---------- */
+.lp-stage .sh-foot{position:relative;z-index:3;margin:0;padding:28px 20px 26px;border-top:0}
+.lp-stage .sh-foot-in{display:block;width:auto;margin:0;font-size:14px;text-align:left;color:var(--tert)}
+
 /* ---------- wide: the feature on the left two-thirds, the hole sticky in the right third ---------- */
 @media (min-width:760px){
+  .lp-stage .sh-foot{position:absolute;left:var(--padX,40px);bottom:0;padding:0 0 22px}
   .lp-stage{min-height:var(--stageH,640px)}
   #lp-hole{position:sticky;top:var(--barH,64px)}
   /* the defaults hold until landing.js measures (and without it): never wider than the viewport */
@@ -335,9 +340,9 @@ a.tw:focus-visible{transform:translateY(-4px)}
   .lp-bname{font-size:34px}
   .lp-pairs{gap:22px;margin:22px -20px 0;padding:0 20px}
   .pk{min-width:0}
-  /* the AI button parks at the stage's foot (landing.js: .park) and never sits on the explorer; the strip keeps it
-     clear of the last dossier. Not enhanced (the fail-safe gave up), it stays parked there. */
-  .lp-stage.lp-fab-on{padding-bottom:72px}
+  /* the AI button parks at the stage's foot, beside the footer (landing.js: .park), and never sits on the explorer;
+     the footer keeps its line clear of it. Not enhanced (the fail-safe gave up), it stays parked there. */
+  .lp-stage .sh-foot{padding-right:84px}
   html:not(.lp-on) .lp-fab{position:absolute;right:16px;bottom:14px}
 }
 
@@ -361,6 +366,7 @@ a.tw:focus-visible{transform:translateY(-4px)}
   html.lp-js .lp-card,html.lp-js .lp-card.on{opacity:1;visibility:visible;transition:none}
   html.lp-js .lp-card+.lp-card{margin-top:28px}
   .lp-stage{min-height:0!important;padding:0!important}
+  .lp-stage .sh-foot{position:static;padding:24px 0 0}
   .lp-ex{width:auto!important;margin:0!important;padding:24px 0 0!important}
   .lp-stk{height:auto!important;overflow:visible!important}
   html.lp-on .lp-build:not(.on),html.lp-on .lp-build>.dz:not(.on){display:block}

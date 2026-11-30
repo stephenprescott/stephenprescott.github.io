@@ -26,40 +26,22 @@ const out = resolve(outArg);
 await mkdir(out, { recursive: true });
 
 const WIDTHS = [[1440, 900], [1024, 768], [390, 844]];
-// section -> [site selector, mockup selector]; the hero shot runs from the top of the page (nav included) to the
-// top of the first section below it, so the space under the hero projects is part of the comparison.
+// section -> [site selector, mockup selector]: the top (name and capability cards), the AI Builds explorer and the
+// footer. The --motion shot runs from the top of the page to the top of the explorer.
 const SECTIONS = {
-  results: ['#results', '#numbers'],
-  expertise: ['#expertise', '#expertise'],
-  work: ['#work', '#work'],
-  contact: ['#contact', '#contact'],
-  footer: ['footer', 'footer.foot'],
+  top: ['#top', '#hero'],
+  builds: ['#builds', '#work'],
+  footer: ['footer', '#stage > footer'],
 };
-// elements whose boxes are recorded for both pages (site selector, mockup selector)
+// elements whose boxes are recorded for both pages (site selector, mockup selector); the first visible match counts
 const BOXES = {
-  nav: ['.sh-nav', '#nav'],
-  eyebrow: ['.lp-eyebrow', '.zen-text .eyebrow'],
-  headline: ['.lp-headline', '.zen-text .display'],
-  lede: ['.lp-lede', '.zen-text .lede'],
-  cta: ['.lp-cta', '.zen-text .cta'],
-  coreLabel: ['.lp-core-label', '#coreBtn'],
-  firstProject: ['.lp-projects > li:not(.lp-off)', '#skyHot > *, #mGrid > *'],
-  results: ['#results', '#numbers'],
-  resultsH2: ['#results .lp-h2', '#numbers .h2'],
-  stats: ['#results .lp-stats', '#numbers .stats'],
-  firstStat: ['#results .lp-stat', '#numbers .stat'],
-  expertise: ['#expertise', '#expertise'],
-  chart: ['.lp-starchart', '#chart'],
-  panel: ['.lp-panel', '#panel'],
-  legend: ['.lp-legend', '.legend'],
-  caption: ['.lp-cap', '#cap'],
-  work: ['#work', '#work'],
-  workList: ['#work .lp-acc, #work .lp-work', '#cases'],
-  firstWorkRow: ['#work .lp-item, #work .lp-row', '#cases > li'],
-  contact: ['#contact', '#contact'],
-  contactLinks: ['.lp-c-links', '.c-links'],
-  form: ['#contact form', '#contactForm'],
-  footer: ['footer', 'footer.foot'],
+  name: ['.lp-name', '.id h1'],
+  cards: ['#lp-cards', '#cards'],
+  links: ['#lp-links', '#links .bar'],
+  firstTab: ['.tb', '.tb'],
+  dossier: ['.dz', '.dz'],
+  toolWindow: ['a.tw', 'a.tile'],
+  footer: ['footer', '#stage > footer'],
 };
 
 // serve the built site
@@ -139,7 +121,6 @@ try {
     for (const [name, i] of [['site', 0], ['mockup', 1]]) {
       const { page } = pages[name];
       await settle(page);
-      await heroShot(page, SECTIONS.results[i], join(out, `${w}-hero-${name}.png`));
       for (const [sec, sels] of Object.entries(SECTIONS)) await shoot(page, sels[i], join(out, `${w}-${sec}-${name}.png`));
       await page.screenshot({ path: join(out, `${w}-full-${name}.png`), fullPage: true });
       report[w][name] = await boxes(page, i);
@@ -150,7 +131,7 @@ try {
       for (const [name, url, i] of [['site', siteUrl, 0], ['mockup', mockupUrl, 1]]) {
         const { ctx, page } = await open(browser, url, w, h, 'no-preference');
         await page.waitForTimeout(3000);
-        await heroShot(page, SECTIONS.results[i], join(out, `${w}-hero-motion-${name}.png`));
+        await heroShot(page, SECTIONS.builds[i], join(out, `${w}-hero-motion-${name}.png`));
         await ctx.close();
       }
     }

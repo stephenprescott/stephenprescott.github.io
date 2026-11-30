@@ -3,6 +3,7 @@
     server-rendered from home.capabilities and buildsData. landing.js enhances this markup through the ids,
     classes and data- hooks below (one card and one build at a time); universe.js draws on the two canvases. -#}
 {% from "components/dossier.njk" import dossier -%}
+{% from "components/shell-footer.njk" import shellFooter -%}
 
 <canvas id="lp-sky" aria-hidden="true"></canvas>
 
@@ -63,6 +64,9 @@
 {% endfor %}</section>
 {% endfor %}<p class="sr-only" id="lp-say" aria-live="polite"></p>
 </div>
+{#- The footer sits inside the stage, as in the mockup: the legal line only (the link row above holds LinkedIn and
+    Email); on wide screens at the stage's bottom left, on phones under the explorer, beside the parked AI button. -#}
+{{ shellFooter(site, true) }}
 </section>
 
 {#- The floating AI button: opens the chat panel (chat.js shows it and wires every [data-chat-open]). Only with a chat
