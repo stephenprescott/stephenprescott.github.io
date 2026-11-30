@@ -173,14 +173,14 @@
       {
         "tool": {
           "name": "Quant Radar",
-          "summary": "A research project that tests whether a systematic model can score altcoins and issue Buy, Neutral, Exit or Short signals, judged on return after trading costs.",
+          "summary": "A research project that tested whether a systematic model can score altcoins and issue Buy, Neutral, Exit or Short signals, judged on return after trading costs.",
           "open": null,
           "drawing": "signal"
         },
         "story": {
           "problem": "Can a systematic model score altcoins with signals that survive trading costs?",
           "approach": "Free data, walk-forward tests with written pass marks, and every attempt recorded.",
-          "result": "Research only and still in progress. No orders, and not trading advice."
+          "result": "Closed and archived. No tested rule was worth trading. Not trading advice."
         },
         "caseStudy": {
           "name": "Algorithmic Signal Detection",
