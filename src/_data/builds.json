@@ -157,7 +157,7 @@
         "tool": {
           "name": "Jobscan",
           "summary": "A job-search assistant I built with Claude in place of a paid subscription. It scans job sites on a schedule, scores each posting against written rules, and prepares each application from one approved resume and a file of confirmed facts. It never submits anything: a person reviews and sends.",
-          "open": null,
+          "open": "https://stephenprescott.github.io/demos/jobscan/",
           "drawing": "ranked"
         },
         "story": {
