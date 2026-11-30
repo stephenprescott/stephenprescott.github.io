@@ -24,17 +24,19 @@ test('landing page: reduced motion leaves no running animations', async () => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto(server.url + '/');
+  await page.waitForFunction(() => !!window.Landing);
   await page.waitForTimeout(200);
   assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
   await ctx.close();
 });
 
-test('landing page no longer loads motion.js, motion.css or the old landing scripts', async () => {
+test('landing page loads universe.js and landing.js, and no longer loads motion.js, motion.css or the old landing scripts', async () => {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   const res = await page.goto(server.url + '/');
   assert.equal(res.status(), 200);
-  for (const sel of ['link[href="/assets/css/motion.css"]', 'script[src="/assets/js/motion.js"]', 'script[src="/assets/js/roles.js"]', 'script[src="/assets/js/filter.js"]', '[data-reveal]']) assert.equal(await page.locator(sel).count(), 0, sel);
+  for (const s of ['universe.js', 'landing.js']) assert.equal(await page.locator(`script[src="/assets/js/${s}"]`).count(), 1, s);
+  for (const sel of ['link[href="/assets/css/motion.css"]', 'script[src="/assets/js/motion.js"]', 'script[src="/assets/js/roles.js"]', 'script[src="/assets/js/filter.js"]', 'script[src="/assets/js/hero-scene.js"]', 'script[src="/assets/js/landing-chart.js"]', '[data-reveal]']) assert.equal(await page.locator(sel).count(), 0, sel);
   await ctx.close();
 });
 

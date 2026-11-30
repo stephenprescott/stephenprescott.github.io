@@ -4,7 +4,6 @@ import { pathToFileURL } from 'node:url';
 import { assertNoPlaceholders } from './lib/placeholders.mjs';
 import { assertProductionConfig, chatEndpointFor } from './lib/production.mjs';
 import { jsonLd } from './lib/json-ld.mjs';
-import { assertProofLinks, buildLandingData } from './lib/landing-data.mjs';
 import { assertBuilds, buildBuildsData } from './lib/builds-data.mjs';
 
 export default function (eleventyConfig) {
@@ -22,9 +21,7 @@ export default function (eleventyConfig) {
   }
   eleventyConfig.setNunjucksEnvironmentOptions({ autoescape: true });
 
-  // Landing-page display data (figures, expertise areas, projects with proof links).
   const readData = (n) => JSON.parse(readFileSync(new URL(`./src/_data/${n}.json`, import.meta.url), 'utf8'));
-  eleventyConfig.addGlobalData('landing', () => buildLandingData(readData('home'), readData('projects')));
   // AI Builds explorer: builds split into the main tabs and the "Other projects" menu.
   // A test override (supplied through addGlobalData before this file runs) wins.
   if (!('buildsData' in (eleventyConfig.globalData ?? {}))) {
@@ -34,8 +31,6 @@ export default function (eleventyConfig) {
   // Production builds refuse placeholder content (any data node with `placeholder: true`)
   // and missing launch values (chat endpoint, Web3Forms key).
   eleventyConfig.on('eleventy.before', () => {
-    // Every environment: a project or figure may only prove an expertise area that exists.
-    assertProofLinks(readData('home'), readData('projects'));
     // Every environment: builds have unique ids, a known group, pairs and well-formed links.
     assertBuilds(readData('builds'));
     if (process.env.ELEVENTY_ENV !== 'production') return;
