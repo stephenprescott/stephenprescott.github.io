@@ -7,18 +7,18 @@
       {
         "tool": {
           "name": "Data Lifecycle",
-          "summary": "An interactive demo of one synthetic patient record moving through eight stages of the data lifecycle, from generation to a business dashboard, including what happens when a bad batch arrives.",
+          "summary": "A short film that follows one row of synthetic patient data through the eight stages of the data lifecycle.",
           "open": "https://stephenprescott.github.io/data-central/journey/",
           "drawing": "pipeline"
         },
         "story": {
-          "problem": "Dashboards are visible; the steps behind them, and what protects the numbers, are not.",
-          "approach": "A synthetic health system's data, shown as a 3D journey of one row through the pipeline.",
-          "result": "A public demo anyone can open, with no install and no network calls."
+          "problem": "Dashboards are visible; the steps behind them are not.",
+          "approach": "One row of a fictional hospital's data, followed through eight stages in a 3D film.",
+          "result": "A public film anyone can open, with nothing to install."
         },
         "caseStudy": {
           "name": "DLM - Baseline",
-          "summary": "A quality gate, a dead-letter queue and de-duplicated alerts hold bad rows back while production keeps its last good numbers.",
+          "summary": "How the two films and their companion pages were designed, researched and built.",
           "href": "/projects/data-central/"
         }
       },
