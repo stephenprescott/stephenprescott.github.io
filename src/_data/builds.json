@@ -8,7 +8,7 @@
         "tool": {
           "name": "Data Lifecycle",
           "summary": "An interactive demo of one synthetic patient record moving through eight stages of the data lifecycle, from generation to a business dashboard, including what happens when a bad batch arrives.",
-          "open": null,
+          "open": "https://stephenprescott.github.io/data-central/journey/",
           "drawing": "pipeline"
         },
         "story": {
