@@ -2,9 +2,9 @@ import { answer, loadPack, BusyError } from './models.mjs';
 import { cleanHistory } from './prompt.mjs';
 import { checkLimits } from './limits.mjs';
 
-const BUSY = 'The assistant is busy right now. Please try again in a minute, or use the contact form.';
+const BUSY = 'The assistant is busy right now. Please try again in a minute, or use the Email link.';
 const MSG_IP = "You're asking quickly. Please wait a few minutes and try again.";
-const MSG_DAILY = "The assistant has reached today's limit. Please use the contact form.";
+const MSG_DAILY = "The assistant has reached today's limit. Please use the Email link.";
 const MAX_QUESTION = 500;
 
 function allowedOrigin(request, env) {

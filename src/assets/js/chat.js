@@ -16,7 +16,7 @@
   var KEY = 'ws-chat';
   var MAX_MESSAGES = 8; // last 4 turns
   var TIMEOUT_MS = 30000;
-  var BUSY_MSG = 'The assistant is busy right now. Please try again in a minute, or use the contact form.';
+  var BUSY_MSG = 'The assistant is busy right now. Please try again in a minute, or use the Email link.';
   var history = [];
   var starters = [];
   var opener = null;

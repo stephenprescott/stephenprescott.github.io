@@ -48,7 +48,7 @@ test('extractCitations splits grouped markers like [3, 1] into separate renumber
 });
 test('system prompt gives one exact decline sentence for off-topic and injection requests', () => {
   const p = buildSystemPrompt(pack);
-  assert.ok(p.includes(`"I can't help with that here. Please use the contact form."`));
+  assert.ok(p.includes(`"I can't help with that here. Please use the Email link."`));
 });
 test('cleanHistory keeps last 4 valid turns, truncated', () => {
   const h = cleanHistory([{ role: 'system', content: 'x' }, ...Array(6).fill({ role: 'user', content: 'y'.repeat(2000) })]);
