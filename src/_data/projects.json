@@ -25,7 +25,7 @@
         },
         {
           "label": "Live demo",
-          "value": "https://groffia.github.io/data-central/journey/"
+          "value": "https://stephenprescott.github.io/data-central/ai-journey/"
         }
       ],
       "problem": "A data platform is hard to explain: the dashboard is visible, but the steps behind it, and what protects the numbers when bad data arrives, are not.",
@@ -134,10 +134,6 @@
         {
           "label": "Timeline",
           "value": "2026"
-        },
-        {
-          "label": "Sample-data demo",
-          "value": "https://groffia.github.io/pipeline-demo/"
         }
       ],
       "problem": "Searching for a job means checking many sources, seeing the same postings again and judging each against the same criteria by hand.",
@@ -182,6 +178,7 @@
       "problem": "The question: can a systematic model score altcoins and issue signals that still hold up after trading costs?",
       "approach": "The goal is a system that logs signals and runs a simulated portfolio. It uses free data sources only, stored exactly as received. Each approach is checked by walk-forward testing that keeps delisted coins in, under written protocols with written pass marks, and a final exam period that has not been opened. Every design decision and every failed attempt is recorded.",
       "result": "Current state: research only, still in progress. It places no orders and is not ready for live use, and nothing here is trading advice.",
+      "report": "/case-studies/steppenwolf/",
       "figures": [],
       "stats": []
     },
