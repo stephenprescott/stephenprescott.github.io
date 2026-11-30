@@ -460,7 +460,7 @@
   /* ============ fly: the 1.5 s glide, the orange links, arriving hashes ============ */
   /* exactly 1.5 s, eased in and out, driven frame by frame (the descent is scroll-linked, so it follows). The root's
      smooth scroll-behavior is switched off while it flies so the two never fight; the visitor's own scrolling cancels it. */
-  var FLY = 1500, flyRaf = 0, flyDone = null, goT = 0, hlT = 0, arriving = false;
+  var FLY = 1500, flyRaf = 0, flyDone = null, goT = 0, hlT = 0, arriving = false, goBusy = false;
   function flyStop() {
     if (flyRaf) cancelAnimationFrame(flyRaf);
     flyRaf = 0; root.style.scrollBehavior = '';
@@ -500,6 +500,16 @@
   window.addEventListener('touchstart', userScroll, { passive: true });
   window.addEventListener('keydown', function (e) { if (SCROLL_KEYS[e.key] && !keyUsed(e)) userScroll(); });
 
+  /* Ruling O (the mockup's stage focusin): focus entering the explorer from above (Tab from the link row) glides it
+     into full view, or the scroll-linked fade would leave the focused control nearly transparent. Not while a glide
+     runs, while a link moves focus itself (it glides on its own: goBusy), under reduced motion (nothing fades there)
+     or once the fail-safe gave up. */
+  stage.addEventListener('focusin', function () {
+    if (goBusy || flyRaf || RM || off() || window.scrollY >= G.T - 2) return;
+    flyTo(G.T);
+  });
+  function focusQuiet(el) { goBusy = true; try { el.focus({ preventScroll: true }); } finally { goBusy = false; } }
+
   /* the case-study foot of the pair showing, if it has one */
   function footOn() { var d = dzOf(buildEls[st.b])[st.p]; return d ? $('.dz-case', d) : null; }
   /* where the no-JS "Case Studies" anchor (#case-studies) points: the first build and pair with a case study */
@@ -514,7 +524,7 @@
      'arrive' (a hash on load) jumps there quietly and leaves focus alone */
   function goBuilds(how) {
     var link = how === 'link';
-    if (link) { TABS[st.b].focus({ preventScroll: true }); say(where()); }
+    if (link) { focusQuiet(TABS[st.b]); say(where()); }
     return link ? flyTo(G.T) : jump(G.T);
   }
   /* Case Studies: the case-study line of the pair showing, or of the #case-studies pair when this one has none (the
@@ -532,7 +542,7 @@
     clearTimeout(hlT); foot.classList.remove('hl');
     if (link) {
       var f = $('.dz-read, .dz-soon', foot);
-      if (f) f.focus({ preventScroll: true });
+      if (f) focusQuiet(f);
       say(where());
       if (!RM) { void foot.offsetWidth; hlT = setTimeout(function () { foot.classList.add('hl'); }, wait + FLY - 300); }
     }
