@@ -11,6 +11,7 @@ const root = resolve(import.meta.dirname, '..');
 const data = (f) => JSON.parse(readFileSync(join(root, 'src/_data', f), 'utf8'));
 const site = data('site.json');
 const projects = data('projects.json');
+const builds = data('builds.json');
 const css = ['tokens.css', 'bundle.css', 'site.css'].map((f) => readFileSync(join(root, 'src/assets/css', f), 'utf8')).join('\n');
 
 let dir;
@@ -91,7 +92,15 @@ test('375px: nav, footer, breadcrumb and mailto links meet the 44px touch target
     const page = await ctx.newPage();
     await page.goto(server.url + path);
     if (sels.includes('.sh-links a')) await page.click('.sh-menu-btn'); // the collapsed menu's links
+    if (path === '/') await page.waitForFunction(() => window.Landing, null, { timeout: 30000 });
     for (const sel of sels) {
+      // on / one dossier shows at a time: first show a pair that has this link (read from builds.json)
+      const has = path === '/' && { 'a.tw': (p) => p.tool.open, '.dz-read': (p) => p.caseStudy && p.caseStudy.href }[sel];
+      if (has) {
+        const b = builds.find((x) => x.pairs.some(has));
+        await page.evaluate(([id, i]) => window.Landing.select(id, i, { quiet: true }), [b.id, b.pairs.findIndex(has)]);
+        await page.waitForTimeout(400);
+      }
       const heights = await page.$$eval(sel, (els) => els.filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect().height));
       assert.ok(heights.length > 0, `${path} ${sel} not found`);
       for (const h of heights) if (h < 43.5) lacking.push(`${path} ${sel} ${h}`);

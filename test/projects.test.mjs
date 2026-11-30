@@ -118,6 +118,7 @@ test('data central links to the live journey', () => {
   const d = launchProjects.find((p) => p.slug === 'data-central');
   assert.match(JSON.stringify(d), /stephenprescott\.github\.io\/data-central\/ai-journey\//);
 });
-test('no project mentions the Groffia account', () => {
+test('no project and no build mentions the Groffia account', () => {
   assert.doesNotMatch(JSON.stringify(launchProjects), /groffia/i);
+  assert.doesNotMatch(readFileSync(join(root, 'src/_data/builds.json'), 'utf8'), /groffia/i, 'builds.json');
 });

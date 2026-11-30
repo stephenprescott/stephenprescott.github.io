@@ -8,7 +8,7 @@
         "tool": {
           "name": "Data Lifecycle",
           "summary": "An interactive demo of one synthetic patient record moving through eight stages of the data lifecycle, from generation to a business dashboard, including what happens when a bad batch arrives.",
-          "open": "https://groffia.github.io/data-central/journey/",
+          "open": null,
           "drawing": "pipeline"
         },
         "story": {
@@ -26,7 +26,7 @@
         "tool": {
           "name": "AI Data Lifecycle",
           "summary": null,
-          "open": null,
+          "open": "https://stephenprescott.github.io/data-central/ai-journey/",
           "drawing": "graph"
         },
         "story": null,
@@ -153,7 +153,7 @@
         "tool": {
           "name": "Jobscan",
           "summary": "The tool I built to find and rank job postings for my own job search: it collects postings three times a day, removes duplicates, scores them against written rules and shows the results in a small web app.",
-          "open": "https://groffia.github.io/pipeline-demo/",
+          "open": null,
           "drawing": "ranked"
         },
         "story": {
@@ -185,7 +185,7 @@
         "caseStudy": {
           "name": "Algorithmic Signal Detection",
           "summary": null,
-          "href": null
+          "href": "/case-studies/steppenwolf/"
         }
       }
     ]

@@ -264,13 +264,15 @@ test('keyboard reaches everything, with a ring only for keyboard focus', async (
     await page.waitForTimeout(400);
     assert.deepEqual(await ringOn(page), { fv: false, outline: false });
 
-    // Tab order: from the link row into the first tab, the pair picker, the tool window, the case-study link
+    // Tab order: from the link row into the first tab, the pair picker, the tool window, the case-study link (the
+    // last two only where the first pair has them, read from builds.json)
     await page.focus('#lp-links a[data-go="cases"]');
+    const p0 = builds[0].pairs[0];
     const steps = [
-      (a) => a.build === 'data-central' && /\btb\b/.test(a.cls),
-      (a) => /\bpk\b/.test(a.cls) && a.pair === '0',
-      (a) => /\btw\b/.test(a.cls),
-      (a) => /\bdz-read\b/.test(a.cls),
+      (a) => a.build === builds[0].id && /\btb\b/.test(a.cls),
+      ...(builds[0].pairs.length > 1 ? [(a) => /\bpk\b/.test(a.cls) && a.pair === '0'] : []),
+      ...(p0.tool.open ? [(a) => /\btw\b/.test(a.cls)] : []),
+      ...(p0.caseStudy && p0.caseStudy.href ? [(a) => /\bdz-read\b/.test(a.cls)] : []),
     ];
     for (const [i, ok] of steps.entries()) {
       await page.keyboard.press('Tab');
