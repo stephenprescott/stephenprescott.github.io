@@ -22,7 +22,7 @@
   var root = document.documentElement;
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
-  var hero = $('#top'), stage = $('#lp-stage'), bar = $('#lp-bar'), mark = $('#lp-mark'), lists = $('#builds'), cue = $('.lp-cue');
+  var hero = $('#top'), stage = $('#lp-stage'), bar = $('#lp-bar'), mark = $('#lp-mark'), lists = $('#builds'), cue = $('.lp-cue'), gap = $('.lp-gap');
   var holeCv = $('#lp-hole'), skyCv = $('#lp-sky'), cardsEl = $('#lp-cards');
   if (!hero || !stage || !bar || !mark || !lists || !holeCv || !skyCv || !cardsEl) return;
   /* the fail-safe in layouts/landing.njk already gave up (a script failed to load or threw): stay static */
@@ -249,7 +249,8 @@
     document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !trig.contains(e.target)) closeMenu(false); });
     menu.addEventListener('focusout', function (e) { if (!menu.hidden && e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== trig) closeMenu(false); });
     tabsEl.addEventListener('scroll', function () { if (!menu.hidden) placeMenu(); }, { passive: true });
-    window.addEventListener('resize', function () { closeMenu(false); });
+    /* a resize (on phones, often just the URL bar showing or hiding) keeps the menu open, under its trigger */
+    window.addEventListener('resize', function () { if (!menu.hidden) placeMenu(); });
   }
 
   /* keys: tabs take Left/Right/Home/End; the pair picker also takes Up/Down; selection follows focus */
@@ -342,7 +343,11 @@
 
   /* ============ layout ============ */
   function layout() {
-    var vw = root.clientWidth, vh = window.innerHeight, wide = vw >= 760;
+    var vw = root.clientWidth, ih = window.innerHeight, wide = vw >= 760;
+    /* phones: the URL bar showing or hiding changes only the height, by up to ~120px. Keep the height the layout was
+       made for, so the first screen and everything under it stay put; a new width or a bigger change starts again. */
+    if (wide || !G.vhBase || vw !== G.vw || Math.abs(ih - G.vhBase) >= 120) G.vhBase = ih;
+    var vh = G.vhBase;
     var barH = bar.offsetHeight, hx, hy, D, D1, H, stageH = 0, boxH = 0;
     G.wide = wide; G.vw = vw; G.vh = vh;
     if (wide) {
@@ -366,6 +371,8 @@
       stage.style.setProperty('--innerW', inner + 'px');
       /* tight above the tabs, so the whole dossier fits the first view of the explorer at 1440 x 900 */
       stage.style.setProperty('--exTop', Math.round(Math.max(24, Math.min(56, stageH * .035))) + 'px');
+      if (gap) gap.style.height = '';
+      if (cue) cue.style.top = '';
     } else {
       D = Math.min(DMAX, (vw - 40) / 2 * .78);
       D1 = D;
@@ -373,6 +380,9 @@
       hx = vw / 2; hy = boxH / 2;
       H = boxH + 480;               /* covers the tabs and the build name, where the comets start; its foot fades out */
       stage.style.setProperty('--boxH', boxH + 'px');
+      /* the CSS sizes these from svh, which follows the live viewport in some browsers: here they follow the kept height */
+      if (gap) gap.style.height = Math.max(64, Math.round(vh / 2 - 190)) + 'px';
+      if (cue) cue.style.top = (vh - 62) + 'px';
     }
     /* phones: the canvas also reaches up past the hole's warm light (2.3 disk radii), so its top edge never cuts the glow */
     var ext = wide ? 0 : Math.round(D * 1.4);

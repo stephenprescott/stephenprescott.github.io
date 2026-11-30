@@ -253,6 +253,44 @@ test('the sticky bar keeps its background after a resize while scrolled', async 
   }
 });
 
+// A phone's URL bar showing or hiding changes only the viewport height, by less than ~120px: nothing may jump.
+test('phone (390): the URL bar hiding or showing (780 <-> 844 tall) moves nothing, and an open menu stays open', async () => {
+  await withPage({ viewport: { width: 390, height: 780 }, hasTouch: true }, async (page, errors) => {
+    const where = () => page.evaluate(() => {
+      const name = document.querySelector('section.lp-build.on h2.lp-bname'), m = document.getElementById('lp-other');
+      return {
+        pad: document.getElementById('top').style.paddingTop,
+        nameY: Math.round(name.getBoundingClientRect().top + window.scrollY),
+        open: !m.hidden && document.querySelector('button.tb-other').getAttribute('aria-expanded') === 'true',
+        focusInMenu: m.contains(document.activeElement),
+      };
+    });
+    // the menu open, with focus inside it, its panel in view
+    await page.evaluate(() => {
+      const t = document.querySelector('.lp-tabs'), bar = document.getElementById('lp-bar');
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 24, behavior: 'instant' });
+    });
+    await page.waitForTimeout(250);
+    await page.click('button.tb-other');
+    await page.waitForTimeout(250);
+    const r0 = await where();
+    assert.equal(r0.open, true, 'the menu is open');
+    assert.equal(r0.focusInMenu, true, 'focus is in the menu');
+    for (const height of [844, 780]) {
+      await page.setViewportSize({ width: 390, height });
+      await page.waitForTimeout(450);
+      const r = await where();
+      assert.equal(r.pad, r0.pad, `${height}: hero padding`);
+      assert.equal(r.nameY, r0.nameY, `${height}: the first build's name`);
+      assert.equal(r.open, true, `${height}: the menu stays open`);
+      assert.equal(r.focusInMenu, true, `${height}: focus stays in the menu`);
+      const m = await page.evaluate(() => { const b = document.getElementById('lp-other').getBoundingClientRect(); return { l: b.left, r: b.right, w: document.documentElement.clientWidth }; });
+      assert.ok(m.l >= 0 && m.r <= m.w, `${height}: the menu panel stays on screen ${JSON.stringify(m)}`);
+    }
+    assert.deepEqual(errors, []);
+  });
+});
+
 test('keyboard focus shows a ring on the link row', async () => {
   await withPage({}, async (page) => {
     const ring = () => page.evaluate(() => { const s = getComputedStyle(document.activeElement); return { el: document.activeElement.textContent.trim(), style: s.outlineStyle, w: parseFloat(s.outlineWidth) }; });
