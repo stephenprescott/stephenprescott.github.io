@@ -442,7 +442,7 @@
   window.addEventListener('resize', function () { clearTimeout(rsT); rsT = setTimeout(layout, 120); });
 
   /* ============ cards: one at a time, a calm cross-fade every 4.32 s ============ */
-  var DUR = 4320, CI = 0, elapsed = 0, lastT = 0, hoverP = false, focusP = false;
+  var DUR = 4320, CI = 0, elapsed = 0, lastT = 0, hoverP = false;
   var cardEls = $$('.lp-card', cardsEl), deck = $('.lp-deck', cardsEl), NC = cardEls.length;
   function showCard(i) {
     if (i === CI) return;
@@ -452,8 +452,8 @@
     /* the hole quietly acknowledges each new capability: one plain pulse, flaring on the side that faces the card */
     if (!RM && hole && !heroAway) hole.pulse({ angle: Math.PI / 2, delay: .7 });
   }
-  /* paused while the pointer is on the visible words or focus is inside, offscreen (the hero scrolled away) and in hidden tabs */
-  function paused() { return hoverP || focusP || document.hidden || heroAway; }
+  /* paused while the pointer is on the visible words, offscreen (the hero scrolled away) and in hidden tabs */
+  function paused() { return hoverP || document.hidden || heroAway; }
   function tick(t) {
     requestAnimationFrame(tick);
     var dt = lastT ? Math.min(100, t - lastT) : 0; lastT = t;
@@ -463,32 +463,17 @@
   }
   cardsEl.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') hoverP = !!(e.target.closest && e.target.closest('.lp-card.on h2, .lp-card.on p')); });
   cardsEl.addEventListener('pointerleave', function () { hoverP = false; });
-  cardsEl.addEventListener('focusin', function () { focusP = true; });
-  cardsEl.addEventListener('focusout', function (e) { if (!cardsEl.contains(e.relatedTarget)) focusP = false; });
   requestAnimationFrame(tick);
 
-  /* Ruling P. While the deck rotates it is hidden from screen readers and its links leave the tab order; the static,
-     visually hidden list (partials/landing.njk) stands for it, each card read once and none replaced silently.
-     Keyboard focus on one of the list's links shows its card, with the ring drawn on that card's own "prove it"
-     (.kf), so focus is never invisible. Under reduced motion nothing rotates: all five cards show, stacked
-     (landing.css), and the list is hidden again. */
-  var srList = $('.lp-sr-cards', cardsEl), deckLinks = $$('a.lp-prove', deck);
+  /* Ruling P. While the deck rotates it is hidden from screen readers; the static, visually hidden list
+     (partials/landing.njk) stands for it, each card read once and none replaced silently. Under reduced motion nothing
+     rotates: all five cards show, stacked (landing.css), and the list is hidden again. */
+  var srList = $('.lp-sr-cards', cardsEl);
   function deckA11y() {
     if (!srList) return;
     var rot = !RM && NC > 1;
     srList.hidden = !rot;
     if (rot) deck.setAttribute('aria-hidden', 'true'); else deck.removeAttribute('aria-hidden');
-    deckLinks.forEach(function (a) { if (rot) a.tabIndex = -1; else a.removeAttribute('tabindex'); });
-  }
-  if (srList) {
-    srList.addEventListener('focusin', function (e) {
-      var a = e.target.closest && e.target.closest('a[data-card]');
-      if (!a) return;
-      var i = +a.dataset.card;
-      showCard(i);
-      deckLinks.forEach(function (d, k) { d.classList.toggle('kf', k === i && a.matches(':focus-visible')); });
-    });
-    srList.addEventListener('focusout', function () { deckLinks.forEach(function (d) { d.classList.remove('kf'); }); });
   }
 
   /* ============ fly: the 1.5 s glide, the orange links, arriving hashes ============ */
@@ -541,12 +526,6 @@
   stage.addEventListener('focusin', function () {
     if (goBusy || flyRaf || RM || off() || window.scrollY >= G.T - 2) return;
     flyTo(G.T);
-  });
-  /* the reverse (Shift+Tab from the explorer back up past the link row): focus entering the cards while scrolled down
-     glides to the top, or the hero fade would leave the focused card nearly invisible. Same exceptions. */
-  cardsEl.addEventListener('focusin', function () {
-    if (flyRaf || RM || off() || window.scrollY <= 2) return;
-    flyTo(0);
   });
   function focusQuiet(el) { goBusy = true; try { el.focus({ preventScroll: true }); } finally { goBusy = false; } }
 

@@ -47,7 +47,7 @@ test('name: .lp-name reads "Stephen Groff"', async () => {
   assert.equal(text($('.lp-name')), 'Stephen Groff');
 });
 
-test('cards: five capability cards with the exact copy, each ending in a "prove it" link to its résumé section', async () => {
+test('cards: five capability cards with the exact copy, and no links in them', async () => {
   const $ = await page();
   const cards = $('#lp-cards .lp-card');
   assert.equal(cards.length, 5);
@@ -58,12 +58,9 @@ test('cards: five capability cards with the exact copy, each ending in a "prove 
   cards.each((i, card) => {
     const p = $(card).find('p');
     assert.equal(p.length, 1);
-    const prove = p.children().last();
-    assert.ok(prove.is('a.lp-prove'), `card ${i}: the paragraph ends in a.lp-prove`);
-    assert.equal(seen($, prove), 'prove it');
-    assert.equal(prove.attr('href'), `/resume/#${caps[i].anchor}`);
-    assert.equal(seen($, p), `${caps[i].text} prove it`);
+    assert.equal(seen($, p), caps[i].text);
   });
+  assert.equal($('#lp-cards a').length, 0, 'the "prove it" links are gone');
   assert.doesNotMatch($('body').text(), /placeholder/i);
 });
 
@@ -71,8 +68,8 @@ test('a capability without text shows "Coming soon"', async () => {
   // The partial on its own (home.json, a data file, outranks a build override).
   const capabilities = caps.map((c, i) => (i === 2 ? { ...c, text: null } : c));
   const $ = cheerio.load(renderTemplate('partials/landing.njk', { site, home: { ...home, capabilities }, buildsData }));
-  assert.equal(seen($, $('.lp-card').eq(2).find('p')), 'Coming soon prove it');
-  assert.equal(seen($, $('.lp-card').eq(1).find('p')), `${caps[1].text} prove it`);
+  assert.equal(seen($, $('.lp-card').eq(2).find('p')), 'Coming soon');
+  assert.equal(seen($, $('.lp-card').eq(1).find('p')), caps[1].text);
 });
 
 test('link row: Résumé, LinkedIn, Email, AI Builds, Case Studies, and it is the main navigation', async () => {
@@ -227,23 +224,12 @@ test('data is escaped: HTML in names renders as text and in attributes', () => {
   assert.equal($('.lp-pairs').attr('aria-label'), `Pairs in ${evil}`);
   assert.equal($('a.tw').first().attr('aria-label'), `Open the tool: ${evil} tool 1 (opens in a new tab)`);
   assert.equal($('a.tw').first().attr('href'), 'https://example.org/?a=1&b="2"');
-  assert.equal(text($('.lp-card').first().find('.lp-prove .sr-only')), `: ${evil}`);
   // the screen readers' static list of the cards
   assert.equal(text($('.lp-sr-cards li').first().find('h2')), evil);
-  assert.equal(text($('.lp-sr-cards li').first().find('a .sr-only')), `: ${evil}`);
 });
 
 // Ruling Q: no dead links on /. Every internal href (starting with / or #) is a built file; with a fragment, the
 // target page holds that id.
-// PENDING: the résumé's five capability sections don't exist yet (spec open item 2). Their fragments are skipped
-// until they do; the path /resume/ itself must still resolve. Remove an entry once its section exists.
-const PENDING_FRAGMENTS = new Set([
-  '/resume/#decision-intelligence',
-  '/resume/#data-lifecycle-mesh',
-  '/resume/#kinetic-governance',
-  '/resume/#ontology-telemetry',
-  '/resume/#autonomous-intelligence',
-]);
 test('every internal link on / resolves to a built page, and every fragment to an id on it', async () => {
   const dir = await outDir();
   const $ = await page();
@@ -266,7 +252,7 @@ test('every internal link on / resolves to a built page, and every fragment to a
     const target = path || '/';
     const html = load(target);
     if (html === null) { dead.push(`${h}: no built page ${target}`); continue; }
-    if (!frag || PENDING_FRAGMENTS.has(`${target}#${frag}`)) continue;
+    if (!frag) continue;
     if (!/\.html?$|\/$/.test(target)) continue;   // a fragment on a non-page file
     if (cheerio.load(html)(`[id="${frag}"]`).length === 0) dead.push(`${h}: no id "${frag}" on ${target}`);
   }
@@ -340,7 +326,6 @@ test('no-JS completeness: all cards, every build and every tool and case-study l
     assert.equal(await visible('.lp-card'), 5);
     assert.equal(await visible('.lp-card h2'), 5);
     assert.equal(await visible('.lp-card p'), 5);
-    assert.equal(await visible('.lp-card a.lp-prove'), 5);
     // The cards are stacked one under another, not piled in one grid cell.
     const boxes = await p.locator('.lp-card').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
     for (let i = 0; i < boxes.length; i++) {

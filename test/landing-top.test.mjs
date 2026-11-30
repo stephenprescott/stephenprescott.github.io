@@ -100,16 +100,6 @@ test('hover on the title pauses; hover on empty card area does not', async () =>
   });
 });
 
-test('focus inside the card pauses', async () => {
-  await withPage({}, async (page) => {
-    await page.evaluate(() => document.querySelector('.lp-card.on a.lp-prove').focus());
-    await page.waitForTimeout(5000);
-    assert.equal(await card(page), 0);
-    await page.evaluate(() => document.activeElement.blur());
-    await page.waitForFunction(() => window.Landing.state().card === 1, null, { timeout: 6000 });
-  });
-});
-
 test('reduced motion: no rotation and a still hole', async () => {
   await withPage({ reducedMotion: 'reduce' }, async (page, errors) => {
     await page.waitForTimeout(6000);
@@ -125,8 +115,8 @@ test('reduced motion: no rotation and a still hole', async () => {
   });
 });
 
-// Ruling P: reduced motion shows all five cards stacked, as without script; nothing rotates, every "prove it" is reachable.
-test('reduced motion: all five cards show, stacked, and Tab reaches all five "prove it" links', async () => {
+// Ruling P: reduced motion shows all five cards stacked, as without script; nothing rotates.
+test('reduced motion: all five cards show, stacked', async () => {
   await withPage({ reducedMotion: 'reduce' }, async (page, errors) => {
     const r = await page.evaluate(() => {
       const op = (node) => { let o = 1; for (let e = node; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return o; };
@@ -139,17 +129,6 @@ test('reduced motion: all five cards show, stacked, and Tab reaches all five "pr
       };
     });
     assert.deepEqual(r, { n: 5, shown: 5, overlaps: 0 });
-    const reached = new Set();
-    for (let i = 0; i < 20; i++) {
-      await page.keyboard.press('Tab');
-      const a = await page.evaluate(() => {
-        const e = document.activeElement, c = e.closest('.lp-card');
-        return { prove: e.matches('a.lp-prove') && !!c, card: c ? c.dataset.card : null, text: e.textContent.trim(), visible: e.getClientRects().length > 0 };
-      });
-      if (a.prove && a.visible) reached.add(a.card);
-      if (a.text === 'Résumé') break;
-    }
-    assert.equal(reached.size, 5, `"prove it" links reached: ${[...reached].join(', ')}`);
     assert.deepEqual(errors, []);
   });
 });
@@ -160,24 +139,11 @@ test('motion on: a static list of the five cards for screen readers, and the rot
     assert.equal(await page.getAttribute('#lp-cards .lp-deck', 'aria-hidden'), 'true');
     const cards = page.locator('#lp-cards');
     assert.equal(await cards.getByRole('listitem').count(), 5, 'five items in the accessibility tree');
-    const links = cards.getByRole('link');
-    assert.equal(await links.count(), 5, 'five links in the accessibility tree (none from the deck)');
+    assert.equal(await cards.getByRole('link').count(), 0, 'no links in the cards');
     const titles = await page.$$eval('.lp-deck .lp-card h2', (hs) => hs.map((h) => h.textContent.trim()));
-    for (const [i, t] of titles.entries()) {
-      assert.equal(await links.nth(i).getAttribute('href'), await page.locator('.lp-deck a.lp-prove').nth(i).getAttribute('href'));
-      assert.match(await links.nth(i).textContent(), new RegExp(`prove it: ${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
-    }
+    const listed = await page.$$eval('.lp-sr-cards h2', (hs) => hs.map((h) => h.textContent.trim()));
+    assert.deepEqual(listed, titles);
     assert.match(await cards.ariaSnapshot(), /listitem/);
-    // keyboard focus on a list link shows its card, with the ring on that card's own "prove it"
-    for (let i = 0; i < 6; i++) {
-      await page.keyboard.press('Tab');
-      if (await page.evaluate(() => document.activeElement.matches('.lp-sr-cards a[data-card="2"]'))) break;
-    }
-    const f = await page.evaluate(() => {
-      const on = document.querySelector('.lp-card.on'), a = on.querySelector('a.lp-prove'), cs = getComputedStyle(a);
-      return { card: window.Landing.state().card, kf: a.classList.contains('kf'), ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 };
-    });
-    assert.deepEqual(f, { card: 2, kf: true, ring: true });
     assert.deepEqual(errors, []);
   });
 });
