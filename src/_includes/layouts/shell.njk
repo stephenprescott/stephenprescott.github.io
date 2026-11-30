@@ -48,7 +48,8 @@
 <main id="main">
 {{ content | safe }}
 </main>
-{{ shellFooter(site) }}
+{#- hideFooterLinks (front matter, on /): the footer keeps only the legal line. -#}
+{{ shellFooter(site, hideFooterLinks) }}
 {#- chatFab (front matter, on /): the page's own AI button opens the panel, so the launcher is left out and the
     question field takes chatPlaceholder. -#}
 {% if chatEndpoint %}{{ chatPanel(chatEndpoint, chat.starters, site.url, (chatPlaceholder or "Ask a question") if chatFab else "Ask a question", not chatFab) }}

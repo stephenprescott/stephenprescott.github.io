@@ -1,3 +1,4 @@
-{% macro shellFooter(site) -%}
-<footer class="sh-foot"><div class="sh-container sh-foot-in"><span>{{ site.footer.legal }}</span><span class="sh-foot-links">{% for s in site.social %}<a href="{{ s.href }}">{{ s.label }}</a>{% endfor %}</span></div></footer>
+{#- hideLinks: only the legal line (on /, where the link row above already holds LinkedIn and Email). -#}
+{% macro shellFooter(site, hideLinks=false) -%}
+<footer class="sh-foot"><div class="sh-container sh-foot-in"><span>{{ site.footer.legal }}</span>{% if not hideLinks %}<span class="sh-foot-links">{% for s in site.social %}<a href="{{ s.href }}">{{ s.label }}</a>{% endfor %}</span>{% endif %}</div></footer>
 {%- endmacro %}

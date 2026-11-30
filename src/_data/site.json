@@ -6,9 +6,8 @@
   "email": "groff.stephen@gmail.com",
   "resume": "/resume/",
   "nav": [
-    { "label": "Work", "href": "/#work" },
-    { "label": "Expertise", "href": "/#expertise" },
-    { "label": "Contact", "href": "/#contact" }
+    { "label": "AI Builds", "href": "/#builds" },
+    { "label": "Case Studies", "href": "/#case-studies" }
   ],
   "social": [
     { "label": "LinkedIn", "href": "https://www.linkedin.com/in/groffstephen", "icon": "linkedin-logo" },
@@ -19,9 +18,8 @@
       {
         "title": "Site",
         "links": [
-          { "label": "Work", "href": "/#work" },
-          { "label": "Expertise", "href": "/#expertise" },
-          { "label": "Contact", "href": "/#contact" }
+          { "label": "AI Builds", "href": "/#builds" },
+          { "label": "Case Studies", "href": "/#case-studies" }
         ]
       },
       {

@@ -350,4 +350,21 @@ a.tw:focus-visible{transform:translateY(-4px)}
   .tw-art .halo{opacity:.7}
   .dz-case.hl::after{display:none}
 }
-@media print{#lp-sky,#lp-hole,.lp-cue,.lp-bar::before,.lp-fab{display:none}}
+/* print: no canvases, link row, controls or AI button; the five cards stack and every build and every dossier prints,
+   laid out as plain flow. The descent leaves inline opacity on #top and #builds (0 on #builds when printed from the
+   top), so both are forced back to full; landing.js also sets the hero's padding inline. */
+@media print{
+  #lp-sky,#lp-hole,.lp-rail,.lp-mark,.lp-cue,.lp-gap,#lp-bar,.lp-fab,.lp-tabsw,.lp-pairs{display:none!important}
+  #top,#builds{opacity:1!important}
+  .lp-top{padding-top:0!important}
+  html.lp-js .lp-deck{display:block}
+  html.lp-js .lp-card,html.lp-js .lp-card.on{opacity:1;visibility:visible;transition:none}
+  html.lp-js .lp-card+.lp-card{margin-top:28px}
+  .lp-stage{min-height:0!important;padding:0!important}
+  .lp-ex{width:auto!important;margin:0!important;padding:24px 0 0!important}
+  .lp-stk{height:auto!important;overflow:visible!important}
+  html.lp-on .lp-build:not(.on),html.lp-on .lp-build>.dz:not(.on){display:block}
+  html.lp-on .lp-stk>.lp-build+.lp-build{margin-top:30px}
+  .lp-stk .lp-build,.lp-stk .dz{position:static!important;opacity:1!important;transform:none!important}
+  .dz{break-inside:avoid}
+}
