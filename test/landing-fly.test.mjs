@@ -162,6 +162,37 @@ test('wheel cancels the glide', async () => {
   });
 });
 
+// The links move focus onto a tab (a button) or the case-study link first, so a scroll key pressed during the glide
+// has a control as its target: it must still cancel, unless that control uses the key itself.
+test('PageDown cancels the glide, with focus on the tab or on the case-study link', async () => {
+  for (const go of ['builds', 'cases']) {
+    await withPage({}, async (page) => {
+      if (go === 'cases') { await page.evaluate(() => window.Landing.select('ops-telemetry')); await page.waitForTimeout(400); }
+      await page.click(`a[data-go="${go}"]`);
+      await page.waitForTimeout(500);
+      const focus = (await active(page)).cls;
+      await page.keyboard.press('PageDown');
+      await page.waitForTimeout(600);
+      const y1 = await page.evaluate(() => window.scrollY);
+      await page.waitForTimeout(1000);
+      const y2 = await page.evaluate(() => window.scrollY);
+      assert.equal(y2, y1, `${go} (focus on ${focus}): scrollY does not change after PageDown`);
+      assert.equal(await page.evaluate(() => document.documentElement.style.scrollBehavior), '', `${go}: the glide stopped`);
+    });
+  }
+});
+
+test('a key the focused tab uses (End) does not cancel the glide', async () => {
+  await withPage({}, async (page) => {
+    const to = await target(page);
+    await page.click('a[data-go="builds"]');
+    await page.waitForTimeout(400);
+    await page.keyboard.press('End');
+    await page.waitForTimeout(1500);
+    assert.equal(await page.evaluate(() => window.scrollY), to, 'the glide still landed');
+  });
+});
+
 test('a second click restarts the glide; flyTo returns a promise that settles when it lands', async () => {
   await withPage({}, async (page) => {
     const r = await page.evaluate(async () => {
