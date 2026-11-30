@@ -37,7 +37,7 @@
         },
         "caseStudy": {
           "name": "DLM - AI-Assisted",
-          "summary": "AI adds new copies of company data: search indexes, caches, assistant memory and trained models. This review of 68 sources asks three questions. Are companies using AI to manage their data? Do they understand their data lifecycle? How will AI change it? Where it has been measured, complete data management is the exception. AI does a few narrow data jobs with a person approving, and no single tool yet deletes a record from every AI copy. The review ends with a 12-question readiness checklist.",
+          "summary": "AI adds new copies of company data: search indexes, caches, assistant memory and trained models. This review of 68 sources asks whether companies use AI to manage their data, whether they understand their data lifecycle, and how AI will change it. Where it has been measured, complete data management is the exception. AI does a few narrow data jobs with a person approving, and no single tool yet deletes a record from every AI copy. The review ends with a 12-question readiness checklist.",
           "href": "/case-studies/ai-readiness-gap/"
         }
       },
@@ -76,7 +76,7 @@
         },
         "caseStudy": {
           "name": "Agile in the AI Era",
-          "summary": "Agile is the default way to build software, and few teams are satisfied with it. This review of 93 sources asks four questions. Is Agile failing, or is the ceremony failing? Does AI hurt or help Agile delivery? Are companies replacing project tools with custom AI builds? What should replace story points? AI coding tools speed up writing code, which is about 16% of a developer's week. The measured delays sit after the code: review, approval and release. No named company has published the result of replacing Jira, Rally or Azure DevOps with its own tool. The review ends with DORA's five delivery metrics, an eight-question audit, advice on what to retire, keep, buy or build, and where human judgment stays mandatory.",
+          "summary": "Agile is the default way to build software, and few teams are satisfied with it. This review of 93 sources asks whether Agile or its ceremony is failing, whether AI hurts or helps delivery, whether companies are replacing project tools with custom AI builds, and what should replace story points. AI coding tools speed up writing code, which is about 16% of a developer's week, and the measured delays sit after the code: review, approval and release. No named company has published the result of replacing Jira, Rally or Azure DevOps with its own tool. Its conclusion offers DORA's five delivery metrics, an eight-question audit and advice on what to retire, keep, buy or build.",
           "href": "/case-studies/agile-modern-tools/"
         }
       }
@@ -168,7 +168,7 @@
         },
         "caseStudy": {
           "name": "Paywalls vs. Prompts",
-          "summary": "A paid job-search subscription sells two things as one: AI writing tools and access to a closed network. This review of 30 sources checks what each half is worth. A free chatbot can do the writing, and that edge is fading: in one study, the link between a tailored cover letter and a callback fell by 51% after an AI writing tool launched. No prompt replaces messaging strangers inside LinkedIn, but its payoff rests on the platform's own unexplained figures. No independent test compares paid with free. The review ends with eight questions to ask before paying or renewing.",
+          "summary": "A paid job-search subscription sells two things as one: AI writing tools and access to a closed network. This review of 30 sources checks what each half is worth. A free chatbot can do the writing, and that edge is fading: in one study, the link between a tailored cover letter and a callback fell by 51% after an AI writing tool launched. No prompt replaces messaging strangers inside LinkedIn, but its payoff rests on the platform's own figures, which no independent test has checked. The review ends with eight questions to ask before paying or renewing.",
           "href": "/case-studies/paywalls-vs-prompts/"
         }
       }
