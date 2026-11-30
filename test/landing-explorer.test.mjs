@@ -291,9 +291,11 @@ test('keyboard reaches everything, with a ring only for keyboard focus', async (
     await page.keyboard.press('End');
     assert.match((await active(page)).cls, /tb-other/);
     assert.equal((await state(page)).build, 'data-central', 'landing on Other projects changes nothing');
+    // ArrowLeft from "Other projects": the last main build
+    const lastMain = builds.filter((b) => b.group === 'main').at(-1).id;
     await page.keyboard.press('ArrowLeft');
-    assert.equal((await active(page)).build, 'telemetry-debrief');
-    assert.equal((await state(page)).build, 'telemetry-debrief');
+    assert.equal((await active(page)).build, lastMain);
+    assert.equal((await state(page)).build, lastMain);
     await page.keyboard.press('Home');
     assert.equal((await active(page)).build, 'data-central');
     assert.equal((await state(page)).build, 'data-central');
@@ -512,8 +514,8 @@ test('fail-safe after the builds are wrapped: the stacked builds keep their 30px
       return { wrapped: !!document.querySelector('.lp-stk'), shown: s.filter((e) => e.getClientRects().length).length, gaps };
     });
     assert.equal(r.wrapped, true, 'the wrapper was made before the throw');
-    assert.equal(r.shown, 7, 'every build shows');
-    assert.deepEqual(r.gaps, [30, 30, 30, 30, 30, 30]);
+    assert.equal(r.shown, builds.length, 'every build shows');
+    assert.deepEqual(r.gaps, builds.slice(1).map(() => 30));
   } finally {
     await ctx.close();
   }
