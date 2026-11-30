@@ -113,11 +113,13 @@ test('AI Builds glides for 1.5 s and lands on the build tabs, focus on the selec
   }
 });
 
-test('Case Studies lands on a case study: from Role Telemetry it switches to Data Central first, and warms the foot', async () => {
+// Every build now has a case study, so these tests take Role Telemetry's foot away to reach the no-case-study path.
+test('Case Studies lands on a case study: from a build with none it switches to Data Central first, and warms the foot', async () => {
   for (const vp of [DESK, PHONE]) {
     await withPage({ viewport: vp }, async (page, errors) => {
       assert.equal(await page.evaluate(() => window.Landing.select('role-telemetry')), true);
       await page.waitForTimeout(400);
+      await page.evaluate(() => { document.querySelectorAll('section.lp-build[data-build="role-telemetry"] .dz-case').forEach((f) => f.remove()); });
       await record(page);
       await page.click('a[data-go="cases"]');
       await page.waitForTimeout(60);
@@ -240,6 +242,7 @@ test('reduced motion jumps instantly', async () => {
     assert.match((await active(page)).cls, /\btb\b/);
     await page.evaluate(() => { window.scrollTo({ top: 0, behavior: 'instant' }); window.Landing.select('role-telemetry'); });
     await page.waitForTimeout(80);
+    await page.evaluate(() => { document.querySelectorAll('section.lp-build[data-build="role-telemetry"] .dz-case').forEach((f) => f.remove()); });
     await page.click('a[data-go="cases"]');
     await page.waitForTimeout(80);
     const a = await active(page);
@@ -294,6 +297,7 @@ test('a hash change to #case-studies glides there from another build', async () 
   await withPage({}, async (page) => {
     await page.evaluate(() => window.Landing.select('role-telemetry'));
     await page.waitForTimeout(400);
+    await page.evaluate(() => { document.querySelectorAll('section.lp-build[data-build="role-telemetry"] .dz-case').forEach((f) => f.remove()); });
     await page.evaluate(() => { location.hash = '#case-studies'; });
     await page.waitForTimeout(2400);
     assert.equal((await page.evaluate(() => window.Landing.state())).build, 'data-central');

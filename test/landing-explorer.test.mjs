@@ -217,7 +217,7 @@ test('Other projects menu: keyboard, Esc, click outside, and no comet on opening
     assert.equal(await page.getAttribute(trig, 'aria-selected'), 'true');
     assert.equal(await page.getAttribute(trig, 'tabindex'), '0');
     assert.equal(await page.getAttribute('#lp-other [data-build="role-telemetry"]', 'aria-checked'), 'true');
-    assert.equal(await page.textContent('#lp-say'), 'Role Telemetry: Jobscan');
+    assert.equal(await page.textContent('#lp-say'), 'Role Telemetry: Jobscan and Paywalls vs. Prompts');
 
     // Esc closes it without choosing, and focus returns to the trigger
     await page.keyboard.press('ArrowDown');

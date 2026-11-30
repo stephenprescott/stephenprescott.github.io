@@ -1,0 +1,367 @@
+---
+permalink: /case-studies/paywalls-vs-prompts/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paywalls vs. Prompts: Are Job Search Subscriptions Worth It in an Era of Free AI? — Stephen Groff</title>
+  <meta name="description" content="An evidence review of what a paid job-search subscription sells, which parts a free AI chatbot can replace, and what has and has not been measured.">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0d1117">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Paywalls vs. Prompts: Are Job Search Subscriptions Worth It in an Era of Free AI?">
+  <meta property="og:description" content="An evidence review of what a paid job-search subscription sells, which parts a free AI chatbot can replace, and what has and has not been measured.">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <link rel="stylesheet" href="/assets/css/case-study.css">
+  <style>
+    .pp{background:var(--panel);box-shadow:inset 0 0 0 1px var(--hair);border-radius:16px;padding:24px;margin-top:24px}
+    .pp p{margin:0}
+    .pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .pp-col{min-width:0}
+    .pp-col+.pp-col{padding-left:28px;border-left:1px solid var(--hair)}
+    .pp .pp-k{font-weight:500;font-size:12px;line-height:1;letter-spacing:.15em;text-transform:uppercase;color:var(--tert)}
+    .pp .pp-t{margin-top:8px;font-weight:500;font-size:16px;line-height:1.35;color:var(--white)}
+    .pp .pp-price{margin-top:4px;font-size:13px;line-height:1.4;color:var(--muted)}
+    .pp-box{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line)}
+    .pp-box.pp-warn{background:var(--fill-accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+    .pp-box.pp-ai{box-shadow:inset 0 0 0 1.5px var(--cyan)}
+    .pp-box .pp-bt{font-weight:500;font-size:14px;line-height:1.3;color:var(--white)}
+    .pp-box.pp-ai .pp-bt{color:var(--cyan-pale)}
+    .pp-box .pp-bd{margin-top:6px;font-size:13px;line-height:1.45;color:var(--ink)}
+    .pp-box .pp-bn{margin-top:6px;font-size:12px;line-height:1.4;color:var(--muted)}
+    .pp-cap{margin-top:12px;font-size:14px;line-height:1.5;color:var(--tert)}
+    @media (max-width:800px){
+      .pp-grid{grid-template-columns:1fr}
+      .pp-col+.pp-col{padding-left:0;padding-top:24px;border-left:0;border-top:1px solid var(--hair)}
+    }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="home" href="/">← Stephen Groff</a>
+    <a href="/#case-studies">Case Studies</a>
+  </header>
+
+  <main id="main">
+    <div class="dz">
+      <div class="dz-h">
+        <div class="ey"><span class="k">Jobscan · Case study</span></div>
+        <h1>Paywalls vs. Prompts: Are Job Search Subscriptions Worth It in an Era of Free AI?</h1>
+        <p class="lede">A paid job-search subscription bundles two things: writing tools a general AI chatbot can also do, and access to a closed network that no prompt can open. This review separates the two and checks what has been measured.</p>
+        <p class="meta">Evidence review · November 2026 · 30 sources · about 12 min read</p>
+      </div>
+
+      <div class="dz-p">
+        <div class="pa">
+          <p class="gk"><span class="k">Problem</span></p>
+          <p>Job seekers pay monthly for AI writing help that free chatbots also offer, on the strength of results claims that no one outside the platforms has tested.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Approach</span></p>
+          <p>Vendor pricing and policy pages read directly, set against field experiments, working papers and surveys on hiring. Each source is labeled by type.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Result</span></p>
+          <p>The writing half is replaceable and its edge is shrinking. The network half is not replaceable, but its payoff is unproven. Pay for access, in short bursts, if at all.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside aria-label="Table of contents">
+        <nav>
+          <span class="k">Contents</span>
+          <ul>
+            <li><a href="#sec-1">1. Summary and thesis</a></li>
+            <li><a href="#sec-2">2. Current state: the bundle vs. free AI</a></li>
+            <li><a href="#sec-3">3. The blind spot: moats and the AI arms race</a></li>
+            <li><a href="#sec-4">4. Unbundling the job search stack</a></li>
+            <li><a href="#sec-5">5. Conclusion and checklist</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article>
+        <section id="sec-1">
+          <h2>1. Summary and thesis</h2>
+          <p>LinkedIn Premium Career costs $39.99 a month in the US<sup><a href="#src-1">1</a></sup>. Specialized resume and application tools charge about $24 to $40 a month<sup><a href="#src-5">5</a> <a href="#src-6">6</a> <a href="#src-7">7</a> <a href="#src-8">8</a></sup>. Much of what they sell is AI writing help. General chatbots offer the same kind of help on free tiers<sup><a href="#src-26">26</a> <a href="#src-27">27</a> <a href="#src-28">28</a></sup>.</p>
+
+          <h3>Five questions, short answers</h3>
+          <ul>
+            <li><strong>Is the subscription worth it for the writing tools?</strong> Not shown. No independent test compares paid platform tools with free chatbots, on quality or on interviews.</li>
+            <li><strong>Which parts can a prompt replace?</strong> Resume, cover letter and message drafting, and interview practice. It cannot replace messages to strangers inside LinkedIn, the list of who viewed your profile, or applicant data<sup><a href="#src-1">1</a></sup>.</li>
+            <li><strong>Do badges and AI-tailored applications raise callbacks?</strong> LinkedIn says yes, using its own unexplained figures<sup><a href="#src-1">1</a> <a href="#src-2">2</a> <a href="#src-3">3</a></sup>. Independent studies find AI writing help raised callbacks for the people using it, while tailored writing stopped predicting who gets called back<sup><a href="#src-10">10</a></sup>.</li>
+            <li><strong>What does "free" cost?</strong> Usage caps, privacy settings that need changing, and your own time checking the output<sup><a href="#src-21">21</a> <a href="#src-26">26</a> <a href="#src-27">27</a></sup>. The time cost has not been measured.</li>
+            <li><strong>When does paying still make sense?</strong> When you will use the network access: messaging people you cannot otherwise reach, for a short, planned period. This is the author's judgement, not a tested rule.</li>
+          </ul>
+
+          <h3>Thesis and the claims checked</h3>
+          <p>A subscription is two products sold as one. The software half is a commodity. The access half is a tollbooth: it is real, but nobody independent has measured what it is worth.</p>
+          <ul>
+            <li><strong>"Subscriptions cost $30 to $60 a month."</strong> Too high. Prices read on vendor pages run from about $24 to $40 a month, and less on longer plans<sup><a href="#src-1">1</a> <a href="#src-5">5</a> <a href="#src-6">6</a> <a href="#src-7">7</a> <a href="#src-8">8</a></sup>.</li>
+            <li><strong>"75% of resumes are rejected by a bot before a human sees them."</strong> No source for the figure could be found, and one review of the claim found none either<sup><a href="#src-14">14</a></sup>. Automated filtering is real, but it works differently (section 3).</li>
+            <li><strong>"Premium members are 2.7x more likely to get hired."</strong> LinkedIn's own figure, from 2022, with no method or comparison group published<sup><a href="#src-1">1</a></sup>.</li>
+            <li><strong>"Free AI writes better than the built-in tools."</strong> Untested. No independent comparison was found.</li>
+          </ul>
+        </section>
+
+        <section id="sec-2">
+          <h2>2. Current state: the bundle vs. free AI</h2>
+
+          <h3>What the money buys</h3>
+          <div class="tw">
+            <table>
+              <thead><tr><th>Product</th><th>Monthly price (US)</th><th>Longer plans</th></tr></thead>
+              <tbody>
+                <tr><td data-h="Product">LinkedIn Premium Career<sup><a href="#src-1">1</a></sup></td><td data-h="Monthly price (US)">$39.99</td><td data-h="Longer plans">$239.88 a year (about $20 a month)</td></tr>
+                <tr><td data-h="Product">Huntr Pro<sup><a href="#src-6">6</a></sup></td><td data-h="Monthly price (US)">$40</td><td data-h="Longer plans">$90 per 3 months</td></tr>
+                <tr><td data-h="Product">Simplify+<sup><a href="#src-7">7</a></sup></td><td data-h="Monthly price (US)">$39.99</td><td data-h="Longer plans">$89.99 per 3 months</td></tr>
+                <tr><td data-h="Product">Rezi Pro<sup><a href="#src-5">5</a></sup></td><td data-h="Monthly price (US)">$29</td><td data-h="Longer plans">$57 per 3 months; $149 lifetime</td></tr>
+                <tr><td data-h="Product">Kickresume<sup><a href="#src-8">8</a></sup></td><td data-h="Monthly price (US)">$24 list; $10.32 on a discount shown that day</td><td data-h="Longer plans">Cheaper quarterly and yearly</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Prices were read on each vendor's page on 30 November 2026. Indeed is not in the table: its paid job-seeker tier, Indeed Pro, was shut down on 20 November 2026 according to its Canadian help page<sup><a href="#src-4">4</a></sup>.</p>
+
+          <h3>Two halves of one bundle</h3>
+          <p>Take LinkedIn Premium Career, the best-known example<sup><a href="#src-1">1</a></sup>.</p>
+          <ul>
+            <li><strong>Software tools:</strong> AI help writing your profile and messages, AI feedback on how you fit a job post, AI interview practice<sup><a href="#src-25">25</a></sup> and a course library.</li>
+            <li><strong>Network access:</strong> 5 InMail credits a month to message people outside your network, a 365-day list of who viewed your profile, and the option to mark a job as a top choice.</li>
+          </ul>
+          <p>The specialized tools sell mostly the first half. Simplify+ adds automated form filling, and states plainly that it does not guarantee interviews or offers<sup><a href="#src-7">7</a></sup>.</p>
+
+          <h3>Feature by feature</h3>
+          <div class="tw">
+            <table>
+              <thead><tr><th>Capability</th><th>Paid subscription</th><th>Free AI chatbot</th><th>What the evidence says</th></tr></thead>
+              <tbody>
+                <tr><td data-h="Capability">Resume and profile tailoring</td><td data-h="Paid subscription">Built-in rewrite and fit tools<sup><a href="#src-1">1</a></sup></td><td data-h="Free AI chatbot">Can do it from your resume and the job post, within usage caps</td><td data-h="What the evidence says">Quality difference untested. Writing help raised hiring in one large pre-chatbot experiment<sup><a href="#src-9">9</a></sup>.</td></tr>
+                <tr><td data-h="Capability">Cover letters and outreach copy</td><td data-h="Paid subscription">One-click drafts</td><td data-h="Free AI chatbot">Custom drafts</td><td data-h="What the evidence says">AI letters score better but did not earn more interviews in one experiment<sup><a href="#src-12">12</a></sup>. Tailoring now predicts callbacks far less<sup><a href="#src-10">10</a></sup>.</td></tr>
+                <tr><td data-h="Capability">Interview practice</td><td data-h="Paid subscription">LinkedIn AI interview prep, Premium only<sup><a href="#src-25">25</a></sup></td><td data-h="Free AI chatbot">Mock interviews by prompt</td><td data-h="What the evidence says">No study with outcome results was found for either.</td></tr>
+                <tr><td data-h="Capability">Messaging strangers (InMail)</td><td data-h="Paid subscription">5 credits a month<sup><a href="#src-1">1</a></sup></td><td data-h="Free AI chatbot">Cannot send; can only draft</td><td data-h="What the evidence says">Platform-only. LinkedIn reports better outcomes for people who message job posters, from its own data<sup><a href="#src-3">3</a></sup>.</td></tr>
+                <tr><td data-h="Capability">Applicant and fit insights</td><td data-h="Paid subscription">Included<sup><a href="#src-1">1</a></sup></td><td data-h="Free AI chatbot">Public postings only</td><td data-h="What the evidence says">Platform-only. No measured effect on outcomes found.</td></tr>
+                <tr><td data-h="Capability">Top Choice and Top Applicant</td><td data-h="Paid subscription">Included<sup><a href="#src-1">1</a> <a href="#src-3">3</a></sup></td><td data-h="Free AI chatbot">Not available</td><td data-h="What the evidence says">LinkedIn claims a lift; no independent test exists. Limited signals can work in theory (section 3).</td></tr>
+                <tr><td data-h="Capability">Who viewed your profile</td><td data-h="Paid subscription">365-day list<sup><a href="#src-1">1</a></sup></td><td data-h="Free AI chatbot">Not available</td><td data-h="What the evidence says">Platform-only. Useful only if you act on it; not measured.</td></tr>
+                <tr><td data-h="Capability">Time and friction</td><td data-h="Paid subscription">Built into the job board</td><td data-h="Free AI chatbot">Copy, paste, prompt, check</td><td data-h="What the evidence says">Not measured. No study with a time figure was found.</td></tr>
+                <tr><td data-h="Capability">Use of your data</td><td data-h="Paid subscription">LinkedIn trains its AI on member data unless you opt out<sup><a href="#src-24">24</a></sup></td><td data-h="Free AI chatbot">ChatGPT trains on consumer chats unless you opt out<sup><a href="#src-21">21</a></sup>; others vary</td><td data-h="What the evidence says">Neither side is private by default. Check the setting on both.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Is the built-in AI worse?</h3>
+          <p>It is a common claim that platform AI tools write more generic text than a chatbot you steer yourself. That may be true. But the only comparisons found were written by companies selling a competing product, so this review does not rely on them.</p>
+          <p>What can be said is narrower. A chatbot lets you supply your whole work history and the full job post, and revise as often as the usage cap allows. A built-in tool works from what the platform already holds.</p>
+        </section>
+
+        <section id="sec-3">
+          <h2>3. The blind spot: moats and the AI arms race</h2>
+
+          <h3>The tollbooth: what a prompt cannot reach</h3>
+          <p>A chatbot can draft a message to a hiring manager. It cannot deliver it inside LinkedIn to someone you are not connected to. It cannot see who viewed your profile or how you compare with other applicants. Those sit behind the platform's wall<sup><a href="#src-1">1</a></sup>.</p>
+          <p>Whether that access pays off is a separate question. LinkedIn publishes several figures, all from its own data:</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th>LinkedIn's claim</th><th>Stated source</th></tr></thead>
+              <tbody>
+                <tr><td data-h="LinkedIn's claim">Premium subscribers are 2.7x more likely to get hired<sup><a href="#src-1">1</a></sup></td><td data-h="Stated source">LinkedIn data, Jan. 2022</td></tr>
+                <tr><td data-h="LinkedIn's claim">3.9x more likely to get hired when applying to a Top Applicant job<sup><a href="#src-2">2</a> <a href="#src-3">3</a></sup></td><td data-h="Stated source">LinkedIn data, Jan. or Mar. 2025 (the two pages differ)</td></tr>
+                <tr><td data-h="LinkedIn's claim">Top Choice users are 2x more likely to get a recruiter message back<sup><a href="#src-1">1</a></sup></td><td data-h="Stated source">LinkedIn data, June 2026</td></tr>
+                <tr><td data-h="LinkedIn's claim">Applicants who sent InMails to job posters were 3x more likely to get hired<sup><a href="#src-3">3</a></sup></td><td data-h="Stated source">LinkedIn data, Jan. 2022</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>None of these pages gives a method, a sample or a comparison group. People who pay for Premium are likely to be searching harder than people who do not, which alone could produce such gaps. No independent test of any paid job-seeker feature was found.</p>
+          <p>One piece of theory is on the platforms' side. In an economic model where each applicant can send a signal of interest to just one employer, the signal raises the number of matches<sup><a href="#src-29">29</a></sup>. A scarce signal means something. That is an argument that Top Choice could work, not evidence that it does.</p>
+
+          <h3>The signal-to-noise paradox</h3>
+          <p>Writing help does work for the individual. In a field experiment with nearly half a million job seekers on an online labor market, those given algorithmic writing help were hired 8% more often<sup><a href="#src-9">9</a></sup>. That tool predated ChatGPT-style chatbots.</p>
+          <p>The trouble starts when everyone has it:</p>
+          <ul>
+            <li><strong>Tailoring stops standing out.</strong> On Freelancer.com, using an AI cover-letter tool raised a worker's callback rate by 3.56 percentage points. After the tool launched, the link between a tailored letter and a callback fell by 51%, and the number of jobs reaching an interview did not change<sup><a href="#src-10">10</a></sup>.</li>
+            <li><strong>Employers stop paying for it.</strong> A second study of the same platform found employers valued customized applications before chatbots and not after. Its model projects that the most able workers get hired less often when writing no longer signals ability<sup><a href="#src-11">11</a></sup>. That figure is a projection, not an observed result.</li>
+            <li><strong>Better letters, same interviews.</strong> In an experiment with 137 students, ChatGPT improved cover-letter scores but did not raise interview invitations. In a second experiment, 401 recruiters did no better than chance at spotting AI use<sup><a href="#src-12">12</a></sup>.</li>
+          </ul>
+          <p>Volume has risen alongside. LinkedIn's chief executive says job seekers send about 30% more applications than before the pandemic<sup><a href="#src-16">16</a></sup>. In a survey by a hiring-software vendor, 90% of US employers believed they had turned away real candidates because applications looked fake or AI-generated<sup><a href="#src-15">15</a></sup>.</p>
+          <p>These working papers are recent and three of the four are not yet peer-reviewed. Two use freelance marketplaces, which are not the same as salaried hiring.</p>
+
+          <h3>What about the resume-rejecting bot?</h3>
+          <p>Much of the resume-tool market is sold on fear of keyword filters. The evidence is more ordinary.</p>
+          <ul>
+            <li><strong>Filtering is real.</strong> In a Harvard Business School and Accenture survey of more than 2,250 executives, over 90% said they use their recruiting system to filter or rank candidates. 88% agreed that qualified high-skills candidates are screened out for not matching the exact job description<sup><a href="#src-13">13</a></sup>.</li>
+            <li><strong>It is mostly not a keyword bot.</strong> In interviews with 25 US recruiters, 23 said their system does not auto-reject resumes for content or formatting. Automatic rejections came mainly from yes-or-no eligibility questions such as work authorization<sup><a href="#src-14">14</a></sup>. The sample is small and the publisher sells resumes.</li>
+          </ul>
+          <p>If writing no longer separates applicants, what does? Referred applicants are more likely to be hired than others with similar skills, across nine large firms in one study and a single firm in another<sup><a href="#src-18">18</a> <a href="#src-19">19</a></sup>. In one hiring-software dataset from 2015 to 2016, 1 in 16 referred candidates was hired, against 1 in 152 who applied through a careers page<sup><a href="#src-20">20</a></sup>. All three are observational, so they show a pattern, not a cause.</p>
+
+          <h3>The hidden cost of free</h3>
+          <ul>
+            <li><strong>Caps.</strong> Free tiers are limited. Claude's free plan and Gemini's free plan meter usage in five-hour and weekly windows, and ChatGPT's free plan limits messages with file uploads<sup><a href="#src-26">26</a> <a href="#src-27">27</a> <a href="#src-28">28</a></sup>. None publishes exact counts, so whether the caps bite on a heavy application week is unknown.</li>
+            <li><strong>Privacy defaults.</strong> On ChatGPT's consumer plans, using chats to improve the model is on by default and can be turned off<sup><a href="#src-21">21</a></sup>. Claude asks users to choose, and keeps data up to five years if they allow training<sup><a href="#src-22">22</a></sup>. Gemini chats may be read by human reviewers<sup><a href="#src-23">23</a></sup>.</li>
+            <li><strong>The platform is not exempt.</strong> LinkedIn uses profile and jobs-related data to train its own generative AI unless the member opts out, and opting out does not undo past training. Private messages are excluded<sup><a href="#src-24">24</a></sup>.</li>
+            <li><strong>Invented or inflated claims.</strong> No reliable measure exists of how often chatbots add false details to a resume. Employers do report the result: 49% in the vendor survey above had seen applicants claim skills they lack<sup><a href="#src-15">15</a></sup>. In another vendor survey, about one hiring manager in five said they would reject an AI-generated resume or cover letter<sup><a href="#src-17">17</a></sup>.</li>
+            <li><strong>Your time.</strong> Copying, prompting, checking and keeping versions straight takes effort. No study was found that puts a number on it.</li>
+          </ul>
+        </section>
+
+        <section id="sec-4">
+          <h2>4. Unbundling the job search stack</h2>
+          <p>This section is the author's proposal. It follows from the evidence above but has not been tested.</p>
+
+          <div class="pp" role="img" aria-label="Diagram comparing an all-in-one paid subscription with an unbundled stack of free AI, a short paid access period and human effort.">
+            <div class="pp-grid">
+              <div class="pp-col">
+                <p class="pp-k">Before</p>
+                <p class="pp-t">All-in-one subscription</p>
+                <p class="pp-price">About $40 a month, renewing until cancelled</p>
+                <div class="pp-box pp-warn">
+                  <p class="pp-bt">Software tools</p>
+                  <p class="pp-bd">AI profile, resume and message writing. Interview practice. Courses.</p>
+                  <p class="pp-bn">Replaceable. Paid for every month.</p>
+                </div>
+                <div class="pp-box">
+                  <p class="pp-bt">Network access</p>
+                  <p class="pp-bd">InMail credits. Profile viewers. Applicant insights. Top Choice.</p>
+                  <p class="pp-bn">Not replaceable. Worth paying for only when used.</p>
+                </div>
+              </div>
+              <div class="pp-col">
+                <p class="pp-k">After</p>
+                <p class="pp-t">Unbundled stack</p>
+                <p class="pp-price">$0 most months; one paid month when needed</p>
+                <div class="pp-box pp-ai">
+                  <p class="pp-bt">General AI and one career file</p>
+                  <p class="pp-bd">Drafts resumes, letters and practice questions from a single checked record of your work history.</p>
+                  <p class="pp-bn">Free tier, within caps. Privacy setting checked.</p>
+                </div>
+                <div class="pp-box">
+                  <p class="pp-bt">Network access, one month at a time</p>
+                  <p class="pp-bd">Bought when there is a list of people to message. Cancelled after.</p>
+                </div>
+                <div class="pp-box">
+                  <p class="pp-bt">Your own effort</p>
+                  <p class="pp-bd">Fact-checking every claim. Referrals. Work samples. Direct outreach.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="pp-cap">The bundle charges monthly for both halves. The unbundled stack pays only for access, only when it will be used.</p>
+
+          <h3>Shift 1: from platform editors to one career file</h3>
+          <p>Keep a single document with your real titles, dates, duties and numbers you can defend, plus a list of things you will not claim. Give that file and the full job post to the chatbot each time. The output can then be checked against one source, which is the main guard against invented claims.</p>
+
+          <h3>Shift 2: from badges to direct signal</h3>
+          <p>When tailored writing stops predicting callbacks<sup><a href="#src-10">10</a></sup>, effort is better spent on things that are harder to generate: a referral, a work sample, a message to a named person. The referral studies show the pattern but not the cause<sup><a href="#src-18">18</a> <a href="#src-19">19</a></sup>, so treat this as a reasonable bet.</p>
+
+          <h3>Shift 3: from recurring to episodic</h3>
+          <p>InMail credits and viewer lists are only worth something in a month when you use them. Build the list of people first, buy one month, send the messages, cancel. LinkedIn offers a free trial, limited to once every 12 months<sup><a href="#src-1">1</a></sup>.</p>
+
+          <h3>A worked example, and its limit</h3>
+          <p>I built a version of this for my own search. <a href="https://github.com/stephenprescott/jobscan">jobscan</a> is an open-source set of instructions for Claude that scans job sites on a schedule, scores postings against written rules, and prepares each application from one approved resume and a file of confirmed facts<sup><a href="#src-30">30</a></sup>. It never submits anything; a person reviews and sends. It is not related to the commercial product Jobscan.co.</p>
+          <p>Two honest notes. It is not free: it runs on a paid Claude plan, because the free plan does not include the tool it needs<sup><a href="#src-27">27</a></sup>. And it took repeated fixes after real runs failed before it was dependable. Do-it-yourself swaps a subscription fee for upkeep. I have not measured whether it produces more interviews than a paid service.</p>
+
+          <h3>What the evidence cannot yet tell us</h3>
+          <ul>
+            <li><strong>Paid versus free outcomes.</strong> No platform publishes verified callback rates by tier, and no independent test was found.</li>
+            <li><strong>Tool quality.</strong> No independent comparison of built-in AI writing against general chatbots.</li>
+            <li><strong>AI resume help and actual hires, after chatbots.</strong> The one large hiring experiment used an earlier kind of tool<sup><a href="#src-9">9</a></sup>.</li>
+            <li><strong>Interview practice.</strong> No outcome study for AI practice, paid or free.</li>
+            <li><strong>Salaried hiring.</strong> The strongest recent studies come from freelance marketplaces<sup><a href="#src-10">10</a> <a href="#src-11">11</a></sup>.</li>
+          </ul>
+        </section>
+
+        <section id="sec-5">
+          <h2>5. Conclusion and checklist</h2>
+          <p>The software half of a job-search subscription can be replaced, and the advantage it once gave is fading as everyone gets the same help. The access half cannot be replaced, but its value rests on the platform's own unexplained numbers. Neither side of the question has been properly tested.</p>
+
+          <h3>Who should pay, and who should cancel</h3>
+          <p>These rules are the author's judgement from the evidence above.</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th>Your search</th><th>Suggestion</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td data-h="Your search">High-volume applications through job boards</td><td data-h="Suggestion">Do not pay for writing tools</td><td data-h="Why">Free chatbots cover the writing, and tailoring no longer stands out<sup><a href="#src-10">10</a></sup>.</td></tr>
+                <tr><td data-h="Your search">Outbound: senior roles, career changes, targeted companies</td><td data-h="Suggestion">One paid month at a time</td><td data-h="Why">Messaging strangers is the one thing only the platform sells<sup><a href="#src-1">1</a></sup>.</td></tr>
+                <tr><td data-h="Your search">Portfolio-driven technical roles</td><td data-h="Suggestion">Usually skip</td><td data-h="Why">Work samples and referrals carry the signal<sup><a href="#src-18">18</a></sup>.</td></tr>
+                <tr><td data-h="Your search">Already paying, not sending InMails</td><td data-h="Suggestion">Cancel</td><td data-h="Why">You are paying monthly for the replaceable half.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Eight questions before you pay or renew</h3>
+          <ol>
+            <li><strong>Which feature will I use this month?</strong> Name it. If it is a writing tool, a free chatbot probably covers it.</li>
+            <li><strong>Who will I message?</strong> Have the list of names before buying InMail credits.</li>
+            <li><strong>Did I use my credits last month?</strong> Unused credits are the clearest sign to cancel.</li>
+            <li><strong>Is the claimed lift independent?</strong> A platform's own multiplier, with no method, is marketing.</li>
+            <li><strong>Is there a free trial or a shorter plan?</strong> Start there.</li>
+            <li><strong>Have I set a cancel date?</strong> Put it in the calendar on the day you subscribe.</li>
+            <li><strong>Have I checked the data settings?</strong> On the chatbot and on the platform.</li>
+            <li><strong>Can I defend every line?</strong> Read each AI-written claim as if an interviewer will ask about it.</li>
+          </ol>
+
+          <h3>Where human judgement stays mandatory</h3>
+          <ul>
+            <li><strong>Truth.</strong> Check every title, date and number an AI rewrites. You answer for them, not the tool.</li>
+            <li><strong>Positioning.</strong> Deciding which roles to pursue and how to describe your direction.</li>
+            <li><strong>Trust.</strong> Referrals and conversations. No subscription or prompt builds a relationship for you.</li>
+          </ul>
+
+          <h3>Limitations of this review</h3>
+          <ul>
+            <li><strong>Vendor sources.</strong> Prices, features and several surveys come from companies with something to sell. Each is labeled in the source list.</li>
+            <li><strong>Recent, unreviewed research.</strong> Three of the four key studies are working papers.</li>
+            <li><strong>Coverage.</strong> Two tools, Teal and Jobscan.co, are left out because their pricing pages could not be read. Searches were limited; "not found" does not mean "does not exist."</li>
+            <li><strong>Prices and policies change.</strong> Everything here was read on 30 November 2026 and applies to the US unless noted.</li>
+          </ul>
+        </section>
+
+        <section id="sources">
+          <h2>Sources</h2>
+          <ol class="src">
+            <li id="src-1"><a href="https://premium.linkedin.com/careers/career"><span>LinkedIn Premium Career: features and pricing</span> — premium.linkedin.com</a> · vendor</li>
+            <li id="src-2"><a href="https://premium.linkedin.com/careers/get-hired-faster"><span>LinkedIn Premium: Get hired faster</span> — premium.linkedin.com</a> · vendor</li>
+            <li id="src-3"><a href="https://premium.linkedin.com/careers/top-applicant"><span>LinkedIn Premium: Top applicant jobs</span> — premium.linkedin.com</a> · vendor</li>
+            <li id="src-4"><a href="https://www.indeed.com/help/job-seekers/articles/33881874694029-faqs-indeed-pro?hl=en&amp;co=CA"><span>FAQs: Indeed Pro (Canada)</span> — indeed.com</a> · vendor help page</li>
+            <li id="src-5"><a href="https://www.rezi.ai/pricing"><span>Rezi pricing</span> — rezi.ai</a> · vendor</li>
+            <li id="src-6"><a href="https://api.huntr.co/pricing"><span>Huntr pricing</span> — huntr.co</a> · vendor</li>
+            <li id="src-7"><a href="https://help.simplify.jobs/articles/5623502-whats-included-in-simplify-features-and-pricing"><span>What's included in Simplify+: features and pricing</span> — help.simplify.jobs</a> · vendor</li>
+            <li id="src-8"><a href="https://www.kickresume.com/en/pricing/"><span>Kickresume pricing</span> — kickresume.com</a> · vendor</li>
+            <li id="src-9"><a href="https://www.nber.org/papers/w30886"><span>Wiles, Munyikwa and Horton: Algorithmic Writing Assistance on Jobseekers' Resumes Increases Hires</span> — nber.org</a> · field experiment; published in Management Science, 2025</li>
+            <li id="src-10"><a href="https://arxiv.org/abs/2509.25054"><span>Cui, Dias and Ye: Signaling in the Age of AI: Evidence from Cover Letters</span> — arxiv.org</a> · working paper</li>
+            <li id="src-11"><a href="https://arxiv.org/abs/2511.08785"><span>Galdin and Silbert: Making Talk Cheap: Generative AI and Labor Market Signaling</span> — arxiv.org</a> · working paper</li>
+            <li id="src-12"><a href="https://twicker97.github.io/JM_documents/ChatGPT.pdf"><span>Abbas Nejad, Musillo, Wicker and Zaccaria: Labor Market Signals: The Role of Large Language Models</span> — twicker97.github.io</a> · working paper</li>
+            <li id="src-13"><a href="https://pubwww.hbs.edu/managing-the-future-of-work/Documents/research/Hidden%20Workers%20Executive%20Summary.pdf"><span>Fuller, Raman, Sage-Gavin and Hines: Hidden Workers: Untapped Talent (executive summary)</span> — hbs.edu</a> · employer survey, with Accenture</li>
+            <li id="src-14"><a href="https://enhancv.com/blog/does-ats-reject-resumes/"><span>Does the ATS reject resumes? Interviews with 25 recruiters</span> — enhancv.com</a> · vendor; small sample</li>
+            <li id="src-15"><a href="https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications"><span>Nine in ten employers believe they've turned away real candidates as AI floods job applications</span> — greenhouse.com</a> · vendor survey</li>
+            <li id="src-16"><a href="https://fortune.com/2026/09/30/linkedin-ceo-dan-shapero-says-job-seekers-sending-out-30-more-applications-pre-pandemic-harder-know-who-can-do-job/"><span>LinkedIn CEO says job seekers are sending 30% more applications than before the pandemic</span> — fortune.com</a> · news report</li>
+            <li id="src-17"><a href="https://topresume.com/career-advice/ai-in-hiring-survey"><span>AI in hiring survey of 600 hiring managers</span> — topresume.com</a> · vendor survey</li>
+            <li id="src-18"><a href="http://www.aeaweb.org/conference/2014/retrieve.php?pdfid=722"><span>Burks, Cowgill, Hoffman and Housman: The Facts About Referrals</span> — aeaweb.org</a> · working paper; observational</li>
+            <li id="src-19"><a href="https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr568.html"><span>Brown, Setren and Topa: Do Informal Referrals Lead to Better Matches?</span> — newyorkfed.org</a> · staff report; one firm</li>
+            <li id="src-20"><a href="https://www.shrm.org/topics-tools/news/talent-acquisition/lever-study-shows-1-100-candidates-hired"><span>Lever study shows 1 in 100 candidates is hired</span> — shrm.org</a> · reporting vendor data, 2015 to 2016</li>
+            <li id="src-21"><a href="https://help.openai.com/en/articles/7730893-data-controls-faq"><span>Data controls FAQ</span> — help.openai.com</a> · vendor policy</li>
+            <li id="src-22"><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms"><span>Updates to consumer terms and privacy policy</span> — anthropic.com</a> · vendor policy</li>
+            <li id="src-23"><a href="https://support.google.com/gemini/answer/13594961"><span>Gemini Apps privacy hub</span> — support.google.com</a> · vendor policy</li>
+            <li id="src-24"><a href="https://www.linkedin.com/help/linkedin/answer/a5538339"><span>LinkedIn and generative AI: data use and the opt-out setting</span> — linkedin.com</a> · vendor policy</li>
+            <li id="src-25"><a href="https://www.linkedin.com/help/linkedin/answer/a8336402"><span>Practice with AI interview prep</span> — linkedin.com</a> · vendor help page</li>
+            <li id="src-26"><a href="https://chatgpt.com/pricing"><span>ChatGPT pricing</span> — chatgpt.com</a> · vendor</li>
+            <li id="src-27"><a href="https://claude.com/pricing"><span>Claude pricing</span> — claude.com</a> · vendor</li>
+            <li id="src-28"><a href="https://gemini.google/subscriptions/"><span>Gemini subscriptions</span> — gemini.google</a> · vendor</li>
+            <li id="src-29"><a href="https://www.nber.org/papers/w16185"><span>Coles, Kushnir and Niederle: Preference Signaling in Matching Markets</span> — nber.org</a> · economic theory; published in AEJ: Microeconomics, 2013</li>
+            <li id="src-30"><a href="https://github.com/stephenprescott/jobscan"><span>jobscan: README and change log</span> — github.com</a> · the author's own project</li>
+          </ol>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Stephen Groff.</p>
+  </footer>
+</body>
+</html>

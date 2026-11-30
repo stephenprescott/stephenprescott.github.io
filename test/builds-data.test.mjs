@@ -40,10 +40,11 @@ test('every case-study link is null or a site path starting with /', () => {
   }
 });
 
-test('Role Telemetry has no case study', () => {
+test('Role Telemetry links the Paywalls vs. Prompts case study', () => {
   const rt = builds.find((b) => b.name === 'Role Telemetry');
-  assert.ok(rt.pairs.length >= 1);
-  for (const p of rt.pairs) assert.equal(p.caseStudy, null, p.tool.name);
+  assert.equal(rt.pairs.length, 1);
+  assert.equal(rt.pairs[0].caseStudy.name, 'Paywalls vs. Prompts');
+  assert.equal(rt.pairs[0].caseStudy.href, '/case-studies/paywalls-vs-prompts/');
 });
 
 test('assertBuilds accepts the real data', () => {

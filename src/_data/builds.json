@@ -165,7 +165,11 @@
           "approach": "Scheduled Claude Code skills collect, de-duplicate, score and explain postings three times a day.",
           "result": "One ranked list to check instead of the sources, plus a demo with made-up data."
         },
-        "caseStudy": null
+        "caseStudy": {
+          "name": "Paywalls vs. Prompts",
+          "summary": "Are job-search subscriptions worth it when free AI exists? The writing tools are replaceable; the network access is not, and its payoff is unproven.",
+          "href": "/case-studies/paywalls-vs-prompts/"
+        }
       }
     ]
   },

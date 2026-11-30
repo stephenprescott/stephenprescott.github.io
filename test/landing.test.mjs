@@ -165,8 +165,8 @@ test('case-study foot: a real page links, a missing one says "Coming soon", none
       assert.equal(text(foot.find('span.dz-soon')), 'Coming soon');
     }
   }
-  // Role Telemetry has no case study (a rule Stephen fixed)
-  assert.equal(section($, 'Role Telemetry').find('.dz-case').length, 0);
+  // Role Telemetry links Paywalls vs. Prompts (Stephen, 2026-11-30; before that it had no case study)
+  assert.equal(section($, 'Role Telemetry').find('.dz-case').length, 1);
   for (const p of allPairs) {
     const story = dossier($, p.tool.name).find('.dz-story');
     if (!p.story) { assert.equal(story.length, 0, `${p.tool.name}: no story when story is null`); continue; }
