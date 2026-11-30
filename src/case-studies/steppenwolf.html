@@ -1,0 +1,119 @@
+---
+permalink: /case-studies/steppenwolf/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steppenwolf: Can a Small Account Find a Crypto Rule That Survives Fees? — Stephen Groff</title>
+<meta name="description" content="Five generations of crypto trading rules tested for a small account, why none was worth trading, and what the testing method got right.">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Steppenwolf: Can a Small Account Find a Crypto Rule That Survives Fees?">
+<meta property="og:description" content="Five generations of crypto trading rules tested for a small account, why none was worth trading, and what the testing method got right.">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<link rel="stylesheet" href="/assets/css/case-study.css">
+</head>
+<body>
+<nav class="top" aria-label="Quick links">
+  <a class="home" href="/">Stephen Groff</a>
+</nav>
+<main>
+  <header class="dz">
+    <div class="dz-h">
+      <p class="ey k">Case study</p>
+      <h1>Steppenwolf: Can a Small Account Find a Crypto Rule That Survives Fees?</h1>
+      <p class="lede">Five generations of crypto trading rules tested for a small account, why none was worth trading, and what the testing method got right.</p>
+      <p class="meta">Project review · November 2026 · 5 sources</p>
+    </div>
+    <div class="dz-p">
+      <div class="pa"><p class="gk k">Question</p><p>Is there a crypto trading rule for a $5,000 account that still makes money after fees?</p></div>
+      <div class="pa"><p class="gk k">Evidence</p><p>Backtests under written pass marks, an independent audit and the project's decision log.</p></div>
+      <div class="pa"><p class="gk k">Finding</p><p>No tested rule is worth trading. Fees decided most outcomes; the testing method held up.</p></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside><nav aria-label="On this page"><p class="k">On this page</p><ul><li><a href="#executive-summary">Executive summary</a></li><li><a href="#background-and-method">Background and method</a></li><li><a href="#problem-1-a-model-that-predicted-too-little">Problem 1: A model that predicted too little</a></li><li><a href="#problem-2-simple-rules-still-no-pass">Problem 2: Simple rules, still no pass</a></li><li><a href="#problem-3-fees-decided-the-outcome">Problem 3: Fees decided the outcome</a></li><li><a href="#problem-4-signals-and-attention-data-did-not-rescue-it">Problem 4: Signals and attention data did not rescue it</a></li><li><a href="#model-v3-copying-a-method">Model v3: copying a method</a></li><li><a href="#what-worked">What worked</a></li><li><a href="#comparative-analysis">Comparative analysis</a></li><li><a href="#risks">Risks</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#recommendation-and-pilot">Recommendation and pilot</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#sources">Sources</a></li></ul></nav></aside>
+    <article>
+<section id="executive-summary"><h2>Executive summary</h2>
+<p>This case study reviews Steppenwolf, a research project to find a crypto trading rule for a $5,000 account on Kraken, buying only, that would still make money after fees. It built no trading bot. Nothing in it places orders.</p>
+<ul><li><strong>Five generations:</strong> a machine-learning model, daily rules, intraday rules, a signal-based model (v2) and a core-plus-sleeves model (v3). None produced a rule ready to trade<sup><a href="#s1" aria-label="Source 1">1</a> <a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Fees:</strong> across the 47 intraday test accounts that traded, price moves netted about -$1,266 while fees and spread took $59,757<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Closest result:</strong> a daily Bitcoin trend rule made money in all eight variants but did not beat holding Bitcoin for the risk taken<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Newest attempt:</strong> v3 applied a method from a public video series to crypto. It was stopped after practice runs failed three of five pass marks. Its one-time final test was never run<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</li><li><strong>What held up:</strong> the way of working. Rules and pass marks were written first, test years were kept locked, and failures were recorded, not deleted<sup><a href="#s1" aria-label="Source 1">1</a> <a href="#s2" aria-label="Source 2">2</a></sup>.</li></ul>
+<p><strong>Recommendation:</strong> do not trade any tested rule. Start any next attempt from the fee: slow rules, few trades, and a goal stated in one sentence before anything is built.</p>
+</section>
+<section id="background-and-method"><h2>Background and method</h2>
+<p>The question was practical: with a small account at retail fees, is there a rule, written in exact numbers, that is worth running? The work started as a machine-learning system scoring altcoins and narrowed over time to simpler, slower rules.</p>
+<p>Each stage followed the same discipline. Rules and pass marks were fixed before a run. Data was split into building years and locked years. Dead and delisted coins were kept in. A final exam period, 2 April to 30 September 2026, was set aside and never opened.</p>
+<p>This report is a review of the project's own records: its decision log, an independent read-only audit done on 27 October 2026, and the v3 design and results. The numbers are backtests, not real trades.</p>
+<div class="tw"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td data-h="Term">Backtest</td><td data-h="Meaning">Running a rule over past prices to see what it would have done.</td></tr><tr><td data-h="Term">Pass marks</td><td data-h="Meaning">Conditions written before a test that a rule must meet. "Failed" means it missed these, not always that it lost money.</td></tr><tr><td data-h="Term">Locked test</td><td data-h="Meaning">A stretch of data used only once, after every rule is fixed.</td></tr><tr><td data-h="Term">Drawdown</td><td data-h="Meaning">The fall from a high point to the low that follows.</td></tr><tr><td data-h="Term">Return per drawdown</td><td data-h="Meaning">Yearly return divided by the worst drawdown. Higher is better.</td></tr><tr><td data-h="Term">Fee per side</td><td data-h="Meaning">The charge on each buy and each sale. Kraken's rate for immediate orders at this account size was taken as 0.80%.</td></tr><tr><td data-h="Term">Core and sleeves</td><td data-h="Meaning">One slow main holding (core) plus small short-term strategies (sleeves).</td></tr></tbody></table></div>
+</section>
+<section id="problem-1-a-model-that-predicted-too-little"><h2>Problem 1: A model that predicted too little</h2>
+<h3>The first design</h3>
+<p>A machine-learning model (LightGBM) scored about 80 altcoins each day and issued Buy, Neutral, Exit or Short signals over a seven-day horizon<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
+<h3>It failed its own tests</h3>
+<p>It was retired after failing its pass marks<sup><a href="#s1" aria-label="Source 1">1</a></sup>. The audit later found that its live daily log was not useful evidence: on one day it said Buy on 72 of 77 coins, with 58 of them given identical odds. In its only graded period Buy was right 7% of the time against a 14% base rate over eight days<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
+</section>
+<section id="problem-2-simple-rules-still-no-pass"><h2>Problem 2: Simple rules, still no pass</h2>
+<h3>Daily rules</h3>
+<p>Five rule systems (Bitcoin trend, breakout, momentum rotation, volatility squeeze and a combination) ran in 21 trials. None passed. The Bitcoin trend family returned 18% to 30% a year in all eight variants but trailed holding Bitcoin on return per unit of risk<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
+<h3>Intraday rules</h3>
+<p>Eight families on 1- to 240-minute candles ran in 80 trials. None passed. Of 56 variants, 9 never traded and 46 lost money. The one small gain, about 1.4% a year, failed 8 of 11 judged marks<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
+<h3>Later single tests</h3>
+<p>A set of further, separately registered rules (an hourly volatility rule, a vote rule and batches from a published strategy catalog) also ended as not qualified<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
+</section>
+<section id="problem-3-fees-decided-the-outcome"><h2>Problem 3: Fees decided the outcome</h2>
+<h3>What the trades showed</h3>
+<div class="tw"><table><thead><tr><th>Intraday accounts, 3,206 trades</th><th>Result</th></tr></thead><tbody><tr><td data-h="Intraday accounts, 3,206 trades">Net from price moves</td><td data-h="Result">about -$1,266<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr><tr><td data-h="Intraday accounts, 3,206 trades">Fees and spread</td><td data-h="Result">$59,757<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr></tbody></table></div>
+<p>These are sums across 47 separate simulated $5,000 accounts, not one account.</p>
+<h3>A caution about the fee</h3>
+<p>The tests charged today's Kraken fees to all of history, by choice: the question was whether a trade would pay now. Past fees were two to three times lower, so the past looks worse than it was. The size of that effect on the loss totals has not been measured<sup><a href="#s2" aria-label="Source 2">2</a></sup>. A higher fee tier changed one intraday variant from +1.4% to +4.3% a year, still not a pass, and that variant was picked after the fact<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
+</section>
+<section id="problem-4-signals-and-attention-data-did-not-rescue-it"><h2>Problem 4: Signals and attention data did not rescue it</h2>
+<p>Model v2 changed the goal to plain profit after fees and added five signal types, stops at support levels and counts of coin mentions on X. All ten versions were run once. All failed every check and none made a profit, losing between $3,823 and $9,079 at $500 a trade<sup><a href="#s1" aria-label="Source 1">1</a> <a href="#s4" aria-label="Source 4">4</a></sup>.</p>
+<p>Follow-up reading found no bug that changed a result. A filter for buying only in rising markets did not separate winners from losers. Most losing trades had been briefly ahead, but no rule was shown that could have kept that gain<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
+</section>
+<section id="model-v3-copying-a-method"><h2>Model v3: copying a method</h2>
+<h3>The idea</h3>
+<p>The last attempt took one source, a public series of 27 videos on testing strategies with AI, and applied its method to crypto<sup><a href="#s5" aria-label="Source 5">5</a></sup>. The account was $5,000. The core held Bitcoin or Ether above its 200-day average. Sleeves added dip buys and breakouts. AI wrote and checked the code; fixed rules made the trades.</p>
+<p>To pass, the account had to meet five marks on years it had never seen: make a profit; beat holding Bitcoin on return per drawdown; beat 95% of 1,000 random-entry runs; beat a plain Bitcoin 200-day rule; and take no more than half its profit from one year<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</p>
+<h3>What the practice runs showed</h3>
+<p>Before the one-time test, the code was rehearsed on 2022 and 2023, years already used to build it. These numbers prove nothing about the future.</p>
+<div class="tw"><table><thead><tr><th>Pass mark, 2022-2023 rehearsal</th><th>Design revision 2</th><th>Design revision 3</th></tr></thead><tbody><tr><td data-h="Pass mark, 2022-2023 rehearsal">Profit</td><td data-h="Design revision 2">Yes, $894</td><td data-h="Design revision 3">Yes, $1,000</td></tr><tr><td data-h="Pass mark, 2022-2023 rehearsal">Beat holding Bitcoin</td><td data-h="Design revision 2">Yes (0.49 vs -0.07)</td><td data-h="Design revision 3">Yes (0.36 vs -0.07)</td></tr><tr><td data-h="Pass mark, 2022-2023 rehearsal">Beat 95% of random runs</td><td data-h="Design revision 2">No (83.4%)</td><td data-h="Design revision 3">No (81.2%)</td></tr><tr><td data-h="Pass mark, 2022-2023 rehearsal">Beat the Bitcoin 200-day rule</td><td data-h="Design revision 2">No (0.49 vs 1.86)</td><td data-h="Design revision 3">No (0.36 vs 1.86)</td></tr><tr><td data-h="Pass mark, 2022-2023 rehearsal">No year over half the profit</td><td data-h="Design revision 2">No</td><td data-h="Design revision 3">No</td></tr></tbody></table></div>
+<p>Only one revision was allowed. The project stopped here<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</p>
+<h3>Why it stopped</h3>
+<ul><li><strong>Sleeves did not earn their place.</strong> The one sleeve added in the revision 3 rehearsal lost on all 9 trades. In practice v3 was one rule: hold Ether above its 200-day average, a gold token below it<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</li><li><strong>The fee.</strong> At 0.80% a side, a round trip costs 1.6%. The source tested at 0.05%, sixteen times cheaper. Every dip-buy sleeve failed on every coin<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</li><li><strong>Coins move together.</strong> Sleeves on other coins added little<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</li><li><strong>The benchmark.</strong> A core in Ether is judged against Bitcoin, so two pass marks turned on Ether against Bitcoin, which no rule controls<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</li><li><strong>A stop did not help.</strong> For the rotation sleeve, both an 8% and a 25% stop did worse than no stop<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</li></ul>
+<p>The locked years (2024 to April 2026) were left unused, since they can serve only once.</p>
+</section>
+<section id="what-worked"><h2>What worked</h2>
+<div class="tw"><table><thead><tr><th>Practice</th><th>What it protected against</th></tr></thead><tbody><tr><td data-h="Practice">Pass marks written before any run</td><td data-h="What it protected against">Moving the goal after seeing results</td></tr><tr><td data-h="Practice">Locked test years and a sealed exam</td><td data-h="What it protected against">Judging a rule on data it was tuned to</td></tr><tr><td data-h="Practice">Dead and delisted coins kept in</td><td data-h="What it protected against">Flattering results from survivors only</td></tr><tr><td data-h="Practice">Testing the backtester with a planted edge, noise and a cheating signal (v3)</td><td data-h="What it protected against">A bug or look-ahead that creates fake profit</td></tr><tr><td data-h="Practice">Rehearsing on build years (v3)</td><td data-h="What it protected against">Spending the one-time test on a design already failing</td></tr><tr><td data-h="Practice">Independent audit</td><td data-h="What it protected against">Self-grading; it found no look-ahead or accounting fault in the engines read<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr><tr><td data-h="Practice">Every failure logged</td><td data-h="What it protected against">Repeating a dead end</td></tr></tbody></table></div>
+</section>
+<section id="comparative-analysis"><h2>Comparative analysis</h2>
+<div class="tw"><table><thead><tr><th>Generation</th><th>Approach</th><th>Result</th></tr></thead><tbody><tr><td data-h="Generation">1</td><td data-h="Approach">Machine-learning scores, seven-day signals</td><td data-h="Result">Failed its tests; retired</td></tr><tr><td data-h="Generation">2</td><td data-h="Approach">Daily rules</td><td data-h="Result">None passed; Bitcoin trend profitable but behind holding Bitcoin on risk</td></tr><tr><td data-h="Generation">3</td><td data-h="Approach">Intraday rules</td><td data-h="Result">None passed; costs took most of the money</td></tr><tr><td data-h="Generation">4 (v2)</td><td data-h="Approach">Signals, support stops, X mentions</td><td data-h="Result">All ten versions lost money</td></tr><tr><td data-h="Generation">5 (v3)</td><td data-h="Approach">Core plus sleeves, method taken from a video series</td><td data-h="Result">Stopped before the final test; neither passed nor failed it</td></tr></tbody></table></div>
+<p><strong>Author's inference, not a tested result.</strong> The slower the rule, the better it tended to fare. At this fee, the number of trades matters more than how clever the signal is.</p>
+</section>
+<section id="risks"><h2>Risks</h2>
+<ul><li><strong>False comfort from a backtest.</strong> Even a passing result would not show a rule works live; there are no live trades.</li><li><strong>Search wears out the data.</strong> Well over a hundred trials were run on overlapping history. A later "winner" could be luck.</li><li><strong>Source claims are unverified.</strong> The v3 method came from a public video series. Its figures were never checked<sup><a href="#s5" aria-label="Source 5">5</a></sup>.</li></ul>
+</section>
+<section id="limitations"><h2>Limitations</h2>
+<ul><li>Fees: today's schedule applied to all history, as above.</li><li>The findings cover these rules, this account size and this history. They do not show that profitable trading is impossible<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li>Some later data timing effects found by the audit were measured only partly<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li>This report summarizes records and did not rerun any test.</li></ul>
+</section>
+<section id="recommendation-and-pilot"><h2>Recommendation and pilot</h2>
+<p>This section is the author's proposal, not a tested protocol.</p>
+<h3>Recommended approach</h3>
+<ol><li><strong>State the goal first.</strong> "Beat holding Bitcoin" and "hold crypto with smaller falls" lead to different tests. The audit's first advice was to choose<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Start with the fee.</strong> Work out the fee tier actually reachable. At 0.80% a side, only rules that trade a few times a year are plausible.</li><li><strong>Keep the method.</strong> Pre-registration, a tested backtester, a rehearsal and one use of the locked years.</li></ol>
+<h3>Pilot</h3>
+<p>If a new idea appears: write it and its pass marks in one page, rehearse on build years, and open the locked years only if the rehearsal passes. Paper trade before any real money.</p>
+</section>
+<section id="conclusion"><h2>Conclusion</h2>
+<p>Steppenwolf did not find a rule worth trading. It did show, with its own records, why: small, frequent trades at retail fees lose, and the one slow rule that made money did not beat simply holding Bitcoin for the risk taken. The result is a negative one that can be trusted more than a promising one would have been, because the tests were built to stop the project from fooling itself. The final exam and the v3 test years remain unused.</p>
+</section>
+      <section id="sources"><h2>Sources</h2><ol class="src"><li id="s1"><span>Project record</span> Project overview and decision log</li><li id="s2"><span>Project record</span> Independent audit of the project, 27 October 2026</li><li id="s3"><span>Project record</span> Model v3 design, decisions and practice-run report</li><li id="s4"><span>Project record</span> Model v2 test run and follow-up reviews</li><li id="s5"><span>Project record</span> Summary of the 27-video source series</li></ol></section>
+    </article>
+  </div>
+</main>
+<footer>© 2026 Stephen Groff.</footer>
+</body>
+</html>
