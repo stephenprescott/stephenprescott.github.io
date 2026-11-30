@@ -89,9 +89,10 @@ test('link row: Résumé, LinkedIn, Email, AI Builds, Case Studies, and it is th
   assert.equal($('a.sh-skip[href="#main"]').length, 1, 'the skip link stays');
 });
 
-test('footer on /: only the legal line, no links (the link row above holds them)', async () => {
+test('footer on /: only the legal line, no links (the link row above holds them), inside the stage as in the mockup', async () => {
   const $ = await page();
-  assert.equal($('footer.sh-foot').length, 1);
+  assert.equal($('footer').length, 1);
+  assert.equal($('.lp-stage > footer.sh-foot').length, 1);
   assert.equal($('footer.sh-foot a').length, 0);
   assert.equal(text($('footer.sh-foot')), '© 2026 Stephen Groff.');
 });
