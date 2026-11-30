@@ -426,8 +426,20 @@ for (const path of ['/', '/projects/']) test(`shell chat restyle on ${path}: Spa
       sendBorder: send.borderTopWidth, closeBorder: close.borderTopWidth, launcherBorder: launcher.borderTopWidth,
       sendBg: send.backgroundColor,
       radii: [launcher, send, close, input].map((x) => parseFloat(x.borderTopLeftRadius)),
-      inputBorder: input.borderTopColor,
     };
+  });
+  // Opening the panel focuses the input, and its border colour eases (.25 s) to the focus colour. Read it at rest and
+  // focused, each once its transition has finished, never mid-way (a slow runner once caught it at alpha .27).
+  const border = await page.evaluate(async () => {
+    const el = document.querySelector('[data-chat-input]');
+    const read = async () => {
+      await Promise.all(el.getAnimations().map((a) => a.finished.catch(() => {})));
+      return getComputedStyle(el).borderTopColor;
+    };
+    el.blur();
+    const rest = await read();
+    el.focus();
+    return { rest, focus: await read() };
   });
   assert.match(s.title, /^"?Space Grotesk/);
   assert.match(s.input, /^"?Space Grotesk/);
@@ -438,9 +450,10 @@ for (const path of ['/', '/projects/']) test(`shell chat restyle on ${path}: Spa
   assert.equal(s.sendBg, 'rgb(255, 138, 92)');
   if (launcherBg) assert.equal(launcherBg, 'rgb(255, 138, 92)');
   for (const r of s.radii) assert.ok(r >= 22, `pill radius ${r}`);
-  // a barely visible border on the input: low alpha
-  const alpha = Number((s.inputBorder.match(/rgba\([^)]*,\s*([\d.]+)\)/) || [])[1]);
-  assert.ok(alpha > 0 && alpha <= 0.2, `input border ${s.inputBorder}`);
+  // a barely visible border on the input at rest (low alpha), a little stronger while it has focus
+  const alpha = (c) => Number((c.match(/rgba\([^)]*,\s*([\d.]+)\)/) || [])[1]);
+  assert.ok(alpha(border.rest) > 0 && alpha(border.rest) <= 0.2, `input border at rest ${border.rest}`);
+  assert.ok(alpha(border.focus) > alpha(border.rest), `input border on focus ${border.focus} is stronger than at rest ${border.rest}`);
   await ctx.close();
 });
 
