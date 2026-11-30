@@ -69,9 +69,9 @@
           "drawing": "kanban"
         },
         "story": {
-          "problem": "One place to plan my own work in sprints and keep a history.",
-          "approach": "A single-page board built with Claude, with its own database and backups.",
-          "result": "A live personal board that updates from one source file and restores from backup."
+          "problem": "Agile is the default way to build software, and few teams are satisfied with it. AI coding tools speed up writing code, which is about 16% of a developer's week.",
+          "approach": "An evidence review of four questions, using surveys, controlled trials, product documentation and company statements. Every figure was re-checked against its source text.",
+          "result": "A corrected thesis, a before-and-after delivery diagram, DORA's five metrics and an eight-question audit, each tied to a documented finding."
         },
         "caseStudy": {
           "name": "Agile in the AI Era",
