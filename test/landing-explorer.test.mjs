@@ -7,6 +7,9 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import { build } from './helpers/build.mjs';
 import { serve } from './helpers/serve.mjs';
+import { readFileSync } from 'node:fs';
+
+const builds = JSON.parse(readFileSync(new URL('../src/_data/builds.json', import.meta.url), 'utf8'));
 
 let server;
 let browser;
@@ -306,6 +309,62 @@ test('keyboard reaches everything, with a ring only for keyboard focus', async (
     assert.equal((await state(page)).pair, 0);
     assert.deepEqual(errors, []);
   });
+});
+
+// Ruling O: tabbing in from the link row must not leave the focused control faded by the scroll-linked descent.
+// The first build's tab, its pair picker (when it has one), then a tool window: if its first pair has no tool link,
+// the picker's arrows first choose the first pair that has one (all read from builds.json).
+test('Tab from the top into the explorer: the page glides down and each focused control is fully opaque', async () => {
+  const first = builds[0];
+  const withTool = first.pairs.findIndex((p) => p.tool.open);
+  // effective opacity: the element's own times every ancestor's
+  const opacity = (page) => page.evaluate(() => {
+    let o = 1;
+    for (let e = document.activeElement; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
+    return o;
+  });
+  // wait until scrollY has held still for 20 frames and no swap is fading
+  const settled = (page) => page.evaluate(() => new Promise((res) => {
+    let last = -1, same = 0;
+    const t0 = performance.now();
+    (function f() {
+      const y = window.scrollY;
+      same = y === last ? same + 1 : 0; last = y;
+      if ((same >= 20 && !document.querySelector('.lp-in, .lp-out, .lp-anim')) || performance.now() - t0 > 4000) return res();
+      requestAnimationFrame(f);
+    })();
+  }));
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }]) {
+    await withPage({ viewport }, async (page, errors) => {
+      const at = `${viewport.width}x${viewport.height}`;
+      let a;
+      for (let i = 0; i < 25; i++) {
+        await page.keyboard.press('Tab');
+        a = await active(page);
+        if (a.build === first.id && /\btb\b/.test(a.cls)) break;
+      }
+      assert.ok(a.build === first.id && /\btb\b/.test(a.cls), `${at}: Tab reached the first build tab (${JSON.stringify(a)})`);
+      await settled(page);
+      assert.equal(await opacity(page), 1, `${at}: the build tab is fully opaque`);
+      if (first.pairs.length > 1) {
+        await page.keyboard.press('Tab');
+        a = await active(page);
+        assert.ok(/\bpk\b/.test(a.cls), `${at}: Tab reached the pair picker (${JSON.stringify(a)})`);
+        await settled(page);
+        assert.equal(await opacity(page), 1, `${at}: the pair picker is fully opaque`);
+        for (let k = 0; k < withTool; k++) await page.keyboard.press('ArrowRight');
+      }
+      if (withTool >= 0) {
+        await settled(page);
+        await page.keyboard.press('Tab');
+        a = await active(page);
+        assert.ok(/\btw\b/.test(a.cls), `${at}: Tab reached the tool window (${JSON.stringify(a)})`);
+        await settled(page);
+        assert.equal(await opacity(page), 1, `${at}: the tool window is fully opaque`);
+      }
+      assert.deepEqual(errors, []);
+    });
+  }
 });
 
 test('rapid clicks: the last build wins, the fade settles, at most one comet in flight', async () => {
