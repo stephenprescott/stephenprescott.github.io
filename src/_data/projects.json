@@ -25,6 +25,10 @@
         },
         {
           "label": "Live demo",
+          "value": "https://stephenprescott.github.io/data-central/journey/"
+        },
+        {
+          "label": "AI journey",
           "value": "https://stephenprescott.github.io/data-central/ai-journey/"
         }
       ],
