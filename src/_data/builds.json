@@ -36,7 +36,7 @@
         },
         "caseStudy": {
           "name": "DLM - AI-Assisted",
-          "summary": "Is the data lifecycle ready for the copies AI adds? What the evidence supports, and the popular claims it does not.",
+          "summary": "AI adds new copies of company data: search indexes, caches, assistant memory and trained models. This review of 68 sources asks three questions. Are companies using AI to manage their data? Do they understand their data lifecycle? How will AI change it? Where it has been measured, complete data management is the exception. AI does a few narrow data jobs with a person approving, and no single tool yet deletes a record from every AI copy. The review ends with a 12-question readiness checklist.",
           "href": "/case-studies/ai-readiness-gap/"
         }
       },
