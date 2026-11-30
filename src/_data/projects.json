@@ -3,7 +3,7 @@
     "slug": "data-central",
     "title": "Data Central: the journey of one row",
     "eyebrow": "Personal project · 2026",
-    "summary": "An interactive demo of one synthetic patient record moving through eight stages of the data lifecycle, from generation to a business dashboard, including what happens when a bad batch arrives.",
+    "summary": "Two short films that follow one row of synthetic patient data through the eight stages of the data lifecycle: first as the lifecycle runs today, then with AI at each stage.",
     "image": "",
     "imageAlt": "",
     "tags": [
@@ -32,9 +32,9 @@
           "value": "https://stephenprescott.github.io/data-central/ai-journey/"
         }
       ],
-      "problem": "A data platform is hard to explain: the dashboard is visible, but the steps behind it, and what protects the numbers when bad data arrives, are not.",
-      "approach": "I built a deterministic simulation of a fictional health system's data, all synthetic, and pages on top of it: a scroll-through 3D journey of a single row, a pipeline view, a value page and a brain page covering governance. A quality gate, a dead-letter queue and de-duplicated alerts show how bad rows are held back while production keeps its last good numbers. I worked with Claude from written specs, test-first plans and independent reviews of each task.",
-      "result": "A public demo anyone can open without installing anything. The pages make no network request at runtime, offline copies are available, and a table maps each component to its Databricks, Snowflake and Microsoft Fabric equivalent.",
+      "problem": "A data platform is hard to explain. The dashboard is visible, but the steps behind it are not, and neither is where AI fits into them.",
+      "approach": "I built two 3D films in Three.js, drawn in points of light, at a fictional hospital called Tamsworth Health. Act 1 follows one row of data from a bedside monitor to a decision and, years later, to its deletion. Act 2 follows the same row with AI at each stage: an AI tool drafts the first round, and a person in a named role decides. Each film has a companion page. The Blueprint explains every stage in plain words: who is responsible, the rules, the tools and what breaks. Build your AI data stack lists the tools for each stage and where a person still decides. I worked with Claude. Each film was designed on paper first, one stage was built as a proof, and every scene was checked at three window sizes.",
+      "result": "Both films and both pages are public. They open in a browser with nothing to install, and each page carries everything it needs. All data is synthetic.",
       "figures": [],
       "stats": []
     }
