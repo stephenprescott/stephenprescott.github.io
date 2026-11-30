@@ -2,7 +2,7 @@
 
 Stephen Groff's portfolio site (Eleventy 3 + Nunjucks), with an "Ask Stephen's AI" chat Worker in `chat/`. It has two page shells: the dark shell (`src/_includes/layouts/shell.njk`, `src/assets/css/shell.css`, Space Grotesk) for `/`, `/projects/`, the case studies and the 404 page; and the WARMING STRIPES design-system shell (`src/_includes/layouts/base.njk`, light/dark theme toggle), now used only by `/resume/`.
 
-Toolchain verified: Node v20.20.2, npm 10.8.2, git 2.55.0.
+Toolchain verified: Node v24.22.3, npm 11.19.1, git 2.55.0. The deploy workflow builds on Node 24.
 
 ## Adding a project
 
