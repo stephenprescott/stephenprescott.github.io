@@ -101,7 +101,7 @@
         },
         "caseStudy": {
           "name": "Reimagined Ops Calendar",
-          "summary": "Software teams plan their work in a tracker and their time in a calendar, and none of the trackers checked reads the calendar. This review of 64 sources asks whether that split hurts delivery, whether Outlook and Google Calendar work against the people who build, whether AI assistants reduce meetings, and where protecting focus becomes surveillance. The split is documented, but the popular numbers are overstated: the \"23 minutes to refocus\" figure measures something else, and in the one randomized trial Microsoft 365 Copilot cut email time and left meetings unchanged. No one has tested whether a merged calendar and tracker improves delivery. The review ends with a four-rule charter and an eight-question audit.",
+          "summary": "Software teams plan their work in a tracker and their time in a calendar, and none of the trackers checked reads the calendar. This review of 64 sources asks whether that split hurts delivery, whether AI assistants reduce meetings, and where protecting focus becomes surveillance. The split is documented, but the popular numbers about its cost are overstated. No one has tested whether a merged calendar and tracker improves delivery. The review ends with a four-rule charter and an eight-question audit.",
           "href": "/case-studies/calendar-devops-productivity/"
         }
       }
