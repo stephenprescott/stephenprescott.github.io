@@ -3,7 +3,7 @@
     "slug": "data-central",
     "title": "Data Central: the journey of one row",
     "eyebrow": "Personal project · 2026",
-    "summary": "Two short films that follow one row of synthetic patient data through the eight stages of the data lifecycle: first as the lifecycle runs today, then with AI at each stage.",
+    "summary": "Three short films that follow one row of synthetic patient data through the eight stages of the data lifecycle: as the lifecycle runs today, with AI at each stage, and with an ontology that names the row and puts rules on it.",
     "image": "",
     "imageAlt": "",
     "tags": [
@@ -30,11 +30,15 @@
         {
           "label": "AI journey",
           "value": "https://stephenprescott.github.io/data-central/ai-journey/"
+        },
+        {
+          "label": "Ontology journey",
+          "value": "https://stephenprescott.github.io/data-central/ontology-journey/"
         }
       ],
       "problem": "A data platform is hard to explain. The dashboard is visible, but the steps behind it are not, and neither is where AI fits into them.",
-      "approach": "I built two 3D films in Three.js, drawn in points of light, at a fictional hospital called Tamsworth Health. Act 1 follows one row of data from a bedside monitor to a decision and, years later, to its deletion. Act 2 follows the same row with AI at each stage: an AI tool drafts the first round, and a person in a named role decides. Each film has a companion page. The Blueprint explains every stage in plain words: who is responsible, the rules, the tools and what breaks. Build your AI data stack lists the tools for each stage and where a person still decides. I worked with Claude. Each film was designed on paper first, one stage was built as a proof, and every scene was checked at three window sizes.",
-      "result": "Both films and both pages are public. They open in a browser with nothing to install, and each page carries everything it needs. All data is synthetic.",
+      "approach": "I built two 3D films in Three.js, drawn in points of light, at a fictional hospital called Tamsworth Health. Act 1 follows one row of data from a bedside monitor to a decision and, years later, to its deletion. Act 2 follows the same row with AI at each stage: an AI tool drafts the first round, and a person in a named role decides. Act 3 follows the same row once an ontology gives it a name, links and rules, and ends with an AI-proposed lab order that a clinician signs. Acts 1 and 2 each have a companion page. The Blueprint explains every stage in plain words: who is responsible, the rules, the tools and what breaks. Build your AI data stack lists the tools for each stage and where a person still decides. I worked with Claude. Each film was designed on paper first, one stage was built as a proof, and every scene was checked at three window sizes.",
+      "result": "All three films and both companion pages are public. They open in a browser with nothing to install, and each page carries everything it needs. All data is synthetic.",
       "figures": [],
       "stats": []
     }
