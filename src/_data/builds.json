@@ -66,8 +66,8 @@
       {
         "tool": {
           "name": "Task Telemetry",
-          "summary": "A personal agile board for cards, projects, sprints, check-ins and retrospectives, with backup and restore built in.",
-          "open": null,
+          "summary": "A personal sprint board I built with Claude for two-week sprints. Work moves from Backlog to Committed, Now and Done, with a short daily check-in and a Look Back at the end of each sprint: what went well, what did not, and one change for the next. The demo is filled with made-up data for a six-person team. It opens read-only, and Sandbox mode lets you try every feature without saving anything.",
+          "open": "https://stephenprescott.github.io/demos/task-telemetry/",
           "drawing": "kanban"
         },
         "story": {
