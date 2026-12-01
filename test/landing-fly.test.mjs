@@ -114,7 +114,7 @@ test('AI Builds glides for 1.5 s and lands on the build tabs, focus on the selec
 });
 
 // Every build now has a case study, so these tests take AI Job Search's foot away to reach the no-case-study path.
-test('Case Studies lands on a case study: from a build with none it switches to Data Central first, and warms the foot', async () => {
+test('Case Studies lands on a case study: from a build with none it switches to Data Lifecycle first, and warms the foot', async () => {
   for (const vp of [DESK, PHONE]) {
     await withPage({ viewport: vp }, async (page, errors) => {
       assert.equal(await page.evaluate(() => window.Landing.select('role-telemetry')), true);
@@ -123,7 +123,7 @@ test('Case Studies lands on a case study: from a build with none it switches to 
       await record(page);
       await page.click('a[data-go="cases"]');
       await page.waitForTimeout(60);
-      assert.equal((await page.evaluate(() => window.Landing.state())).build, 'data-central', 'switched to Data Central first');
+      assert.equal((await page.evaluate(() => window.Landing.state())).build, 'data-central', 'switched to Data Lifecycle first');
       await page.waitForTimeout(2200);
       const m = await moved(page);
       assert.ok(m.first >= 360, `${vp.width}: the glide waits for the swap (started at ${Math.round(m.first)} ms)`);
@@ -287,7 +287,7 @@ test('arriving with /#case-studies lands on a visible case-study foot, without a
       assert.equal(await say(page), '', 'quiet select');
       await page.evaluate(() => window.Landing.select('data-central', 0));
       await page.waitForTimeout(200);
-      assert.match(await say(page), /^Data Central: /);
+      assert.match(await say(page), /^Data Lifecycle: /);
       assert.deepEqual(errors, []);
     });
   }

@@ -153,8 +153,8 @@ test('pair picker swaps the dossier with one comet', async () => {
     assert.equal(await page.getAttribute(pk, 'aria-checked'), 'true');
     assert.equal(await page.getAttribute(pk, 'tabindex'), '0');
     assert.equal(await page.getAttribute('section.lp-build[data-build="data-central"] .pk[data-pair="0"]', 'aria-checked'), 'false');
-    assert.equal(await page.textContent('#lp-say'), 'Data Central: AI Data Lifecycle and DLM - AI-Assisted');
-    // a new build starts on its first pair; coming back to Data Central starts it on its first pair again
+    assert.equal(await page.textContent('#lp-say'), 'Data Lifecycle: AI Data Lifecycle and DLM - AI-Assisted');
+    // a new build starts on its first pair; coming back to Data Lifecycle starts it on its first pair again
     await page.click('button.tb[data-build="task-telemetry"]');
     await page.click('button.tb[data-build="data-central"]');
     await page.waitForTimeout(450);
