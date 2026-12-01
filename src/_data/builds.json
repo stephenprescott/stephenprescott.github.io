@@ -17,7 +17,9 @@
           "result": "A public film of under six minutes, nothing to install, all data synthetic. The row ends in a decision: one clinic drives the longer wait, and the operations director approves a fix. It is archived at seven years and deleted at ten unless a legal hold applies. A companion page covers owners, rules and what breaks."
         },
         "caseStudy": {
-          "name": "DLM - The Baseline",
+          "name": "Data Lifecycle Management - The Baseline",
+          "nameHtml": "<b>D</b>ata <b>L</b>ifecycle <b>M</b>anagement - The Baseline",
+          "pickerName": "DLM - The Baseline",
           "summary": "This review of 87 sources asks whether companies monitor their data from creation to deletion. No survey measures it, and each stage's tools cover only part of it. The failures: unmonitored data, no clear owner, and deletion rules not followed. It ends with a 10-question checklist.",
           "href": "/case-studies/unmonitored-lifecycle/"
         }
