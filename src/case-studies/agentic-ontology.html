@@ -1,0 +1,464 @@
+---
+permalink: /case-studies/agentic-ontology/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agentic Ontology: Does It Exist, and Does It Actually Work? — Stephen Groff</title>
+  <meta name="description" content="An evidence review of the operational ontology: a shared map of business things, links, access rules and signed changes for AI. It tests four promises on two questions: does it exist, and has anyone independent shown that it works?">
+  <link rel="stylesheet" href="/assets/css/case-study.css">
+  <style>
+    .cv{background:var(--panel);box-shadow:inset 0 0 0 1px var(--hair);border-radius:16px;padding:24px;margin-top:24px}
+    .cv-cap{margin-top:12px}
+    .cv-h{margin:0;font-weight:500;font-size:17px;line-height:1.35;color:var(--white)}
+    .cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+    .cv-p{min-width:0}
+    .cv-p+.cv-p{padding-left:28px;border-left:1px solid var(--hair)}
+    .cv p{margin:0}
+    .cv .cv-k,.cv-note .cv-k{font-weight:500;font-size:12px;line-height:1;letter-spacing:.15em;text-transform:uppercase;color:var(--tert)}
+    .cv .cv-t{margin-top:8px;font-weight:500;font-size:15px;line-height:1.35;color:var(--white)}
+    .cv-col{display:grid;gap:20px;margin-top:16px}
+    .cv-s{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 8px;border-radius:10px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.25;text-align:center;color:var(--white)}
+    .cv-s:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:-17px;margin-left:-4px;font-size:13px;line-height:1;color:var(--muted)}
+    .cv-s.cv-w{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--fill-accent)}
+    .cv-s.cv-a{box-shadow:inset 0 0 0 1.5px var(--cyan);color:var(--cyan-pale)}
+    .cv-tracks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+    .cv-track{min-width:0}
+    .cv .cv-tk{margin-top:12px;font-size:13px;line-height:1.3;color:var(--muted)}
+    .cv .cv-band{margin-top:16px;padding:8px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.4;text-align:center;color:var(--ink)}
+    .cv .cv-band.cv-a{box-shadow:inset 0 0 0 1.5px var(--cyan);color:var(--cyan-pale)}
+    .cv-list{display:grid;gap:6px;margin-top:14px}
+    .cv-list p{position:relative;padding-left:14px;font-size:13px;line-height:1.4}
+    .cv-list p::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%}
+    .cv-gap p{color:var(--accent)}
+    .cv-gap p::before{background:var(--accent)}
+    .cv-ai p{color:var(--cyan-hi)}
+    .cv-ai p::before{background:var(--cyan)}
+    .cv-cap{font-size:14px;line-height:1.5;color:var(--tert)}
+    .cv-note{margin-top:24px;padding:20px 24px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--hair)}
+    .cv-note p{margin:0;font-size:16px;line-height:1.56}
+    .cv-note p+p{margin-top:12px}
+    @media (max-width:1000px){
+      .cv-grid{grid-template-columns:1fr}
+      .cv-p+.cv-p{padding-left:0;padding-top:24px;border-left:0;border-top:1px solid var(--hair)}
+    }
+    @media (max-width:420px){
+      .cv-tracks{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="home" href="/">← Stephen Groff</a>
+    <a href="/#case-studies">Case Studies</a>
+  </header>
+
+  <main id="main">
+    <div class="dz">
+      <div class="dz-h">
+        <div class="ey"><span class="k">Data Central · Case study</span></div>
+        <h1>Agentic Ontology: Does It Exist, and Does It Actually Work?</h1>
+        <p class="lede">An ontology is sold as the layer that lets AI understand a company&#x27;s data, respect its access rules and safely change its systems. This review tests four promises on two questions: does it exist today, and has anyone independent shown that it works?</p>
+        <p class="meta">Evidence review · December 2026 · 64 sources · about 19 min read</p>
+      </div>
+
+      <div class="dz-p">
+        <div class="pa">
+          <p class="gk"><span class="k">Problem</span></p>
+          <p>Pointed at raw tables, AI has to guess what columns mean and which records are the same patient. It can read, but nothing makes it safe to let it change the systems a business runs on. An ontology is sold as the fix, the word is rarely explained plainly, and much of the published evidence comes from the companies that sell one.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Approach</span></p>
+          <p>An evidence review of four promises: one shared record, access rules that bind AI, AI that stops guessing, and checked write-backs. Each is tested twice: which products do it today, and whether anyone independent of the seller has measured a result.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Result</span></p>
+          <p>All four exist, but rarely as one finished product: identity is matched before the ontology, several products named ontology are still previews, and checked write-back is documented in most detail for one vendor. No independent, controlled proof of benefit was found. The review ends with a ten-question checklist.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside aria-label="Table of contents">
+        <nav>
+          <span class="k">Contents</span>
+          <ul>
+            <li><a href="#sec-1">1. The core tension</a></li>
+            <li><a href="#sec-2">2. Current reality</a></li>
+            <li><a href="#sec-3">3. The blind spot</a></li>
+            <li><a href="#sec-4">4. The transformation</a></li>
+            <li><a href="#sec-5">5. Conclusion and checklist</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article>
+        <section id="sec-1">
+          <h2>1. The core tension: raw tables break operational AI</h2>
+          <p>Point an AI model at a company's raw database tables and it has to guess. It guesses what each column means, which records describe the same patient, and what it is allowed to see. It can read, but nothing makes it safe to let it change the systems a business runs on.</p>
+          <p>The fix on offer is an <strong>ontology</strong>. The word is common in enterprise AI marketing and is rarely explained in plain terms. This review explains it, then tests whether it exists as a product and whether anyone has shown that it works.</p>
+
+          <h3>What an ontology is, in plain terms</h3>
+          <p>An operational ontology is a shared map of the real things a business deals with. It records what the things are, how they link, who may see them and what may be done to them. People and software both go through it.</p>
+          <p>Take a hospital. A bedside monitor's reading starts as one row in a table. In an ontology that row becomes one <strong>patient visit</strong>, linked to its patient, its clinic and its lab order. The access rules sit on the visit itself, and a short list of permitted actions says what may be changed and by whom.</p>
+          <p>This is the story told in the companion film, <a href="https://stephenprescott.github.io/data-central/ontology-journey/">the ontology journey of one row</a>, set at a fictional hospital group, Tamsworth Health. The hospital, the row and its numbers are invented. Nothing in that example was measured.</p>
+          <p>The word itself has no single agreed meaning. The standards body ISO/IEC defines an ontology strictly: defined terms and relations plus a formal theory a computer can read <sup><a href="#src-1" aria-label="Source 1">1</a></sup>. The OMG, a software standards body, and a NIST paper accept much looser things, down to a tree of categories or the structure inside a database <sup><a href="#src-2" aria-label="Source 2">2</a> <a href="#src-3" aria-label="Source 3">3</a></sup>.</p>
+          <p>Products sit somewhere between. Gartner's review of Microsoft's product separates it from formal ontologies written in the web's ontology languages <sup><a href="#src-4" aria-label="Source 4">4</a></sup>. Forrester, another analyst firm, reports that "ontology", "semantic layer", "knowledge graph" and "context layer" are being used interchangeably <sup><a href="#src-5" aria-label="Source 5">5</a></sup>. A buyer should ask what a product called an ontology actually stores and enforces.</p>
+
+          <h3>The four promises</h3>
+          <p>This review groups the claims made for an ontology into four promises, and tests each one.</p>
+          <ol>
+            <li><strong>One shared record.</strong> Rows from separate systems become one real-world thing, such as a patient visit linked to its patient, clinic and lab order.</li>
+            <li><strong>Access rules that bind AI too.</strong> The rules sit on the thing, not on each table, and an AI model sees only what the person asking may see.</li>
+            <li><strong>AI that stops guessing.</strong> The model asks about named things, using definitions people wrote, and no longer guesses at column names.</li>
+            <li><strong>Checked write-backs.</strong> AI proposes a change, an authorized person signs it, the change is written to the system of record, and a record of it is kept.</li>
+          </ol>
+
+          <h3>The two tests</h3>
+          <ul>
+            <li><strong>Does it exist?</strong> Which products do this today, and are they finished products or previews?</li>
+            <li><strong>Does it work?</strong> Has anyone independent of the seller measured a real result?</li>
+          </ul>
+          <p>The two tests are kept apart because the answers differ. A capability can be on sale, fully documented, and still have no outside evidence that it improves anything.</p>
+
+          <h3>How to read the evidence</h3>
+          <ul>
+            <li><strong>Interest.</strong> Each source's stake is stated where it is used or in the source list. Product documentation shows what a vendor says its product does, not what customers gained.</li>
+            <li><strong>Release states.</strong> Product pages were read in late November and on 1 December 2026. Previews change quickly.</li>
+            <li><strong>Not found.</strong> "Not found" means this review did not find it. It does not mean it does not exist.</li>
+            <li><strong>Checking.</strong> On 1 December 2026 every source was opened again and each figure checked against the page. Where a paper has not been peer reviewed, the source list says so.</li>
+          </ul>
+        </section>
+
+        <section id="sec-2">
+          <h2>2. Current reality: does it exist?</h2>
+
+          <h3>Nobody has counted</h3>
+          <p>This review found no survey that measures how many companies run an operational ontology. The nearest figures are for semantic layers, which hold agreed definitions of measures such as waiting time.</p>
+          <ul>
+            <li><strong>Semantic layers.</strong> In an October 2026 survey by VentureBeat, a media company, 39% of respondents ran a governed semantic layer in production. The sample was 100 qualified respondents who chose to take part <sup><a href="#src-6" aria-label="Source 6">6</a></sup>.</li>
+            <li><strong>AI agents' main source of context.</strong> Of the 97 respondents with agents working on company data, 16% said a semantic layer or ontology was where those agents mainly get business context. The survey did not count ontologies separately <sup><a href="#src-6" aria-label="Source 6">6</a></sup>.</li>
+            <li><strong>One vendor's customers.</strong> Palantir, whose Ontology is the most fully documented product of this kind read for this review, reported 1,090 customers in the twelve months to 30 September 2026, across all its products <sup><a href="#src-7" aria-label="Source 7">7</a></sup>.</li>
+            <li><strong>AI agents at scale.</strong> Stanford's AI Index, using a 2025 McKinsey survey, reports that scaled use of AI agents was in single digits for nearly all business functions <sup><a href="#src-8" aria-label="Source 8">8</a></sup>.</li>
+          </ul>
+          <p>So the honest answer to "do companies run one today" is that some do, and nobody has published a count. In one small survey about four in ten ran a semantic layer. A full ontology with checked write-back has not been counted at all.</p>
+
+          <h3>Promise 1: one shared record</h3>
+          <p><strong>It exists, as two products and not one.</strong> The matching is done before the ontology, by other software and by people.</p>
+          <p>Palantir requires each object to have a unique key and tells the builder to check the data for duplicates first <sup><a href="#src-9" aria-label="Source 9">9</a></sup>. Microsoft's Fabric IQ ontology, in preview, binds to data that stays in the system that owns it and joins sources on a shared column <sup><a href="#src-10" aria-label="Source 10">10</a> <a href="#src-11" aria-label="Source 11">11</a></sup>. Neither page describes a feature that decides which records are the same patient.</p>
+          <p>That work is old and well documented. The theory behind scoring pairs of records, from 1969, sorts them into three piles: link, do not link, and not enough evidence <sup><a href="#src-12" aria-label="Source 12">12</a></sup>. The third pile goes to a person. The US Government Accountability Office describes the same split in hospitals: software finds possible matches and staff review them <sup><a href="#src-13" aria-label="Source 13">13</a></sup>.</p>
+
+          <h3>Promise 2: access rules that bind AI</h3>
+          <p><strong>It exists at the moment of reading.</strong> How it is done differs by product.</p>
+          <ul>
+            <li><strong>Rules set on the ontology.</strong> In Palantir Foundry, a person who fails an object's policy cannot see the object, and one who fails a property's policy sees a blank in place of the value <sup><a href="#src-14" aria-label="Source 14">14</a></sup>. An outside AI model can connect through Palantir's Ontology MCP server. What it can reach is the overlap of the user's own permissions and the limits set on the application <sup><a href="#src-15" aria-label="Source 15">15</a> <a href="#src-16" aria-label="Source 16">16</a></sup>.</li>
+            <li><strong>Rules borrowed from the source.</strong> Microsoft says its ontology respects the security of the data it is bound to, including row and column rules enforced by the source <sup><a href="#src-10" aria-label="Source 10">10</a></sup>. Its data agent is documented as honoring those rules for the person asking <sup><a href="#src-17" aria-label="Source 17">17</a></sup>.</li>
+          </ul>
+          <p>What happens after the read, and in copies of the data, is covered in section 3.</p>
+
+          <h3>Promise 3: AI that stops guessing</h3>
+          <p><strong>It exists. Several of the products sold as ontologies are not finished.</strong></p>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Product</th><th>Release state on the vendor's own page</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Product">Palantir Foundry Ontology</td><td data-h="Release state">No preview label. Described as objects, properties and links plus actions, functions and security <sup><a href="#src-18" aria-label="Source 18">18</a></sup></td></tr>
+                <tr><td data-h="Product">Microsoft Fabric IQ ontology</td><td data-h="Release state">Preview <sup><a href="#src-10" aria-label="Source 10">10</a></sup></td></tr>
+                <tr><td data-h="Product">Snowflake Business Ontology</td><td data-h="Release state">Private preview, for selected accounts only <sup><a href="#src-19" aria-label="Source 19">19</a></sup></td></tr>
+                <tr><td data-h="Product">Alation Ontologies</td><td data-h="Release state">Early access, according to trade press <sup><a href="#src-20" aria-label="Source 20">20</a></sup></td></tr>
+                <tr><td data-h="Product">Databricks Genie Ontology</td><td data-h="Release state">Databricks' blog of 11 November 2026 says generally available <sup><a href="#src-21" aria-label="Source 21">21</a></sup>. Its release notes list it as public preview, with no later entry found <sup><a href="#src-22" aria-label="Source 22">22</a></sup></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>These products are not the same kind of thing. Microsoft's page lists entity types, properties and relationships, plus metrics and rules written in plain language. Databricks describes certified definitions held in its catalog plus snippets learned from dashboards, queries and notebooks <sup><a href="#src-21" aria-label="Source 21">21</a></sup>. A buyer comparing "ontologies" is comparing different designs under one name.</p>
+
+          <h3>Promise 4: checked write-backs</h3>
+          <p><strong>It exists, and is documented in most detail for one product.</strong> Other vendors document parts of it.</p>
+          <p>In Palantir Foundry an action type is a set of changes defined in advance, which can carry checks that must pass before it runs <sup><a href="#src-23" aria-label="Source 23">23</a></sup>. An action can be set to call an outside system first, and if that call fails nothing else changes. Only one such call is allowed per action <sup><a href="#src-24" aria-label="Source 24">24</a></sup>. A log can record who ran what <sup><a href="#src-25" aria-label="Source 25">25</a></sup>.</p>
+          <p>Three details matter to a buyer.</p>
+          <ul>
+            <li><strong>Approval is a setting.</strong> An automation can be set to stage its actions as proposals for a person to review, or to apply them automatically. Open proposals are visible for 24 hours, and only to the person who created the automation <sup><a href="#src-26" aria-label="Source 26">26</a></sup>.</li>
+            <li><strong>No transaction spans two systems.</strong> Palantir's own words for what the first outside call gives are "some degree of transactionality". The outside call can succeed and the ontology's own edits can still fail <sup><a href="#src-24" aria-label="Source 24">24</a></sup>.</li>
+            <li><strong>The log is partial.</strong> It is switched on per action type and records successful runs only <sup><a href="#src-25" aria-label="Source 25">25</a></sup>. No vendor page read for this review calls its log immutable or tamper-proof.</li>
+          </ul>
+          <p>Microsoft's operations agent can recommend an action, and when a recipient approves, the agent runs it with the permissions of the person who built the agent <sup><a href="#src-27" aria-label="Source 27">27</a></sup>. Databricks records an approval step in the traces of one of its Genie products, a beta feature, and says trace delivery is best-effort <sup><a href="#src-28" aria-label="Source 28">28</a></sup>.</p>
+          <p>The receiving system also has a say. Epic, a hospital record system, publishes a list of its FHIR interfaces, the standard way for outside software to exchange health data with it. On that list lab results can be read and searched but not created, and the operation for creating an order is labelled "Unsigned Order" <sup><a href="#src-29" aria-label="Source 29">29</a></sup>. The list does not describe who signs. The companion film shows a clinician signing the order, which is the film's illustration.</p>
+          <p>This review found no semantic-layer product page that documents an approval step for changes to a business's systems of record. That is the practical line between a semantic layer and an operational ontology.</p>
+        </section>
+
+        <section id="sec-3">
+          <h2>3. The blind spot: does it work?</h2>
+          <p>Product pages do not lead with the limits. This section sets out what has been measured and what has not.</p>
+
+          <h3>The need is real and narrowing. The fix is measured mostly by its sellers</h3>
+          <p>When Spider 2.0, a test built from 632 real enterprise tasks, was published, the best agent solved 21.3% <sup><a href="#src-30" aria-label="Source 30">30</a></sup>. Scores have risen fast since. The benchmark's own leaderboard now lists a top score of 96.7%, from entries submitted by the teams that built them <sup><a href="#src-31" aria-label="Source 31">31</a></sup>.</p>
+          <p>On private data the picture is worse. On BEAVER, built from private data warehouses, the best result in its May 2026 version was 10.8% <sup><a href="#src-32" aria-label="Source 32">32</a></sup>.</p>
+          <p>The evidence that a layer of meaning closes the gap is thinner, and most of it comes from companies that sell one.</p>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Test</th><th>Who ran it</th><th>Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Test">43 questions, one insurance database, 2023 <sup><a href="#src-33" aria-label="Source 33">33</a></sup></td><td data-h="Who ran it">data.world, a seller of knowledge-graph products</td><td data-h="Result">16% correct on plain tables, 54% with a knowledge graph</td></tr>
+                <tr><td data-h="Test">11 of those questions, each run 20 times, with 2026 models <sup><a href="#src-34" aria-label="Source 34">34</a></sup></td><td data-h="Who ran it">dbt Labs, which sells a semantic layer</td><td data-h="Result">All questions: 72.7% with the layer, 64.5% with plain SQL, which scored 32.7% in 2023. The layer scored 100% on questions it could express and returned an error on the rest. After three more models were added: 98.2% to 100%, against 84.1% to 90.0%</td></tr>
+                <tr><td data-h="Test">10,000 question pairs on made-up patient data, 2024 models <sup><a href="#src-35" aria-label="Source 35">35</a></sup></td><td data-h="Who ran it">Zurich University of Applied Sciences. No product</td><td data-h="Result">With no worked examples: ordinary SQL 47%, the knowledge-graph language SPARQL 3.3%. With five examples: 57.5% and 30.5%</td></tr>
+                <tr><td data-h="Test">1,514 long tasks, seven models <sup><a href="#src-36" aria-label="Source 36">36</a></sup></td><td data-h="Who ran it">Oracle AI researchers. Oracle sells data platforms</td><td data-h="Result">Each aid helps only the kind of agent it suits. For agents that already investigate the data, a semantic layer can lower accuracy</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Two cautions follow from dbt Labs' own numbers. Newer models closed much of the gap with no added layer. And the layer answers nothing on questions nobody has modelled: it returns an error where a model on raw tables would guess.</p>
+          <p>Not found: a repeat of the seller-run results by a party with nothing to sell, on real company data.</p>
+
+          <h3>Trap 1: the matching happens upstream</h3>
+          <p>An ontology gives a correct match one shared home. Nothing in the ontology pages read checks whether a match is right, so a wrong match gets the same home.</p>
+          <p>One study tested two matchers on 30,000 hand-checked record pairs from an Indiana health information exchange. A standard scoring matcher almost never linked the wrong people: 99.95% of its links were right. It found only about 64% of the true matches. A matcher that also checks against a commercial reference database found 93.5% <sup><a href="#src-37" aria-label="Source 37">37</a></sup>. The study's funder holds a stake in a company that sells that second kind of matcher.</p>
+          <p>Hospitals lean toward avoiding wrong merges, so the common failure is a patient's own records left unlinked <sup><a href="#src-38" aria-label="Source 38">38</a></sup>.</p>
+          <p>How much of a project's cost sits in this upstream work has not been measured.</p>
+          <ul>
+            <li><strong>The famous figure has no clean source.</strong> "Data scientists spend 80% of their time preparing data" is traced by one review to a 2016 survey by the company CrowdFlower, where the figure appears only when two answers are added together <sup><a href="#src-39" aria-label="Source 39">39</a></sup>.</li>
+            <li><strong>Another survey found less.</strong> Anaconda, which sells data-science tools, surveyed 2,360 people in 2020. The 1,099 who answered the question estimated that 45% of their time went on loading and cleaning data <sup><a href="#src-40" aria-label="Source 40">40</a></sup>.</li>
+            <li><strong>Government has an estimate, not a measurement.</strong> The UK's National Audit Office reported in 2019 that departments suggested 60% to 80% of analysts' time goes on cleaning and merging data. Nobody tracked it, and business cases did not have to cost it <sup><a href="#src-41" aria-label="Source 41">41</a></sup>.</li>
+          </ul>
+          <p>Not found: any public account of what share of an ontology project's effort went on cleaning and matching.</p>
+
+          <h3>Trap 2: the rules stop at the read</h3>
+          <p>Access rules are checked when data is read. By default they do not follow the data into copies, or into what a model writes next. Vendors' own documentation says so, for the ontology and for the search products often built beside it.</p>
+          <ul>
+            <li><strong>What the model writes.</strong> Palantir documents that its ordinary access controls do not extend beyond the read. Only its mandatory controls, such as the labels it calls markings, travel with the data <sup><a href="#src-42" aria-label="Source 42">42</a></sup>.</li>
+            <li><strong>Search indexes built from a table.</strong> Databricks states that row filters and column masks on a source table do not apply to a search index built from it <sup><a href="#src-43" aria-label="Source 43">43</a></sup>. Snowflake's search service ignores the table's row rules unless a preview setting is switched on <sup><a href="#src-44" aria-label="Source 44">44</a></sup>.</li>
+            <li><strong>Removing access takes time.</strong> Microsoft says its permission refresh for search indexes gives no immediate revocation <sup><a href="#src-45" aria-label="Source 45">45</a></sup>. Permission changes can take up to 24 hours to reach Microsoft 365 Copilot through its connectors, and only after a full crawl <sup><a href="#src-46" aria-label="Source 46">46</a></sup>.</li>
+            <li><strong>Not a security boundary.</strong> Amazon describes the access filter on its managed knowledge bases as not a security boundary. The application must identify the user itself <sup><a href="#src-47" aria-label="Source 47">47</a></sup>.</li>
+          </ul>
+          <p>Academic work points the same way. None of it tests a commercial ontology product.</p>
+          <ul>
+            <li><strong>Following links.</strong> One study tested retrieval that follows links between records. On a synthetic set with no defense, 95% of queries pulled in at least one item the user should not see. On real email the figure was 70%, and on company filings 8.5%. Checking permissions at each hop cut it to near zero <sup><a href="#src-48" aria-label="Source 48">48</a></sup>.</li>
+            <li><strong>Stored vectors.</strong> Search indexes store text as lists of numbers called embeddings. A 2023 study recovered 92% of 32-token texts exactly from their embeddings, given access to the embedding model. For longer texts the figure fell to 8% <sup><a href="#src-49" aria-label="Source 49">49</a></sup>.</li>
+            <li><strong>Asking the model to obey.</strong> When access rules were given to models as instructions, the share of answers that broke them ran from about 2% to about 82%, depending on the model and the benchmark <sup><a href="#src-50" aria-label="Source 50">50</a></sup>. The authors treat enforcement in the database as necessary and say a model's compliance cannot replace it.</li>
+          </ul>
+          <p>Not found: any independent audit or test showing that object-level security holds when an AI agent uses a commercial ontology. Also not found: a Palantir page that says whether following a link applies the linked object's own policy.</p>
+
+          <h3>Trap 3: approval is only as good as the approver</h3>
+          <p>A rule checks what is allowed. It does not check what is wise. If a model proposes a poor choice that is still permitted, every check passes, and the person who signs is the last safeguard.</p>
+          <ul>
+            <li><strong>Alerts are routinely overridden.</strong> Across 23 studies, clinicians overrode between 46% and 96% of medication alerts. Between 29% and 100% of those overrides were judged appropriate, depending on the type of alert, so a high override rate is not by itself a sign of error <sup><a href="#src-51" aria-label="Source 51">51</a></sup>.</li>
+            <li><strong>Wrong advice misleads experts.</strong> In four pooled healthcare studies, wrong advice from a decision aid raised the risk of a wrong decision by 26%, compared with no decision aid <sup><a href="#src-52" aria-label="Source 52">52</a></sup>.</li>
+            <li><strong>People approve almost everything.</strong> Anthropic, which sells the product, reports that users of its coding agent accepted about 93% of permission prompts, and says constant prompts lead people to stop reviewing closely. It gives no method for the figure <sup><a href="#src-53" aria-label="Source 53">53</a></sup>.</li>
+          </ul>
+          <p>Guidance for AI agents treats the click as insufficient. Singapore's government framework advises tracking how often approvers override and how fast they respond, as signs of rubber-stamping <sup><a href="#src-54" aria-label="Source 54">54</a></sup>. OWASP, a security community, advises enforcing permission in the receiving system and not relying on the model <sup><a href="#src-55" aria-label="Source 55">55</a></sup>.</p>
+          <p>Not found: a study that measures how well people review AI-proposed changes to business systems at volume.</p>
+
+          <h3>The evidence gap: no controlled proof of benefit</h3>
+          <p>The largest body of results found is England's NHS Federated Data Platform, which Palantir runs <sup><a href="#src-56" aria-label="Source 56">56</a></sup>. NHS England reports more patients treated and shorter delays at the hospitals using it <sup><a href="#src-57" aria-label="Source 57">57</a></sup>. Those are before-and-after figures reported by the programme itself.</p>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Evidence</th><th>Finding</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Evidence">The statistics regulator <sup><a href="#src-58" aria-label="Source 58">58</a></sup></td><td data-h="Finding">NHS England added a caveat in June 2026 that cause and effect cannot be concluded, because other factors were not controlled for. After the regulator's review it extended the caveat to its main benefits page</td></tr>
+                <tr><td data-h="Evidence">Health Foundation, a health charity <sup><a href="#src-59" aria-label="Source 59">59</a></sup></td><td data-h="Finding">No meaningful difference in delayed discharges between hospitals using the discharge tool and hospitals that had not adopted it. This review read the charity's letter, which outlines the method and gives no sample size. The full analysis is published separately and could not be opened</td></tr>
+                <tr><td data-h="Evidence">One peer-reviewed study at a London trust <sup><a href="#src-60" aria-label="Source 60">60</a></sup></td><td data-h="Finding">Booked theatre use ran 15.0% above the expected trend, and actual use 12.2%. There was no comparison site, and the trust studied funded the work</td></tr>
+                <tr><td data-h="Evidence">A hospital command centre studied against a second hospital <sup><a href="#src-61" aria-label="Source 61">61</a></sup></td><td data-h="Finding">No significant difference before and after on the measured outcomes. The comparison was weakened by the pandemic and by the second hospital copying parts of the centre. A command centre is not an ontology</td></tr>
+                <tr><td data-h="Evidence">The commissioned national evaluation <sup><a href="#src-62" aria-label="Source 62">62</a></sup></td><td data-h="Finding">Final report due in April 2029</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The clearest controlled evidence found comes from retail, and it is for the pattern, not the product. In a field experiment at Zara, stores where managers set markdown prices from a model's suggestions raised clearance revenue by about 6%. The managers kept the final say. The authors designed the system with Zara <sup><a href="#src-63" aria-label="Source 63">63</a></sup>. It tested a pricing model, not an ontology.</p>
+          <p><strong>The cleanup effect.</strong> When a platform project reports a gain, several things usually changed at once: the data was cleaned, the workflow was redesigned, and the new software arrived. A before-and-after figure cannot say which one did the work.</p>
+          <p>One study of 1,216 large US firms linked each dollar of computer capital to roughly ten dollars of market value. Its authors read the gap as unmeasured investment in how the firm works, which travels with the computers <sup><a href="#src-64" aria-label="Source 64">64</a></sup>.</p>
+          <p>Not found: a controlled study, in any sector, showing that an ontology, a knowledge graph or a semantic layer improved results. The two comparisons in the table found no difference.</p>
+        </section>
+
+        <section id="sec-4">
+          <h2>4. The transformation: raw tables versus an ontology</h2>
+          <p>The diagram sets the two designs side by side, using the companion film's example. The steps in the second panel come from vendor documentation, with two exceptions. The matching is done by other software and by people, and the clinician's signature is the film's illustration.</p>
+          <div class="cv" role="img" aria-label="Before and after diagram. Before: AI on raw tables. Four steps run downward: raw tables from separate systems; AI guesses what each column means; rules sit on tables and are lost in copies; a read-only answer, or a change nobody checked. Three documented problems are marked in orange: 21.3% of real enterprise query tasks solved; search indexes that ignore a table's row rules; no approval step before a change. After: AI on an ontology. Six steps run downward, marked in cyan: software and a data steward match the records; the row becomes one patient visit, linked to its patient, clinic and lab order; access rules sit on the visit and people write the definitions; AI proposes an urgent blood panel; a clinician signs the order in the record system; a record is kept of who signed and what changed. From vendor documentation: unique keys, rules checked at the read, named actions, an approval step, a log. Documented limit: rules stop at the read and may not apply in copies. Unproven: that approvers really check, and that results improve.">
+            <p class="cv-h">Before and after: from a guessed answer to a signed change</p>
+            <div class="cv-grid">
+              <div class="cv-p">
+                <p class="cv-k">Before</p>
+                <p class="cv-t">AI on raw tables</p>
+                <div class="cv-col">
+                  <span class="cv-s cv-w">Raw tables from separate systems</span>
+                  <span class="cv-s cv-w">AI guesses what each column means</span>
+                  <span class="cv-s cv-w">Rules sit on tables and are lost in copies</span>
+                  <span class="cv-s cv-w">A read-only answer, or a change nobody checked</span>
+                </div>
+                <div class="cv-list cv-gap">
+                  <p>21.3% of real enterprise query tasks solved</p>
+                  <p>Search indexes that ignore a table's row rules</p>
+                  <p>No approval step before a change</p>
+                </div>
+              </div>
+              <div class="cv-p">
+                <p class="cv-k">After</p>
+                <p class="cv-t">AI on an ontology</p>
+                <div class="cv-col">
+                  <span class="cv-s cv-a">Software and a data steward match the records</span>
+                  <span class="cv-s cv-a">The row becomes one patient visit, linked to its patient, clinic and lab order</span>
+                  <span class="cv-s cv-a">Access rules sit on the visit. People write the definitions</span>
+                  <span class="cv-s cv-a">AI proposes an urgent blood panel</span>
+                  <span class="cv-s cv-a">A clinician signs the order in the record system</span>
+                  <span class="cv-s cv-a">A record is kept of who signed and what changed</span>
+                </div>
+                <div class="cv-list cv-ai">
+                  <p>From vendor documentation: unique keys, rules checked at the read, named actions, an approval step, a log</p>
+                </div>
+                <div class="cv-list cv-gap">
+                  <p>Documented limit: rules stop at the read and may not apply in copies</p>
+                  <p>Unproven: that approvers really check, and that results improve</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="cv-cap">Orange marks failure points and limits. Cyan marks the design the vendors describe. The hospital example is invented.</p>
+
+          <h3>Four shifts</h3>
+          <ol>
+            <li><strong>From rows to things.</strong> People and matching software settle which records are one patient. The ontology then states once that this row is a patient visit, and which patient, clinic and lab order it belongs to.</li>
+            <li><strong>From table rules to rules on the thing.</strong> Who may see a visit, and which of its fields, is set in one place. The model reads as the person asking.</li>
+            <li><strong>From guessed columns to written definitions.</strong> People write what "a wait" means: from arrival to being seen. The model asks about visits at a clinic by name, and an analyst still checks the answer.</li>
+            <li><strong>From an answer to a signed change.</strong> In the film, the model proposes an urgent blood panel. The order lands unsigned in the record system, a clinician signs it there, and a record is kept of who signed and what changed.</li>
+          </ol>
+
+          <h3>What the design does not solve</h3>
+          <ul>
+            <li><strong>A wrong match.</strong> The ontology carries it faithfully.</li>
+            <li><strong>Copies.</strong> Search indexes, embeddings and the model's own output sit outside the rules unless the builder extends the rules to them.</li>
+            <li><strong>A poor choice inside the rules.</strong> Every check passes. Only the approver can catch it.</li>
+            <li><strong>A write across two systems.</strong> One can succeed while the other fails.</li>
+            <li><strong>Proof of benefit.</strong> None of the steps comes with an independent, controlled result.</li>
+          </ul>
+
+          <h3>Where the lasting value might sit</h3>
+          <p>An ontology is sometimes described as a moat: a lasting advantage that competitors cannot copy. This review found no measured evidence for that claim. Palantir's customer count rose from 911 to 1,090 in a year <sup><a href="#src-7" aria-label="Source 7">7</a></sup>. That shows growth for the seller. It does not show that its customers gained on their rivals.</p>
+          <p>A narrower point follows from sections 2 and 3. The software stores decisions that people made: which records are the same patient, what a wait means, who may sign an order. Those decisions are specific to one organization, and no product makes them.</p>
+          <p>On that reasoning, the case for the work is strongest where a decision is high-stakes and must be traceable: who saw what, who approved, what changed. That is an argument, not a measured result. Where the need is only consistent numbers on a report, a semantic layer is the smaller step.</p>
+        </section>
+
+        <section id="sec-5">
+          <h2>5. Conclusion: the scorecard and a readiness checklist</h2>
+          <p>All four promises exist in products. Few vendors offer all four in one finished product, and no independent, controlled proof that they improve results was found.</p>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Promise</th><th>Does it exist?</th><th>Does it work?</th><th>The catch</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Promise">One shared record</td><td data-h="Does it exist?">Yes, in two parts. Matching software and people settle identity first. The ontology records the result</td><td data-h="Does it work?">Matching is measured. In one study a standard matcher got 99.95% of its links right and found about 64% of true matches. A matcher using reference data found 93.5%</td><td data-h="The catch">Nothing in the ontology checks the match. A wrong or missed one passes through</td></tr>
+                <tr><td data-h="Promise">Access rules that bind AI</td><td data-h="Does it exist?">Yes, at the moment of reading. Set on the ontology by Palantir, borrowed from the source by Microsoft</td><td data-h="Does it work?">No independent test found</td><td data-h="The catch">By default the rules stop at the read. Search indexes and what the model writes are covered only if the builder extends the rules</td></tr>
+                <tr><td data-h="Promise">AI that stops guessing</td><td data-h="Does it exist?">Yes. Of five products named ontology, two are previews and one is in early access</td><td data-h="Does it work?">Public test scores have risen sharply without it. Gains from adding a layer are measured mostly by sellers</td><td data-h="The catch">It answers nothing on what nobody has defined</td></tr>
+                <tr><td data-h="Promise">Checked write-backs</td><td data-h="Does it exist?">Yes, documented in most detail for one product. Parts of it elsewhere, some in beta</td><td data-h="Does it work?">Not shown. No controlled study of write-back through an ontology was found</td><td data-h="The catch">Approval is a setting, logs are partial, and people approve most of what they are shown</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Where human judgment stays mandatory</h3>
+          <ul>
+            <li><strong>Identity.</strong> A named person decides the uncertain matches.</li>
+            <li><strong>Meaning.</strong> People write and own each definition.</li>
+            <li><strong>Approval.</strong> A named person signs each change, with the evidence in front of them and the time to read it.</li>
+            <li><strong>Outcome.</strong> Someone checks whether the change did what it was meant to do.</li>
+          </ul>
+
+          <h3>Ten questions before building one</h3>
+          <ol>
+            <li><strong>Do you need to write back?</strong> If the need is consistent numbers on reports, a semantic layer may be enough.</li>
+            <li><strong>Which decision is this for?</strong> Name one high-stakes decision that must be traceable. If you cannot, wait.</li>
+            <li><strong>Who settles identity today?</strong> Find out how records are matched now, how many true matches are missed, and who reviews the close calls.</li>
+            <li><strong>Who owns each definition?</strong> Every term the model may use needs a named owner and a way to change it.</li>
+            <li><strong>Is the product finished?</strong> Check the vendor's own page for "preview", "beta" or "early access" on the day you decide.</li>
+            <li><strong>Where do the access rules live?</strong> On the ontology, or borrowed from the source? Test with a real restricted record.</li>
+            <li><strong>What copies exist?</strong> List every search index, embedding store and cache built from the data, and ask whether the rules apply there.</li>
+            <li><strong>How fast does a revoked permission take effect?</strong> Ask for the stated delay in writing.</li>
+            <li><strong>Is approval switched on, and is it real?</strong> Confirm it cannot be bypassed, then track how often approvers reject and how long they take.</li>
+            <li><strong>How will you know it worked?</strong> Choose the measure and a comparison group before the project starts, so the gain can be told apart from the cleanup.</li>
+          </ol>
+          <p>The logic of an ontology holds up. A shared map with rules and signed changes is the direction several vendors are taking. It is also early. Several of the products are previews, the matching they depend on is done outside them, and independent, controlled proof that any of it improves results was not found.</p>
+        </section>
+        <section id="sources">
+          <h2>Sources</h2>
+          <ol class="src">
+            <li id="src-1"><a href="https://cdn.standards.iteh.ai/samples/71954/7ce56ea22dfd4b63a7424f38e8382988/ISO-IEC-21838-1-2021.pdf"><span>ISO/IEC 21838-1:2021, Information technology: Top-level ontologies (TLO), Part 1: Requirements (free sample)</span> — standards.iteh.ai</a> — clause 3.14; the annex that explains the definition is outside the free sample</li>
+            <li id="src-2"><a href="https://www.omg.org/spec/ODM/1.1/PDF"><span>Ontology Definition Metamodel, version 1.1 (Object Management Group, 2014)</span> — omg.org</a></li>
+            <li id="src-3"><a href="https://www.nist.gov/publications/ontology-formalisms-what-appropriate-different-applications"><span>Ontology Formalisms: What is Appropriate for Different Applications? (NIST, 2009)</span> — nist.gov</a> — conference paper</li>
+            <li id="src-4"><a href="https://www.gartner.com/en/insights/gartner-first-takes/microsoft-fabric-iq"><span>Microsoft&#x27;s Fabric IQ Updates Make Ontologies Operational (Gartner First Take, 19 October 2026)</span> — gartner.com</a> — analyst firm; the live page blocks automated access, so the archive copy of 22 October 2026 was read</li>
+            <li id="src-5"><a href="https://www.forrester.com/blogs/the-next-evolution-of-ai-will-rely-on-context-layers/"><span>The Next Evolution Of AI Will Rely On Context Layers (20 August 2026)</span> — forrester.com</a> — analyst firm; drawn from interviews with vendors and practitioners</li>
+            <li id="src-6"><a href="https://venturebeat.com/vb-pulse-agentic-context-layers-report"><span>VB Pulse Agentic Context Layers Report, October 2026</span> — venturebeat.com</a> — media company&#x27;s own survey; 107 responses, 100 qualified, self-selected</li>
+            <li id="src-7"><a href="https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000048/pltr-20260930.htm"><span>Palantir Technologies Form 10-Q for the quarter ended 30 September 2026</span> — sec.gov</a> — company filing; a customer is an organization with revenue in the past twelve months, across all products</li>
+            <li id="src-8"><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"><span>AI Index Report 2026, chapter 4: Economy (Stanford HAI)</span> — hai.stanford.edu</a> — data from McKinsey&#x27;s 2025 survey, self-reported</li>
+            <li id="src-9"><a href="https://www.palantir.com/docs/foundry/object-link-types/create-object-type/"><span>Create an object type</span> — palantir.com</a> — product documentation</li>
+            <li id="src-10"><a href="https://learn.microsoft.com/en-us/fabric/iq/ontology/overview"><span>What is ontology (preview)? Microsoft Fabric</span> — learn.microsoft.com</a> — product documentation</li>
+            <li id="src-11"><a href="https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-bind-data"><span>Bind data (preview), Microsoft Fabric</span> — learn.microsoft.com</a> — product documentation</li>
+            <li id="src-12"><a href="https://cs.cornell.edu/~shmat/courses/cs6434/fellegi-sunter.pdf"><span>A Theory for Record Linkage (Journal of the American Statistical Association, 1969)</span> — cs.cornell.edu</a></li>
+            <li id="src-13"><a href="https://www.gao.gov/assets/gao-19-197.pdf"><span>Health Information Technology: Approaches and Challenges to Electronically Matching Patients&#x27; Records across Providers (GAO-19-197, 2019)</span> — gao.gov</a></li>
+            <li id="src-14"><a href="https://www.palantir.com/docs/foundry/object-permissioning/object-security-policies"><span>Object and property security policies</span> — palantir.com</a> — product documentation</li>
+            <li id="src-15"><a href="https://www.palantir.com/docs/foundry/ontology-mcp/overview/"><span>Ontology MCP: Overview</span> — palantir.com</a> — product documentation</li>
+            <li id="src-16"><a href="https://www.palantir.com/docs/foundry/developer-console/application-restrictions"><span>Developer Console: Application restrictions</span> — palantir.com</a> — product documentation</li>
+            <li id="src-17"><a href="https://learn.microsoft.com/fabric/data-science/data-agent-sharing"><span>Fabric data agent sharing and permission management</span> — learn.microsoft.com</a> — product documentation</li>
+            <li id="src-18"><a href="https://www.palantir.com/docs/foundry/ontology/overview"><span>Ontology building: Overview</span> — palantir.com</a> — product documentation</li>
+            <li id="src-19"><a href="https://docs.snowflake.com/LIMITEDACCESS/snowflake-horizon/business-ontology"><span>Business Ontology (private preview)</span> — docs.snowflake.com</a> — product documentation</li>
+            <li id="src-20"><a href="https://www.techtarget.com/data-technologies/news/366650554/New-features-position-Alations-AIOS-as-AI-management-layer"><span>New features position Alation&#x27;s AIOS as AI management layer (17 September 2026)</span> — techtarget.com</a> — trade press; Alation&#x27;s own page was not reached</li>
+            <li id="src-21"><a href="https://databricks.com/blog/announcing-ga-genie-ontology"><span>Announcing GA of Genie Ontology (11 November 2026)</span> — databricks.com</a> — vendor announcement</li>
+            <li id="src-22"><a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026"><span>AI/BI and Genie One release notes 2026</span> — docs.databricks.com</a> — product documentation</li>
+            <li id="src-23"><a href="https://www.palantir.com/docs/foundry/action-types/overview"><span>Action types: Overview</span> — palantir.com</a> — product documentation</li>
+            <li id="src-24"><a href="https://www.palantir.com/docs/foundry/action-types/webhooks"><span>Action types: Webhooks</span> — palantir.com</a> — product documentation</li>
+            <li id="src-25"><a href="https://www.palantir.com/docs/foundry/action-types/action-log"><span>Action types: Action log</span> — palantir.com</a> — product documentation</li>
+            <li id="src-26"><a href="https://www.palantir.com/docs/foundry/logic/aip-logic-integration-automate"><span>Use AIP Logic with Automate</span> — palantir.com</a> — product documentation</li>
+            <li id="src-27"><a href="https://learn.microsoft.com/en-us/fabric/real-time-intelligence/operations-agent-actions"><span>Operations agent actions (Microsoft Fabric)</span> — learn.microsoft.com</a> — product documentation</li>
+            <li id="src-28"><a href="https://docs.databricks.com/aws/en/ai-gateway/genie-traces"><span>Monitor Genie Code and Genie One with the unified trace table (Beta)</span> — docs.databricks.com</a> — product documentation</li>
+            <li id="src-29"><a href="https://open.epic.com/Interface/FHIR"><span>open.epic: Explore by interface type, FHIR</span> — open.epic.com</a> — product documentation; a list of operation names, with no description of approval or signing</li>
+            <li id="src-30"><a href="https://arxiv.org/abs/2411.07763"><span>Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows (ICLR 2025)</span> — arxiv.org</a> — the figure is the best result at publication; two authors work for companies that sell data platforms</li>
+            <li id="src-31"><a href="https://spider2-sql.github.io/"><span>Spider 2.0 project page and leaderboards</span> — spider2-sql.github.io</a> — live page, read 1 December 2026; scores are submitted by the teams that built the entries</li>
+            <li id="src-32"><a href="https://arxiv.org/abs/2409.02038"><span>BEAVER: An Enterprise Benchmark for Text-to-SQL (arXiv:2409.02038, version 3, May 2026)</span> — arxiv.org</a> — preprint, not peer reviewed</li>
+            <li id="src-33"><a href="https://arxiv.org/abs/2311.07509"><span>A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model&#x27;s Accuracy for Question Answering on Enterprise SQL Databases (arXiv:2311.07509, 2023)</span> — arxiv.org</a> — preprint, not peer reviewed; all three authors worked for data.world; the model tested was GPT-4</li>
+            <li id="src-34"><a href="https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026"><span>Semantic Layer vs. Text-to-SQL: 2026 Benchmark Update (dbt Developer Blog, 7 April 2026)</span> — docs.getdbt.com</a> — vendor blog; dbt Labs sells a semantic layer</li>
+            <li id="src-35"><a href="https://arxiv.org/abs/2411.05521"><span>SM3-Text-to-Query: Synthetic Multi-Model Medical Text-to-Query Benchmark (NeurIPS 2024, Datasets and Benchmarks track)</span> — arxiv.org</a></li>
+            <li id="src-36"><a href="https://arxiv.org/abs/2610.20959"><span>Same Context, Different Agents: A Behavioral Study of Semantic Layers, Multi-Agent Orchestration and Memory Compaction in Data Agents (arXiv:2610.20959, 2026)</span> — arxiv.org</a> — preprint, not peer reviewed; all nine authors are at Oracle AI</li>
+            <li id="src-37"><a href="https://doi.org/10.1093/jamia/ocac068"><span>Evaluation of real-world referential and probabilistic patient matching to advance patient identification strategy (Journal of the American Medical Informatics Association, 2022)</span> — doi.org</a> — funded by the California HealthCare Foundation, which holds a minority stake in the matching vendor Verato; full text read at Europe PMC (PMC9277641)</li>
+            <li id="src-38"><a href="https://www.pew.org/-/media/assets/2018/09/healthit_enhancedpatientmatching_report_final.pdf"><span>Enhanced Patient Matching Is Critical to Achieving Full Promise of Digital Health Records (Pew Charitable Trusts, 2018)</span> — pew.org</a></li>
+            <li id="src-39"><a href="https://blog.ldodds.com/2020/01/31/do-data-scientists-spend-80-of-their-time-cleaning-data-turns-out-no/"><span>Do data scientists spend 80% of their time cleaning data? Turns out, no? (2020)</span> — blog.ldodds.com</a> — one author&#x27;s review of the surveys behind the figure</li>
+            <li id="src-40"><a href="https://know.anaconda.com/rs/387-XNW-688/images/Anaconda-SODS-Report-2020-Final.pdf"><span>2020 State of Data Science: Moving from hype toward maturity (Anaconda)</span> — know.anaconda.com</a> — vendor survey, recruited through its own channels; self-estimated time</li>
+            <li id="src-41"><a href="https://www.nao.org.uk/wp-content/uploads/2019/06/Challenges-in-using-data-across-government.pdf"><span>Challenges in using data across government (National Audit Office, 2019)</span> — nao.org.uk</a> — departments&#x27; own estimate, not tracked</li>
+            <li id="src-42"><a href="https://www.palantir.com/docs/foundry/security/access-control-propagation/"><span>Access control propagation</span> — palantir.com</a> — product documentation</li>
+            <li id="src-43"><a href="https://learn.microsoft.com/en-sg/Azure/databricks/data-governance/unity-catalog/abac/requirements"><span>Requirements, quotas, and limitations for row filter and column mask policies (Azure Databricks)</span> — learn.microsoft.com</a> — product documentation</li>
+            <li id="src-44"><a href="https://docs.snowflake.com/user-guide/snowflake-cortex/cortex-search/cortex-search-data-governance-inheritance"><span>Data governance policy inheritance for Cortex Search</span> — docs.snowflake.com</a> — product documentation</li>
+            <li id="src-45"><a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview"><span>Document-level access control, Foundry IQ (Azure AI Search)</span> — learn.microsoft.com</a> — product documentation</li>
+            <li id="src-46"><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/indexed-content"><span>Search and validate indexed connector content (Microsoft 365 Copilot connectors)</span> — learn.microsoft.com</a> — product documentation</li>
+            <li id="src-47"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html"><span>Access Control Lists awareness enablement (Amazon Bedrock Managed Knowledge Base)</span> — docs.aws.amazon.com</a> — product documentation</li>
+            <li id="src-48"><a href="https://arxiv.org/abs/2602.08668"><span>Retrieval Pivot Attacks in Hybrid RAG: Measuring and Mitigating Amplified Leakage from Vector Seeds to Graph Expansion (arXiv:2602.08668, version 3, 2026)</span> — arxiv.org</a> — preprint, not peer reviewed; one author, who gives a company email and no affiliation</li>
+            <li id="src-49"><a href="https://arxiv.org/abs/2310.06816"><span>Text Embeddings Reveal (Almost) As Much As Text (EMNLP 2023)</span> — arxiv.org</a> — one embedding model; the attacker can query it</li>
+            <li id="src-50"><a href="https://arxiv.org/abs/2607.22115"><span>Benchmarking Text-to-SQL under Role-Based Access Control (arXiv:2607.22115, version 2, 2026; accepted at ACM SIGMOD 2027)</span> — arxiv.org</a> — tests a model obeying written rules, not a platform&#x27;s security</li>
+            <li id="src-51"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7400042/"><span>Appropriateness of Overridden Alerts in Computerized Physician Order Entry: Systematic Review (JMIR Medical Informatics, 2020)</span> — pmc.ncbi.nlm.nih.gov</a></li>
+            <li id="src-52"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751/"><span>Automation bias: a systematic review of frequency, effect mediators, and mitigators (Journal of the American Medical Informatics Association, 2012)</span> — pmc.ncbi.nlm.nih.gov</a></li>
+            <li id="src-53"><a href="https://www.anthropic.com/engineering/claude-code-auto-mode"><span>How we built Claude Code auto mode: a safer way to skip permissions (Anthropic Engineering, 25 March 2026)</span> — anthropic.com</a> — vendor&#x27;s own usage data, given to explain a product feature; no method stated</li>
+            <li id="src-54"><a href="https://www.imda.gov.sg/assets/d1e45a56-d898-4b9f-972e-8ae94be1a5a5.pdf"><span>Model AI Governance Framework for Agentic AI, version 1.5 (IMDA, Singapore, 2026)</span> — imda.gov.sg</a> — government framework</li>
+            <li id="src-55"><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"><span>LLM06:2025 Excessive Agency (OWASP)</span> — genai.owasp.org</a></li>
+            <li id="src-56"><a href="https://thenextweb.com/news/uk-to-end-palantirs-nhs-data-platform-contract-in-2029-not-now"><span>UK to end Palantir&#x27;s NHS data platform contract in 2029, not now</span> — thenextweb.com</a></li>
+            <li id="src-57"><a href="https://web.archive.org/web/20261006125430/https://www.england.nhs.uk/digitaltechnology/nhs-federated-data-platform/impact/fdp-uptake-and-benefits/"><span>NHS Federated Data Platform uptake and benefits (NHS England, archived 6 October 2026)</span> — web.archive.org</a> — the programme&#x27;s own before-and-after figures</li>
+            <li id="src-58"><a href="https://osr.statisticsauthority.gov.uk/news/nhs-england-federated-data-platform-fdp-presentation-and-communication-of-information-and-performance-metrics/"><span>NHS England Federated Data Platform (FDP): presentation and communication of information and performance metrics (Office for Statistics Regulation, 2026)</span> — osr.statisticsauthority.gov.uk</a></li>
+            <li id="src-59"><a href="https://osr.statisticsauthority.gov.uk/wp-content/uploads/2026/08/Ed-Humpherson-22-July-2026.pdf"><span>Jennifer Dixon to Ed Humpherson: Health Foundation analysis of the impact of the Optimised Patient Tracking and Intelligent Choices Application (letter, 22 July 2026)</span> — osr.statisticsauthority.gov.uk</a> — the full analysis is published separately by the Health Foundation and could not be opened</li>
+            <li id="src-60"><a href="https://doi.org/10.1136/bmjhci-2025-101949"><span>Impact of the Federated Data Platform&#x27;s digital surgery scheduling system on elective theatre utilisation at an NHS Trust: an interrupted time series analysis (BMJ Health &amp; Care Informatics, 2026)</span> — doi.org</a> — funded by the trust studied; two authors work for it</li>
+            <li id="src-61"><a href="https://eprints.whiterose.ac.uk/220388/1/3046554.pdf"><span>Implementing an artificial intelligence command centre in the NHS: a mixed-methods study (Health and Social Care Delivery Research, 2024)</span> — eprints.whiterose.ac.uk</a> — publicly funded research</li>
+            <li id="src-62"><a href="https://www.imperial-consultants.co.uk/wp-content/uploads/2026/08/FDP-Evaluation-Strategy.pdf"><span>The NHS Federated Data Platform Evaluation Strategy (2026)</span> — imperial-consultants.co.uk</a> — commissioned by NHS England; a working draft by its own description</li>
+            <li id="src-63"><a href="https://escholarship.org/content/qt0fm8d8sv/qt0fm8d8sv.pdf"><span>Clearance Pricing Optimization for a Fast-Fashion Retailer (working paper, 2011)</span> — escholarship.org</a> — the authors designed the system with Zara</li>
+            <li id="src-64"><a href="https://www.brookings.edu/wp-content/uploads/2002/01/2002a_bpea_brynjolfsson.pdf"><span>Intangible Assets: Computers and Organizational Capital (Brookings Papers on Economic Activity, 2002)</span> — brookings.edu</a> — 1,216 large US firms, 1987 to 1997; the link to organisational change is inferred</li>
+          </ol>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Stephen Groff.</p>
+  </footer>
+</body>
+</html>

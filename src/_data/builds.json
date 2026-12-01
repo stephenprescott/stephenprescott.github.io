@@ -56,8 +56,8 @@
         },
         "caseStudy": {
           "name": "Agentic Ontology",
-          "summary": "AI models get cheaper every year and several firms sell them, so the model is not what sets a company apart. This review of 62 sources finds strong support for keeping the model away from a company's systems. The ontology as a lasting advantage is not yet proven. It ends with a ten-question checklist.",
-          "href": null
+          "summary": "This review of 64 sources asks whether an ontology for AI exists as a product and whether anyone independent has shown it works. Its four promises all exist, but rarely in one finished product, and several are still previews. No independent, controlled proof of benefit was found. It ends with a ten-question checklist.",
+          "href": "/case-studies/agentic-ontology/"
         }
       }
     ]
