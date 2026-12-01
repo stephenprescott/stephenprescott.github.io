@@ -121,7 +121,7 @@ html.lp-on .lp-bar{position:sticky}
 .om[aria-checked="true"]::before{background:var(--accent)}
 .om:focus-visible{outline:1.5px solid rgba(255,138,92,.7);outline-offset:-2px}
 
-/* the feature: the build's name, its pair picker (Data Central), then the dossier */
+/* the feature: the build's name, its pair picker (Data Lifecycle), then the dossier */
 .lp-build{margin-top:30px}
 .lp-bname{font:500 clamp(2.25rem,1.25rem + 2.1vw,3.25rem)/1.04 var(--sans);letter-spacing:-.037em;color:var(--white);text-wrap:balance}
 .lp-build>.dz{margin-top:26px}
@@ -136,7 +136,7 @@ html.lp-on .lp-bar{position:sticky}
 .pn{font:500 16px/1.25 var(--sans);color:var(--muted);white-space:nowrap;transition:color .22s}
 .pc{font:400 16px/1.3 var(--sans);color:var(--tert);white-space:nowrap;transition:color .22s}
 .pk:hover .pn{color:var(--ink)}
-.pk[aria-checked="true"] .pn{color:var(--white)}
+.pk[aria-checked="true"] .pn{color:var(--accent)}
 .pk[aria-checked="true"] .pc{color:var(--muted)}
 .pk:focus-visible{outline:1.5px solid rgba(255,138,92,.7);outline-offset:4px;border-radius:6px}
 /* the picker's right edge fades while it overflows, at every width (landing.js marks it .end once scrolled to its

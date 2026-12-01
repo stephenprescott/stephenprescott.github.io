@@ -1,7 +1,7 @@
 [
   {
     "id": "data-central",
-    "name": "Data Central",
+    "name": "Data Lifecycle",
     "group": "main",
     "pairs": [
       {
@@ -17,9 +17,8 @@
           "result": "A public film of under six minutes, nothing to install, all data synthetic. The row ends in a decision: one clinic drives the longer wait, and the operations director approves a fix. It is archived at seven years and deleted at ten unless a legal hold applies. A companion page covers owners, rules and what breaks."
         },
         "caseStudy": {
-          "name": "Data Lifecycle Management - The Baseline",
-          "nameHtml": "<b>D</b>ata <b>L</b>ifecycle <b>M</b>anagement - The Baseline",
-          "summary": "This review of 87 sources asks whether companies monitor their data from creation to deletion. It found no survey that measures which lifecycle stages companies watch. A documented tool exists at every stage, and each covers only part of it. In the cases reviewed, the failures were data that did not reach a monitor, no clear owner, and deletion rules that were written and not followed. The review ends with a 10-question checklist.",
+          "name": "DLM - The Baseline",
+          "summary": "This review of 87 sources asks whether companies monitor their data from creation to deletion. No survey measures it, and each stage's tools cover only part of it. The failures: unmonitored data, no clear owner, and deletion rules not followed. It ends with a 10-question checklist.",
           "href": "/case-studies/unmonitored-lifecycle/"
         }
       },
@@ -37,7 +36,7 @@
         },
         "caseStudy": {
           "name": "DLM - AI-Assisted",
-          "summary": "AI adds new copies of company data: search indexes, caches, assistant memory and trained models. This review of 68 sources asks whether companies use AI to manage their data, whether they understand their data lifecycle, and how AI will change it. Where it has been measured, complete data management is the exception. AI does a few narrow data jobs with a person approving, and no single tool yet deletes a record from every AI copy. The review ends with a 12-question readiness checklist.",
+          "summary": "This review of 68 sources asks whether companies use AI to manage their data. Complete data management is rare. AI does a few narrow jobs with a person approving, and no tool yet deletes a record from every AI copy. It ends with a 12-question checklist.",
           "href": "/case-studies/ai-readiness-gap/"
         }
       },
@@ -76,7 +75,7 @@
         },
         "caseStudy": {
           "name": "Agile in the AI Era",
-          "summary": "Agile is the default way to build software, and few teams are satisfied with it. This review of 93 sources asks whether Agile or its ceremony is failing, whether AI hurts or helps delivery, whether companies are replacing project tools with custom AI builds, and what should replace story points. AI coding tools speed up writing code, which is about 16% of a developer's week, and the measured delays sit after the code: review, approval and release. No named company has published the result of replacing Jira, Rally or Azure DevOps with its own tool. Its conclusion offers DORA's five delivery metrics, an eight-question audit and advice on what to retire, keep, buy or build.",
+          "summary": "This review of 93 sources asks whether Agile is failing and whether AI helps delivery. AI speeds up writing code, about 16% of a developer's week, but the delays sit in review, approval and release. It ends with DORA's five metrics and an eight-question audit.",
           "href": "/case-studies/agile-modern-tools/"
         }
       }
@@ -101,7 +100,7 @@
         },
         "caseStudy": {
           "name": "Reimagined Ops Calendar",
-          "summary": "Software teams plan their work in a tracker and their time in a calendar, and none of the trackers checked reads the calendar. This review of 64 sources asks whether that split hurts delivery, whether AI assistants reduce meetings, and where protecting focus becomes surveillance. The split is documented, but the popular numbers about its cost are overstated. No one has tested whether a merged calendar and tracker improves delivery. The review ends with a four-rule charter and an eight-question audit.",
+          "summary": "Teams plan work in a tracker and time in a calendar, and none of the trackers checked reads the calendar. This review of 64 sources finds the split is real, its cost is overstated, and no one has tested a merged tool. It ends with a four-rule charter and an eight-question audit.",
           "href": "/case-studies/calendar-devops-productivity/"
         }
       }
@@ -168,7 +167,7 @@
         },
         "caseStudy": {
           "name": "Paywalls vs. Prompts",
-          "summary": "A paid job-search subscription sells two things as one: AI writing tools and access to a closed network. This review of 30 sources checks what each half is worth. A free chatbot can do the writing, and that edge is fading: in one study, the link between a tailored cover letter and a callback fell by 51% after an AI writing tool launched. No prompt replaces messaging strangers inside LinkedIn, but its payoff rests on the platform's own figures, which no independent test has checked. The review ends with eight questions to ask before paying or renewing.",
+          "summary": "Paid job-search subscriptions sell AI writing tools and a closed network. This review of 30 sources finds a free chatbot can do the writing. The network's payoff rests on the platform's own figures, which no one has tested. It ends with eight questions to ask before paying.",
           "href": "/case-studies/paywalls-vs-prompts/"
         }
       }
