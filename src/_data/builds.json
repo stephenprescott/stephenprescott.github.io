@@ -116,11 +116,15 @@
       {
         "tool": {
           "name": "ZeroPoint",
-          "summary": null,
-          "open": null,
+          "summary": "A private morning log for the work week. Seven questions take about three minutes: energy and calm on arrival, three things I am grateful for, the day's top priority, how I will show up, one person to appreciate or help, and an if-then plan for a setback.",
+          "open": "https://stephenprescott.github.io/demos/zeropoint/",
           "drawing": "graph"
         },
-        "story": null,
+        "story": {
+          "problem": "The usual morning routine is a gratitude list. It lifts mood a little, and no trial shows it helps focus or output. The day's top priority goes unnamed, and the first interruption goes unplanned.",
+          "approach": "Seven fixed questions each workday, none optional. Three gratitude lines sit beside the day's top priority, one person to help and an if-then plan. Entries stay private to the writer. A Week view charts energy and calm, and History searches every entry.",
+          "result": "Version 1 has been live since 29 November 2026. The demo on this site opens with invented sample data and saves nothing. The case study below found the plain list did least of six gratitude exercises and advises against streaks; version 1 has both. Whether the log changes my workday is not yet measured."
+        },
         "caseStudy": {
           "name": "Cognitive Grounding",
           "summary": "A three-minute morning gratitude list is sold as a fix for mood, stress and focus. This review of 42 sources finds a small, real lift in mood and no trial showing a gain in focus or work output. It ends with a decision matrix and a four-week personal test.",

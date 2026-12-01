@@ -1,0 +1,529 @@
+---
+permalink: /demos/zeropoint/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZeroPoint Demo</title>
+<meta name="description" content="A working demo of ZeroPoint, a morning log for the work week, filled with made-up entries.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Archivo:wght@400&display=swap">
+<style>
+/* Layout: one column. Brand + view switch on top, date bar, one card per section. Palette and type are Praxis Fasti's. */
+:root {
+  --bg: #F2F4F3; --surface: #FFFFFF; --sunk: #E9EDEB; --ink: #17201F; --muted: #5C6866; --line: #DBE1DF; --line-soft: #EAEEEC;
+  --accent: #2B47D3; --on-accent: #FFFFFF; --danger: #B3261E; --ok: #15803D; --second: #C2410C;
+  --a0: #00A3FF; --a1: #00F0FF; --a2: #FF9900;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0F1514; --surface: #172020; --sunk: #1D2726; --ink: #E4EBE9; --muted: #93A19E; --line: #2A3533; --line-soft: #222C2B;
+    --accent: #8D9EFF; --on-accent: #0D1230; --danger: #FF8A80; --ok: #4ADE80; --second: #FF8F5E; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0F1514; --surface: #172020; --sunk: #1D2726; --ink: #E4EBE9; --muted: #93A19E; --line: #2A3533; --line-soft: #222C2B;
+  --accent: #8D9EFF; --on-accent: #0D1230; --danger: #FF8A80; --ok: #4ADE80; --second: #FF8F5E; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { width: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+h2.sec { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 18px; letter-spacing: -0.01em; }
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.brand h1 { margin: 0; font-size: 28px; font-weight: 400; line-height: 1.1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .45em; }
+.brand .w1 { font-family: var(--font-mono); font-weight: 700; letter-spacing: .16em; }
+.brand .w2 { font-family: "Archivo", "Segoe UI", sans-serif; font-weight: 400; letter-spacing: .05em; }
+.mark { width: 22px; height: 22px; border-radius: 5px; background:
+  linear-gradient(90deg, var(--a0) 0 40%, transparent 40% 52%, var(--a1) 52% 78%, transparent 78% 86%, var(--a2) 86%) center / 100% 8px no-repeat, var(--sunk); }
+.views { display: flex; background: var(--sunk); border-radius: 9px; padding: 3px; gap: 2px; }
+.views button { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; color: var(--muted); font-weight: 500; }
+.views button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 12px; font-weight: 500; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+.datebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.datebar h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.f { display: flex; flex-direction: column; gap: 6px; }
+.f label, .f .lab { font-weight: 600; }
+.opt { font-weight: 400; color: var(--muted); }
+textarea, input[type="text"] { width: 100%; background: var(--sunk); border: 1px solid var(--line-soft); border-radius: 8px; padding: 9px 11px; font-size: 15px; resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pill { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 13px; min-width: 40px; min-height: 32px; }
+.pill:hover { border-color: var(--muted); }
+.pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.status { color: var(--muted); font-size: 12px; }
+.note { border: 1px solid var(--line); background: var(--sunk); border-radius: 8px; padding: 10px 12px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.stat .v { font-family: var(--font-mono); font-size: 24px; font-weight: 700; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+.chart { width: 100%; height: auto; display: block; }
+ul.plain { margin: 0; padding-left: 18px; } ul.plain li { margin-bottom: 4px; overflow-wrap: anywhere; }
+.hitem { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; }
+.hitem:hover { border-color: var(--muted); }
+.hitem .p { color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+/* Demo only: sandbox switch, bright on purpose in both themes (same as Praxis Fasti). */
+.sandbox { display: inline-flex; align-items: center; gap: 9px; border: 0; border-radius: 999px; padding: 7px 14px 7px 7px; background: #FFD400; color: #1A1400; font-weight: 700; font-size: 14px; }
+.sandbox .sb-knob { position: relative; width: 36px; height: 22px; border-radius: 999px; background: rgb(0 0 0 / 0.28); flex: none; }
+.sandbox .sb-knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left 0.15s; }
+.sandbox .sb-state { padding: 1px 7px; border-radius: 5px; background: rgb(0 0 0 / 0.16); font-size: 12px; letter-spacing: 0.06em; }
+.sandbox[aria-checked="true"] { background: #00FF66; color: #002A10; box-shadow: 0 0 0 3px rgb(0 255 102 / 0.35); }
+.sandbox[aria-checked="true"] .sb-knob::after { left: 17px; }
+#form[inert] textarea, #form[inert] input { cursor: default; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><h1 aria-label="ZeroPoint"><span class="w1">ZERO</span> <span class="w2">POINT</span></h1></div>
+    <button type="button" class="sandbox" id="sandbox-btn" role="switch" aria-checked="false" hidden title="Try every feature on a copy of the sample data. Nothing is saved."><span class="sb-knob" aria-hidden="true"></span>Sandbox <span class="sb-state">OFF</span></button>
+    <div class="views" role="tablist" aria-label="Views">
+      <button role="tab" data-v="day" aria-selected="true">Today</button>
+      <button role="tab" data-v="week" aria-selected="false">Week</button>
+      <button role="tab" data-v="history" aria-selected="false">History</button>
+    </div>
+  </div>
+  <div class="eyebrow" id="tagline"></div>
+  <div class="note" id="note" hidden></div>
+
+  <section id="v-day" class="wrap">
+    <div class="datebar">
+      <h2 id="heading"></h2>
+      <div class="nav">
+        <button class="btn small" id="prev" aria-label="Previous day">&larr;</button>
+        <button class="btn small" id="today">Today</button>
+        <button class="btn small" id="next" aria-label="Next day">&rarr;</button>
+      </div>
+    </div>
+    <div class="card" id="form"></div>
+    <div class="foot">
+      <span class="status" id="status" aria-live="polite">Loading…</span>
+      <button class="btn primary" id="save">Save</button>
+    </div>
+  </section>
+
+  <section id="v-week" class="wrap" hidden>
+    <div class="datebar">
+      <h2 id="wheading"></h2>
+      <div class="nav">
+        <button class="btn small" id="wprev" aria-label="Previous week">&larr;</button>
+        <button class="btn small" id="wthis">This week</button>
+        <button class="btn small" id="wnext" aria-label="Next week">&rarr;</button>
+      </div>
+    </div>
+    <div id="wbody" class="wrap"></div>
+  </section>
+
+  <section id="v-history" class="wrap" hidden>
+    <div class="datebar">
+      <h2>History</h2>
+      <div class="nav"><button class="btn small" id="backup" hidden>Download backup</button></div>
+    </div>
+    <input type="text" id="search" placeholder="Search all entries" aria-label="Search all entries" autocomplete="off">
+    <div id="hlist"></div>
+  </section>
+</div>
+
+<script type="application/json" id="demo-data">{"opens": "2026-09-10", "entries": {"2026-08-03": {"date": "2026-08-03", "energy": 2, "calm": 5, "g": ["Yesterday's meeting ran short", "Music that helps me concentrate", "Weekend plans to look forward to"], "one": "Agree the scope for the next sprint", "show": ["Focused", "Curious"], "person": "Jordan: ask for their view before giving mine", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1785762000000}, "2026-08-04": {"date": "2026-08-04", "energy": 4, "calm": 2, "g": ["Quiet first hour before messages start", "A teammate who flags problems early", "Someone said thank you yesterday"], "one": "Rehearse the leadership presentation", "show": ["Generous", "Confident"], "person": "Luis: give credit for the fix in the team channel", "ifthen": "If a decision stalls, I will propose one option and a date", "updated": 1785848400000}, "2026-08-05": {"date": "2026-08-05", "energy": 3, "calm": 5, "g": ["Cool morning air", "Yesterday's meeting ran short", "Enough time to do one thing properly"], "one": "Map the risks for the launch", "show": ["Confident", "Decisive"], "person": "Jordan: ask for their view before giving mine", "ifthen": "If priorities change, I will ask what drops before saying yes", "updated": 1785934800000}, "2026-08-06": {"date": "2026-08-06", "energy": 3, "calm": 4, "g": ["A colleague who covers for me", "Enough time to do one thing properly", "Yesterday's meeting ran short"], "one": "Draft the budget request", "show": ["Patient", "Confident"], "person": "The new hire: lunch and an easy first question", "ifthen": "If I get a sharp message, I will wait ten minutes before replying", "updated": 1786021200000}, "2026-08-07": {"date": "2026-08-07", "energy": 4, "calm": 4, "g": ["A bug that turned out to be small", "Good coffee", "Learning something new this week"], "one": "Run a focused planning block with no meetings", "show": ["Decisive", "Generous"], "person": "Tom: review his draft the same day", "ifthen": "If I feel behind, I will do the smallest useful piece first", "updated": 1786107600000}, "2026-08-10": {"date": "2026-08-10", "energy": 3, "calm": 5, "g": ["Quiet first hour before messages start", "Music that helps me concentrate", "A teammate who flags problems early"], "one": "Resolve the open support escalation", "show": ["Generous", "Confident"], "person": "My manager: bring a solution along with the problem", "ifthen": "If I get a sharp message, I will wait ten minutes before replying", "updated": 1786366800000}, "2026-08-11": {"date": "2026-08-11", "energy": 3, "calm": 3, "g": ["Yesterday's meeting ran short", "Enough time to do one thing properly", "Slept well"], "one": "Clear the review queue", "show": ["Patient", "Decisive"], "person": "Jordan: ask for their view before giving mine", "ifthen": "If priorities change, I will ask what drops before saying yes", "updated": 1786453200000}, "2026-08-12": {"date": "2026-08-12", "energy": 4, "calm": 4, "g": ["A bug that turned out to be small", "Weekend plans to look forward to", "A teammate who flags problems early"], "one": "Send the Q3 roadmap draft to the team", "show": ["Calm", "Curious"], "person": "Luis: give credit for the fix in the team channel", "ifthen": "If a meeting runs over, I will end my part with one clear next step", "updated": 1786539600000}, "2026-08-13": {"date": "2026-08-13", "energy": 4, "calm": 4, "g": ["Rain on the window while working", "Music that helps me concentrate", "A manager who trusts me to decide"], "one": "Interview the analyst candidate", "show": ["Confident", "Decisive"], "person": "Luis: give credit for the fix in the team channel", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1786626000000}, "2026-08-14": {"date": "2026-08-14", "energy": 3, "calm": 2, "g": ["A bug that turned out to be small", "Quiet first hour before messages start", "Weekend plans to look forward to"], "one": "Decide on the reporting tool", "show": ["Focused", "Confident"], "person": "The support team: share the customer's thank-you", "ifthen": "If a decision stalls, I will propose one option and a date", "updated": 1786712400000}, "2026-08-17": {"date": "2026-08-17", "energy": 4, "calm": 2, "g": ["Slept well", "Music that helps me concentrate", "A manager who trusts me to decide"], "one": "Write the project status update", "show": ["Patient", "Calm"], "person": "Tom: review his draft the same day", "ifthen": "If a meeting runs over, I will end my part with one clear next step", "updated": 1786971600000}, "2026-08-18": {"date": "2026-08-18", "energy": 3, "calm": 2, "g": ["Rain on the window while working", "Weekend plans to look forward to", "Cool morning air"], "one": "Document the handoff process", "show": ["Patient", "Generous"], "person": "Priya: thank her for catching the data error", "ifthen": "If I get a sharp message, I will wait ten minutes before replying", "updated": 1787058000000}, "2026-08-19": {"date": "2026-08-19", "energy": 3, "calm": 4, "g": ["Someone said thank you yesterday", "Slow breakfast with the family", "A teammate who flags problems early"], "one": "Finish the onboarding checklist for the new hire", "show": ["Confident", "Generous"], "person": "Aisha: ask how her workload is, and listen", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1787144400000}, "2026-08-20": {"date": "2026-08-20", "energy": 4, "calm": 4, "g": ["Music that helps me concentrate", "Quiet first hour before messages start", "Yesterday's meeting ran short"], "one": "Close out the vendor contract review", "show": ["Patient", "Generous"], "person": "Mei: pair with her on the report", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1787230800000}, "2026-08-21": {"date": "2026-08-21", "energy": 4, "calm": 4, "g": ["Someone said thank you yesterday", "A colleague who covers for me", "Slept well"], "one": "Prepare for the client check-in", "show": ["Calm", "Confident"], "person": "Sam: say plainly that the extra effort was noticed", "ifthen": "If a meeting runs over, I will end my part with one clear next step", "updated": 1787317200000}, "2026-08-24": {"date": "2026-08-24", "energy": 4, "calm": 3, "g": ["A walk before logging on", "Someone said thank you yesterday", "Weekend plans to look forward to"], "one": "Fix the broken weekly metrics report", "show": ["Confident", "Curious"], "person": "The new hire: lunch and an easy first question", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1787576400000}, "2026-08-25": {"date": "2026-08-25", "energy": 2, "calm": 2, "g": ["Music that helps me concentrate", "A manager who trusts me to decide", "A teammate who flags problems early"], "one": "Interview the analyst candidate", "show": ["Generous", "Curious"], "person": "The support team: share the customer's thank-you", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1787662800000}, "2026-08-26": {"date": "2026-08-26", "energy": 2, "calm": 4, "g": ["A hard conversation that went better than feared", "Learning something new this week", "A teammate who flags problems early"], "one": "Clear the review queue", "show": ["Patient", "Decisive"], "person": "The support team: share the customer's thank-you", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1787749200000}, "2026-08-27": {"date": "2026-08-27", "energy": 4, "calm": 5, "g": ["A walk before logging on", "Good coffee", "Slept well"], "one": "Resolve the open support escalation", "show": ["Confident", "Curious"], "person": "Marcus: offer an hour on his deadline", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1787835600000}, "2026-08-28": {"date": "2026-08-28", "energy": 4, "calm": 3, "g": ["Enough time to do one thing properly", "Music that helps me concentrate", "A manager who trusts me to decide"], "one": "Write the project status update", "show": ["Patient", "Decisive"], "person": "Sam: say plainly that the extra effort was noticed", "ifthen": "If a decision stalls, I will propose one option and a date", "updated": 1787922000000}, "2026-08-31": {"date": "2026-08-31", "energy": 4, "calm": 5, "g": ["A teammate who flags problems early", "Learning something new this week", "Weekend plans to look forward to"], "one": "Finish the onboarding checklist for the new hire", "show": ["Calm", "Patient"], "person": "Sam: say plainly that the extra effort was noticed", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1788181200000}, "2026-09-01": {"date": "2026-09-01", "energy": 3, "calm": 2, "g": ["Rain on the window while working", "Cool morning air", "A walk before logging on"], "one": "Run a focused planning block with no meetings", "show": ["Calm", "Confident"], "person": "Marcus: offer an hour on his deadline", "ifthen": "If I feel behind, I will do the smallest useful piece first", "updated": 1788267600000}, "2026-09-02": {"date": "2026-09-02", "energy": 2, "calm": 5, "g": ["A manager who trusts me to decide", "Slept well", "Learning something new this week"], "one": "Map the risks for the launch", "show": ["Calm", "Focused"], "person": "Marcus: offer an hour on his deadline", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1788354000000}, "2026-09-03": {"date": "2026-09-03", "energy": 5, "calm": 3, "g": ["Clear calendar this afternoon", "A teammate who flags problems early", "Quiet first hour before messages start"], "one": "Draft the budget request", "show": ["Patient", "Decisive"], "person": "Sam: say plainly that the extra effort was noticed", "ifthen": "If a decision stalls, I will propose one option and a date", "updated": 1788440400000}, "2026-09-04": {"date": "2026-09-04", "energy": 3, "calm": 4, "g": ["A hard conversation that went better than feared", "A desk that is finally tidy", "A walk before logging on"], "one": "Prepare for the client check-in", "show": ["Generous", "Confident"], "person": "Mei: pair with her on the report", "ifthen": "If a meeting runs over, I will end my part with one clear next step", "updated": 1788526800000}, "2026-09-07": {"date": "2026-09-07", "energy": 2, "calm": 5, "g": ["Someone said thank you yesterday", "Rain on the window while working", "A desk that is finally tidy"], "one": "Rehearse the leadership presentation", "show": ["Confident", "Patient"], "person": "The new hire: lunch and an easy first question", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1788786000000}, "2026-09-08": {"date": "2026-09-08", "energy": 3, "calm": 4, "g": ["Cool morning air", "Learning something new this week", "A hard conversation that went better than feared"], "one": "Fix the broken weekly metrics report", "show": ["Curious", "Decisive"], "person": "Jordan: ask for their view before giving mine", "ifthen": "If a meeting runs over, I will end my part with one clear next step", "updated": 1788872400000}, "2026-09-09": {"date": "2026-09-09", "energy": 5, "calm": 2, "g": ["Slow breakfast with the family", "A desk that is finally tidy", "A bug that turned out to be small"], "one": "Agree the scope for the next sprint", "show": ["Decisive", "Confident"], "person": "Tom: review his draft the same day", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1788958800000}, "2026-09-10": {"date": "2026-09-10", "energy": 5, "calm": 3, "g": ["Yesterday's meeting ran short", "A manager who trusts me to decide", "Music that helps me concentrate"], "one": "Close out the vendor contract review", "show": ["Curious", "Patient"], "person": "Tom: review his draft the same day", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1789045200000}, "2026-09-11": {"date": "2026-09-11", "energy": 5, "calm": 2, "g": ["Yesterday's meeting ran short", "A hard conversation that went better than feared", "Music that helps me concentrate"], "one": "Document the handoff process", "show": ["Decisive", "Confident"], "person": "Luis: give credit for the fix in the team channel", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1789131600000}, "2026-09-14": {"date": "2026-09-14", "energy": 3, "calm": 5, "g": ["Cool morning air", "Good coffee", "A desk that is finally tidy"], "one": "Send the Q3 roadmap draft to the team", "show": ["Decisive", "Curious"], "person": "Mei: pair with her on the report", "ifthen": "If I get a sharp message, I will wait ten minutes before replying", "updated": 1789390800000}, "2026-09-15": {"date": "2026-09-15", "energy": 4, "calm": 4, "g": ["Slept well", "Learning something new this week", "A bug that turned out to be small"], "one": "Decide on the reporting tool", "show": ["Decisive", "Confident"], "person": "The new hire: lunch and an easy first question", "ifthen": "If priorities change, I will ask what drops before saying yes", "updated": 1789477200000}, "2026-09-16": {"date": "2026-09-16", "energy": 2, "calm": 4, "g": ["Yesterday's meeting ran short", "Learning something new this week", "Good coffee"], "one": "Send the Q3 roadmap draft to the team", "show": ["Focused", "Calm"], "person": "Marcus: offer an hour on his deadline", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1789563600000}, "2026-09-17": {"date": "2026-09-17", "energy": 3, "calm": 3, "g": ["Learning something new this week", "A colleague who covers for me", "Slow breakfast with the family"], "one": "Interview the analyst candidate", "show": ["Patient", "Decisive"], "person": "Priya: thank her for catching the data error", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1789650000000}, "2026-09-18": {"date": "2026-09-18", "energy": 4, "calm": 4, "g": ["Slept well", "Good coffee", "A manager who trusts me to decide"], "one": "Clear the review queue", "show": ["Decisive", "Calm"], "person": "Dana: tell her the demo was well run", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1789736400000}, "2026-09-21": {"date": "2026-09-21", "energy": 2, "calm": 3, "g": ["Quiet first hour before messages start", "Weekend plans to look forward to", "A hard conversation that went better than feared"], "one": "Close out the vendor contract review", "show": ["Calm", "Generous"], "person": "Tom: review his draft the same day", "ifthen": "If a decision stalls, I will propose one option and a date", "updated": 1789995600000}, "2026-09-22": {"date": "2026-09-22", "energy": 3, "calm": 3, "g": ["A bug that turned out to be small", "Someone said thank you yesterday", "Enough time to do one thing properly"], "one": "Fix the broken weekly metrics report", "show": ["Confident", "Focused"], "person": "Sam: say plainly that the extra effort was noticed", "ifthen": "If I get a sharp message, I will wait ten minutes before replying", "updated": 1790082000000}, "2026-09-23": {"date": "2026-09-23", "energy": 3, "calm": 1, "g": ["Clear calendar this afternoon", "A colleague who covers for me", "Cool morning air"], "one": "Resolve the open support escalation", "show": ["Confident", "Generous"], "person": "The support team: share the customer's thank-you", "ifthen": "If a decision stalls, I will propose one option and a date", "updated": 1790168400000}, "2026-09-24": {"date": "2026-09-24", "energy": 3, "calm": 4, "g": ["Learning something new this week", "Music that helps me concentrate", "A hard conversation that went better than feared"], "one": "Document the handoff process", "show": ["Focused", "Generous"], "person": "Sam: say plainly that the extra effort was noticed", "ifthen": "If a decision stalls, I will propose one option and a date", "updated": 1790254800000}, "2026-09-25": {"date": "2026-09-25", "energy": 5, "calm": 2, "g": ["Music that helps me concentrate", "A walk before logging on", "A bug that turned out to be small"], "one": "Draft the budget request", "show": ["Generous", "Curious"], "person": "The support team: share the customer's thank-you", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1790341200000}, "2026-09-28": {"date": "2026-09-28", "energy": 4, "calm": 3, "g": ["Good coffee", "Weekend plans to look forward to", "A manager who trusts me to decide"], "one": "Run a focused planning block with no meetings", "show": ["Generous", "Confident"], "person": "The support team: share the customer's thank-you", "ifthen": "If a meeting runs over, I will end my part with one clear next step", "updated": 1790600400000}, "2026-09-29": {"date": "2026-09-29", "energy": 5, "calm": 4, "g": ["Quiet first hour before messages start", "Clear calendar this afternoon", "Learning something new this week"], "one": "Decide on the reporting tool", "show": ["Patient", "Decisive"], "person": "Luis: give credit for the fix in the team channel", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1790686800000}, "2026-09-30": {"date": "2026-09-30", "energy": 4, "calm": 4, "g": ["A teammate who flags problems early", "A desk that is finally tidy", "Slept well"], "one": "Write the project status update", "show": ["Patient", "Curious"], "person": "Sam: say plainly that the extra effort was noticed", "ifthen": "If priorities change, I will ask what drops before saying yes", "updated": 1790773200000}, "2026-10-01": {"date": "2026-10-01", "energy": 3, "calm": 1, "g": ["Yesterday's meeting ran short", "Cool morning air", "Learning something new this week"], "one": "Prepare for the client check-in", "show": ["Focused", "Confident"], "person": "Jordan: ask for their view before giving mine", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1790859600000}, "2026-10-02": {"date": "2026-10-02", "energy": 2, "calm": 2, "g": ["Music that helps me concentrate", "Learning something new this week", "Yesterday's meeting ran short"], "one": "Rehearse the leadership presentation", "show": ["Curious", "Calm"], "person": "Dana: tell her the demo was well run", "ifthen": "If I get a sharp message, I will wait ten minutes before replying", "updated": 1790946000000}, "2026-10-05": {"date": "2026-10-05", "energy": 2, "calm": 3, "g": ["A desk that is finally tidy", "A manager who trusts me to decide", "Clear calendar this afternoon"], "one": "Agree the scope for the next sprint", "show": ["Decisive", "Calm"], "person": "Priya: thank her for catching the data error", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1791205200000}, "2026-10-06": {"date": "2026-10-06", "energy": 2, "calm": 2, "g": ["A colleague who covers for me", "A teammate who flags problems early", "Learning something new this week"], "one": "Finish the onboarding checklist for the new hire", "show": ["Curious", "Decisive"], "person": "Jordan: ask for their view before giving mine", "ifthen": "If I feel behind, I will do the smallest useful piece first", "updated": 1791291600000}, "2026-10-07": {"date": "2026-10-07", "energy": 2, "calm": 4, "g": ["Music that helps me concentrate", "Good coffee", "A teammate who flags problems early"], "one": "Map the risks for the launch", "show": ["Calm", "Generous"], "person": "Sam: say plainly that the extra effort was noticed", "ifthen": "If I feel behind, I will do the smallest useful piece first", "updated": 1791378000000}, "2026-10-08": {"date": "2026-10-08", "energy": 3, "calm": 4, "g": ["Music that helps me concentrate", "A desk that is finally tidy", "Someone said thank you yesterday"], "one": "Rehearse the leadership presentation", "show": ["Curious", "Generous"], "person": "My manager: bring a solution along with the problem", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1791464400000}, "2026-10-09": {"date": "2026-10-09", "energy": 3, "calm": 5, "g": ["Slept well", "Clear calendar this afternoon", "A teammate who flags problems early"], "one": "Fix the broken weekly metrics report", "show": ["Calm", "Generous"], "person": "Tom: review his draft the same day", "ifthen": "If I get a sharp message, I will wait ten minutes before replying", "updated": 1791550800000}, "2026-10-12": {"date": "2026-10-12", "energy": 5, "calm": 5, "g": ["A hard conversation that went better than feared", "A bug that turned out to be small", "Clear calendar this afternoon"], "one": "Clear the review queue", "show": ["Focused", "Patient"], "person": "Luis: give credit for the fix in the team channel", "ifthen": "If I feel behind, I will do the smallest useful piece first", "updated": 1791810000000}, "2026-10-13": {"date": "2026-10-13", "energy": 4, "calm": 3, "g": ["A bug that turned out to be small", "Enough time to do one thing properly", "A desk that is finally tidy"], "one": "Write the project status update", "show": ["Generous", "Focused"], "person": "Dana: tell her the demo was well run", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1791896400000}, "2026-10-14": {"date": "2026-10-14", "energy": 5, "calm": 3, "g": ["Rain on the window while working", "Slept well", "Yesterday's meeting ran short"], "one": "Resolve the open support escalation", "show": ["Curious", "Calm"], "person": "The support team: share the customer's thank-you", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1791982800000}, "2026-10-15": {"date": "2026-10-15", "energy": 3, "calm": 4, "g": ["A teammate who flags problems early", "A desk that is finally tidy", "Music that helps me concentrate"], "one": "Document the handoff process", "show": ["Focused", "Calm"], "person": "Marcus: offer an hour on his deadline", "ifthen": "If a decision stalls, I will propose one option and a date", "updated": 1792069200000}, "2026-10-16": {"date": "2026-10-16", "energy": 4, "calm": 3, "g": ["A hard conversation that went better than feared", "A desk that is finally tidy", "A teammate who flags problems early"], "one": "Prepare for the client check-in", "show": ["Generous", "Confident"], "person": "Marcus: offer an hour on his deadline", "ifthen": "If priorities change, I will ask what drops before saying yes", "updated": 1792155600000}, "2026-10-19": {"date": "2026-10-19", "energy": 4, "calm": 4, "g": ["Good coffee", "Clear calendar this afternoon", "A colleague who covers for me"], "one": "Agree the scope for the next sprint", "show": ["Focused", "Decisive"], "person": "My manager: bring a solution along with the problem", "ifthen": "If a decision stalls, I will propose one option and a date", "updated": 1792414800000}, "2026-10-20": {"date": "2026-10-20", "energy": 3, "calm": 4, "g": ["A desk that is finally tidy", "A manager who trusts me to decide", "Yesterday's meeting ran short"], "one": "Close out the vendor contract review", "show": ["Confident", "Calm"], "person": "Marcus: offer an hour on his deadline", "ifthen": "If a decision stalls, I will propose one option and a date", "updated": 1792501200000}, "2026-10-21": {"date": "2026-10-21", "energy": 4, "calm": 3, "g": ["A manager who trusts me to decide", "Yesterday's meeting ran short", "Enough time to do one thing properly"], "one": "Run a focused planning block with no meetings", "show": ["Decisive", "Curious"], "person": "Tom: review his draft the same day", "ifthen": "If I get interrupted, I will note where I was before helping", "updated": 1792587600000}, "2026-10-22": {"date": "2026-10-22", "energy": 3, "calm": 4, "g": ["Weekend plans to look forward to", "A teammate who flags problems early", "A hard conversation that went better than feared"], "one": "Send the Q3 roadmap draft to the team", "show": ["Calm", "Curious"], "person": "The new hire: lunch and an easy first question", "ifthen": "If priorities change, I will ask what drops before saying yes", "updated": 1792674000000}, "2026-10-23": {"date": "2026-10-23", "energy": 3, "calm": 3, "g": ["Slept well", "Cool morning air", "Yesterday's meeting ran short"], "one": "Draft the budget request", "show": ["Curious", "Confident"], "person": "The support team: share the customer's thank-you", "ifthen": "If I start rushing, I will write the next three steps on paper", "updated": 1792760400000}, "2026-10-26": {"date": "2026-10-26", "energy": 2, "calm": 3, "g": ["Cool morning air", "A manager who trusts me to decide", "Slept well"], "one": "Interview the analyst candidate", "show": ["Generous", "Calm"], "person": "Dana: tell her the demo was well run", "ifthen": "If I get a sharp message, I will wait ten minutes before replying", "updated": 1793019600000}, "2026-10-27": {"date": "2026-10-27", "energy": 4, "calm": 3, "g": ["Music that helps me concentrate", "A desk that is finally tidy", "A bug that turned out to be small"], "one": "Finish the onboarding checklist for the new hire", "show": ["Generous", "Confident"], "person": "Luis: give credit for the fix in the team channel", "ifthen": "If a meeting runs over, I will end my part with one clear next step", "updated": 1793106000000}, "2026-10-28": {"date": "2026-10-28", "energy": 4, "calm": 3, "g": ["Yesterday's meeting ran short", "A bug that turned out to be small", "Enough time to do one thing properly"], "one": "Decide on the reporting tool", "show": ["Calm", "Curious"], "person": "Aisha: ask how her workload is, and listen", "ifthen": "If a decision stalls, I will propose one option and a date", "updated": 1793192400000}, "2026-10-29": {"date": "2026-10-29", "energy": 4, "calm": 4, "g": ["Music that helps me concentrate", "Clear calendar this afternoon", "Cool morning air"], "one": "Map the risks for the launch", "show": ["Patient", "Focused"], "person": "Tom: review his draft the same day", "ifthen": "If a decision stalls, I will propose one option and a date", "updated": 1793278800000}, "2026-10-30": {"date": "2026-10-30", "energy": 5, "calm": 3, "g": ["A manager who trusts me to decide", "Enough time to do one thing properly", "Slow breakfast with the family"], "one": "Resolve the open support escalation", "show": ["Focused", "Confident"], "person": "My manager: bring a solution along with the problem", "ifthen": "If I feel behind, I will do the smallest useful piece first", "updated": 1793365200000}}}</script>
+<script>
+(function () {
+'use strict';
+var DEMO = null;
+try { var slot = document.getElementById('demo-data').textContent.trim(); if (slot) DEMO = JSON.parse(slot); } catch (e) { DEMO = null; }
+var sandbox = false;
+var APP = {
+  "id": "zeropoint",
+  "tagline": "Daily gratitude log · set the tone before work",
+  "fields": [
+    {
+      "t": "scale",
+      "k": "energy",
+      "label": "Energy as I arrive",
+      "low": "low",
+      "high": "high"
+    },
+    {
+      "t": "scale",
+      "k": "calm",
+      "label": "Calm as I arrive",
+      "low": "tense",
+      "high": "calm"
+    },
+    {
+      "t": "lines",
+      "k": "g",
+      "n": 3,
+      "label": "Three things I am grateful for"
+    },
+    {
+      "t": "text",
+      "k": "one",
+      "label": "My top priority: the one thing that would make today a win at work"
+    },
+    {
+      "t": "chips",
+      "k": "show",
+      "label": "Today I show up as (pick up to two)",
+      "opts": [
+        "Calm",
+        "Focused",
+        "Patient",
+        "Curious",
+        "Decisive",
+        "Generous",
+        "Confident"
+      ],
+      "max": 2
+    },
+    {
+      "t": "text",
+      "k": "person",
+      "label": "One person at work I will appreciate or help, and how"
+    },
+    {
+      "t": "text",
+      "k": "ifthen",
+      "label": "If something knocks me off, I will…"
+    }
+  ],
+  "series": [
+    {
+      "k": "energy",
+      "label": "Energy"
+    },
+    {
+      "k": "calm",
+      "label": "Calm"
+    }
+  ],
+  "words": {
+    "k": "show",
+    "label": "How I chose to show up"
+  },
+  "lists": [
+    {
+      "k": "one",
+      "label": "My top priorities"
+    },
+    {
+      "k": "g",
+      "label": "Gratitude"
+    },
+    {
+      "k": "person",
+      "label": "People"
+    },
+    {
+      "k": "ifthen",
+      "label": "My if-then plans"
+    }
+  ]
+};
+var $ = function (id) { return document.getElementById(id); };
+function el(t, a, k) {
+  var n = document.createElement(t);
+  if (a) for (var x in a) { if (x === 'class') n.className = a[x]; else if (x === 'text') n.textContent = a[x]; else n.setAttribute(x, a[x]); }
+  (k || []).forEach(function (c) { if (c != null) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return n;
+}
+function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function shift(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return iso(d); }
+function monday(s) { var d = parse(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return iso(d); }
+function fmt(s, o) { return parse(s).toLocaleDateString(undefined, o); }
+function short(s) { return fmt(s, { weekday: 'short', month: 'short', day: 'numeric' }); }
+function today() { return DEMO ? DEMO.opens : iso(new Date()); }
+/* work week only: Saturdays and Sundays are skipped everywhere */
+function lastWorkday(d) { while (!isWorkday(d)) d = shift(d, -1); return d; }
+function step(d, dir) { do { d = shift(d, dir); } while (!isWorkday(d)); return d; }
+function nz(v) { return typeof v === 'string' && v.trim() !== ''; }
+function copy(o) { return JSON.parse(JSON.stringify(o || {})); }
+
+var entries = {}, current = lastWorkday(today()), weekStart = monday(current), ready = false;
+var col = null, lsKey = APP.id + '-v1', dirtyDays = {}, timer = null, chain = Promise.resolve();
+
+/* ---------- data ---------- */
+function emptyValue(v) { return v == null || v === '' || (Array.isArray(v) && v.every(function (x) { return !x; })); }
+function hasContent(e) { return !!e && APP.fields.some(function (f) { return !emptyValue(e[f.k]); }); }
+function setField(k, v) {
+  var e = entries[current] || (entries[current] = {});
+  if (emptyValue(v)) delete e[k]; else e[k] = v;
+  dirtyDays[current] = true;
+  $('status').textContent = 'Unsaved changes';
+  clearTimeout(timer); timer = setTimeout(save, 900);
+}
+function save() {
+  clearTimeout(timer);
+  var days = Object.keys(dirtyDays);
+  if (!days.length || !ready) return chain;
+  dirtyDays = {};
+  if (DEMO) { $('status').textContent = 'Sandbox · changes are not saved'; return chain; }
+  if (!col) {
+    try { localStorage.setItem(lsKey, JSON.stringify(entries)); $('status').textContent = 'Saved in this browser'; }
+    catch (err) { $('status').textContent = 'This browser will not store entries'; }
+    return chain;
+  }
+  $('status').textContent = 'Saving…';
+  chain = chain.then(function () {
+    return days.reduce(function (p, d) {
+      return p.then(function () {
+        var e = entries[d], ref = col.doc(d);
+        if (!hasContent(e)) return ref.delete();
+        var body = copy(e); body.date = d; body.updated = Date.now();
+        return ref.set(body);
+      });
+    }, Promise.resolve());
+  }).then(function () {
+    $('status').textContent = Object.keys(dirtyDays).length ? 'Unsaved changes' : 'Saved';
+  }, function () {
+    days.forEach(function (d) { dirtyDays[d] = true; });
+    $('status').textContent = 'Could not save. Your text is still here; press Save to try again.';
+  });
+  return chain;
+}
+
+/* ---------- day form ---------- */
+function build() {
+  var form = $('form');
+  APP.fields.forEach(function (f) {
+    var box = el('div', { class: 'f', id: 'w-' + f.k });
+    var title = [f.label, f.optional ? el('span', { class: 'opt', text: ' (optional)' }) : null];
+    if (f.t === 'text' || f.t === 'lines') {
+      box.appendChild(el('label', { for: 'i-' + f.k + (f.t === 'lines' ? '-0' : '') }, title));
+      if (f.t === 'text') box.appendChild(el('textarea', { id: 'i-' + f.k, rows: '2', 'data-k': f.k, placeholder: f.ph || '' }));
+      else for (var i = 0; i < f.n; i++) box.appendChild(el('input', { type: 'text', id: 'i-' + f.k + '-' + i, 'data-k': f.k, 'data-i': String(i), placeholder: (i + 1) + '.', 'aria-label': f.label + ' ' + (i + 1) }));
+    } else {
+      box.appendChild(el('div', { class: 'lab' }, title));
+      var opts = f.t === 'scale' ? [1, 2, 3, 4, 5] : f.opts;
+      var row = el('div', { class: 'row', role: 'group', 'aria-label': f.label });
+      if (f.t === 'scale') row.appendChild(el('span', { class: 'eyebrow', text: f.low }));
+      opts.forEach(function (o) {
+        var b = el('button', { type: 'button', class: 'pill', 'data-p': f.k, 'data-v': String(o), 'aria-pressed': 'false', text: String(o) });
+        b.onclick = function () {
+          var cur = (entries[current] || {})[f.k];
+          if (f.t === 'chips') {
+            var a = (cur || []).slice(), j = a.indexOf(o);
+            if (j >= 0) a.splice(j, 1); else { a.push(o); if (f.max && a.length > f.max) a.shift(); }
+            setField(f.k, a);
+          } else setField(f.k, cur === o ? null : o);
+          paintChoices();
+        };
+        row.appendChild(b);
+      });
+      if (f.t === 'scale') row.appendChild(el('span', { class: 'eyebrow', text: f.high }));
+      box.appendChild(row);
+    }
+    form.appendChild(box);
+  });
+  form.addEventListener('input', function (ev) {
+    var n = ev.target, k = n.getAttribute('data-k'); if (!k) return;
+    if (n.hasAttribute('data-i')) {
+      var a = []; form.querySelectorAll('input[data-k="' + k + '"]').forEach(function (x) { a.push(x.value); });
+      setField(k, a);
+    } else setField(k, n.value);
+  });
+}
+function paintChoices() {
+  var e = entries[current] || {};
+  document.querySelectorAll('[data-p]').forEach(function (b) {
+    var v = e[b.getAttribute('data-p')], o = b.getAttribute('data-v');
+    b.setAttribute('aria-pressed', String(Array.isArray(v) ? v.indexOf(o) >= 0 : v != null && String(v) === o));
+  });
+  APP.fields.forEach(function (f) {
+    if (!f.showIf) return;
+    var on = (e[f.showIf.k] || 0) >= f.showIf.min || nz(e[f.k]);
+    $('w-' + f.k).hidden = !on;
+  });
+}
+function paintDay(keepFocused) {
+  var e = entries[current] || {};
+  $('heading').textContent = fmt(current, { weekday: 'long', month: 'long', day: 'numeric' }) + (current === today() ? '' : ', ' + parse(current).getFullYear());
+  document.querySelectorAll('#form [data-k]').forEach(function (n) {
+    if (keepFocused && document.activeElement === n) return;
+    var v = e[n.getAttribute('data-k')];
+    n.value = n.hasAttribute('data-i') ? ((v || [])[+n.getAttribute('data-i')] || '') : (v || '');
+  });
+  paintChoices();
+}
+function go(d) { save(); current = d; show('day'); paintDay(false); $('status').textContent = entries[d] ? 'Saved' : 'Nothing written yet'; }
+
+/* ---------- week ---------- */
+function loggedDays() { return Object.keys(entries).filter(function (d) { return isWorkday(d) && hasContent(entries[d]); }).sort().reverse(); }
+function isWorkday(d) { var n = parse(d).getDay(); return n > 0 && n < 6; }
+function streak() {
+  var d = lastWorkday(today()), count = 0;
+  if (!hasContent(entries[d])) d = step(d, -1);
+  while (hasContent(entries[d])) { count++; d = step(d, -1); }
+  return count;
+}
+function stat(k, v, s) { return el('div', { class: 'stat' }, [el('div', { class: 'eyebrow', text: k }), el('div', { class: 'v', text: v }), el('div', { class: 'status', text: s || '' })]); }
+function chart(days) {
+  var W = 640, H = 200, L = 24, T = 14, B = 34, ph = H - T - B, band = (W - L) / days.length, bw = band * 0.28;
+  var colors = ['var(--accent)', 'var(--second)'];
+  var out = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + APP.series.map(function (s) { return s.label; }).join(' and ') + ' by day">';
+  for (var g = 0; g <= 5; g++) {
+    var y = T + ph * (1 - g / 5);
+    out += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" style="stroke:var(--line)"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" style="fill:var(--muted)">' + g + '</text>';
+  }
+  days.forEach(function (d, i) {
+    var x = L + band * i + band * 0.2, e = entries[d] || {};
+    APP.series.forEach(function (s, j) {
+      var v = e[s.k];
+      if (v) out += '<rect x="' + (x + j * (bw + 4)) + '" y="' + (T + ph * (1 - v / 5)) + '" width="' + bw + '" height="' + (ph * v / 5) + '" rx="3" style="fill:' + colors[j] + '"><title>' + s.label + ' ' + v + '</title></rect>';
+    });
+    out += '<text x="' + (L + band * i + band / 2) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="12" style="fill:var(--ink)">' + fmt(d, { weekday: 'short' }) + '</text>' +
+      '<text x="' + (L + band * i + band / 2) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="11" style="fill:var(--muted)">' + parse(d).getDate() + '</text>';
+  });
+  return out + '</svg>';
+}
+function card(title, children) { return el('div', { class: 'card' }, [el('h2', { class: 'sec', text: title })].concat(children)); }
+function renderWeek() {
+  var days = []; for (var i = 0; i < 5; i++) days.push(shift(weekStart, i));
+  $('wheading').textContent = fmt(days[0], { month: 'short', day: 'numeric' }) + ' to ' + fmt(days[4], { month: 'short', day: 'numeric' });
+  var body = $('wbody'); body.textContent = '';
+  var work = days.filter(function (d) { return hasContent(entries[d]); }).length;
+  var stats = el('div', { class: 'stats' }, [stat('Workdays logged', work + ' / 5'), stat('Streak', String(streak()), 'work days in a row')]);
+  if (APP.tally) {
+    var counts = {}; days.forEach(function (d) { var v = (entries[d] || {})[APP.tally.k]; if (v) counts[v] = (counts[v] || 0) + 1; });
+    stats.appendChild(stat(APP.tally.label, String(counts.Yes || 0), 'yes · ' + (counts.Partly || 0) + ' partly · ' + (counts.No || 0) + ' no'));
+  }
+  body.appendChild(stats);
+  var legend = el('div', { class: 'legend' }, APP.series.map(function (s, j) {
+    var dot = el('i'); dot.style.background = j ? 'var(--second)' : 'var(--accent)'; return el('span', null, [dot, s.label]);
+  }));
+  var holder = el('div'); holder.innerHTML = chart(days);
+  body.appendChild(card('By day', [legend, holder]));
+  if (APP.words) {
+    var w = {}; days.forEach(function (d) { ((entries[d] || {})[APP.words.k] || []).forEach(function (x) { w[x] = (w[x] || 0) + 1; }); });
+    var keys = Object.keys(w).sort(function (a, b) { return w[b] - w[a]; });
+    body.appendChild(card(APP.words.label, [keys.length ? el('div', { class: 'row' }, keys.map(function (k) { return el('span', { class: 'pill', text: k + ' × ' + w[k] }); })) : el('p', { class: 'muted', text: 'Nothing picked this week.' })]));
+  }
+  APP.lists.forEach(function (l) {
+    var items = [];
+    days.forEach(function (d) {
+      var v = (entries[d] || {})[l.k]; if (v == null) return;
+      (Array.isArray(v) ? v : [v]).forEach(function (t) { if (nz(t)) items.push([d, t]); });
+    });
+    var inner = items.length ? el('ul', { class: 'plain' }, items.map(function (it) { return el('li', null, [el('span', { class: 'mono muted', text: fmt(it[0], { weekday: 'short' }) + '  ' }), it[1]]); }))
+      : el('p', { class: 'muted', text: 'Nothing written this week.' });
+    body.appendChild(card(l.label, [inner]));
+  });
+}
+
+/* ---------- history ---------- */
+function textOf(e) { return APP.fields.map(function (f) { var v = e[f.k]; return v == null || f.t === 'scale' ? '' : (Array.isArray(v) ? v.join(' · ') : String(v)); }).filter(nz).join(' · '); }
+function renderHistory() {
+  var q = $('search').value.trim().toLowerCase(), list = $('hlist'); list.textContent = '';
+  var days = loggedDays().filter(function (d) { return !q || textOf(entries[d]).toLowerCase().indexOf(q) >= 0; });
+  if (!days.length) { list.appendChild(el('p', { class: 'muted', text: q ? 'No entries match.' : 'No entries yet. Your first one appears here after you write today.' })); return; }
+  days.forEach(function (d) {
+    var text = textOf(entries[d]), i = q ? text.toLowerCase().indexOf(q) : -1;
+    var preview = i > 60 ? '…' + text.slice(i - 40) : text;
+    var b = el('button', { type: 'button', class: 'hitem' }, [el('div', { class: 'mono', text: short(d) }), el('div', { class: 'p', text: preview })]);
+    b.onclick = function () { go(d); };
+    list.appendChild(b);
+  });
+}
+
+/* ---------- views and events ---------- */
+function show(v) {
+  ['day', 'week', 'history'].forEach(function (x) { $('v-' + x).hidden = x !== v; });
+  document.querySelectorAll('[data-v][role="tab"]').forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-v') === v)); });
+  if (v === 'week') renderWeek();
+  if (v === 'history') renderHistory();
+}
+document.querySelectorAll('[role="tab"]').forEach(function (t) { t.onclick = function () { save(); show(t.getAttribute('data-v')); }; });
+$('prev').onclick = function () { go(step(current, -1)); };
+$('next').onclick = function () { go(step(current, 1)); };
+$('today').onclick = function () { go(lastWorkday(today())); };
+$('wprev').onclick = function () { weekStart = shift(weekStart, -7); renderWeek(); };
+$('wnext').onclick = function () { weekStart = shift(weekStart, 7); renderWeek(); };
+$('wthis').onclick = function () { weekStart = monday(lastWorkday(today())); renderWeek(); };
+$('search').addEventListener('input', renderHistory);
+$('save').onclick = function () {
+  var b = $('save');
+  Object.keys(entries).indexOf(current) >= 0 && (dirtyDays[current] = true);
+  save().then(function () { if (!Object.keys(dirtyDays).length) { b.textContent = 'Saved ✓'; setTimeout(function () { b.textContent = 'Save'; }, 2000); } });
+};
+window.addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
+
+/* ---------- start ---------- */
+$('tagline').textContent = APP.tagline;
+build();
+$('form').setAttribute('inert', '');
+paintDay(false);
+
+function begin() { ready = true; $('form').removeAttribute('inert'); }
+function useBrowser(message) {
+  col = null;
+  try { entries = JSON.parse(localStorage.getItem(lsKey) || '{}'); } catch (e) { entries = {}; }
+  $('note').hidden = false; $('note').textContent = message;
+  begin(); paintDay(false); $('status').textContent = 'Saved in this browser only';
+}
+/* ---------- demo: sample data, read-only until Sandbox is on; nothing is ever stored ---------- */
+function demoState(on) {
+  sandbox = on; clearTimeout(timer); dirtyDays = {}; entries = copy(DEMO.entries);
+  var b = $('sandbox-btn'); b.setAttribute('aria-checked', String(on)); b.querySelector('.sb-state').textContent = on ? 'ON' : 'OFF';
+  if (on) $('form').removeAttribute('inert'); else $('form').setAttribute('inert', '');
+  $('save').hidden = !on;
+  $('note').hidden = false;
+  $('note').textContent = on ? 'Sandbox mode is on. Change anything. It stays in this tab and is cleared when you leave or turn the sandbox off.'
+    : 'You are viewing sample data. Turn on Sandbox mode at the top to try every feature. Nothing is saved.';
+  paintDay(false); $('status').textContent = on ? 'Sandbox · changes are not saved' : 'Sample data';
+  if (!$('v-week').hidden) renderWeek();
+  if (!$('v-history').hidden) renderHistory();
+}
+if (DEMO) {
+  ready = true; $('sandbox-btn').hidden = false; $('sandbox-btn').onclick = function () { demoState(!sandbox); };
+  demoState(false);
+} else (async function () {
+  try {
+    var db = window.claude && await window.claude.use('db');
+    var user = window.claude && await window.claude.use('user');
+    var dl = window.claude && await window.claude.use('downloads');
+    if (dl) {
+      $('backup').hidden = false;
+      $('backup').onclick = function () { dl.save({ filename: APP.id + '-backup-' + today() + '.json', data: JSON.stringify(entries, null, 2) }).catch(function () {}); };
+    }
+    var id = user && await user.id();
+    if (!db || !id) return useBrowser('Your entries cannot reach the online store here, so they are kept in this browser only. Open the page while signed in to claude.ai to keep them everywhere.');
+    col = db.collection('data/users/' + id);
+    var slow = setTimeout(function () { if (!ready) $('status').textContent = 'Cannot reach your entries yet…'; }, 10000);
+    col.onSnapshot(function (snap) {
+      if (snap.metadata && snap.metadata.fromCache && snap.empty) return;
+      clearTimeout(slow);
+      var next = {};
+      snap.docs.forEach(function (d) { next[d.id] = copy(d.data()); });
+      Object.keys(dirtyDays).forEach(function (d) { next[d] = entries[d] || {}; });
+      var first = !ready;
+      entries = next; begin();
+      paintDay(!first);
+      if (first) $('status').textContent = entries[current] ? 'Saved' : 'Nothing written yet';
+      if (!$('v-week').hidden) renderWeek();
+      if (!$('v-history').hidden) renderHistory();
+    }, function () { useBrowser('The online store stopped answering. Anything new is kept in this browser only.'); });
+  } catch (err) { useBrowser('Entries are kept in this browser only.'); }
+})();
+})();
+</script>
+</body>
+</html>
