@@ -63,7 +63,7 @@
 {% for b in buildsData.all %}<section class="lp-build" id="lp-build-{{ b.id }}" data-build="{{ b.id }}" data-group="{{ b.group }}" role="tabpanel" aria-labelledby="lp-bname-{{ b.id }}">
 <h2 class="lp-bname" id="lp-bname-{{ b.id }}">{{ b.name }}</h2>
 {% if b.pairs | length > 1 %}<div class="lp-pairs" role="radiogroup" aria-label="Pairs in {{ b.name }}">
-{% for p in b.pairs %}<button type="button" role="radio" class="pk" data-pair="{{ loop.index0 }}" aria-checked="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}"><span class="pn">{{ p.tool.name }}</span>{% if p.caseStudy %}<span class="pc">{{ p.caseStudy.name }}</span>{% endif %}</button>
+{% for p in b.pairs %}<button type="button" role="radio" class="pk" data-pair="{{ loop.index0 }}" aria-checked="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}"><span class="pn">{{ p.tool.name }}</span>{% if p.caseStudy %}<span class="pc">{{ p.caseStudy.pickerName or p.caseStudy.name }}</span>{% endif %}</button>
 {% endfor %}</div>
 {% endif %}{% for p in b.pairs %}{% set caseAnchor = p.caseStudy and not (firstCase | length) %}{% if caseAnchor %}{% set _ = firstCase.push(b.id) %}{% endif -%}
 {{ dossier(p, loop.index0, caseAnchor) }}
