@@ -1,0 +1,473 @@
+---
+permalink: /case-studies/agentic-ontology/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Enterprise Ontology: Why the Model Is Not the Moat — Stephen Groff</title>
+  <meta name="description" content="An evidence review of the enterprise ontology, with Palantir Foundry and Claude as the example: what a model gets wrong on company data, why the checks must sit outside it, and whether the ontology is a lasting advantage.">
+  <link rel="stylesheet" href="/assets/css/case-study.css">
+  <style>
+    .cv-h{margin:0;font-weight:500;font-size:17px;line-height:1.35;color:var(--white)}
+    .cv-grid{display:grid;grid-template-columns:5fr 7fr;gap:28px;margin-top:18px}
+    .cv-p{min-width:0}
+    .cv-p+.cv-p{padding-left:28px;border-left:1px solid var(--hair)}
+    .cv p{margin:0}
+    .cv .cv-k,.cv-note .cv-k{font-weight:500;font-size:12px;line-height:1;letter-spacing:.15em;text-transform:uppercase;color:var(--tert)}
+    .cv .cv-t{margin-top:8px;font-weight:500;font-size:15px;line-height:1.35;color:var(--white)}
+    .cv-col{display:grid;gap:20px;margin-top:16px}
+    .cv-s{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 8px;border-radius:10px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.25;text-align:center;color:var(--white)}
+    .cv-s:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:-17px;margin-left:-4px;font-size:13px;line-height:1;color:var(--muted)}
+    .cv-s.cv-w{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--fill-accent)}
+    .cv-s.cv-a{box-shadow:inset 0 0 0 1.5px var(--cyan);color:var(--cyan-pale)}
+    .cv-tracks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+    .cv-track{min-width:0}
+    .cv .cv-tk{margin-top:12px;font-size:13px;line-height:1.3;color:var(--muted)}
+    .cv .cv-band{margin-top:16px;padding:8px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.4;text-align:center;color:var(--ink)}
+    .cv .cv-band.cv-a{box-shadow:inset 0 0 0 1.5px var(--cyan);color:var(--cyan-pale)}
+    .cv-list{display:grid;gap:6px;margin-top:14px}
+    .cv-list p{position:relative;padding-left:14px;font-size:13px;line-height:1.4}
+    .cv-list p::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%}
+    .cv-gap p{color:var(--accent)}
+    .cv-gap p::before{background:var(--accent)}
+    .cv-ai p{color:var(--cyan-hi)}
+    .cv-ai p::before{background:var(--cyan)}
+    .cv-cap{font-size:14px;line-height:1.5;color:var(--tert)}
+    .cv-note{margin-top:24px;padding:20px 24px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--hair)}
+    .cv-note p{margin:0;font-size:16px;line-height:1.56}
+    .cv-note p+p{margin-top:12px}
+    @media (max-width:1000px){
+      .cv-grid{grid-template-columns:1fr}
+      .cv-p+.cv-p{padding-left:0;padding-top:24px;border-left:0;border-top:1px solid var(--hair)}
+    }
+    @media (max-width:420px){
+      .cv-tracks{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="home" href="/">← Stephen Groff</a>
+    <a href="/#case-studies">Case Studies</a>
+  </header>
+
+  <main id="main">
+    <div class="dz">
+      <div class="dz-h">
+        <div class="ey"><span class="k">Data Central · Case study</span></div>
+        <h1>The Enterprise Ontology: Why the Model Is Not the Moat</h1>
+        <p class="lede">Capable AI models get cheaper every year, and several firms sell them. This review tests whether the lasting advantage is the enterprise ontology: an organization&#x27;s own record of its things, its rules and the actions it permits.</p>
+        <p class="meta">Evidence review · November 2026 · 62 sources · about 19 min read</p>
+      </div>
+
+      <div class="dz-p">
+        <div class="pa">
+          <p class="gk"><span class="k">Problem</span></p>
+          <p>A language model pointed at company data has to guess what records mean, how they connect and what is allowed. It guesses silently, and it cannot safely be given write access to the systems a business runs on.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Approach</span></p>
+          <p>An evidence review of three claims, using benchmarks, security studies, court and regulator records, and the documentation for Palantir Foundry and Claude. Sources read only once were opened again and their figures checked.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Result</span></p>
+          <p>Keeping context and execution apart from the model&#x27;s reasoning is well supported. The ontology as a moat is supported as a pattern, not yet as a measured outcome. The review ends with a ten-question checklist.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside aria-label="Table of contents">
+        <nav>
+          <span class="k">Contents</span>
+          <ul>
+            <li><a href="#sec-1">1. The core tension</a></li>
+            <li><a href="#sec-2">2. Current reality</a></li>
+            <li><a href="#sec-3">3. The blind spot</a></li>
+            <li><a href="#sec-4">4. The transformation</a></li>
+            <li><a href="#sec-5">5. Conclusion and checklist</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article>
+        <section id="sec-1">
+          <h2>1. The core tension: reasoning is cheap, so what lasts?</h2>
+          <p>Two years ago, the choice of AI model looked like a strategic decision. Today a company rents capable reasoning by the request, from several sellers, at a price that falls every quarter.</p>
+          <p>If every competitor can buy the same reasoning, the model cannot be what sets one of them apart. This review tests a claim about what can: the <strong>enterprise ontology</strong>.</p>
+
+          <h3>What an enterprise ontology is</h3>
+          <p>An enterprise ontology is a governed, machine-readable model of an organization: its things (objects), their facts (properties), how they connect (links), and what may be done to them (actions). Permissions are enforced in one place, and people and programs both go through it.</p>
+          <p>It is mostly decisions, not technology: what counts as "available" stock, which lot is set aside for which surgery, who may move it and under which checks. Software stores those decisions. Someone who knows the business has to make them.</p>
+
+          <h3>The two ideas under test</h3>
+          <ol>
+            <li><strong>The model is a shrinking edge, and the ontology is the durable moat.</strong> Capable reasoning gets cheap fast, and several firms sell it. What one organization has decided about how it operates, recorded in a form a machine can act on, cannot be bought.</li>
+            <li><strong>Context and execution belong apart from reasoning.</strong> The ontology layer owns identity, state, permissions and governed actions. The model reasons over the slice of that context it is allowed to see. Neither replaces the other.</li>
+          </ol>
+          <p>The reference stack is Palantir Foundry for the ontology layer and Anthropic's Claude for reasoning. Claude reaches Foundry through the Model Context Protocol (MCP), an open standard that lets a model call tools another system offers. The stack is one example of the pattern, not a recommendation.</p>
+
+          <h3>How to read the evidence</h3>
+          <ul>
+            <li><strong>Interest.</strong> Each source's stake is stated where it is used. A vendor's own figures show what the vendor reports, not what its customers gained.</li>
+            <li><strong>Synthetic example.</strong> The hospital case in section 4 is invented. Nothing in it was measured.</li>
+            <li><strong>Dates.</strong> Prices, rankings and product documentation were read in November 2026 and will change.</li>
+            <li><strong>Not found.</strong> "Not found" means this review did not find it. It does not mean the study does not exist.</li>
+            <li><strong>Checking.</strong> The research was gathered on 22 and 23 November 2026. On 30 November every source that had been read only once was opened again and its figures checked against the page. The one that could not be re-opened is marked in the source list.</li>
+          </ul>
+        </section>
+
+        <section id="sec-2">
+          <h2>2. Current reality: a model pointed at company data</h2>
+
+          <h3>The cost sits in assembling the facts</h3>
+          <p>Most operational decisions need facts from several systems that each work fine alone. A warm shipment of implants raises five questions: what was on it, which surgery it was set aside for, whether it is still usable, where a replacement is, and who may approve moving it. Each answer lives in a different system under a different key.</p>
+          <p>The time spent closing that gap is real and rarely measured. One US government office spends more than 22,000 staff hours a year reconciling data among three systems that do not connect; auditors calculated the figure from the office's own estimates <sup><a href="#src-1" aria-label="Source 1">1</a></sup>. In one US emergency department, outside records sent electronically arrived 58.5 minutes sooner than records sent by fax, and each hour saved shortened the visit by 52.9 minutes <sup><a href="#src-2" aria-label="Source 2">2</a></sup>.</p>
+          <p>This review found no study that times the work for one operational decision in a hospital. The widely quoted figures on the cost of data silos come from vendor surveys, and they are not used here.</p>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Existing tool</th><th>What it fixes</th><th>What it leaves</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Existing tool">Data warehouse or lake</td><td data-h="What it fixes">Copies data into one place for analysis</td><td data-h="What it leaves">The copies are for reading and are often hours old. The meaning still sits in each query</td></tr>
+                <tr><td data-h="Existing tool">Point-to-point integrations</td><td data-h="What it fixes">Moves records between two systems</td><td data-h="What it leaves">Each link carries its own interpretation, and dozens of them drift apart</td></tr>
+                <tr><td data-h="Existing tool">Master data management</td><td data-h="What it fixes">One agreed record for core entities such as products and suppliers</td><td data-h="What it leaves">The events and transactions that happen to those entities</td></tr>
+                <tr><td data-h="Existing tool">Metric definitions in a reporting tool</td><td data-h="What it fixes">Shared definitions for numbers on a report</td><td data-h="What it leaves">Built for looking things up, not for acting</td></tr>
+                <tr><td data-h="Existing tool">Dashboards</td><td data-h="What it fixes">Show the current state</td><td data-h="What it leaves">Someone still connects the dots and acts in another system</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>None of these holds, in one governed place, what each thing is, how things connect, who may see them and what may be done to them.</p>
+
+          <h3>On real company data, accuracy collapses</h3>
+          <p>Text-to-SQL benchmarks test whether a model can turn a question into a database query. The scores depend almost entirely on how realistic the data is.</p>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Benchmark</th><th>What it tests</th><th>Best reported result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Benchmark">Spider 1.0</td><td data-h="What it tests">Academic databases with clean table designs</td><td data-h="Best reported result">91.2% <sup><a href="#src-3" aria-label="Source 3">3</a></sup></td></tr>
+                <tr><td data-h="Benchmark">BIRD</td><td data-h="What it tests">Curated tasks, one database at a time</td><td data-h="Best reported result">83.4% on the public leaderboard in November 2026. People score 92.96% <sup><a href="#src-4" aria-label="Source 4">4</a></sup></td></tr>
+                <tr><td data-h="Benchmark">Spider 2.0</td><td data-h="What it tests">632 real enterprise workflows, often with more than 1,000 columns and several SQL dialects</td><td data-h="Best reported result">21.3% <sup><a href="#src-3" aria-label="Source 3">3</a></sup></td></tr>
+                <tr><td data-h="Benchmark">BEAVER</td><td data-h="What it tests">Questions from real query logs over private data warehouses</td><td data-h="Best reported result">10.8%, or 30.1% with expert hints <sup><a href="#src-5" aria-label="Source 5">5</a></sup></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The spread is the finding. The same kind of model scores above 80% on curated data and near 10% on a company's real warehouse.</p>
+          <p>The hard part is not SQL. It is knowing which tables hold the answer and what the question's words mean in this company's data.</p>
+          <p>A knowledge layer closes part of the gap. On one insurance database, GPT-4 answered 16.7% of questions correctly from the raw tables and 54.2% when the same data was described by a knowledge graph <sup><a href="#src-6" aria-label="Source 6">6</a></sup>. The test has 43 questions, and its three authors work for data.world, which sells knowledge-graph products.</p>
+
+          <h3>A model that can only read changes nothing</h3>
+          <p>A model with read access can describe the problem. Fixing it means changing production systems. Three public failures show what happens when a model's words reach customers with nothing checking them.</p>
+          <ul>
+            <li><strong>Air Canada, 2024.</strong> The airline's chatbot invented a refund policy for bereavement fares. A Canadian tribunal held the airline liable and rejected the argument that the chatbot was a separate legal entity <sup><a href="#src-7" aria-label="Source 7">7</a></sup>.</li>
+            <li><strong>Chevrolet of Watsonville, 2023.</strong> A user got a dealer's chatbot to agree to sell a 2024 Tahoe for $1, "no takesies backsies." No car was sold at that price, and the chatbot was taken offline <sup><a href="#src-8" aria-label="Source 8">8</a> <a href="#src-9" aria-label="Source 9">9</a></sup>.</li>
+            <li><strong>DPD, 2024.</strong> After a system update, a parcel company's chatbot swore at a customer and called DPD "the worst delivery firm in the world." DPD disabled it <sup><a href="#src-10" aria-label="Source 10">10</a></sup>.</li>
+          </ul>
+          <p>In each case the model was fluent. What was missing was a checked boundary between what the model says and what the business authorizes.</p>
+
+          <h3>What model prices really did</h3>
+          <p>The first idea rests on a claim about the model market. The evidence supports half of it.</p>
+          <ul>
+            <li><strong>A fixed level of capability gets cheap fast.</strong> The price of reaching a given benchmark score has fallen about 13 times a year since 2023 <sup><a href="#src-11" aria-label="Source 11">11</a></sup>. A second measure puts the fall at 5 to 10 times a year <sup><a href="#src-12" aria-label="Source 12">12</a></sup>.</li>
+            <li><strong>The newest models cost more each year.</strong> The cost of running the best-scoring models rose 3 to 18 times a year between April 2024 and November 2025 <sup><a href="#src-12" aria-label="Source 12">12</a></sup>. In November 2026 the top entry on one public index cost $26.54 per task, and a model three points behind cost $4.00 <sup><a href="#src-13" aria-label="Source 13">13</a></sup>.</li>
+            <li><strong>The top models have converged on general ratings, less on tool use.</strong> The top four models spanned about 97 rating points in early 2025 and fewer than 25 by March 2026. On function calling, the skill this design depends on, the top 15 models span about 21 percentage points <sup><a href="#src-14" aria-label="Source 14">14</a></sup>.</li>
+            <li><strong>Spending is concentrating.</strong> Anthropic and OpenAI took 86% of enterprise spending on model APIs in 2026, up from 67% a year earlier, in a survey published by Menlo Ventures, an investor in Anthropic <sup><a href="#src-15" aria-label="Source 15">15</a></sup>. Among businesses that pay through Ramp, the two took about 96% of token spending in mid-November 2026 <sup><a href="#src-16" aria-label="Source 16">16</a></sup>.</li>
+            <li><strong>Switching is rarer than surveys suggest.</strong> In a survey of 100 large-company executives, 81% report using three or more model families in testing or production; the surveyor, Andreessen Horowitz, invests in OpenAI <sup><a href="#src-17" aria-label="Source 17">17</a></sup>. In open-source code, of 2,236 moves off retired models that named a destination, 8% went to a different provider <sup><a href="#src-18" aria-label="Source 18">18</a></sup>.</li>
+          </ul>
+          <p>So last year's capability is a commodity, and this year's is sold by a few firms at a premium. That is enough for the argument.</p>
+          <p>A company that does not need the newest model buys capable reasoning cheaply from several sellers. A company that does need it buys the same model its competitors can buy. Either way, the model is not what sets it apart.</p>
+        </section>
+
+        <section id="sec-3">
+          <h2>3. The blind spot: checks cannot live inside the model</h2>
+          <p>The usual answer to a model's mistakes is a better prompt or a better model. The evidence points somewhere else. The checks that matter have to sit outside the model, in a layer the model cannot argue with.</p>
+
+          <h3>Nobody can read the model's reasoning</h3>
+          <p>Claude's API never returns the raw chain of thought. The thinking text is a summary, and on the newest Claude models it is left out of the response unless the developer asks for it <sup><a href="#src-19" aria-label="Source 19">19</a></sup>.</p>
+          <p>An auditor therefore sees summaries, tool calls and write records. Anything that must be checked has to be checked there.</p>
+
+          <h3>Text in the data can steer the model</h3>
+          <p>A prompt injection is text that a model reads as an instruction when it should treat it as data. The dangerous kind arrives inside the data the model reads to do its job: a carrier's notes field, a supplier's email, a comment on a record.</p>
+          <ul>
+            <li><strong>Attacks mostly work.</strong> A benchmark across 13 models found an average attack success rate as high as 84.3%, with limited effect from current defenses <sup><a href="#src-20" aria-label="Source 20">20</a></sup>. A benchmark of 12 kinds of attack through MCP found an average success rate of 40.35% <sup><a href="#src-21" aria-label="Source 21">21</a></sup>.</li>
+            <li><strong>Defenses do not hold.</strong> Across 78 studies, attacks succeeded more than 85% of the time against the best current defenses once attackers adapted to them <sup><a href="#src-22" aria-label="Source 22">22</a></sup>.</li>
+            <li><strong>It has happened in production.</strong> EchoLeak (CVE-2025-32711) was a command-injection flaw in Microsoft 365 Copilot that let an unauthorized attacker disclose information over a network <sup><a href="#src-23" aria-label="Source 23">23</a></sup>.</li>
+            <li><strong>Tools can be poisoned too.</strong> Instructions hidden in an MCP tool's description are invisible to the user and visible to the model, and a server can change a description after the client has approved it <sup><a href="#src-24" aria-label="Source 24">24</a></sup>.</li>
+          </ul>
+          <p>Three capabilities together make an agent exploitable: access to private data, exposure to untrusted content, and a way to communicate outside <sup><a href="#src-25" aria-label="Source 25">25</a></sup>. An operational agent has all three, and it can also act. Prompt injection is first on OWASP's list of risks for applications built on language models, and excessive agency is sixth <sup><a href="#src-26" aria-label="Source 26">26</a></sup>.</p>
+          <p>Injection is a condition of the environment, like weather. Some attempts will succeed against the model. The design has to hold at the layer that executes.</p>
+
+          <h3>The connections are often unprotected</h3>
+          <p>A measurement of 7,973 live remote MCP servers found that 40.55% expose tools with no authentication. All 119 OAuth-protected servers that could be tested had at least one authentication flaw <sup><a href="#src-27" aria-label="Source 27">27</a></sup>.</p>
+          <p>The MCP specification forbids a server from accepting or passing on a token issued for another service <sup><a href="#src-28" aria-label="Source 28">28</a></sup>. The rule is in the standard. Many deployed servers do not follow it.</p>
+
+          <h3>Rules check what is allowed, not what is wise</h3>
+          <p>An ontology layer validates legality: is this action allowed, by this person, with these values, in this state? It does not validate wisdom. If a hidden note steers Claude from the better option to a worse one that is still permitted, every check passes.</p>
+          <p>That is why a person reviews each proposal, and why the reviewer needs the evidence and not only the verdict. People are not a dependable last check either.</p>
+          <ul>
+            <li><strong>Wrong advice misleads experts.</strong> Across four healthcare studies, wrong advice from a decision-support system raised the risk of a wrong decision by 26% <sup><a href="#src-29" aria-label="Source 29">29</a></sup>.</li>
+            <li><strong>Explanations barely help.</strong> Among 457 clinicians, a biased model lowered diagnostic accuracy by 11.3 percentage points. Adding the model's explanations left a drop of 9.1 points <sup><a href="#src-30" aria-label="Source 30">30</a></sup>.</li>
+            <li><strong>Training does not prevent it.</strong> 44 physicians who had completed 20 hours of AI training scored 14.0 points lower on diagnostic reasoning when ChatGPT-4o's suggestions contained planted errors <sup><a href="#src-31" aria-label="Source 31">31</a></sup>.</li>
+          </ul>
+          <p>The law puts the duty in the same place. Where the EU AI Act applies, high-risk systems must let people oversee them, intervene and interrupt <sup><a href="#src-32" aria-label="Source 32">32</a></sup>. The Air Canada ruling settles who answers for an agent's words: the company.</p>
+        </section>
+
+        <section id="sec-4">
+          <h2>4. The transformation: split context and execution from reasoning</h2>
+          <p>The design that follows from sections 2 and 3 keeps Claude away from the systems of record. Claude reads a governed slice of the ontology and proposes, a person approves, and the ontology layer checks the rules and writes.</p>
+          <p>The example is synthetic. At a fictional hospital group, Tamsworth Health, a temperature logger on a shipment of implants reads 9.4 °C against a limit of 8.0 °C. A surgery the next morning depends on that lot.</p>
+          <div class="cv" role="img" aria-label="Before and after diagram. Before: a model with a database login. Four steps run downward: raw tables from three systems; Claude guesses which records match; Claude guesses the rules; Claude writes directly, or a person re-keys its answer. Four documented problems are marked in orange: 21.3% of real enterprise query tasks solved; attack success as high as 84.3% in one benchmark; no one can read the model's reasoning; the one-dollar car offer, where nothing checked the model's words. After: Claude proposes, a person approves, the ontology layer writes, with two tracks marked in cyan. Track 1 is reasoning, Claude through Ontology MCP: reads linked objects the user may see; weighs the options against the surgery's start; proposes one action it cannot run. Track 2 is context and execution in Palantir Foundry: the operations lead approves; Foundry checks the action's rules; posts to SAP first, then updates the ontology; records who approved and what ran. Between the tracks: Claude holds no tool that writes to SAP. Documented: one tool per action type, permissions applied before Claude reads, one outside call can stop the action. Unsolved: a worse choice inside the rules, a follow-up call that fails silently, no approval step for outside agents unless the design adds one." style="background: var(--panel); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 16px; padding: 24px; margin-top: 24px;">
+            <p class="cv-h">Before and after: where a model's guess becomes a change</p>
+            <div class="cv-grid">
+              <div class="cv-p">
+                <p class="cv-k">Before</p>
+                <p class="cv-t">A model with a database login</p>
+                <div class="cv-col">
+                  <span class="cv-s cv-w">Raw tables from three systems</span>
+                  <span class="cv-s cv-w">Claude guesses which records match</span>
+                  <span class="cv-s cv-w">Claude guesses the rules</span>
+                  <span class="cv-s cv-w">Claude writes directly, or a person re-keys its answer</span>
+                </div>
+                <div class="cv-list cv-gap">
+                  <p>21.3% of real enterprise query tasks solved</p>
+                  <p>Attack success as high as 84.3% in one benchmark</p>
+                  <p>No one can read the model's reasoning</p>
+                  <p>The $1 car offer: nothing checked the model's words</p>
+                </div>
+              </div>
+              <div class="cv-p">
+                <p class="cv-k">After</p>
+                <p class="cv-t">Claude proposes, a person approves, the ontology layer writes</p>
+                <div class="cv-tracks">
+                  <div class="cv-track">
+                    <p class="cv-tk">Reasoning: Claude, through Ontology MCP</p>
+                    <div class="cv-col">
+                      <span class="cv-s cv-a">Reads linked objects the user may see</span>
+                      <span class="cv-s cv-a">Weighs the options against the surgery's start</span>
+                      <span class="cv-s cv-a">Proposes one action it cannot run</span>
+                    </div>
+                  </div>
+                  <div class="cv-track">
+                    <p class="cv-tk">Context and execution: Palantir Foundry</p>
+                    <div class="cv-col">
+                      <span class="cv-s cv-a">The operations lead approves</span>
+                      <span class="cv-s cv-a">Foundry checks the action's rules</span>
+                      <span class="cv-s cv-a">Posts to SAP first, then updates the ontology</span>
+                      <span class="cv-s cv-a">Records who approved and what ran</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="cv-band cv-a">Claude holds no tool that writes to SAP.</p>
+                <div class="cv-list cv-ai">
+                  <p>Documented: one tool per action type, permissions applied before Claude reads, one outside call can stop the action</p>
+                </div>
+                <div class="cv-list cv-gap">
+                  <p>Unsolved: a worse choice inside the rules, a follow-up call that fails silently, no approval step for outside agents unless the design adds one</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="cv-cap">Orange marks documented failure points. Cyan marks the target design. The lines under the diagram show what Palantir's documentation covers and what stays unsolved.</p>
+
+          <h3>Four shifts</h3>
+          <ol>
+            <li><strong>From raw rows to resolved objects.</strong> The ontology states once which records are the same thing, how they connect and which rules apply. Claude receives linked objects (the shipment, the lot it carries, the surgery that lot is set aside for) in place of table names it has to interpret.</li>
+            <li><strong>From a login to a short list of tools.</strong> Palantir's Ontology MCP offers an application's object types, action types and query functions to an outside model as tools, and each action type becomes its own tool <sup><a href="#src-33" aria-label="Source 33">33</a> <a href="#src-34" aria-label="Source 34">34</a></sup>. What a call can reach is the overlap of three things: the permissions of the user it runs for, the limits set on the application, and the scope requested at sign-in <sup><a href="#src-35" aria-label="Source 35">35</a></sup>. Claude sees no more than the person it works for, and usually less.</li>
+            <li><strong>From "the model acts" to "the model proposes."</strong> Ontology MCP documents controlled writes by outside agents and describes no approval step before them <sup><a href="#src-33" aria-label="Source 33">33</a></sup>. This design builds the approval in. The only write tool Claude holds creates a proposal record. The action that moves stock is left off Claude's tool list and is run by the approver inside Foundry.</li>
+            <li><strong>From re-keying by hand to one governed write.</strong> The approved action posts to SAP first. Foundry allows one outside call per action that can stop it: if that call fails, nothing else changes <sup><a href="#src-36" aria-label="Source 36">36</a></sup>. Follow-up calls, such as booking the courier, run afterward.</li>
+          </ol>
+
+          <h3>What the split does not solve</h3>
+          <ul>
+            <li><strong>A failed follow-up call is silent.</strong> Calls that run after the main write can fail without the approver being told <sup><a href="#src-36" aria-label="Source 36">36</a></sup>. The design has to watch them and show a "partly applied" state.</li>
+            <li><strong>No transaction spans the systems.</strong> The outside call can succeed and the ontology's own edits can still fail. Palantir's documentation calls this "some degree of transactionality" <sup><a href="#src-36" aria-label="Source 36">36</a></sup>.</li>
+            <li><strong>Writes land where systems allow them.</strong> Epic's interface for implanted devices offers read and search only, so the stock movement is written to SAP <sup><a href="#src-37" aria-label="Source 37">37</a></sup>.</li>
+            <li><strong>Permissions do not follow the model's output.</strong> Row and column rules stop applying once Claude has read a value and writes something based on it. Only markings, Foundry's mandatory controls, travel with the data <sup><a href="#src-38" aria-label="Source 38">38</a></sup>.</li>
+            <li><strong>The record is partial by default.</strong> Foundry's action log is switched on per action type, and it records successful actions only <sup><a href="#src-39" aria-label="Source 39">39</a></sup>.</li>
+            <li><strong>An automation runs as its owner.</strong> A scheduled agent built with Foundry's Automate acts with its owner's permissions, not each user's <sup><a href="#src-40" aria-label="Source 40">40</a></sup>.</li>
+          </ul>
+
+          <h3>The moat, tested</h3>
+          <p>The split stands on its own evidence. The moat is a harder claim: that the organization with the better ontology does measurably better.</p>
+          <p>The best-documented real case is NHS England's Federated Data Platform, built on Palantir software under a contract worth up to £330 million over seven years <sup><a href="#src-41" aria-label="Source 41">41</a></sup>.</p>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Evidence</th><th>Finding</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Evidence">Peer-reviewed study at Chelsea and Westminster, the trust that funded it <sup><a href="#src-42" aria-label="Source 42">42</a></sup></td><td data-h="Finding">Over 90 weeks and 31,572 bookings, booked theatre use was 15.0% above the modeled alternative, actual use 12.2% and bookings per session 10.9%. Cancellations also rose: 5.3% of bookings against an expected 2.6%. The analysis was done independently of the trust</td></tr>
+                <tr><td data-h="Evidence">Health Foundation analysis across trusts <sup><a href="#src-43" aria-label="Source 43">43</a></sup></td><td data-h="Finding">No meaningful difference in delayed discharges between trusts that adopted the discharge tool and trusts that did not. Performance got markedly worse at the trust NHS England had cited for a 37% reduction</td></tr>
+                <tr><td data-h="Evidence">Freedom of information data <sup><a href="#src-44" aria-label="Source 44">44</a></sup></td><td data-h="Finding">Nearly a third of trusts using the platform did fewer procedures than before it went live</td></tr>
+                <tr><td data-h="Evidence">The statistics regulator's casework <sup><a href="#src-45" aria-label="Source 45">45</a></sup></td><td data-h="Finding">NHS England now states of its before-and-after figures: "We cannot therefore draw conclusions about cause and effect." Its case studies are written by the trusts and are not verified</td></tr>
+                <tr><td data-h="Evidence">The business case <sup><a href="#src-46" aria-label="Source 46">46</a></sup></td><td data-h="Finding">Whole-life cost revised up to £1.1 billion. Forecast benefits revised down to £808 million</td></tr>
+                <tr><td data-h="Evidence">The independent evaluation <sup><a href="#src-47" aria-label="Source 47">47</a></sup></td><td data-h="Finding">Commissioned by NHS England from a team at Imperial College London. Final report due in April 2029</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The pattern measurably improved one workflow at the site that helped design it. Benefits across many trusts are unproven. This review found no outcome that is both independently measured and attributable to a language model working through an ontology.</p>
+          <p>Palantir's own figures show customers staying and spending more. Net dollar retention was 134% and then 139% in late 2025, and 165% in the third quarter of 2026, when US commercial revenue grew 148% in a year <sup><a href="#src-48" aria-label="Source 48">48</a> <a href="#src-49" aria-label="Source 49">49</a> <a href="#src-50" aria-label="Source 50">50</a></sup>.</p>
+          <p>That is evidence of a moat for Palantir. It does not show that its customers gained on their competitors.</p>
+
+          <h3>Two ways the moat fails</h3>
+          <p><strong>If a model can draft the ontology, building one gets cheap.</strong> The tools exist: Palantir's AI FDE creates and updates objects, links and actions, and by default submits them as proposals for a person to review <sup><a href="#src-51" aria-label="Source 51">51</a></sup>. Measured quality is uneven.</p>
+          <ul>
+            <li><strong>Vocabulary yes, structure no.</strong> Across nine models and six public ontologies, models scored 59% to 67% on finding the terms, about 17% on the hierarchy and about 2% on complete logical rules <sup><a href="#src-52" aria-label="Source 52">52</a></sup>.</li>
+            <li><strong>Real healthcare data is harder.</strong> Matching five healthcare data sources to a standard model scored 0.30 to 0.37, against 0.83 to 0.97 on simple tasks, on a scale where 1.0 is perfect <sup><a href="#src-53" aria-label="Source 53">53</a></sup>.</li>
+            <li><strong>Hand work is the costly part.</strong> Curating one statement by hand in a public knowledge graph costs $2 to $6. Automated extraction is 15 to 250 times cheaper and less accurate <sup><a href="#src-54" aria-label="Source 54">54</a></sup>.</li>
+          </ul>
+          <p>So construction can get cheap, and the decisions stay with people. In the judgement of working ontologists, reaching agreement takes up most of the time in building an ontology, and writing it down is the smaller task <sup><a href="#src-55" aria-label="Source 55">55</a></sup>. Each agreed definition is a commitment someone answers for.</p>
+          <p>If drafting gets cheap, the moat does not vanish. It moves from having an ontology to the quality, coverage and upkeep of the decisions inside it.</p>
+          <p><strong>If the ontology cannot leave, the moat has a landlord.</strong> The organization makes the decisions, but they live in a container it rents.</p>
+          <ul>
+            <li><strong>The export is not a standard.</strong> Palantir's documentation describes export of the ontology's definitions as a JSON file, warns that the format may change, and documents import only into Foundry <sup><a href="#src-56" aria-label="Source 56">56</a></sup>. A 2022 Palantir white paper lists export in RDF and OWL, the open standards <sup><a href="#src-57" aria-label="Source 57">57</a></sup>. The current documentation does not.</li>
+            <li><strong>The question is unanswered.</strong> A user's post on Palantir's developer forum, asking whether that export exists, had no reply after twelve weeks. The same post reports 7 of 22 Foundry property types with no counterpart in any published standard <sup><a href="#src-58" aria-label="Source 58">58</a></sup>.</li>
+            <li><strong>The data moves, the rest mostly does not.</strong> The data can leave Foundry. The ontology, the applications and the actions mostly cannot <sup><a href="#src-59" aria-label="Source 59">59</a> <a href="#src-60" aria-label="Source 60">60</a></sup>.</li>
+            <li><strong>The buyer has noticed.</strong> The UK government extended the NHS contract to 2029 as "a bridge, not the destination," with the stated aim of not being locked into any single technology <sup><a href="#src-41" aria-label="Source 41">41</a></sup>.</li>
+          </ul>
+          <p>This review found no test of loading a Foundry ontology export into another product. That test would settle whose moat it is.</p>
+
+          <h3>What the evidence cannot yet tell us</h3>
+          <ul>
+            <li><strong>Whether one integrated product beats assembled parts.</strong> No study compares a single vendor's ontology platform with a stack assembled from separate tools on the same task. The NHS evaluation compares trusts that adopted the platform with trusts that did not <sup><a href="#src-47" aria-label="Source 47">47</a></sup>.</li>
+            <li><strong>What an ontology costs to build.</strong> Programme budgets do not separate it from licences, hosting and support.</li>
+            <li><strong>Whether a model can settle the decisions.</strong> Drafting them is measured. Settling them is not. If models come to do it well, the moat argument fails.</li>
+            <li><strong>What switching model providers costs.</strong> No source measures it in money or time. Some switching is forced: Anthropic publishes retirement dates for its models and gives at least 60 days' notice <sup><a href="#src-61" aria-label="Source 61">61</a></sup>.</li>
+          </ul>
+        </section>
+
+        <section id="sec-5">
+          <h2>5. Conclusion: three verdicts and a readiness checklist</h2>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Claim</th><th>Verdict</th><th>Why</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Claim">Context and execution belong apart from reasoning</td><td data-h="Verdict">Supported</td><td data-h="Why">Security research, public failures, system limits, protocol rules and regulation all point the same way. Nothing found points the other</td></tr>
+                <tr><td data-h="Claim">The ontology is the durable moat</td><td data-h="Verdict">Supported as a pattern, unproven as an outcome</td><td data-h="Why">Models fail on company data without a context layer. The one rigorous study found modest gains where the workflow was designed with its users. Results at scale are unproven, and portability is unresolved</td></tr>
+                <tr><td data-h="Claim">The model is a shrinking edge</td><td data-h="Verdict">Supported in a narrower form</td><td data-h="Why">A fixed level of capability gets 5 to 13 times cheaper a year. The newest models cost more each year, and two firms take most of the spending</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Ten questions to answer before connecting a model to your systems</h3>
+          <ol>
+            <li><strong>Decisions first.</strong> Can you write down the objects, links, rules and owners for one painful workflow before choosing any software?</li>
+            <li><strong>One meaning.</strong> Does each key term, such as "available" or "late," have one written definition and a named owner?</li>
+            <li><strong>Narrow tools.</strong> Does the model reach your systems only through a short list of tools, with no database login?</li>
+            <li><strong>Borrowed permissions.</strong> Does every call run with the permissions of the person the model works for, and no more?</li>
+            <li><strong>Propose, then approve.</strong> Is the action that changes a system of record missing from the model's tools, and run only after a named person approves?</li>
+            <li><strong>Evidence, not verdicts.</strong> Does the approver see the options, the data each one relied on and the open questions?</li>
+            <li><strong>Untrusted text.</strong> Do you know which fields carry text written by outside parties, and are those fields labeled or withheld when the model is deciding?</li>
+            <li><strong>Partial writes.</strong> If the second system fails after the first has been written, who is told, and what state is shown?</li>
+            <li><strong>Exit.</strong> Has your vendor stated in writing what an export of your definitions contains, and have you loaded one somewhere else?</li>
+            <li><strong>The alternative.</strong> Did you decide before go-live what would have happened without the system, so the benefit is measured against that?</li>
+          </ol>
+
+          <h3>Where human judgment stays mandatory</h3>
+          <ul>
+            <li><strong>Approving the action.</strong> The rules check that an action is allowed. Only a person checks that it is the right one.</li>
+            <li><strong>Changing the rules.</strong> Editing an action's limits, or the ontology itself, is a decision about how the organization operates.</li>
+            <li><strong>Removing the approval.</strong> In Foundry's AIP Analyst, actions "require your approval before execution unless the action is configured to submit automatically" <sup><a href="#src-62" aria-label="Source 62">62</a></sup>. One setting separates a person approving from the system acting alone, so that setting needs a review of its own. Acting without approval fits only actions that are pre-approved, capped and reversible.</li>
+            <li><strong>Clinical judgment.</strong> In the hospital example, whether a warmed device can still be used is a clinical decision and never the model's.</li>
+          </ul>
+
+          <h3>Limits of this review</h3>
+          <ul>
+            <li><strong>One reference stack.</strong> Palantir Foundry and Claude are the example. Other products cover parts of the same pattern and were not examined in the same depth.</li>
+            <li><strong>Nothing was built.</strong> The hospital case is a design on paper, checked against documentation. One step is unconfirmed: whether SAP's interface accepts the two-step stock transfer the example uses.</li>
+            <li><strong>Documentation changes.</strong> Product facts were read on 30 November 2026.</li>
+            <li><strong>Preprints.</strong> Several figures come from papers that have not been peer reviewed. The source list marks each one.</li>
+            <li><strong>One source not re-opened.</strong> The page cited for the Air Canada ruling could not be opened again on 30 November 2026.</li>
+          </ul>
+
+          <h3>Final verdict</h3>
+          <p>The model is not the moat. Capable reasoning is cheap, widely sold and the same for every buyer.</p>
+          <p>What the evidence supports is narrower than the moat claim and more useful. Keep the model away from the systems of record, give it a governed slice of context, and let a layer it cannot argue with check and carry out what a person approves.</p>
+          <p>Whether the ontology becomes a lasting advantage depends on two things nobody has measured yet: whether the decisions inside it produce better results at scale, and whether the organization that made them can take them elsewhere.</p>
+        </section>
+        <section id="sources">
+          <h2>Sources</h2>
+          <ol class="src">
+            <li id="src-1"><a href="https://www.gao.gov/products/gao-21-209"><span>Oil and Gas: Interior Should Strengthen Management of Key Data Systems Used to Oversee Development on Federal Lands (GAO-21-209, 2021)</span> — gao.gov</a></li>
+            <li id="src-2"><a href="https://doi.org/10.1093/jamia/ocw116"><span>Health information exchange associated with improved emergency department care through faster accessing of patient information from outside organizations (Journal of the American Medical Informatics Association, 2017)</span> — doi.org</a> — abstract read; one academic medical centre, observational</li>
+            <li id="src-3"><a href="https://arxiv.org/abs/2411.07763"><span>Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows (ICLR 2025)</span> — arxiv.org</a></li>
+            <li id="src-4"><a href="https://bird-bench.github.io/"><span>BIRD-bench leaderboard</span> — bird-bench.github.io</a> — live page, read 30 November 2026</li>
+            <li id="src-5"><a href="https://arxiv.org/abs/2409.02038"><span>BEAVER: An Enterprise Benchmark for Text-to-SQL (arXiv:2409.02038, version 3, 2026)</span> — arxiv.org</a> — preprint, not peer reviewed</li>
+            <li id="src-6"><a href="https://arxiv.org/abs/2311.07509"><span>A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model&#x27;s Accuracy for Question Answering on Enterprise SQL Databases (arXiv:2311.07509, 2023)</span> — arxiv.org</a> — preprint, not peer reviewed; the authors work for data.world, which sells knowledge-graph products</li>
+            <li id="src-7"><a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/"><span>BC Tribunal Confirms Companies Remain Liable for Information Provided by AI Chatbot (Moffatt v. Air Canada, 2024 BCCRT 149)</span> — americanbar.org</a> — read 23 November 2026; could not be re-opened on 30 November</li>
+            <li id="src-8"><a href="https://venturebeat.com/ai/a-chevy-for-1-car-dealer-chatbots-show-perils-of-ai-for-customer-service/"><span>A Chevy for $1? Car dealer chatbots show perils of AI for customer service</span> — venturebeat.com</a></li>
+            <li id="src-9"><a href="https://www.autoevolution.com/news/someone-convinced-a-chatgpt-powered-chevy-dealer-to-sell-81k-tahoe-for-just-1-226451.html"><span>Someone Convinced a ChatGPT-Powered Chevy Dealer to Sell $81K Tahoe for Just $1</span> — autoevolution.com</a></li>
+            <li id="src-10"><a href="https://www.theregister.com/2024/01/23/dpd_chatbot_goes_rogue/"><span>DPD chatbot goes off the rails at suggestion of customer</span> — theregister.com</a></li>
+            <li id="src-11"><a href="https://epoch.ai/publications/the-plunging-price-of-thought"><span>The plunging price of thought (Epoch AI, 2026)</span> — epoch.ai</a> — research nonprofit</li>
+            <li id="src-12"><a href="https://arxiv.org/abs/2511.23455"><span>The Price of Progress: Price Performance and the Future of AI (arXiv:2511.23455, version 2, 2026)</span> — arxiv.org</a> — preprint, not peer reviewed</li>
+            <li id="src-13"><a href="https://artificialanalysis.ai/leaderboards/models"><span>LLM Leaderboard (Artificial Analysis)</span> — artificialanalysis.ai</a> — live page, read 30 November 2026; the publisher sells benchmark data to the AI industry</li>
+            <li id="src-14"><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf"><span>AI Index Report 2026, chapter 2: Technical Performance (Stanford HAI)</span> — hai.stanford.edu</a></li>
+            <li id="src-15"><a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"><span>2026: The State of Enterprise AI</span> — menlovc.com</a> — survey by an investor in Anthropic</li>
+            <li id="src-16"><a href="https://ramp.com/data/ai-index"><span>Ramp AI Index</span> — ramp.com</a> — the company&#x27;s own payments data, week ending 15 November 2026; not a random sample</li>
+            <li id="src-17"><a href="https://a16z.com/leaders-gainers-and-unexpected-winners-in-the-enterprise-ai-arms-race/"><span>Leaders, gainers and unexpected winners in the Enterprise AI arms race</span> — a16z.com</a> — survey by an investor in OpenAI; not a random sample</li>
+            <li id="src-18"><a href="https://arxiv.org/abs/2609.31288"><span>When the Model Retires: An Empirical Study of LLM Migration in Open-Source Applications (arXiv:2609.31288, 2026)</span> — arxiv.org</a> — preprint, not peer reviewed; open-source code, not companies</li>
+            <li id="src-19"><a href="https://platform.claude.com/docs/en/build-with-claude/thinking"><span>Thinking (Claude API documentation)</span> — platform.claude.com</a> — product documentation</li>
+            <li id="src-20"><a href="https://arxiv.org/abs/2410.02644"><span>Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents (ICLR 2025)</span> — arxiv.org</a></li>
+            <li id="src-21"><a href="https://arxiv.org/abs/2510.15994"><span>MCP Security Bench (MSB): Benchmarking Attacks Against Model Context Protocol in LLM Agents (ICLR 2026)</span> — arxiv.org</a></li>
+            <li id="src-22"><a href="https://arxiv.org/abs/2601.17548"><span>Prompt Injection Attacks on Agentic Coding Assistants: A Systematic Analysis of Vulnerabilities in Skills, Tools, and Protocol Ecosystems (arXiv:2601.17548, 2026)</span> — arxiv.org</a> — preprint, not peer reviewed; a review of earlier studies</li>
+            <li id="src-23"><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32711"><span>CVE-2025-32711 (National Vulnerability Database)</span> — nvd.nist.gov</a></li>
+            <li id="src-24"><a href="https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks"><span>MCP Security Notification: Tool Poisoning Attacks (2025)</span> — invariantlabs.ai</a> — security firm&#x27;s own demonstration</li>
+            <li id="src-25"><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"><span>The lethal trifecta for AI agents: private data, untrusted content, and external communication (2025)</span> — simonwillison.net</a></li>
+            <li id="src-26"><a href="https://genai.owasp.org/llm-top-10/"><span>OWASP Top 10 for LLM Applications (2025 list)</span> — genai.owasp.org</a></li>
+            <li id="src-27"><a href="https://arxiv.org/abs/2605.22333"><span>A First Measurement Study on Authentication Security in Real-World Remote MCP Servers (arXiv:2605.22333, 2026)</span> — arxiv.org</a> — preprint, not peer reviewed</li>
+            <li id="src-28"><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"><span>Model Context Protocol specification, revision 2026-07-28: Authorization</span> — modelcontextprotocol.io</a></li>
+            <li id="src-29"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751/"><span>Automation bias: a systematic review of frequency, effect mediators, and mitigators (Journal of the American Medical Informatics Association, 2012)</span> — pmc.ncbi.nlm.nih.gov</a></li>
+            <li id="src-30"><a href="https://doi.org/10.1001/jama.2023.22295"><span>Measuring the Impact of AI in the Diagnosis of Hospitalized Patients: A Randomized Clinical Vignette Survey Study (JAMA, 2023)</span> — doi.org</a> — abstract read; an AI diagnostic model, not a language model</li>
+            <li id="src-31"><a href="https://doi.org/10.1056/AIoa2501001"><span>Automation Bias in Large Language Model-Assisted Diagnostic Reasoning among Physicians Trained in AI Literacy (NEJM AI, 2026)</span> — doi.org</a> — abstract read; 44 physicians in one country</li>
+            <li id="src-32"><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj"><span>Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 14</span> — eur-lex.europa.eu</a></li>
+            <li id="src-33"><a href="https://www.palantir.com/docs/foundry/ontology-mcp/overview/"><span>Ontology MCP: Overview</span> — palantir.com</a> — product documentation</li>
+            <li id="src-34"><a href="https://www.palantir.com/docs/foundry/ontology-mcp/sample-architecture/"><span>Ontology MCP: Sample architecture</span> — palantir.com</a> — product documentation</li>
+            <li id="src-35"><a href="https://www.palantir.com/docs/foundry/developer-console/application-restrictions"><span>Developer Console: Application restrictions</span> — palantir.com</a> — product documentation</li>
+            <li id="src-36"><a href="https://www.palantir.com/docs/foundry/action-types/webhooks"><span>Action types: Webhooks</span> — palantir.com</a> — product documentation</li>
+            <li id="src-37"><a href="https://fhir.epic.com/"><span>Epic on FHIR</span> — fhir.epic.com</a> — product documentation</li>
+            <li id="src-38"><a href="https://www.palantir.com/docs/foundry/security/access-control-propagation/"><span>Access control propagation</span> — palantir.com</a> — product documentation</li>
+            <li id="src-39"><a href="https://www.palantir.com/docs/foundry/action-types/action-log"><span>Action types: Action log</span> — palantir.com</a> — product documentation</li>
+            <li id="src-40"><a href="https://www.palantir.com/docs/foundry/automate/permissions"><span>Automate: Permissions</span> — palantir.com</a> — product documentation</li>
+            <li id="src-41"><a href="https://thenextweb.com/news/uk-to-end-palantirs-nhs-data-platform-contract-in-2029-not-now"><span>UK to end Palantir&#x27;s NHS data platform contract in 2029, not now</span> — thenextweb.com</a></li>
+            <li id="src-42"><a href="https://doi.org/10.1136/bmjhci-2025-101949"><span>Impact of the Federated Data Platform&#x27;s digital surgery scheduling system on elective theatre utilisation at an NHS Trust: an interrupted time series analysis (BMJ Health &amp; Care Informatics, 2026)</span> — doi.org</a> — funded by the trust studied; two authors work for it</li>
+            <li id="src-43"><a href="https://osr.statisticsauthority.gov.uk/correspondence/jennifer-dixon-to-ed-humpherson-health-foundation-analysis-of-the-impact-of-the-optimised-patient-tracking-and-intelligent-choices-application/"><span>Jennifer Dixon to Ed Humpherson: Health Foundation analysis of the impact of the Optimised Patient Tracking and Intelligent Choices Application (2026)</span> — osr.statisticsauthority.gov.uk</a> — the analysis itself is attached to the letter, not on the page</li>
+            <li id="src-44"><a href="https://www.theregister.com/public-sector/2026/11/06/nhs-wants-a-second-opinion-on-palantirs-glowing-self-assessments/5307809"><span>NHS wants a second opinion on Palantir&#x27;s glowing self-assessments</span> — theregister.com</a></li>
+            <li id="src-45"><a href="https://osr.statisticsauthority.gov.uk/news/nhs-england-federated-data-platform-fdp-presentation-and-communication-of-information-and-performance-metrics/"><span>NHS England Federated Data Platform (FDP): presentation and communication of information and performance metrics (Office for Statistics Regulation, 2026)</span> — osr.statisticsauthority.gov.uk</a></li>
+            <li id="src-46"><a href="https://www.computing.co.uk/news/2026/government/nhs-palantir-platform-s-business-case-under-scrutiny-as-costs-rise-and-benefits-fall"><span>NHS Palantir platform&#x27;s business case under scrutiny as costs rise and benefits fall</span> — computing.co.uk</a> — press report of a Financial Times story</li>
+            <li id="src-47"><a href="https://www.imperial-consultants.co.uk/wp-content/uploads/2026/08/FDP-Evaluation-Strategy.pdf"><span>The NHS Federated Data Platform Evaluation Strategy (2026)</span> — imperial-consultants.co.uk</a> — commissioned by NHS England</li>
+            <li id="src-48"><a href="https://www.fool.com/earnings/call-transcripts/2025/11/04/palantir-pltr-q3-2025-earnings-call-transcript/"><span>Palantir Q3 2025 earnings call transcript</span> — fool.com</a> — company statements</li>
+            <li id="src-49"><a href="https://www.fool.com/earnings/call-transcripts/2026/02/02/palantir-pltr-q4-2025-earnings-call-transcript/"><span>Palantir Q4 2025 earnings call transcript</span> — fool.com</a> — company statements</li>
+            <li id="src-50"><a href="https://investors.palantir.com/files/Palantir%20-%20Q3%202026%20Business%20Update.pdf"><span>Palantir Q3 2026 Business Update</span> — investors.palantir.com</a> — company statements</li>
+            <li id="src-51"><a href="https://www.palantir.com/docs/foundry/ai-fde/overview"><span>AI FDE: Overview</span> — palantir.com</a> — product documentation</li>
+            <li id="src-52"><a href="https://arxiv.org/abs/2609.26029"><span>CQ4OE: A benchmark for assessing LLM-assisted ontology generation from competency questions (arXiv:2609.26029, 2026)</span> — arxiv.org</a> — preprint, not peer reviewed</li>
+            <li id="src-53"><a href="https://arxiv.org/abs/2507.10897"><span>LLMATCH: A Unified Schema Matching Framework with Large Language Models (APWeb 2025)</span> — arxiv.org</a> — the authors built the method tested</li>
+            <li id="src-54"><a href="https://ceur-ws.org/Vol-2180/ISWC_2018_Outrageous_Ideas_paper_10.pdf"><span>How much is a Triple? Estimating the Cost of Knowledge Graph Creation (ISWC 2018)</span> — ceur-ws.org</a> — public knowledge graphs, not a company&#x27;s ontology</li>
+            <li id="src-55"><a href="https://arxiv.org/abs/2210.12026"><span>Ontology Development is Consensus Creation, Not (Merely) Representation (Applied Ontology, 2022)</span> — arxiv.org</a> — expert position, not a measurement</li>
+            <li id="src-56"><a href="https://www.palantir.com/docs/foundry/ontology-manager/export-import"><span>Ontology Manager: Export, edit, and import an Ontology</span> — palantir.com</a> — product documentation</li>
+            <li id="src-57"><a href="https://www.palantir.com/assets/xrfr7uokpv1b/7BxLPkTqJU9QhLTQCjJMo6/eed1457949dc2d1cd6b6e71936c0aa9c/Enabling_Interoperability_and_Embracing_Openness_with_Foundry.pdf"><span>Enabling Interoperability and Preventing Lock-In with Foundry (Palantir white paper, 2022)</span> — palantir.com</a> — vendor material; read 23 November 2026</li>
+            <li id="src-58"><a href="https://community.palantir.com/t/is-there-a-native-rdf-or-owl-export-for-the-ontology/7187"><span>Is there a native RDF or OWL export for the Ontology?</span> — community.palantir.com</a> — user post of 7 September 2026; the author maintains his own ontology tool</li>
+            <li id="src-59"><a href="https://www.beri.net/article/palantir-aip-alternatives-databricks-fabric-c3-ai-foundry-exit-cost-2026"><span>Pick Databricks Over Palantir AIP if Your Team Can Build (2026)</span> — beri.net</a> — independent newsletter; draws partly on a competitor&#x27;s migration guide</li>
+            <li id="src-60"><a href="https://www.constellationr.com/insights/news/data-ontology-kinder-gentler-form-lock"><span>Data ontology: A kinder, gentler form of lock-in</span> — constellationr.com</a> — analyst firm; about vendors in general</li>
+            <li id="src-61"><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations"><span>Model deprecations (Claude API documentation)</span> — platform.claude.com</a> — product documentation</li>
+            <li id="src-62"><a href="https://www.palantir.com/docs/foundry/aip-analyst/capabilities"><span>AIP Analyst: Capabilities</span> — palantir.com</a> — product documentation</li>
+          </ol>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Stephen Groff.</p>
+  </footer>
+</body>
+</html>
