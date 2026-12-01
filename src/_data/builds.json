@@ -91,14 +91,14 @@
       {
         "tool": {
           "name": "Ops Telemetry",
-          "summary": "A time-block planner with Day, Week, Month and Recap views, plus a Sandbox mode, and a shared demo that opens with sample data.",
+          "summary": "A personal time-block planner I built with Claude. I plan each day as named blocks, then review it: did each block go as planned, how productive was it, and what helped or got in the way. Week and Month views and a Recap turn those reviews into hours of focus work, hours of recharge and the share of plans that held.",
           "open": "https://claude.ai/artifact/GAGR9k39PRJhTpa1KSDhQG",
           "drawing": "timeblock"
         },
         "story": {
-          "problem": "Plan the day in time blocks, then look back at how the time was used.",
-          "approach": "Day, Week, Month and Recap views from one source file, built with Claude.",
-          "result": "A planner in daily use, plus a public demo with sample data and no sign-in."
+          "problem": "A calendar records what was planned, not what happened. A day of blocks looks the same afterward whether the work got done or the time went somewhere else. Without a record of what happened, next week's plan repeats this week's guess.",
+          "approach": "Every block has a name, an area, a start and an end, and blocks can repeat. At review, each block is marked as held or not, rated from productive to lost time, and tagged with a cause such as Interrupted or Deep work. Time with no block shows as unaccounted. The Recap sets focus hours, recharge hours and plans held against weekly targets, week over week.",
+          "result": "In daily use since 2 November 2026. The public demo opens with invented sample data, and Sandbox mode lets a visitor try every feature, then clears the changes. The planner is personal: it does not read a work tracker, so it does not test the merged tool the case study below describes. Every rating is my own judgment, and whether the planner improves my output is not measured."
         },
         "caseStudy": {
           "name": "Reimagined Ops Calendar",
