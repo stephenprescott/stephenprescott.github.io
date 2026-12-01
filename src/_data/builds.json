@@ -92,7 +92,7 @@
         "tool": {
           "name": "Ops Telemetry",
           "summary": "A personal time-block planner I built with Claude. I plan each day as named blocks, then review it: did each block go as planned, how productive was it, and what helped or got in the way. Week and Month views and a Recap turn those reviews into hours of focus work, hours of recharge and the share of plans that held.",
-          "open": "https://claude.ai/artifact/GAGR9k39PRJhTpa1KSDhQG",
+          "open": "https://stephenprescott.github.io/demos/ops-telemetry/",
           "drawing": "timeblock"
         },
         "story": {

@@ -94,7 +94,7 @@
         },
         {
           "label": "Demo",
-          "value": "https://claude.ai/artifact/GAGR9k39PRJhTpa1KSDhQG"
+          "value": "https://stephenprescott.github.io/demos/ops-telemetry/"
         }
       ],
       "problem": "A planner for time-blocking: plan the day in blocks, then look back at how the time was used.",
