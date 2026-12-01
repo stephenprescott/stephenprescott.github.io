@@ -1,0 +1,461 @@
+---
+permalink: /case-studies/calendar-devops-productivity/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Maker Schedule Collision: Why Disconnected Calendars and DevOps Tools Hurt Team Productivity — Stephen Groff</title>
+  <meta name="description" content="An evidence review of four questions: whether splitting the calendar from the work tracker hurts software teams, what the research on interruptions measured, whether AI assistants reduce meetings, and where focus protection becomes surveillance.">
+  <link rel="stylesheet" href="/assets/css/case-study.css">
+  <style>
+    .mc-h{margin:0;font-weight:500;font-size:17px;line-height:1.35;color:var(--white)}
+    .mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+    .mc-p{min-width:0}
+    .mc-p+.mc-p{padding-left:28px;border-left:1px solid var(--hair)}
+    .mc p{margin:0}
+    .mc .mc-k{font-weight:500;font-size:12px;line-height:1;letter-spacing:.15em;text-transform:uppercase;color:var(--tert)}
+    .mc .mc-t{margin-top:8px;font-weight:500;font-size:15px;line-height:1.35;color:var(--white)}
+    .mc-day{display:grid;gap:6px;margin-top:16px}
+    .mc-day-b{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .mc-day-a{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+    .mc-b{display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;padding:6px 2px;border-radius:10px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;line-height:1.25;text-align:center;color:var(--white)}
+    .mc-b.mc-w{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--fill-accent);color:var(--accent)}
+    .mc-b.mc-c{box-shadow:inset 0 0 0 1.5px var(--cyan);color:var(--cyan-pale)}
+    .mc .mc-note{margin-top:10px;font-size:13px;line-height:1.4;color:var(--muted)}
+    .mc .mc-band{margin-top:14px;padding:8px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.4;text-align:center;color:var(--ink)}
+    .mc .mc-band.mc-w{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--fill-accent)}
+    .mc .mc-band.mc-c{box-shadow:inset 0 0 0 1.5px var(--cyan);color:var(--cyan-pale)}
+    .mc-list{display:grid;gap:6px;margin-top:14px}
+    .mc-list p{position:relative;padding-left:14px;font-size:13px;line-height:1.4}
+    .mc-list p::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%}
+    .mc-gap p{color:var(--accent)}
+    .mc-gap p::before{background:var(--accent)}
+    .mc-ai p{color:var(--cyan-hi)}
+    .mc-ai p::before{background:var(--cyan)}
+    .mc .mc-tag{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:11px;line-height:1.6;white-space:nowrap;color:var(--muted)}
+    .mc-cap{font-size:14px;line-height:1.5;color:var(--tert)}
+    @media (max-width:520px){
+      .mc-day{gap:4px}
+      .mc-b{font-size:11px}
+    }
+    @media (max-width:1000px){
+      .mc-grid{grid-template-columns:1fr}
+      .mc-p+.mc-p{padding-left:0;padding-top:24px;border-left:0;border-top:1px solid var(--hair)}
+    }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="home" href="/">← Stephen Groff</a>
+    <a href="/#case-studies">Case Studies</a>
+  </header>
+
+  <main id="main">
+    <div class="dz">
+      <div class="dz-h">
+        <div class="ey"><span class="k">Ops Telemetry · Case study</span></div>
+        <h1>The Maker Schedule Collision: Why Disconnected Calendars and DevOps Tools Hurt Team Productivity</h1>
+        <p class="lede">Software teams plan their work in one tool and their time in another. This review checks the popular claims about meetings, lost focus, AI assistants and monitoring against the published evidence.</p>
+        <p class="meta">Evidence review · November 2026 · 64 sources · about 22 min read</p>
+      </div>
+
+      <div class="dz-p">
+        <div class="pa">
+          <p class="gk"><span class="k">Problem</span></p>
+          <p>Work trackers plan a sprint on a typed number. Outlook and Google Calendar offer every open working hour to people booking meetings. None of the trackers checked reads the calendar.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Approach</span></p>
+          <p>An evidence review of four questions, using product documentation, research papers, surveys, statutes and court decisions. Every figure was re-checked.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Result</span></p>
+          <p>The problem is documented, the popular numbers are overstated, and the fix is a design to pilot, not a proven cure.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside aria-label="Table of contents">
+        <nav>
+          <span class="k">Contents</span>
+          <ul>
+            <li><a href="#sec-1">1. Executive summary and thesis</a></li>
+            <li><a href="#sec-2">2. Current state</a></li>
+            <li><a href="#sec-3">3. The blind spot</a></li>
+            <li><a href="#sec-4">4. The transformation</a></li>
+            <li><a href="#sec-5">5. Conclusion and checklist</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article>
+        <section id="sec-1">
+          <h2>Executive summary and thesis</h2>
+          <p>A software team keeps its work in a work tracker such as Jira, Azure DevOps or Linear. The tracker is one of its DevOps tools, the tools for planning, building and releasing code. The team keeps its time in a calendar, usually Outlook or Google Calendar.</p>
+          <p>A <strong>sprint</strong> is a fixed period, such as two weeks, in which a team commits to finishing a set of tasks. <strong>Capacity</strong> is the time the team has for that work. A <strong>stand-up</strong> is a short daily team meeting for reporting status and raising problems.</p>
+          <p>The two tools plan the same week on different assumptions. Jira Cloud's individual capacity plans, which assign people to projects week by week, are "built around a standard 40-hour workweek"<sup><a href="#src-1" aria-label="Source 1">1</a></sup>. Outlook offers every working hour with no event in it to people booking meetings<sup><a href="#src-2" aria-label="Source 2">2</a></sup>. None of the trackers checked reads the calendar.</p>
+          <p>This review asks four questions.</p>
+          <ul>
+            <li><strong>Does the split between calendar and work tracker cause planning failures, and would merging them improve delivery?</strong> The split is documented in the tools themselves. This review found no study that links meeting load to missed sprint commitments, and no study that tests a merged tool against delivery.</li>
+            <li><strong>Are Outlook and Google Calendar hurting the people who build?</strong> Both offer any open working hour as available. Meetings and interruptions go with lower self-rated productivity and more stress. This review found no study of their effect on shipped work.</li>
+            <li><strong>Are AI tools reducing meetings, or adding noise?</strong> Neither is shown. In the one randomized trial, workers given Microsoft 365 Copilot by lottery spent less time on email and the same time in meetings. This review found no measurement of whether AI recaps are read.</li>
+            <li><strong>Where is the line between protecting focus and surveillance?</strong> In the design: what the tool collects and who can see it. Across 94 research samples, electronic monitoring brought no performance gain and more stress.</li>
+          </ul>
+          <p><strong>The problem is documented, the popular numbers are overstated, and the fix is a design to pilot, not a proven cure.</strong></p>
+
+          <h3>Claims checked</h3>
+          <div class="tw"><table>
+            <thead><tr><th>Popular claim</th><th>What the evidence shows</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Popular claim">"Engineers have 40 focused hours a week to plan against."</td><td data-h="What the evidence shows">The 40 hours is a planning default, not a measurement. In a 2024 survey of 484 Microsoft developers, coding was about 11% of the reported week, one of 16 activities counted<sup><a href="#src-3" aria-label="Source 3">3</a></sup></td></tr>
+              <tr><td data-h="Popular claim">"It takes 23 minutes to regain focus after an interruption."</td><td data-h="What the evidence shows">The 23 minutes is the average time 36 office workers took to return to an interrupted task<sup><a href="#src-4" aria-label="Source 4">4</a></sup>. It is not a measure of concentration</td></tr>
+              <tr><td data-h="Popular claim">"Sprints slip because of meetings."</td><td data-h="What the evidence shows">This review found no study that measures sprint outcomes against meeting load. At ING, late delivery went with larger projects, more dependencies and a history of lateness<sup><a href="#src-5" aria-label="Source 5">5</a></sup></td></tr>
+              <tr><td data-h="Popular claim">"AI will replace status meetings."</td><td data-h="What the evidence shows">In a randomized trial at 66 firms, workers given Microsoft 365 Copilot attended as many meetings as workers without it<sup><a href="#src-6" aria-label="Source 6">6</a></sup></td></tr>
+              <tr><td data-h="Popular claim">"A merged calendar and tracker improves delivery."</td><td data-h="What the evidence shows">Untested. Automatic focus blocks have one randomized trial: self-rated gains, and no rise in coding time<sup><a href="#src-7" aria-label="Source 7">7</a></sup></td></tr>
+              <tr><td data-h="Popular claim">"Monitoring is fine if the purpose is good."</td><td data-h="What the evidence shows">In a pooled analysis of 94 samples, monitoring went with more stress whatever form it took, and the stated purpose made little measurable difference<sup><a href="#src-8" aria-label="Source 8">8</a></sup></td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>How this was researched</h3>
+          <p>The review draws on 64 sources: product documentation, research papers, surveys, statutes and court decisions. Every figure was re-opened at its source or at the press report named beside it, and a source with a commercial interest in its finding is marked in the Sources list. "Found no study" means the searches for this review found none, and nothing on this page is legal advice.</p>
+        </section>
+
+        <section id="sec-2">
+          <h2>Current state: why brand-name calendars hurt builders</h2>
+          <p>A maker, on this page, is anyone whose work needs long unbroken stretches: a programmer, a data engineer, an analyst. The shared calendar was first built for a different user.</p>
+
+          <h3>Where the calendar came from</h3>
+          <p>Early electronic calendars were tools for managers. A 1988 paper by Jonathan Grudin records that they served communication functions "primarily for managers and executives with personal secretaries who maintain the calendars"<sup><a href="#src-9" aria-label="Source 9">9</a></sup>. A manager's scheduling program would "find all times open" for staff who kept no calendar, and book the meeting.</p>
+          <p>The phrase "maker's schedule" comes from Paul Graham's 2009 essay, "Maker's Schedule, Manager's Schedule"<sup><a href="#src-10" aria-label="Source 10">10</a></sup>. Its argument is that managers work in one-hour units while makers "generally prefer to use time in units of half a day at least", so "a single meeting can blow a whole afternoon". It is an opinion piece based on experience. It cites no study and does not name Outlook or Google Calendar.</p>
+
+          <h3>What Outlook and Google Calendar do today</h3>
+          <p>Free/busy is the view of a calendar that other people see: blocks marked busy, and everything else. Both calendars treat everything else as bookable.</p>
+          <ul>
+            <li><strong>Outlook:</strong> the Scheduling Assistant marks busy time dark blue, tentative time hashed light blue and time outside working hours gray. Whatever is left unmarked is offered as available<sup><a href="#src-2" aria-label="Source 2">2</a></sup>.</li>
+            <li><strong>Google Calendar:</strong> Suggested times, added in November 2011, shows the times when the guests' calendars have no conflicting event<sup><a href="#src-11" aria-label="Source 11">11</a></sup>.</li>
+          </ul>
+          <p>Both products can protect focus time, but only for the person who sets it up.</p>
+          <ul>
+            <li><strong>Google Calendar Focus time:</strong> a calendar entry type added in October 2021. It is included in Business Standard and higher Workspace editions, and not in Business Starter or personal accounts<sup><a href="#src-12" aria-label="Source 12">12</a></sup>. A focus time block declines meetings only if the user ticks "Automatically decline meetings"<sup><a href="#src-13" aria-label="Source 13">13</a></sup>.</li>
+            <li><strong>Microsoft Viva Insights focus plan:</strong> it books focus time only for people who enroll, in blocks of one, two or four hours, and never over an existing event<sup><a href="#src-14" aria-label="Source 14">14</a> <a href="#src-15" aria-label="Source 15">15</a></sup>. It needs a license that includes the Insights by MyAnalytics service plan<sup><a href="#src-16" aria-label="Source 16">16</a></sup>.</li>
+          </ul>
+
+          <h3>The invisible capacity gap</h3>
+          <p>Sprint planning needs a capacity number. In each tracker checked, that number is typed in or calculated from past work. It is not read from a calendar.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Tracker</th><th>Where the capacity number comes from</th><th>Calendar connection</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Tracker">Jira Cloud individual capacity plans<sup><a href="#src-1" aria-label="Source 1">1</a></sup></td><td data-h="Where the capacity number comes from">A fixed 40-hour week for each person. Leave is typed in as an entry</td><td data-h="Calendar connection">None described</td></tr>
+              <tr><td data-h="Tracker">Jira Plans<sup><a href="#src-17" aria-label="Source 17">17</a> <a href="#src-18" aria-label="Source 18">18</a></sup></td><td data-h="Where the capacity number comes from">Weekly capacity multiplied by the weeks in the sprint. Teams edit a sprint's capacity by hand for public holidays or sickness</td><td data-h="Calendar connection">None described</td></tr>
+              <tr><td data-h="Tracker">Azure Boards<sup><a href="#src-19" aria-label="Source 19">19</a></sup></td><td data-h="Where the capacity number comes from">Each person's hours per day and days off are typed in. Microsoft's own example gives a team member 6 hours a day</td><td data-h="Calendar connection">No meeting or Outlook input described</td></tr>
+              <tr><td data-h="Tracker">Linear, which plans in periods it calls cycles<sup><a href="#src-20" aria-label="Source 20">20</a></sup></td><td data-h="Where the capacity number comes from">The amount of work completed in the previous three cycles</td><td data-h="Calendar connection">Cycle dates are sent out to Google Calendar. The documentation describes nothing read back</td></tr>
+            </tbody>
+          </table></div>
+          <p>Measured working weeks do not look like the planning number.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Source</th><th>Who was measured</th><th>Finding</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Source">Microsoft survey, 2024<sup><a href="#src-3" aria-label="Source 3">3</a></sup></td><td data-h="Who was measured">484 Microsoft developers, recalling their last five workdays across 16 activities</td><td data-h="Finding">Coding about 11% of the week. Communication and meetings together about 12%</td></tr>
+              <tr><td data-h="Source">Clockwise calendar data for the year to May 2022, as reported by Computerworld<sup><a href="#src-21" aria-label="Source 21">21</a></sup></td><td data-h="Who was measured">80,000 developers, from meetings tracked by Clockwise, which sold a focus-time scheduling tool</td><td data-h="Finding">The average software engineer had 10.9 hours of meetings a week, 19.6 hours in open blocks of two hours or more, and about six hours in shorter gaps</td></tr>
+            </tbody>
+          </table></div>
+          <p>The starting claim for this review was that sprint commitments consistently slip because trackers ignore meetings, on-call shifts and deployment windows. Being on call means being the person who must respond when a live system fails. The evidence does not support the claim as worded.</p>
+          <ul>
+            <li><strong>ING, 185 teams:</strong> across 2,208 epics, which are large pieces of work that span several sprints, late delivery went with larger projects, more dependencies and a history of lateness. The study did not measure meetings or people's availability<sup><a href="#src-5" aria-label="Source 5">5</a></sup>.</li>
+            <li><strong>A 2024 review of 82 studies of agile estimation:</strong> eight of them examined why estimates go wrong. The reasons included unclear requirements, overlooked tasks and staff turnover. None was meetings, interruptions or availability<sup><a href="#src-22" aria-label="Source 22">22</a></sup>.</li>
+          </ul>
+          <p>This review found no study that measures sprint outcomes against the meeting load on engineers' calendars. The link between meetings and missed sprints is untested. It is not disproved.</p>
+          <p>One written rule budgets for interrupt work. Google's 2016 guidance for its site reliability engineering teams caps purely operational work at 50% of each engineer's time, with no more than 25% spent on call<sup><a href="#src-23" aria-label="Source 23">23</a></sup>. It is a cap for one kind of team, not a measured effect.</p>
+
+          <h3>The comparison matrix</h3>
+          <p>The third column describes a design, so its cells state what the design would do. Sprint-aware means the calendar knows each person's sprint tasks. Async is short for asynchronous: a written update that people read when they choose, in place of a live meeting. A commit is a saved change to the code. A pull request is a proposed code change, posted for teammates to review. A deployment freeze is a period in which no new code is released.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Dimension</th><th>Calendar plus separate tracker (Outlook or Google Calendar with Jira)</th><th>AI meeting and chat assistants added on</th><th>Sprint-aware scheduling with async AI (proposed)</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Dimension">Default view of open time</td><td data-h="Calendar plus separate tracker (Outlook or Google Calendar with Jira)">Any working hour with no event is offered to people booking meetings</td><td data-h="AI meeting and chat assistants added on">The same open grid. Gemini in Google Calendar searches everyone's availability and suggests times to meet<sup><a href="#src-24" aria-label="Source 24">24</a></sup></td><td data-h="Sprint-aware scheduling with async AI (proposed)">Would reserve a long block for each active sprint task. Reclaim already places assigned Jira issues on the calendar as protected blocks<sup><a href="#src-25" aria-label="Source 25">25</a></sup></td></tr>
+              <tr><td data-h="Dimension">Sprint capacity forecasting</td><td data-h="Calendar plus separate tracker (Outlook or Google Calendar with Jira)">A typed or historical number: a 40-hour week in Jira capacity plans, past work in Linear</td><td data-h="AI meeting and chat assistants added on">No change found</td><td data-h="Sprint-aware scheduling with async AI (proposed)">Would calculate capacity as working hours minus meetings, time off and on-call shifts</td></tr>
+              <tr><td data-h="Dimension">Status and progress updates</td><td data-h="Calendar plus separate tracker (Outlook or Google Calendar with Jira)">Daily stand-ups and recurring status meetings</td><td data-h="AI meeting and chat assistants added on">Microsoft Teams intelligent recap and Zoom AI Companion write a summary once a meeting has been held<sup><a href="#src-26" aria-label="Source 26">26</a> <a href="#src-27" aria-label="Source 27">27</a></sup>. Slack AI sends a morning recap of chosen channels<sup><a href="#src-28" aria-label="Source 28">28</a></sup></td><td data-h="Sprint-aware scheduling with async AI (proposed)">Would build a status digest from commits, pull requests and ticket changes. GitHub Copilot already drafts pull-request summaries, and Rovo summarizes Jira work items<sup><a href="#src-29" aria-label="Source 29">29</a> <a href="#src-30" aria-label="Source 30">30</a></sup></td></tr>
+              <tr><td data-h="Dimension">Deployment and incident awareness</td><td data-h="Calendar plus separate tracker (Outlook or Google Calendar with Jira)">Not part of the capacity number. The Azure Boards capacity page has no on-call input<sup><a href="#src-19" aria-label="Source 19">19</a></sup></td><td data-h="AI meeting and chat assistants added on">No tool checked puts freezes or on-call shifts on the calendar</td><td data-h="Sprint-aware scheduling with async AI (proposed)">Would show deployment freezes and on-call shifts on the team calendar</td></tr>
+              <tr><td data-h="Dimension">Context-switching cost</td><td data-h="Calendar plus separate tracker (Outlook or Google Calendar with Jira)">About six hours a week in gaps shorter than two hours in Clockwise's data<sup><a href="#src-21" aria-label="Source 21">21</a></sup>. The cost of those gaps is not measured</td><td data-h="AI meeting and chat assistants added on">Catching up on a missed meeting is faster<sup><a href="#src-31" aria-label="Source 31">31</a></sup>. Meeting hours did not change in the randomized trial<sup><a href="#src-6" aria-label="Source 6">6</a></sup></td><td data-h="Sprint-aware scheduling with async AI (proposed)">Untested. The design groups meetings to leave longer blocks</td></tr>
+              <tr><td data-h="Dimension">Governance and surveillance risk</td><td data-h="Calendar plus separate tracker (Outlook or Google Calendar with Jira)">Colleagues see busy and open time, not task progress. Azure Boards has a built-in Taskboard view grouped by person<sup><a href="#src-32" aria-label="Source 32">32</a></sup></td><td data-h="AI meeting and chat assistants added on">Recording and transcription raise consent questions. A federal judge has allowed a wiretap-law claim against Otter.ai to proceed. Nothing has been proved<sup><a href="#src-33" aria-label="Source 33">33</a></sup></td><td data-h="Sprint-aware scheduling with async AI (proposed)">Joins each person's time data to their task data. Needs a fixed rule: managers see team totals only</td></tr>
+              <tr><td data-h="Dimension">Best use case</td><td data-h="Calendar plus separate tracker (Outlook or Google Calendar with Jira)">Scheduling across departments and with people outside the company</td><td data-h="AI meeting and chat assistants added on">Catching up on a missed meeting</td><td data-h="Sprint-aware scheduling with async AI (proposed)">Software and data teams that plan in sprints. A design to pilot</td></tr>
+              <tr><td data-h="Dimension">Evidence</td><td data-h="Calendar plus separate tracker (Outlook or Google Calendar with Jira)">The split is documented. No study found links it to missed sprints</td><td data-h="AI meeting and chat assistants added on">One randomized trial: email time fell, and meeting hours and meeting count did not change<sup><a href="#src-6" aria-label="Source 6">6</a></sup></td><td data-h="Sprint-aware scheduling with async AI (proposed)">Automatic focus blocks tested once: self-rated gains, no rise in coding time<sup><a href="#src-7" aria-label="Source 7">7</a></sup>. The rest is untested</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section id="sec-3">
+          <h2>The blind spot: context switching and the AI communication shift</h2>
+          <p>Context switching means moving attention from one task to another. Two popular beliefs meet here: that every interruption costs 23 minutes, and that AI assistants are taking meetings off the calendar. Neither holds as stated.</p>
+
+          <h3>The math of fragmented attention</h3>
+          <p>The best-known number in this field is 23 minutes to regain focus after an interruption. The research behind it measured something else.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Study</th><th>Who was observed</th><th>What was timed</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Study">Gonzalez, doctoral dissertation, 2006<sup><a href="#src-4" aria-label="Source 4">4</a></sup></td><td data-h="Who was observed">36 office workers shadowed at two Southern California companies</td><td data-h="What was timed">The gap before interrupted work was picked up again the same day</td><td data-h="Result">23 minutes 15 seconds on average, with about two other pieces of work in between. The spread was wide: a standard deviation of about 54 minutes</td></tr>
+              <tr><td data-h="Study">Parnin and Rugaber, 2011<sup><a href="#src-34" aria-label="Source 34">34</a></sup></td><td data-h="Who was observed">86 programmers, from logs of their coding tools</td><td data-h="What was timed">Time to the first code edit after a break of 15 minutes or more</td><td data-h="Result">Within one minute in 10% of coding sessions. More than 30 minutes in about 30%</td></tr>
+            </tbody>
+          </table></div>
+          <p>Neither study measured concentration. Each measured how long it was before the person was back on the task. Gloria Mark, who chaired the dissertation, gave the 23-minute figure in a June 2006 Gallup interview and described it as "not so long"<sup><a href="#src-35" aria-label="Source 35">35</a></sup>.</p>
+          <p>For software developers, the measured cost of meetings and interruptions is in how people rate their own days.</p>
+          <ul>
+            <li><strong>GitHub engineers:</strong> GitHub followed 40 of its own engineers for two weeks. The chance of a self-rated good day was 82% with few or no interruptions and 7% when interrupted most of the day<sup><a href="#src-36" aria-label="Source 36">36</a></sup>.</li>
+            <li><strong>Laboratory experiment, 2008:</strong> 48 participants, mostly students, answered emails. Those interrupted every two minutes spent less time on the task itself, not counting the time the interruptions took, and quality did not drop. They reported more stress, frustration and time pressure<sup><a href="#src-37" aria-label="Source 37">37</a></sup>.</li>
+          </ul>
+          <p>This review found no study that tests a particular block length, or that compares scattered with batched meetings, against what developers ship.</p>
+          <p>Two findings cut against the simple story that other people's meetings are the whole problem.</p>
+          <ul>
+            <li><strong>People interrupt themselves:</strong> in the 36-person data set, 22% of task switches followed an outside interruption and 18% were people interrupting themselves. The rest were natural stopping points<sup><a href="#src-38" aria-label="Source 38">38</a></sup>.</li>
+            <li><strong>Removing every meeting is not the peak:</strong> in a survey of 76 large companies with meeting-free days, employees' ratings of their own productivity peaked with three or four meeting-free days a week. The handful of companies with no meetings at all gained less. The ratings came from staff surveys with no comparison group<sup><a href="#src-39" aria-label="Source 39">39</a></sup>.</li>
+          </ul>
+
+          <h3>How AI is reshaping team communication</h3>
+          <p>The idea that AI assistants are about to end meetings has a visible source. In a June 2024 interview with The Verge, Zoom's chief executive, Eric Yuan, described skipping a meeting: "I can send a digital version of myself to join so I can go to the beach". In the same interview he added that "AI is not there yet"<sup><a href="#src-40" aria-label="Source 40">40</a></sup>.</p>
+          <p>The measured effect is different.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Study</th><th>Design</th><th>What it found</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Study">Dillon and colleagues, working paper, 2025. Three of the four authors work at Microsoft Research, and Microsoft makes Copilot<sup><a href="#src-6" aria-label="Source 6">6</a></sup></td><td data-h="Design">Randomized field experiment. 7,137 office workers at 66 large firms were assigned by lottery to get Microsoft 365 Copilot or not, and tracked for six months</td><td data-h="What it found">Email time fell by about 1.4 hours a week, a 12% drop. Time in scheduled Teams meetings and the number of meetings attended did not change</td></tr>
+              <tr><td data-h="Study">Microsoft, 2023<sup><a href="#src-31" aria-label="Source 31">31</a></sup></td><td data-h="Design">60 Microsoft employees each summarized a 35-minute meeting they had missed</td><td data-h="What it found">11 minutes with Copilot against 43 without. Copilot users caught 11 of 15 key details, and the others caught 12</td></tr>
+            </tbody>
+          </table></div>
+          <p>The trial's explanation for the unchanged meetings is that changing a meeting takes agreement among the people in it.</p>
+          <p>Each tool does a specific job.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Tool">Microsoft Teams intelligent recap, available with Teams Premium or a Microsoft 365 Copilot license<sup><a href="#src-26" aria-label="Source 26">26</a></sup></td><td data-h="What it does">Writes AI notes and follow-up tasks after a meeting. The meeting still has to be held</td></tr>
+              <tr><td data-h="Tool">GitHub Copilot<sup><a href="#src-29" aria-label="Source 29">29</a></sup></td><td data-h="What it does">Drafts a pull-request summary from the code diff when the author asks for one</td></tr>
+              <tr><td data-h="Tool">Atlassian Rovo<sup><a href="#src-30" aria-label="Source 30">30</a></sup></td><td data-h="What it does">Summarizes a Jira work item on request: status, key contributors, blockers and next steps</td></tr>
+            </tbody>
+          </table></div>
+          <p>Written status has a research basis. Researchers observed 102 stand-ups and interviewed 60 members of 15 software teams<sup><a href="#src-41" aria-label="Source 41">41</a></sup>. Team members valued the problem-solving and disliked the status report. In the eight stand-ups that were transcribed, 34% of the talk went on the stand-up's three standard status questions and 31% on working through problems and making decisions.</p>
+          <p>The authors' advice is to drop the question "What did you do yesterday?", share status another way, such as a board or a Slack bot, and keep a meeting for problems and quick decisions. The study predates AI assistants.</p>
+          <p>Two limits are documented.</p>
+          <ul>
+            <li><strong>Low-value output:</strong> in a September 2025 survey of 1,150 US desk workers by BetterUp Labs, part of a coaching company, and the Stanford Social Media Lab, 40% had received "workslop" in the past month: AI-generated work that looks polished but lacks substance<sup><a href="#src-42" aria-label="Source 42">42</a></sup>. The survey does not separate meeting recaps from other AI output.</li>
+            <li><strong>Errors:</strong> in a UK Department for Business and Trade pilot, 22% of the staff who returned diaries had spotted Copilot making things up<sup><a href="#src-43" aria-label="Source 43">43</a></sup>.</li>
+          </ul>
+
+          <h3>The merge risk: protection or micromanagement</h3>
+          <p>Joining the calendar to the tracker puts each person's time next to each person's tasks. That is the data an employer would need to police hours. Electronic monitoring means an employer using software to record what employees do, and its effects have been measured.</p>
+          <ul>
+            <li><strong>94 samples, 23,461 people:</strong> a 2023 meta-analysis, a study that pools the results of earlier studies, found no evidence that electronic monitoring improves performance. Being monitored went with higher stress whatever form the monitoring took<sup><a href="#src-8" aria-label="Source 8">8</a></sup>.</li>
+            <li><strong>Stated purpose:</strong> in the same analysis, the purpose an employer gave for monitoring made little measurable difference to its effects.</li>
+          </ul>
+          <p>The analysis covers many kinds of work. This review found no study of employer monitoring that looks at software developers specifically.</p>
+          <p>If a stated purpose does not reliably change how monitoring is experienced, the protection has to be built into the tool: what it collects and who can see it. Several products and frameworks already draw that line.</p>
+          <ul>
+            <li><strong>Microsoft Productivity Score:</strong> a preview feature showed named users' actions over 28 days. On December 1, 2020, Microsoft announced that it was removing user names from the product<sup><a href="#src-44" aria-label="Source 44">44</a></sup>.</li>
+            <li><strong>Microsoft Viva Insights:</strong> group results are not shown for fewer than five people. An administrator can raise that floor but not lower it, and the five includes the manager<sup><a href="#src-45" aria-label="Source 45">45</a> <a href="#src-46" aria-label="Source 46">46</a></sup>.</li>
+            <li><strong>SPACE framework, 2021:</strong> its advice to teams is to "report only anonymized, aggregate results at the team or group level"<sup><a href="#src-47" aria-label="Source 47">47</a></sup>.</li>
+            <li><strong>DORA guidance:</strong> software delivery performance "is not an individual measure"<sup><a href="#src-48" aria-label="Source 48">48</a></sup>.</li>
+          </ul>
+          <p>This review found no study that tests whether reporting group totals protects the individuals in the group.</p>
+          <p>The law sets conditions on monitoring. The table summarizes five rules. It is not legal advice.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Rule</th><th>What it requires</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td data-h="Rule">EU AI Act<sup><a href="#src-49" aria-label="Source 49">49</a> <a href="#src-50" aria-label="Source 50">50</a> <a href="#src-51" aria-label="Source 51">51</a></sup></td><td data-h="What it requires">Prohibits AI systems that infer a person's emotions in the workplace, except for medical or safety reasons. Lists as high-risk any AI system intended "to monitor and evaluate the performance and behaviour" of workers</td><td data-h="Status">The prohibition has applied since February 2, 2025. The high-risk obligations start on December 2, 2027</td></tr>
+              <tr><td data-h="Rule">Germany, Works Constitution Act, section 87(1) no. 6<sup><a href="#src-52" aria-label="Source 52">52</a> <a href="#src-53" aria-label="Source 53">53</a></sup></td><td data-h="What it requires">The works council, the body that represents a company's employees, has a right to share in the decision, called co-determination, over "technical devices designed to monitor the behaviour or performance of the employees". The Federal Labour Court reads "designed to monitor" as objectively suitable to monitor, whatever the employer intends</td><td data-h="Status">In force. Court decision of July 16, 2024</td></tr>
+              <tr><td data-h="Rule">France, Amazon France Logistique<sup><a href="#src-54" aria-label="Source 54">54</a></sup></td><td data-h="What it requires">The data protection authority fined the company EUR 32 million over scanner monitoring of warehouse workers. The highest administrative court held that three real-time scanner indicators had a lawful basis, and that keeping all the indicators for 31 days breached the data-minimization rule</td><td data-h="Status">Fine cut to EUR 15 million on December 23, 2025. Findings on worker information and video-surveillance security were not challenged and stand</td></tr>
+              <tr><td data-h="Rule">UK, Information Commissioner's Office guidance on monitoring workers<sup><a href="#src-55" aria-label="Source 55">55</a> <a href="#src-56" aria-label="Source 56">56</a></sup></td><td data-h="What it requires">Employers "must be clear about your purpose and select the least intrusive means to achieve it"</td><td data-h="Status">Published in October 2023. Under review following the Data (Use and Access) Act</td></tr>
+              <tr><td data-h="Rule">United States, New York Civil Rights Law section 52-c, the electronic monitoring section<sup><a href="#src-57" aria-label="Source 57">57</a> <a href="#src-58" aria-label="Source 58">58</a></sup></td><td data-h="What it requires">Employers who monitor employees' phone, email or internet use must give written notice on hiring, get an acknowledgement and post a notice. The section sets notice duties, not limits on what is monitored</td><td data-h="Status">In force. At the federal level, an October 2022 memo from the National Labor Relations Board's General Counsel proposed treating intrusive monitoring as presumptively unlawful where it interferes with activity the labor law protects. The memo was rescinded on February 14, 2025</td></tr>
+            </tbody>
+          </table></div>
+          <p>Apart from the ban on emotion inference, these rules regulate process and proportion: a stated purpose, notice, the least intrusive means, consultation and limited retention. None of them bans collecting detailed work data as such.</p>
+        </section>
+
+        <section id="sec-4">
+          <h2>The transformation: merging time, execution and async AI</h2>
+          <div class="mc" role="img" aria-label="Before and after diagram of one working day. Before: an interrupt-driven calendar plus status meetings. The day is a strip of six blocks: a gap, a meeting, a gap, a status meeting, a gap and another meeting. The gaps are marked in orange. Below it, the sprint board: capacity is a flat weekly number, and it does not read the calendar. Three documented problems are listed in orange: every open hour is offered to anyone booking a meeting, capacity is typed by hand, and status is reported live, the part of the stand-up team members liked least. After, a proposal: sprint-aware focus blocks plus event-driven async updates. The same day is a strip of two blocks: one long focus block tied to a sprint task, and one window of meetings, marked in cyan. This part is tagged tested once. Below it, capacity equals working hours minus meetings, time off and on-call, tagged untested. Three lines follow in cyan: a status digest from commits, pull requests and ticket changes, tagged indirect; deployment freezes and on-call shifts shown on the team calendar, tagged untested; and managers see team totals only, tagged indirect." style="background: var(--panel); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 16px; padding: 24px; margin-top: 24px;">
+            <p class="mc-h">Before and after: one working day</p>
+            <div class="mc-grid">
+              <div class="mc-p">
+                <p class="mc-k">Before</p>
+                <p class="mc-t">Interrupt-driven calendar plus status meetings</p>
+                <div class="mc-day mc-day-b">
+                  <span class="mc-b mc-w">Gap</span>
+                  <span class="mc-b">Meeting</span>
+                  <span class="mc-b mc-w">Gap</span>
+                  <span class="mc-b">Status meeting</span>
+                  <span class="mc-b mc-w">Gap</span>
+                  <span class="mc-b">Meeting</span>
+                </div>
+                <p class="mc-note">One day. Work time is split into gaps between meetings.</p>
+                <p class="mc-band mc-w">Sprint board: capacity is a flat weekly number. It does not read the calendar.</p>
+                <div class="mc-list mc-gap">
+                  <p>Every open hour is offered to anyone booking a meeting</p>
+                  <p>Capacity is typed by hand</p>
+                  <p>Status is reported live, the part of the stand-up team members liked least</p>
+                </div>
+              </div>
+              <div class="mc-p">
+                <p class="mc-k">After (proposed)</p>
+                <p class="mc-t">Sprint-aware focus blocks plus event-driven async updates</p>
+                <div class="mc-day mc-day-a">
+                  <span class="mc-b mc-c">Focus block: one sprint task</span>
+                  <span class="mc-b mc-c">Meetings, one window</span>
+                </div>
+                <p class="mc-note">The same day. Meetings are batched and the focus block is tied to a sprint task. <span class="mc-tag">tested once</span></p>
+                <p class="mc-band mc-c">Capacity = working hours minus meetings, time off and on-call <span class="mc-tag">untested</span></p>
+                <div class="mc-list mc-ai">
+                  <p>Status digest from commits, pull requests and ticket changes <span class="mc-tag">indirect</span></p>
+                  <p>Deployment freezes and on-call shifts shown on the team calendar <span class="mc-tag">untested</span></p>
+                  <p>Managers see team totals only <span class="mc-tag">indirect</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="mc-cap">The After panel is a proposal. Only automatic focus blocks have been tested, once. The status digest and the team-totals rule rest on indirect evidence, and the other parts are untested. Event-driven means an update is triggered by a change in the code or the ticket, not by the clock. The problems in orange are documented in sections 2 and 3.</p>
+
+
+          <h3>Shift 1: capacity-aware sprint planning</h3>
+          <p>Before the team commits to a sprint, the tool would calculate each person's available hours: working hours minus meetings already booked, time off and on-call shifts. Today that subtraction is manual.</p>
+          <p>The calculation should leave room for work nobody planned. In the 2016 State of DevOps survey of more than 4,600 technical professionals, even the highest-performing teams reported spending 21% of their time on unplanned work and rework<sup><a href="#src-59" aria-label="Source 59">59</a></sup>.</p>
+          <p><strong>Evidence status: untested.</strong> This review found no study that measures sprint outcomes against capacity taken from the calendar.</p>
+
+          <h3>Shift 2: automated focus and deployment defense</h3>
+          <p>When an engineer picks up a sprint task, the calendar would reserve a long block for it. The team calendar would also show deployment freezes and on-call shifts.</p>
+          <p>Part of this exists. Reclaim turns assigned Jira issues into protected time blocks on Google or Outlook calendars, sized by the Jira estimate and placed inside the active sprint. Reclaim publishes no figures on what this does to delivery<sup><a href="#src-25" aria-label="Source 25">25</a></sup>.</p>
+          <p>Automatic focus blocks have one randomized trial. At one large US technology company, 48 of 89 engineers were given automatic Focus Time blocks for three weeks<sup><a href="#src-7" aria-label="Source 7">7</a></sup>. They reported larger gains in their own performance and in immersion in their work than the other 41, and they worked a slightly shorter day. Their coding time did not increase. The performance gain fell short of the usual threshold for statistical significance, and nothing about delivery was measured. Microsoft Research ran the trial on a Microsoft feature.</p>
+          <p>Two cautions apply to the block itself.</p>
+          <ul>
+            <li><strong>Length:</strong> half a day in Graham's 2009 essay, two hours in Clockwise's data and one, two or four hours in Viva Insights are conventions and settings, not tested lengths.</li>
+            <li><strong>Over-scheduling:</strong> in eight lab and field studies with consumers and students, free time that ended in a scheduled commitment felt shorter than the same amount of open time, and people did less with it<sup><a href="#src-60" aria-label="Source 60">60</a></sup>.</li>
+          </ul>
+          <p><strong>Evidence status: tested once</strong> for automatic focus blocks. Showing freezes and on-call shifts on the calendar is untested.</p>
+
+          <h3>Shift 3: status from the repository, live meetings for problems</h3>
+          <p>Routine status would come from the work itself. A digest built from commits, pull requests and ticket changes would answer "what changed" without a meeting. The stand-up would keep its problem-solving and drop its status round.</p>
+          <p>In 146 open-source projects, pull requests whose descriptions were partly written by an early GitHub Copilot preview were reviewed about 19 hours faster than similar pull requests without it. That study compared existing pull requests and did not run an experiment<sup><a href="#src-61" aria-label="Source 61">61</a></sup>.</p>
+          <p>A digest does not remove a meeting by itself. The randomized Copilot trial showed that. The team has to agree to drop the status round.</p>
+          <p><strong>Evidence status: indirect.</strong> The stand-up study supports moving status out of the meeting. This review found no study that tests an AI-written status digest against meeting time or delivery.</p>
+
+          <h3>What the evidence cannot yet tell us</h3>
+          <ul>
+            <li><strong>Whether a merged tool improves delivery:</strong> this review found no study of one, independent or from a company that sells one.</li>
+            <li><strong>Whether AI recaps are read, and whether AI notetakers make people speak less freely:</strong> this review found no measurement of the first and no controlled study of the second.</li>
+            <li><strong>Long-term effects:</strong> the focus-block trial ran for three weeks and the Copilot trial for six months. This review found no longer study.</li>
+          </ul>
+        </section>
+
+        <section id="sec-5">
+          <h2>Conclusion and productivity audit checklist</h2>
+          <p>The split between the calendar and the work tracker is documented in the products' own manuals. The costs usually quoted for it are overstated, and the merged tool that would close it has not been tested.</p>
+          <p>What is missing is proof of the cost and proof of the cure. A team that adopts the design should run it as a trial: one team, a fixed period, and measures chosen in advance.</p>
+
+          <h3>A four-rule scheduling and communication charter</h3>
+          <ol>
+            <li><strong>Defend long maker blocks.</strong> No study found supports three hours or any other set length, so set the length by trial. Make the block a team rule. On one 17-person software team, interruption-free mornings faded once the researcher stopped running them<sup><a href="#src-62" aria-label="Source 62">62</a></sup>.</li>
+            <li><strong>Sync capacity at sprint planning.</strong> Before committing, subtract booked meetings, time off and on-call shifts from each person's hours. Leave part of the remainder unassigned for unplanned work.</li>
+            <li><strong>Default status to async, keep live time for problems.</strong> Move the status round to a written digest. Keep the meeting for blockers and decisions.</li>
+            <li><strong>Keep task timers private, report team aggregates only.</strong> Time data about one person goes to that person. Managers see totals for a group. The five-person floor in Viva Insights is a working precedent<sup><a href="#src-45" aria-label="Source 45">45</a></sup>.</li>
+          </ol>
+
+          <h3>An eight-question calendar and DevOps audit</h3>
+          <ol>
+            <li>Is the capacity number in your tracker read from the calendar, or typed by hand?<sup><a href="#src-18" aria-label="Source 18">18</a> <a href="#src-19" aria-label="Source 19">19</a></sup></li>
+            <li>How many hours a week does each engineer have in open blocks of two hours or more?<sup><a href="#src-21" aria-label="Source 21">21</a></sup></li>
+            <li>Who on the team has set up focus time, and is it set to decline meetings?<sup><a href="#src-13" aria-label="Source 13">13</a> <a href="#src-14" aria-label="Source 14">14</a></sup></li>
+            <li>Are on-call shifts and unplanned work subtracted before the sprint is committed?<sup><a href="#src-23" aria-label="Source 23">23</a> <a href="#src-59" aria-label="Source 59">59</a></sup></li>
+            <li>How much of each stand-up is status reporting that could be written down?<sup><a href="#src-41" aria-label="Source 41">41</a></sup></li>
+            <li>When an AI assistant writes a recap or a summary, who checks it for errors?<sup><a href="#src-43" aria-label="Source 43">43</a></sup></li>
+            <li>Does every participant agree before a meeting is recorded or transcribed?<sup><a href="#src-33" aria-label="Source 33">33</a></sup></li>
+            <li>Can a manager see one person's time or task data, and what is the smallest group a report will show?<sup><a href="#src-45" aria-label="Source 45">45</a> <a href="#src-32" aria-label="Source 32">32</a></sup></li>
+          </ol>
+
+          <h3>Where human judgment stays mandatory</h3>
+          <ul>
+            <li><strong>Ambiguous decisions and architectural trade-offs:</strong> media richness theory, published in 1986, holds that face-to-face talk suits ambiguous issues that people read differently, and that written media suit standard data<sup><a href="#src-63" aria-label="Source 63">63</a></sup>. The stand-up researchers reached a matching conclusion: the meeting is "necessary for effective decision-making in agile teams"<sup><a href="#src-41" aria-label="Source 41">41</a></sup>.</li>
+            <li><strong>Mentoring:</strong> at a Fortune 500 online retailer, software engineers who sat near their teammates got 18.3% more feedback on their code, and the gain went mostly to newer and younger engineers<sup><a href="#src-64" aria-label="Source 64">64</a></sup>. It is a working paper about sitting together, not about meetings.</li>
+            <li><strong>Conflict and leading people:</strong> no study in this review tests either against written updates. Both are on this list as judgment, not as a finding.</li>
+          </ul>
+          <p>Joining the calendar and the tracker is a reasonable design. The evidence supports testing it, with the monitoring line fixed before the first block is booked.</p>
+        </section>
+
+        <section id="sources">
+          <h2>Sources</h2>
+          <ol class="src">
+            <li id="src-1"><a href="https://support.atlassian.com/jira-software-cloud/docs/plan-individual-capacity-for-your-team/"><span>Plan individual capacity for your team</span> — support.atlassian.com</a> · vendor documentation</li>
+            <li id="src-2"><a href="https://support.microsoft.com/office/use-the-scheduling-assistant-and-room-finder-for-meetings-in-outlook-2e00ac07-cef1-47c8-9b99-77372434d3fa"><span>Use the Scheduling Assistant and Room Finder for meetings in Outlook</span> — support.microsoft.com</a> · vendor documentation</li>
+            <li id="src-3"><a href="https://arxiv.org/html/2502.15287v1"><span>Time Warp: The Gap Between Developers' Ideal vs Actual Workweeks in an AI-Driven Era</span> — arxiv.org</a> · Microsoft authors surveying Microsoft developers</li>
+            <li id="src-4"><a href="https://interruptions.net/literature/Gonzalez-Dissertation.pdf"><span>The Nature of Managing Multiple Activities in the Workplace (doctoral dissertation, University of California, Irvine, 2006)</span> — interruptions.net</a></li>
+            <li id="src-5"><a href="https://repository.tudelft.nl/file/File_6740ff58-d6fe-4788-93cb-e6d242ac8468"><span>Factors Affecting On-Time Delivery in Large-Scale Agile Software Development</span> — repository.tudelft.nl</a></li>
+            <li id="src-6"><a href="https://arxiv.org/html/2504.11436v4"><span>Shifting Work Patterns with Generative AI</span> — arxiv.org</a> · working paper; three of its four authors work at Microsoft Research, and Microsoft makes Copilot</li>
+            <li id="src-7"><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2023/03/FocusTime_CHI23_final.pdf"><span>Focused Time Saves Nine: Evaluating Computer-Assisted Protected Time for Hybrid Information Work</span> — microsoft.com</a> · Microsoft Research, testing a Microsoft feature</li>
+            <li id="src-8"><a href="https://www.gwern.net/doc/sociology/technology/2022-ravid.pdf"><span>Ravid and colleagues, meta-analysis of electronic performance monitoring (Personnel Psychology, 2023)</span> — gwern.net (copy of the journal PDF)</a></li>
+            <li id="src-9"><a href="https://www.cs.uml.edu/~holly/teaching/91550/spring2012/p85-grudin.pdf"><span>Why CSCW Applications Fail: Problems in the Design and Evaluation of Organizational Interfaces</span> — cs.uml.edu (university copy)</a></li>
+            <li id="src-10"><a href="https://www.paulgraham.com/makersschedule.html"><span>Maker's Schedule, Manager's Schedule</span> — paulgraham.com</a> · opinion piece</li>
+            <li id="src-11"><a href="https://workspaceupdates.googleblog.com/2011/11/having-trouble-scheduling-that-event.html"><span>Having trouble scheduling that event?</span> — workspaceupdates.googleblog.com</a> · vendor</li>
+            <li id="src-12"><a href="https://workspaceupdates.googleblog.com/2021/10/set-aside-time-for-focus-in-google.html"><span>Set aside time for focus in Google Calendar</span> — workspaceupdates.googleblog.com</a> · vendor</li>
+            <li id="src-13"><a href="https://support.google.com/calendar/answer/11190973"><span>Use focus time in Google Calendar</span> — support.google.com</a> · vendor documentation</li>
+            <li id="src-14"><a href="https://support.microsoft.com/en-us/viva/insights/focus-plan-for-viva-insights"><span>Focus plan for Viva Insights</span> — support.microsoft.com</a> · vendor documentation</li>
+            <li id="src-15"><a href="https://learn.microsoft.com/en-us/viva/insights/personal/reference/automatic-time-booking"><span>Automatic time booking (Viva Insights reference)</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-16"><a href="https://learn.microsoft.com/viva/insights/personal/overview/plans-environments"><span>Environment requirements for Viva Insights</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-17"><a href="https://support.atlassian.com/jira-software-cloud/docs/capacity-in-scrum-vs-kanban-teams-in-advanced-roadmaps"><span>Capacity in scrum vs. kanban teams in your plan</span> — support.atlassian.com</a> · vendor documentation</li>
+            <li id="src-18"><a href="https://support.atlassian.com/jira-software-cloud/docs/change-iteration-capacity-from-your-timeline/"><span>Change iteration capacity from your plan</span> — support.atlassian.com</a> · vendor documentation</li>
+            <li id="src-19"><a href="https://learn.microsoft.com/en-us/azure/devops/boards/sprints/set-capacity"><span>Set sprint capacity (Azure Boards documentation)</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-20"><a href="https://linear.app/docs/use-cycles"><span>Cycles (Linear documentation)</span> — linear.app</a> · vendor documentation</li>
+            <li id="src-21"><a href="https://www.computerworld.com/article/1612747/for-developers-too-many-meetings-too-little-focus-time.html"><span>For developers, too many meetings, too little 'focus' time</span> — computerworld.com</a> · press report of a scheduling company's data</li>
+            <li id="src-22"><a href="https://arxiv.org/html/2405.01569v1"><span>A Systematic Literature Review on Reasons and Approaches for Accurate Effort Estimations in Agile</span> — arxiv.org</a></li>
+            <li id="src-23"><a href="https://sre.google/sre-book/being-on-call/"><span>Being On-Call (Site Reliability Engineering)</span> — sre.google</a></li>
+            <li id="src-24"><a href="https://support.google.com/calendar/answer/16690875"><span>Gemini in Google Calendar (help page)</span> — support.google.com</a> · vendor documentation</li>
+            <li id="src-25"><a href="https://reclaim.ai/integrations/jira"><span>Jira integration</span> — reclaim.ai</a> · vendor</li>
+            <li id="src-26"><a href="https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef"><span>Recap in Microsoft Teams</span> — support.microsoft.com</a> · vendor documentation</li>
+            <li id="src-27"><a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0058013"><span>Using Meeting Summary with AI Companion</span> — support.zoom.com</a> · vendor documentation</li>
+            <li id="src-28"><a href="https://slack.com/help/articles/25076892548883-Guide-to-AI-features-in-Slack"><span>Guide to AI features in Slack</span> — slack.com</a> · vendor documentation</li>
+            <li id="src-29"><a href="https://docs.github.com/en/copilot/how-tos/use-copilot-for-common-tasks/create-a-pr-summary"><span>Creating a pull request summary (GitHub Copilot documentation)</span> — docs.github.com</a> · vendor documentation</li>
+            <li id="src-30"><a href="https://support.atlassian.com/organization-administration/docs/atlassian-intelligence-features-in-jira-software"><span>Rovo AI features in Jira</span> — support.atlassian.com</a> · vendor documentation</li>
+            <li id="src-31"><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/copilots-earliest-users-teach-us-about-generative-ai-at-work"><span>What Can Copilot's Earliest Users Teach Us About Generative AI at Work?</span> — microsoft.com</a> · vendor, testing its own product on its own staff</li>
+            <li id="src-32"><a href="https://learn.microsoft.com/en-us/azure/devops/boards/sprints/task-board?view=azure-devops"><span>Taskboard (Azure Boards documentation)</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-33"><a href="https://storage.courtlistener.com/recap/gov.uscourts.cand.454675/gov.uscourts.cand.454675.68.0.pdf"><span>In re Otter.ai Privacy Litigation: Order Granting Motion to Dismiss in Part (August 13, 2026)</span> — storage.courtlistener.com</a></li>
+            <li id="src-34"><a href="https://chrisparnin.me/pdf/parnin-sqj11.pdf"><span>Resumption strategies for interrupted programming tasks</span> — chrisparnin.me</a></li>
+            <li id="src-35"><a href="https://news.gallup.com/businessjournal/23146/too-many-interruptions-work.aspx"><span>Too Many Interruptions at Work?</span> — news.gallup.com</a></li>
+            <li id="src-36"><a href="https://github.blog/news-insights/research/octoverse-spotlight-good-day-project/"><span>Good Day Project (GitHub research report)</span> — github.blog</a> · company studying its own engineers</li>
+            <li id="src-37"><a href="https://interruptions.net/literature/Mark-CHI08.pdf"><span>The Cost of Interrupted Work: More Speed and Stress</span> — interruptions.net</a></li>
+            <li id="src-38"><a href="https://www.ics.uci.edu/~gmark/Home_page/Publications_files/CHI%202011%20Self-interruption.pdf"><span>Why Do I Keep Interrupting Myself? Environment, Habit and Self-Interruption</span> — ics.uci.edu</a></li>
+            <li id="src-39"><a href="https://sloanreview.mit.edu/article/the-surprising-impact-of-meeting-free-days/"><span>The Surprising Impact of Meeting-Free Days</span> — sloanreview.mit.edu</a> · magazine article</li>
+            <li id="src-40"><a href="https://www.theverge.com/2024/6/3/24168733/zoom-ceo-ai-clones-digital-twins-videoconferencing-decoder-interview"><span>Decoder interview with Zoom chief executive Eric Yuan (June 3, 2024)</span> — theverge.com</a></li>
+            <li id="src-41"><a href="https://arxiv.org/pdf/1808.07650"><span>Daily Stand-Up Meetings: Start Breaking the Rules</span> — arxiv.org</a></li>
+            <li id="src-42"><a href="https://www.betterup.com/workslop"><span>Workslop</span> — betterup.com</a> · survey by a coaching company with a university lab</li>
+            <li id="src-43"><a href="https://assets.publishing.service.gov.uk/media/68adbe409e1cebdd2c96a19d/dbt-microsoft-365-copilot-evaluation.pdf"><span>Microsoft 365 Copilot pilot: Department for Business and Trade evaluation report</span> — assets.publishing.service.gov.uk</a></li>
+            <li id="src-44"><a href="https://www.microsoft.com/en-us/microsoft-365/blog/2020/12/01/our-commitment-to-privacy-in-microsoft-productivity-score/"><span>Our commitment to privacy in Microsoft Productivity Score</span> — microsoft.com</a> · vendor</li>
+            <li id="src-45"><a href="https://learn.microsoft.com/en-us/viva/insights/advanced/setup-maint/privacy-settings"><span>Privacy settings (Viva Insights documentation)</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-46"><a href="https://learn.microsoft.com/en-us/viva/insights/advanced/setup-maint/manager-settings"><span>Manager settings (Viva Insights documentation)</span> — learn.microsoft.com</a> · vendor documentation</li>
+            <li id="src-47"><a href="https://people.uncw.edu/vetterr/classes/csc550-spring2023/The%20SPACE%20of%20Developer%20Productivity.pdf"><span>The SPACE of Developer Productivity</span> — people.uncw.edu (university copy of the Communications of the ACM reprint)</a></li>
+            <li id="src-48"><a href="https://dora.dev/guides/how-to-empower-software-delivery-teams/"><span>How to empower software delivery teams (DORA guide)</span> — dora.dev</a></li>
+            <li id="src-49"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5"><span>AI Act, Article 5: prohibited AI practices</span> — ai-act-service-desk.ec.europa.eu</a></li>
+            <li id="src-50"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3"><span>AI Act, Annex III: high-risk AI systems</span> — ai-act-service-desk.ec.europa.eu</a></li>
+            <li id="src-51"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744"><span>Regulation (EU) 2026/1744 (Digital Omnibus on AI)</span> — eur-lex.europa.eu</a></li>
+            <li id="src-52"><a href="https://www.gesetze-im-internet.de/englisch_betrvg/englisch_betrvg.html"><span>Works Constitution Act (official English translation)</span> — gesetze-im-internet.de</a></li>
+            <li id="src-53"><a href="https://www.bundesarbeitsgericht.de/wp-content/uploads/2024/11/1-ABR-16-23.pdf"><span>Federal Labour Court, decision of July 16, 2024 (1 ABR 16/23)</span> — bundesarbeitsgericht.de</a></li>
+            <li id="src-54"><a href="https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-12-23/492830"><span>Conseil d'État, decision no. 492830, December 23, 2025</span> — conseil-etat.fr</a></li>
+            <li id="src-55"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/monitoring-workers/data-protection-and-monitoring-workers/"><span>Data protection and monitoring workers</span> — ico.org.uk</a></li>
+            <li id="src-56"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/monitoring-workers/"><span>Monitoring workers</span> — ico.org.uk</a></li>
+            <li id="src-57"><a href="https://www.nysenate.gov/legislation/laws/CVR/52-C*2"><span>New York Civil Rights Law, section 52-c (electronic monitoring)</span> — nysenate.gov</a></li>
+            <li id="src-58"><a href="https://www.nlrb.gov/news-outreach/news-story/gc-25-05-rescission-of-certain-general-counsel-memoranda"><span>GC 25-05: Rescission of Certain General Counsel Memoranda</span> — nlrb.gov</a></li>
+            <li id="src-59"><a href="https://dora.dev/publications/pdf/state-of-devops-2016.pdf"><span>2016 State of DevOps Report</span> — dora.dev</a></li>
+            <li id="src-60"><a href="https://academic.oup.com/jcr/article/45/5/1085/5005302"><span>When an Hour Feels Shorter: Future Boundary Tasks Alter Consumption by Contracting Time</span> — academic.oup.com</a></li>
+            <li id="src-61"><a href="https://arxiv.org/abs/2402.08967"><span>Xiao and colleagues, study of GitHub Copilot for pull requests (arXiv:2402.08967)</span> — arxiv.org</a></li>
+            <li id="src-62"><a href="https://www.interruptions.net/literature/Perlow-ASQ99.pdf"><span>The Time Famine: Toward a Sociology of Work Time</span> — interruptions.net</a></li>
+            <li id="src-63"><a href="https://collablab.northwestern.edu//CollabolabDistro/nucmc/DaftAndLengel-OrgInfoReq-MediaRichnessAndStructuralDesign-MngmtSci-1986.pdf"><span>Organizational Information Requirements, Media Richness and Structural Design</span> — collablab.northwestern.edu (university copy)</a></li>
+            <li id="src-64"><a href="https://www.nber.org/system/files/working_papers/w31880/w31880.pdf"><span>The Power of Proximity to Coworkers</span> — nber.org</a> · working paper</li>
+          </ol>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Stephen Groff.</p>
+  </footer>
+</body>
+</html>
