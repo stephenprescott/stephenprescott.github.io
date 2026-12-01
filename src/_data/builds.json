@@ -137,14 +137,18 @@
       {
         "tool": {
           "name": "MirrorLog",
-          "summary": null,
+          "summary": "A private end-of-day log for the work week. Eight questions take about three minutes: two ratings, whether the top priority got done, the day's main pressure, one win, one lesson, how I showed up with others, and what is still open.",
           "open": null,
           "drawing": "graph"
         },
-        "story": null,
+        "story": {
+          "problem": "A workday ends with open loops: what went wrong, what is unfinished, what to change tomorrow. Carried home, they get replayed. Written down as venting, they get rehearsed.",
+          "approach": "Eight fixed questions, the same every day and none optional. They ask for one cause, one win, one lesson and a written plan for open work. Entries stay private to the writer. A Week view charts the ratings, and History searches every entry.",
+          "result": "In use since late November 2026, Monday to Friday. A demo with invented sample data is built and not yet public. Whether the log changes my work is not yet measured."
+        },
         "caseStudy": {
           "name": "Execution Diagnostics",
-          "summary": "Gains from journaling are small and fade within months. Team debriefs have the strongest evidence, and the loop between the two is untested.",
+          "summary": "Writing things down is sold as the way to work better later. This review of 76 sources finds gains from journaling small and short-lived, and team debriefs the best-supported practice. The loop between the two is untested. It ends with four graded design rules.",
           "href": "/case-studies/execution-diagnostics/"
         }
       }
