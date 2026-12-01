@@ -45,11 +45,15 @@
       {
         "tool": {
           "name": "Ontology",
-          "summary": null,
-          "open": null,
+          "summary": "A short film that follows the same row of synthetic patient data through the eight stages once an ontology is added: the row becomes one patient visit, linked to its patient, clinic and lab order, with its access rules attached. It ends with AI proposing an urgent lab order that a clinician signs.",
+          "open": "https://stephenprescott.github.io/data-central/ontology-journey/",
           "drawing": "graph"
         },
-        "story": null,
+        "story": {
+          "problem": "Pointed at raw tables, AI has to guess what each column means and which records are the same patient. It can read data, but nothing makes it safe to let it change the systems a hospital runs on. An ontology is the proposed fix, but the word is rarely explained in plain terms, and the tools that build one are young.",
+          "approach": "The same bedside-monitor row and the same eight stages as the first two films, so only the ontology changes. It does nothing at the source. After cleaning, software and a data steward settle which records are one patient, and the row becomes one patient visit with links. Access rules sit on the visit and bind AI too. Each stage was checked against a written research base.",
+          "result": "A public film of about five minutes, nothing to install, all data synthetic. It ends in a closed loop: the operations director approves faster lab results, AI proposes an urgent blood panel as an unsigned order, a clinician signs it, a record is kept, and the result comes back as new rows. It closes on early days: the tools are young, and people still make the calls."
+        },
         "caseStudy": {
           "name": "Agentic Ontology",
           "summary": "AI models get cheaper every year and several firms sell them, so the model is not what sets a company apart. This review of 62 sources finds strong support for keeping the model away from a company's systems. The ontology as a lasting advantage is not yet proven. It ends with a ten-question checklist.",
