@@ -1,0 +1,468 @@
+---
+permalink: /case-studies/execution-diagnostics/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Closing the Loop: The Long-Term Value of Private Workday Reflection vs. Team Retrospectives — Stephen Groff</title>
+  <meta name="description" content="An evidence review of journaling, end-of-day work logs and team retrospectives: what lasts, what fades, what has never been tested, and where a private log turns into surveillance.">
+  <link rel="stylesheet" href="/assets/css/case-study.css">
+  <style>
+    .cv-h{margin:0;font-weight:500;font-size:17px;line-height:1.35;color:var(--white)}
+    .cv-grid{display:grid;grid-template-columns:5fr 7fr;gap:28px;margin-top:18px}
+    .cv-p{min-width:0}
+    .cv-p+.cv-p{padding-left:28px;border-left:1px solid var(--hair)}
+    .cv p{margin:0}
+    .cv .cv-k,.cv-note .cv-k{font-weight:500;font-size:12px;line-height:1;letter-spacing:.15em;text-transform:uppercase;color:var(--tert)}
+    .cv .cv-t{margin-top:8px;font-weight:500;font-size:15px;line-height:1.35;color:var(--white)}
+    .cv-col{display:grid;gap:20px;margin-top:16px}
+    .cv-s{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 8px;border-radius:10px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.25;text-align:center;color:var(--white)}
+    .cv-s:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:-17px;margin-left:-4px;font-size:13px;line-height:1;color:var(--muted)}
+    .cv-s.cv-w{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--fill-accent)}
+    .cv-s.cv-a{box-shadow:inset 0 0 0 1.5px var(--cyan);color:var(--cyan-pale)}
+    .cv-tracks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+    .cv-track{min-width:0}
+    .cv .cv-tk{margin-top:12px;font-size:13px;line-height:1.3;color:var(--muted)}
+    .cv .cv-band{margin-top:16px;padding:8px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.4;text-align:center;color:var(--ink)}
+    .cv .cv-band.cv-a{box-shadow:inset 0 0 0 1.5px var(--cyan);color:var(--cyan-pale)}
+    .cv-list{display:grid;gap:6px;margin-top:14px}
+    .cv-list p{position:relative;padding-left:14px;font-size:13px;line-height:1.4}
+    .cv-list p::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%}
+    .cv-gap p{color:var(--accent)}
+    .cv-gap p::before{background:var(--accent)}
+    .cv-ai p{color:var(--cyan-hi)}
+    .cv-ai p::before{background:var(--cyan)}
+    .cv-cap{font-size:14px;line-height:1.5;color:var(--tert)}
+    .cv-note{margin-top:24px;padding:20px 24px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--hair)}
+    .cv-note p{margin:0;font-size:16px;line-height:1.56}
+    .cv-note p+p{margin-top:12px}
+    @media (max-width:1000px){
+      .cv-grid{grid-template-columns:1fr}
+      .cv-p+.cv-p{padding-left:0;padding-top:24px;border-left:0;border-top:1px solid var(--hair)}
+    }
+    @media (max-width:420px){
+      .cv-tracks{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="home" href="/">← Stephen Groff</a>
+    <a href="/#case-studies">Case Studies</a>
+  </header>
+
+  <main id="main">
+    <div class="dz">
+      <div class="dz-h">
+        <div class="ey"><span class="k">Telemetry Debrief · Case study</span></div>
+        <h1>Closing the Loop: The Long-Term Value of Private Workday Reflection vs. Team Retrospectives</h1>
+        <p class="lede">Journals and team retrospectives make the same promise: write down what happened and you will do better later. This review checks that promise against the evidence, and marks what lasts, what fades and what has never been tested.</p>
+        <p class="meta">Evidence review · November 2026 · 76 sources · about 18 min read</p>
+      </div>
+
+      <div class="dz-p">
+        <div class="pa">
+          <p class="gk"><span class="k">Problem</span></p>
+          <p>People and teams treat writing things down as the goal. The measured benefits of writing are small and fade within months, and this review found no study that follows a daily work log for three months with a work outcome.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Approach</span></p>
+          <p>An evidence review of five questions, using meta-analyses, randomized trials, field studies, product documentation and legal texts. Every figure was re-checked against its source text.</p>
+        </div>
+        <div class="pa">
+          <p class="gk"><span class="k">Result</span></p>
+          <p>A corrected thesis, a before-and-after diagram, four design rules graded by evidence, and operating rules for a private log, a monthly review and a team retrospective.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside aria-label="Table of contents">
+        <nav>
+          <span class="k">Contents</span>
+          <ul>
+            <li><a href="#sec-1">1. The core tension</a></li>
+            <li><a href="#sec-2">2. Current reality</a></li>
+            <li><a href="#sec-3">3. The blind spot</a></li>
+            <li><a href="#sec-4">4. The transformation</a></li>
+            <li><a href="#sec-5">5. Conclusion and operating rules</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article>
+        <section id="sec-1">
+          <h2>1. The core tension: why we write things down at work</h2>
+          <p>Knowledge work runs on reflection rituals: a private notebook, an end-of-day log, a team retrospective every two weeks. Each one rests on the same promise. Write down what happened today, and you will work better later.</p>
+          <p>Writing down what went wrong on a Tuesday afternoon feels productive in the moment. This review asks a harder question: does it change how a person or a team works six months later?</p>
+          <p>The answer depends on separating two acts. <strong>Logging</strong> captures events. <strong>Closing the loop</strong> means a pattern is found and a behaviour or a process changes. Most of the research tests the first act. The value sits in the second.</p>
+
+          <h3>How to read the evidence</h3>
+          <ul>
+            <li><strong>Cause.</strong> Only randomized experiments show cause. Surveys and case studies show that two things occur together.</li>
+            <li><strong>Size.</strong> An effect of about 0.2 is small, 0.5 is moderate and 0.8 is large.</li>
+            <li><strong>Long-term.</strong> In this research, long-term means weeks to months. The typical journaling experiment is three or four writing sessions, followed for about three months <sup><a href="#src-1" aria-label="Source 1">1</a></sup>.</li>
+            <li><strong>Interest.</strong> Vendor figures are labeled as such. A company that sells a retrospective tool has a reason to show that retrospectives need a tool.</li>
+            <li><strong>Not found.</strong> "Not found" means this review did not find it. It does not mean the study does not exist.</li>
+          </ul>
+        </section>
+
+        <section id="sec-2">
+          <h2>2. Current reality: what the evidence shows</h2>
+
+          <h3>Personal journaling: small gains that fade</h3>
+          <p>The largest review covers 146 randomized experiments in which people wrote about personal topics, usually for at least 15 minutes on three or more days. The average effect is r = .075, below the level usually called small <sup><a href="#src-1" aria-label="Source 1">1</a></sup>.</p>
+          <p>The gain shrinks with time. Experiments that measured outcomes within a month found r = .111. Experiments that waited a month or longer found r = .064. For psychological health the two figures are .110 and .035 <sup><a href="#src-1" aria-label="Source 1">1</a></sup>.</p>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Outcome</th><th>Design</th><th>Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Outcome">Depressive symptoms <sup><a href="#src-2" aria-label="Source 2">2</a></sup></td><td data-h="Design">Meta-analysis, 39 randomized trials, 4,009 healthy adults</td><td data-h="Result">A very small effect right after writing. No significant effect at the first follow-up (6.4 months on average) or the second (15.6 months)</td></tr>
+                <tr><td data-h="Outcome">Depression, anxiety and stress <sup><a href="#src-3" aria-label="Source 3">3</a></sup></td><td data-h="Design">Meta-analysis, 31 randomized trials, 4,012 participants</td><td data-h="Result">A small effect (g = -0.12) that appeared at follow-up</td></tr>
+                <tr><td data-h="Outcome">Depression severity <sup><a href="#src-4" aria-label="Source 4">4</a></sup></td><td data-h="Design">Randomized, 68 first-year students</td><td data-h="Result">Lower at 2 months. No difference at 4 or 6 months</td></tr>
+                <tr><td data-h="Outcome">Working memory <sup><a href="#src-5" aria-label="Source 5">5</a> <a href="#src-6" aria-label="Source 6">6</a></sup></td><td data-h="Design">Randomized, 71 and 104 students</td><td data-h="Result">Gains 7 weeks and 5 weeks after writing about stressful experiences. No later follow-up</td></tr>
+                <tr><td data-h="Outcome">Well-being of habitual diary keepers <sup><a href="#src-7" aria-label="Source 7">7</a></sup></td><td data-h="Design">One-time survey, 177 female students</td><td data-h="Result">Diary keepers reported lower well-being than non-keepers. A one-time survey cannot show cause</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The two meta-analyses on lasting effects disagree: one finds none, the other a small delayed one. Neither finds a large one.</p>
+          <p>Three gaps matter for anyone who journals for the long run:</p>
+          <ul>
+            <li><strong>No long-run study.</strong> This review found no study that follows adults who journal for years. The evidence is short experiments, mostly with students and patients.</li>
+            <li><strong>No learning outcome.</strong> No journaling study found here measures how well people learn a task.</li>
+            <li><strong>No test of review.</strong> No trial compares a journal that is re-read with one that is not.</li>
+          </ul>
+          <p>One pattern points toward closing the loop. Writers who used more cause and insight words improved more <sup><a href="#src-5" aria-label="Source 5">5</a> <a href="#src-8" aria-label="Source 8">8</a></sup>. That is a correlation among writers. No trial shows that instructing people to write that way produces the gain.</p>
+
+          <h3>Individual workday reflection: one strong result, never replicated</h3>
+          <p>The best-known result comes from a Wipro technical-support centre in India. Batches of new hires either spent the last 15 minutes of each training day writing down the day's key lessons, or spent those minutes on more practice <sup><a href="#src-9" aria-label="Source 9">9</a></sup>.</p>
+          <p>The 56 trainees who reflected scored 71.5 out of 100 on the final training test. The 45 who practised scored 54.4. In their first month on the job the reflection group was also more likely to get top customer ratings, and that difference was gone after the first month <sup><a href="#src-9" aria-label="Source 9">9</a></sup>.</p>
+          <p>Five caveats apply:</p>
+          <ul>
+            <li><strong>Status.</strong> It is a working paper, first posted in 2014 and revised in 2023. No peer-reviewed publication and no independent replication were found.</li>
+            <li><strong>Versions.</strong> The versions differ. The 2014 text reports three groups and a comparison group that had a normal training day. The later text read for this review reports two groups, with the comparison group practising. The 2023 revision could not be opened.</li>
+            <li><strong>Assignment.</strong> Whole batches of 10 to 25 trainees were assigned, not individuals.</li>
+            <li><strong>People and outcome.</strong> The participants were new hires in training, and the main outcome is a test score. The on-the-job difference lasted one month.</li>
+            <li><strong>Integrity.</strong> A Harvard Business School investigation found research misconduct by co-author Francesca Gino in other papers, and Harvard revoked her tenure in 2025. She denies wrongdoing <sup><a href="#src-10" aria-label="Source 10">10</a> <a href="#src-11" aria-label="Source 11">11</a></sup>. No public finding names this paper, and it has not been retracted.</li>
+          </ul>
+          <p>Other trials of individual work reflection are smaller in effect:</p>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Practice</th><th>Design</th><th>Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Practice">End-of-day achievement diary in an app <sup><a href="#src-12" aria-label="Source 12">12</a></sup></td><td data-h="Design">Randomized, 600 workers in Japan, two weeks</td><td data-h="Result">Work engagement rose by d = 0.11, an estimate whose range includes zero. 64% of the diary group opened the app at least once</td></tr>
+                <tr><td data-h="Practice">End-of-workday positive reflection <sup><a href="#src-13" aria-label="Source 13">13</a></sup></td><td data-h="Design">Field study with an intervention, three weeks</td><td data-h="Result">Lower stress and better health that evening</td></tr>
+                <tr><td data-h="Practice">Daily reflection with goal-setting <sup><a href="#src-14" aria-label="Source 14">14</a></sup></td><td data-h="Design">52 software developers, two to three weeks, no control group</td><td data-h="Result">40 of the 50 who answered reported changing their behaviour. 40% wanted to continue daily and 44% weekly</td></tr>
+                <tr><td data-h="Practice">Daily diary with a team prompt <sup><a href="#src-15" aria-label="Source 15">15</a></sup></td><td data-h="Design">48 developers at one company, about nine weeks</td><td data-h="Result">Self-rated productivity 1.7% higher. No change in well-being</td></tr>
+                <tr><td data-h="Practice">Reflective writing about coping <sup><a href="#src-16" aria-label="Source 16">16</a></sup></td><td data-h="Design">Randomized, 254 ministry workers, followed for 6 months</td><td data-h="Result">Self-reported resilience improved more than with descriptive writing</td></tr>
+                <tr><td data-h="Practice">Morning reflection on yesterday's errors or successes <sup><a href="#src-17" aria-label="Source 17">17</a></sup></td><td data-h="Design">Randomized field experiment, 102 employees, 10 days</td><td data-h="Result">Reflecting on errors lowered exploration that day and raised shame. Reflecting on successes raised exploration</td></tr>
+                <tr><td data-h="Practice">Reflection in a work simulation <sup><a href="#src-18" aria-label="Source 18">18</a></sup></td><td data-h="Design">Two experiments, 640 and 488 participants</td><td data-h="Result">Reflection with feedback beat feedback alone. Reflection without feedback did not improve performance</td></tr>
+                <tr><td data-h="Practice">Reflection against extra practice in an 8-minute coding lesson <sup><a href="#src-19" aria-label="Source 19">19</a></sup></td><td data-h="Design">Randomized, about 300 adults</td><td data-h="Result">Reflection "never improved performance on any measure" and cut practice by 40%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The pattern is consistent: small effects, mostly self-reported, measured within weeks. This review found no study that follows a daily work log for three months or more and measures a work outcome.</p>
+          <p>The claim that an end-of-day review beats the same time spent working rests on one unreplicated working paper with trainees. The coding experiment points the other way when time is short and the task is new.</p>
+
+          <h3>Team retrospectives: strong evidence for debriefs, none for the meeting itself</h3>
+          <p>The strongest performance evidence in this review belongs to team debriefs. A meta-analysis of 46 samples puts the gain at d = 0.67 <sup><a href="#src-20" aria-label="Source 20">20</a></sup>. A meta-analysis of 61 studies of after-action reviews puts it at d = 0.79 <sup><a href="#src-21" aria-label="Source 21">21</a></sup>.</p>
+          <p>Those debriefs were facilitated, ran about three sessions on average, and were studied mostly in simulations and training. Private writing is excluded by definition: in that research, keeping a diary for self-reflection does not count as a debrief <sup><a href="#src-20" aria-label="Source 20">20</a></sup>.</p>
+          <p>The sprint retrospective is the everyday version. The Scrum Guide gives its purpose as "to plan ways to increase quality and effectiveness" and wants the most impactful improvements "addressed as soon as possible". It sets no owners, no deadlines and no tracking <sup><a href="#src-22" aria-label="Source 22">22</a></sup>.</p>
+          <p>No study found here compares teams that hold retrospectives with teams that do not. In a survey of 4,940 professionals in 1,978 Scrum teams, continuous improvement was linked to responsiveness and only indirectly to team effectiveness. Retrospective quality was one of five parts of that measure, and the survey was taken at one point in time <sup><a href="#src-23" aria-label="Source 23">23</a></sup>.</p>
+          <p>What happens to the actions is where the evidence thins out:</p>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Finding</th><th>Source type</th><th>Detail</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Finding">37 retrospectives over almost three years in one organization <sup><a href="#src-24" aria-label="Source 24">24</a></sup></td><td data-h="Source type">Peer-reviewed case study</td><td data-h="Detail">Discussions kept returning. Cause analysis dealt with visible symptoms. Estimation accuracy did not improve despite repeated corrective actions</td></tr>
+                <tr><td data-h="Finding">10 retrospectives from two teams in one large project <sup><a href="#src-25" aria-label="Source 25">25</a></sup></td><td data-h="Source type">Peer-reviewed case study</td><td data-h="Detail">109 recorded items and 36 action items. The researchers could not tell how many actions were carried out</td></tr>
+                <tr><td data-h="Finding">Six Scrum teams in three companies <sup><a href="#src-26" aria-label="Source 26">26</a></sup></td><td data-h="Source type">Action research</td><td data-h="Detail">Teams cut back on retrospectives because of "unproductive discussions on recurring problems that were beyond the control of the team"</td></tr>
+                <tr><td data-h="Finding">Usage data from a retrospective tool <sup><a href="#src-27" aria-label="Source 27">27</a></sup></td><td data-h="Source type">Vendor data</td><td data-h="Detail">Teams completed 40 to 50% of action items, and 65% after the tool began surfacing unfinished ones</td></tr>
+                <tr><td data-h="Finding">Survey of over 275 practitioners <sup><a href="#src-28" aria-label="Source 28">28</a> <a href="#src-29" aria-label="Source 29">29</a></sup></td><td data-h="Source type">Vendor survey</td><td data-h="Detail">48% listed topics the team cannot solve as a challenge. 44% listed people not feeling comfortable speaking up. 97% created action items and 12% always set deadlines</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>No peer-reviewed study measures the share of retrospective actions that get done, and none links that share to delivery. Two common claims therefore have no evidence behind them here: that teams which close their action items deliver better over time, and that a retrospective with no follow-through is worse than no retrospective.</p>
+        </section>
+
+        <section id="sec-3">
+          <h2>3. The blind spot: where reflection fails</h2>
+
+          <h3>Venting and rumination</h3>
+          <p>Venting does not reduce anger. Across 154 studies with 10,189 participants, activities that lower arousal, such as meditation and relaxation, reduced anger (g = -0.63). Activities that raise arousal, such as jogging, had no effect (g = -0.02) <sup><a href="#src-30" aria-label="Source 30">30</a></sup>. None of the activities was writing, so this result covers venting, not journals.</p>
+          <p>For writing, the form of the entry decides the outcome:</p>
+          <ul>
+            <li><strong>Feelings only.</strong> 122 students journaled for a month. Those who wrote about their emotions alone reported more severe illness symptoms than those who wrote about thoughts and emotions together <sup><a href="#src-31" aria-label="Source 31">31</a></sup>.</li>
+            <li><strong>Feelings with thoughts.</strong> 100 participants wrote for four days about an unfair experience at work. Writing about both emotions and thoughts left them less angry than writing about emotions only <sup><a href="#src-32" aria-label="Source 32">32</a></sup>.</li>
+            <li><strong>People already ruminating.</strong> Among 90 recently separated adults, those still searching for meaning did worse after expressive writing than after neutral writing. Giving the writing a story structure did not protect them <sup><a href="#src-33" aria-label="Source 33">33</a></sup>. In a second sample of 109, story-structured writing lowered heart rate months later and free writing did not <sup><a href="#src-34" aria-label="Source 34">34</a></sup>.</li>
+            <li><strong>Asking why.</strong> 155 and 133 students recalled an event that made them angry. Asking why from a step back left them less angry than asking why from inside the memory <sup><a href="#src-35" aria-label="Source 35">35</a></sup>. This was a recall task, not a writing trial.</li>
+            <li><strong>Errors only.</strong> Employees who began the day reflecting on yesterday's errors explored less and felt more shame <sup><a href="#src-17" aria-label="Source 17">17</a></sup>.</li>
+          </ul>
+          <p>Structure helps less than it seems. Across the 146 experiments, instructions that pushed writers to analyse did not produce larger effects, though only six experiments used them. Specific instructions with directed questions did help psychological health <sup><a href="#src-1" aria-label="Source 1">1</a></sup>. No trial has tested a "what happened, why, what changes" prompt in working adults.</p>
+          <p>This review found no trial or long-run study that links unstructured reflection to burnout.</p>
+          <p>The best-supported element is a plan for unfinished work. In a sleep laboratory, 57 adults who spent five minutes writing a to-do list fell asleep in 15.8 minutes, against 25.1 minutes for those who listed what they had finished <sup><a href="#src-36" aria-label="Source 36">36</a></sup>. Across six experiments, a specific plan for an unfinished goal removed the intrusive thoughts about it <sup><a href="#src-37" aria-label="Source 37">37</a></sup>. Among employees, planning where, when and how unfinished goals would be completed helped them detach from work, mainly those who usually struggle to switch off <sup><a href="#src-38" aria-label="Source 38">38</a></sup>.</p>
+
+          <h3>Silence in the room</h3>
+          <p>In interviews with 40 employees, 34 had at least once felt unable to raise an issue with their bosses. The most common reason was fear of being labeled negatively (30%). A quarter gave futility: speaking up would change nothing <sup><a href="#src-39" aria-label="Source 39">39</a></sup>.</p>
+          <p>How the manager behaves matters. Among 3,149 employees and 223 managers of a restaurant chain, managers' openness was related to employees speaking up with improvements, and the link ran through the employees' sense of psychological safety <sup><a href="#src-40" aria-label="Source 40">40</a></sup>. Across 51 work teams in one manufacturer, psychological safety went with team learning behaviour <sup><a href="#src-41" aria-label="Source 41">41</a></sup>. The research on psychological safety now spans 136 samples and over 22,000 people <sup><a href="#src-42" aria-label="Source 42">42</a></sup>.</p>
+          <p>The setting matters too. In five studies, managers were less willing to act on ideas raised in public, such as in a team meeting, than on ideas raised one-to-one <sup><a href="#src-43" aria-label="Source 43">43</a></sup>.</p>
+          <p>Inside retrospectives the evidence is thin and mixed. 62 practitioners rated the retrospective the Scrum event most conducive to speaking up, at 4.3 out of 5 <sup><a href="#src-44" aria-label="Source 44">44</a></sup>. In the vendor survey above, 44% listed discomfort speaking up as a challenge <sup><a href="#src-28" aria-label="Source 28">28</a></sup>. In a set of case studies, "Not Speaking Up" appeared in four team cases and "All Talk-No Action" in three <sup><a href="#src-45" aria-label="Source 45">45</a></sup>.</p>
+          <p>Anonymity changes volume, not quality. Across 12 studies of anonymous group decision systems, anonymity brought more contributions, especially critical ones, and no better decisions <sup><a href="#src-46" aria-label="Source 46">46</a></sup>.</p>
+          <p>Two gaps remain. No study measures what people say in a retrospective with and without a manager present. And the claim that people blame safe external factors has no direct evidence: teams do keep returning to problems beyond their control, which can be an honest diagnosis.</p>
+
+          <h3>Retrospective theater and the unread archive</h3>
+          <p>The nearest research on follow-through concerns employee surveys. A review of 53 records finds follow-up "oftentimes neglected in practice" and results that are "rather mixed" <sup><a href="#src-47" aria-label="Source 47">47</a></sup>.</p>
+          <p>In one company's data described in that review, employees who reported that results were shared and acted on rated every item more favourably, in every year <sup><a href="#src-47" aria-label="Source 47">47</a></sup>. That compares action with no action. Nothing in the review compares a survey with no follow-up against no survey at all.</p>
+          <p>Futility offers a plausible mechanism. If people stay silent because nothing changes, then logged problems that go nowhere teach a team to stop raising them. That link is an inference. No study tests it in retrospectives.</p>
+          <p>The archive is its own failure. Digital memorabilia that people save are rarely opened again, though that finding covers photos and video, not journals <sup><a href="#src-48" aria-label="Source 48">48</a></sup>. Among 136 bank employees who reflected twice a week for eight weeks, those who could see their earlier reflections wrote more of them <sup><a href="#src-49" aria-label="Source 49">49</a></sup>. Whether reviewing old entries improves judgement is untested.</p>
+          <p>Most habits do not last long enough to build an archive:</p>
+          <ul>
+            <li><strong>Apps.</strong> Across 93 mental-health apps, a median of 3.3% of users still opened the app on day 30. For tracker and diary apps the figure was 6.1% <sup><a href="#src-50" aria-label="Source 50">50</a></sup>.</li>
+            <li><strong>Programs.</strong> Of 228 health-care workers who started a daily "three good things" exercise, 127 completed the one-month assessment <sup><a href="#src-51" aria-label="Source 51">51</a></sup>.</li>
+            <li><strong>Frequency.</strong> In one six-week study with students, counting blessings once a week raised well-being and doing it three times a week did not <sup><a href="#src-52" aria-label="Source 52">52</a></sup>.</li>
+            <li><strong>Length.</strong> In one experiment, writing for two minutes on each of two days was followed by fewer health complaints four to six weeks later <sup><a href="#src-53" aria-label="Source 53">53</a></sup>.</li>
+          </ul>
+
+          <h3>The surveillance boundary</h3>
+          <p>Electronic monitoring does not buy performance. A meta-analysis of 94 samples found "no evidence that EPM improves worker performance" and found monitoring associated with more stress <sup><a href="#src-54" aria-label="Source 54">54</a></sup>. A second, of 70 samples, found slightly lower job satisfaction, slightly higher stress and no relationship with performance <sup><a href="#src-55" aria-label="Source 55">55</a></sup>.</p>
+          <p>Privacy can raise output. In a field experiment at a phone factory in China, "even a modest increase in group-level privacy sustainably and significantly improves line performance" <sup><a href="#src-56" aria-label="Source 56">56</a></sup>. In a US survey of 2,515 workers, those who were monitored more often reported feeling micromanaged (51% against 33%) and emotionally exhausted (39% against 22%) <sup><a href="#src-57" aria-label="Source 57">57</a></sup>.</p>
+          <p>A monitored keyboard is not the same thing as a journal a manager can read, and no trial compares a private work log with a manager-readable one. In the closest experiment, 165 students wrote about unresolved stress. Writing that was handed to researchers reduced depression more than writing kept private <sup><a href="#src-58" aria-label="Source 58">58</a></sup>. A researcher holds no power over the writer. A manager does.</p>
+          <p>So the claim that manager visibility destroys candor is an inference from the monitoring and silence research. It is not a tested result.</p>
+          <p>The products already exist on both sides of the line:</p>
+          <ul>
+            <li><strong>Dailybot.</strong> Dailybot turns check-in answers into AI summaries of blockers, sentiment and themes for team leaders. The summary flags language that suggests frustration and links back to individual answers <sup><a href="#src-59" aria-label="Source 59">59</a></sup>.</li>
+            <li><strong>Geekbot.</strong> Ask Geekbot answers questions such as what a named person has worked on this month and how team sentiment is trending. Any member of a standup can query the reports in it <sup><a href="#src-60" aria-label="Source 60">60</a></sup>.</li>
+            <li><strong>15Five.</strong> 15Five check-ins are visible up the manager chain by default, and that hierarchy cannot be switched off <sup><a href="#src-61" aria-label="Source 61">61</a></sup>. Its AI-Assisted Reviews, in beta, draft review answers from evidence that can include check-ins. A person chooses the ratings and submits the review <sup><a href="#src-62" aria-label="Source 62">62</a></sup>.</li>
+            <li><strong>Lattice.</strong> The Lattice AI Agent in 1:1s writes a meeting summary, action items and coaching insights after each one-to-one. Managers can draw on that record when they write reviews <sup><a href="#src-63" aria-label="Source 63">63</a></sup>.</li>
+            <li><strong>Microsoft Viva Insights.</strong> Personal insights are visible only to the individual. Manager insights are aggregated, de-identified and need a team of at least five <sup><a href="#src-64" aria-label="Source 64">64</a></sup>. Microsoft removed user names from Productivity Score in December 2020 <sup><a href="#src-65" aria-label="Source 65">65</a></sup>.</li>
+            <li><strong>Slack AI and Microsoft 365 Copilot.</strong> Both summarize only what the person asking can already open <sup><a href="#src-66" aria-label="Source 66">66</a> <a href="#src-67" aria-label="Source 67">67</a></sup>. A manager who can open a channel can summarize it.</li>
+            <li><strong>Day One.</strong> Day One encrypts journals end to end. The key stays on the writer's device and the company cannot read the entries <sup><a href="#src-68" aria-label="Source 68">68</a></sup>. Its opt-in AI features process entries outside that encryption <sup><a href="#src-69" aria-label="Source 69">69</a></sup>.</li>
+          </ul>
+          <p>The law draws a similar line. The EU AI Act bans AI systems that infer emotions at work from biometric data, and that ban has applied since 2 February 2025 <sup><a href="#src-70" aria-label="Source 70">70</a></sup>. Under the Commission's non-binding guidance, inferring emotion from the content of written text falls outside the ban, and inferring it from typing patterns falls inside <sup><a href="#src-71" aria-label="Source 71">71</a></sup>.</p>
+          <p>AI systems intended to monitor and evaluate people at work are classed as high-risk, and those rules apply from 2 December 2027 <sup><a href="#src-70" aria-label="Source 70">70</a> <a href="#src-72" aria-label="Source 72">72</a></sup>. UK guidance requires employers to be clear about their purpose and to choose the least intrusive means <sup><a href="#src-73" aria-label="Source 73">73</a></sup>.</p>
+          <p>On a plain reading, a log that only its writer reads sits outside these rules, and the same log summarized for a manager's evaluation sits inside them. That is this review's reading, not a regulator's ruling.</p>
+        </section>
+
+        <section id="sec-4">
+          <h2>4. The transformation: closed-loop execution diagnostics</h2>
+          <p>The design below is built from the evidence above. It has not been tested as a whole, and each rule carries its own grade: tested, inferred, untested or practitioner advice.</p>
+          <div class="cv" role="img" aria-label="Before and after diagram. Before: open-loop reflection. Four steps run downward: free venting or a retrospective people sit through; guarded talk in front of the boss; entries and actions filed with no owner; the same problems return next month. Four documented problems are marked in orange: venting does not reduce anger; 34 of 40 employees had held back an issue from a boss; teams completed 40 to 50% of retrospective actions in one vendor's data; journaling gains fade within months. After: closed-loop execution diagnostics, with two tracks marked in cyan. Track 1 is a private log of about three minutes: friction, then the cause seen from a step back, then tomorrow's change with open work parked, then a monthly scan for repeats. Track 2 is the team retrospective: system-level signals only, then one or two owned changes, then a check as the first item next time. Between the tracks: the writer chooses what crosses over, and raw entries never do. Tested parts: writing thoughts with feelings, written plans for open work, facilitated debriefs. Untested parts: the monthly scan, the cap on actions, and the loop as a whole." style="background: var(--panel); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 16px; padding: 24px; margin-top: 24px;">
+            <p class="cv-h">Before and after: where the loop breaks, and how it closes</p>
+            <div class="cv-grid">
+              <div class="cv-p">
+                <p class="cv-k">Before</p>
+                <p class="cv-t">Open-loop reflection</p>
+                <div class="cv-col">
+                  <span class="cv-s cv-w">Free venting, or a retro people sit through</span>
+                  <span class="cv-s cv-w">Guarded talk in front of the boss</span>
+                  <span class="cv-s cv-w">Entries and actions filed, no owner</span>
+                  <span class="cv-s cv-w">The same problems return next month</span>
+                </div>
+                <div class="cv-list cv-gap">
+                  <p>Venting does not reduce anger</p>
+                  <p>34 of 40 employees had held back an issue from a boss</p>
+                  <p>Teams completed 40 to 50% of actions in one vendor's data</p>
+                  <p>Journaling gains fade within months</p>
+                </div>
+              </div>
+              <div class="cv-p">
+                <p class="cv-k">After</p>
+                <p class="cv-t">Closed-loop execution diagnostics</p>
+                <div class="cv-tracks">
+                  <div class="cv-track">
+                    <p class="cv-tk">Track 1: private log, 3 minutes</p>
+                    <div class="cv-col">
+                      <span class="cv-s cv-a">Friction</span>
+                      <span class="cv-s cv-a">Cause, from a step back</span>
+                      <span class="cv-s cv-a">Tomorrow's change, open work parked</span>
+                      <span class="cv-s cv-a">Monthly scan for repeats</span>
+                    </div>
+                  </div>
+                  <div class="cv-track">
+                    <p class="cv-tk">Track 2: team retrospective</p>
+                    <div class="cv-col">
+                      <span class="cv-s cv-a">System-level signals only</span>
+                      <span class="cv-s cv-a">One or two owned changes</span>
+                      <span class="cv-s cv-a">Checked first next time</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="cv-band cv-a">The writer chooses what crosses over. Raw entries never do.</p>
+                <div class="cv-list cv-ai">
+                  <p>Tested: thoughts with feelings, written plans, facilitated debriefs</p>
+                </div>
+                <div class="cv-list cv-gap">
+                  <p>Untested: the monthly scan, the cap on actions, the loop as a whole</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="cv-cap">Orange marks documented failure points. Cyan marks the target practice. The grades under the diagram show which parts have been tested.</p>
+
+          <h3>Four design rules</h3>
+          <ol>
+            <li><strong>Separate private candor from public process.</strong> The log stays with its writer. Only system-level blockers go to the team, and the writer chooses them. <strong>Grade: inferred.</strong> It follows from the silence and monitoring research. No trial compares a private log with a shared one.</li>
+            <li><strong>Replace venting with specific prompts.</strong> What happened. Why, seen from a step back. What changes tomorrow. What is still open, and when it will be picked up. <strong>Grade: partly tested.</strong> Thoughts with feelings beat feelings alone <sup><a href="#src-31" aria-label="Source 31">31</a> <a href="#src-32" aria-label="Source 32">32</a></sup>, specific instructions help <sup><a href="#src-1" aria-label="Source 1">1</a></sup>, a step back cools anger <sup><a href="#src-35" aria-label="Source 35">35</a></sup>, and a written plan lets people switch off <sup><a href="#src-36" aria-label="Source 36">36</a> <a href="#src-37" aria-label="Source 37">37</a> <a href="#src-38" aria-label="Source 38">38</a></sup>. The four-part prompt itself is untested.</li>
+            <li><strong>Build a review cadence.</strong> Scan past entries once a month for repeats. <strong>Grade: untested.</strong> Seeing earlier entries keeps people writing <sup><a href="#src-49" aria-label="Source 49">49</a></sup>, and a weekly rhythm outlasted a more frequent one <sup><a href="#src-52" aria-label="Source 52">52</a></sup>. Nothing shows that a monthly review improves judgement.</li>
+            <li><strong>Cap and own team actions.</strong> One or two changes per cycle, each with an owner and a date, checked first at the next retrospective. Close the ones that will never be done. <strong>Grade: practitioner advice.</strong> Google's postmortem guidance recommends closing stale actions <sup><a href="#src-74" aria-label="Source 74">74</a></sup>, and blame keeps people from raising problems at all <sup><a href="#src-75" aria-label="Source 75">75</a></sup>. If-then plans improved goal attainment by d = .65 across 94 tests <sup><a href="#src-76" aria-label="Source 76">76</a></sup>, but those tests concern how one person words a plan, not how many actions a team takes on.</li>
+          </ol>
+          <p>Two cautions come with rule 2. A person in acute distress can be worse off for writing about it <sup><a href="#src-33" aria-label="Source 33">33</a></sup>. And a log that records only errors lowers the next day's willingness to explore <sup><a href="#src-17" aria-label="Source 17">17</a></sup>, so each entry should also record one thing that went well.</p>
+
+          <h3>The protocol</h3>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Practice</th><th>Primary purpose</th><th>Failure mode</th><th>Privacy boundary</th><th>Required follow-through</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Practice">Private workday log</td><td data-h="Primary purpose">Close the day: one cause, one change, one plan for open work</td><td data-h="Failure mode">Venting, errors only, dropout within weeks</td><td data-h="Privacy boundary">Only the writer reads it. No summary of it goes to anyone else</td><td data-h="Required follow-through">The next entry checks yesterday's change</td></tr>
+                <tr><td data-h="Practice">Structured weekly synthesis</td><td data-h="Primary purpose">Decide what, if anything, goes to the team</td><td data-h="Failure mode">A curated account written for its reader</td><td data-h="Privacy boundary">The writer chooses the content and may send nothing</td><td data-h="Required follow-through">Each item is raised at the retrospective or dropped</td></tr>
+                <tr><td data-h="Practice">Team retrospective</td><td data-h="Primary purpose">Change one or two things in how the team works</td><td data-h="Failure mode">Recurring topics the team cannot fix, silence, actions nobody owns</td><td data-h="Privacy boundary">System-level issues only. Nothing feeds appraisal</td><td data-h="Required follow-through">An owner and a date per action. First agenda item next time. Issues outside the team go to a named manager</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cv-note">
+            <p class="cv-k">First-hand: MirrorLog</p>
+            <p>MirrorLog is the end-of-day log I built for my own workdays and started using in November 2026. It asks eight questions and takes about three minutes: two ratings, whether the top priority got done, what put the most pressure on me and how I responded, one thing that went well, what I learned or would do differently, how I showed up with others, and what is still open.</p>
+            <p>Entries are private to me. It runs Monday to Friday and keeps a week view and a searchable history. This is one person's practice, not evidence. It follows rules 1 and 2, and I have not measured whether it changes my work.</p>
+          </div>
+        </section>
+
+        <section id="sec-5">
+          <h2>5. Conclusion and practical takeaway: the reflection operating rules</h2>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Practice</th><th>Cadence</th><th>Primary benefit</th><th>Biggest failure mode</th><th>Rule to keep it honest</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-h="Practice">Daily private log</td><td data-h="Cadence">End of each workday, about three minutes</td><td data-h="Primary benefit">Switching off and a clearer next day. Tested for written plans. Small and short-lived for reflection</td><td data-h="Biggest failure mode">Rehearsing frustration, then stopping within a month</td><td data-h="Rule to keep it honest">End every entry with what changes tomorrow and what is parked. Never share raw entries</td></tr>
+                <tr><td data-h="Practice">Monthly archive review</td><td data-h="Cadence">Once a month, about 15 minutes</td><td data-h="Primary benefit">Spotting repeats. Untested</td><td data-h="Biggest failure mode">An archive nobody opens</td><td data-h="Rule to keep it honest">Write down one pattern and one change, or record that there was none</td></tr>
+                <tr><td data-h="Practice">Team retrospective</td><td data-h="Cadence">End of each work cycle</td><td data-h="Primary benefit">Team learning and performance. Tested for facilitated debriefs, not for retrospectives</td><td data-h="Biggest failure mode">The same topics, no owner, guarded talk</td><td data-h="Rule to keep it honest">Start by checking the last actions. Take on one or two owned changes. Escalate what the team cannot fix</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Where human judgment stays mandatory</h3>
+          <ul>
+            <li><strong>What leaves the log.</strong> The writer decides what goes from a private entry to the team. No summarizing tool should make that choice.</li>
+            <li><strong>Whether to write at all.</strong> For a person in acute distress, writing about it can make things worse <sup><a href="#src-33" aria-label="Source 33">33</a></sup>. Skipping the log is a valid entry.</li>
+            <li><strong>What the team can fix.</strong> Someone has to judge whether a recurring topic belongs to the team or to a named manager outside it.</li>
+            <li><strong>What counts as done.</strong> A closed action is a claim. The retrospective checks it against what changed.</li>
+          </ul>
+
+          <h3>Limits of this review</h3>
+          <ul>
+            <li><strong>Short studies.</strong> Most experiments ran for days or weeks, with follow-up of a few months. Almost nothing is known about effects beyond a year.</li>
+            <li><strong>Who was studied.</strong> Many samples are students, patients or trainees, not experienced staff.</li>
+            <li><strong>What was read.</strong> Several papers were read as abstracts only. The source list marks each one. The 2023 revision of the Wipro working paper could not be opened.</li>
+            <li><strong>Search.</strong> Searches were limited, and vendor documentation changes. Product facts were read on 30 November 2026.</li>
+          </ul>
+
+          <h3>Final verdict</h3>
+          <p>Journaling, at home or at work, does not compound on its own. Its measured benefits are small and fade within months. Team debriefs improve performance, but the everyday retrospective has never been tested against going without one.</p>
+          <p>Long-term value plausibly comes from three things together: personal reflection that stays private, retrospectives that produce one or two owned fixes, and a check that each fix happened. That combination is a design, not a finding.</p>
+          <p>The decisive study would follow teams for six months or more, compare a private log, a log plus retrospective, a retrospective alone and normal work, and measure an objective team outcome. Until it exists, the honest rule is to judge any reflection habit by what changed because of it.</p>
+        </section>
+        <section id="sources">
+          <h2>Sources</h2>
+          <ol class="src">
+            <li id="src-1"><a href="https://doi.org/10.1037/0033-2909.132.6.823"><span>Experimental disclosure and its moderators: a meta-analysis (Psychological Bulletin, 2006)</span> — doi.org</a></li>
+            <li id="src-2"><a href="https://doi.org/10.1111/cpsp.12224"><span>Effects of expressive writing on depressive symptoms: a meta-analysis (Clinical Psychology: Science and Practice, 2018)</span> — doi.org</a></li>
+            <li id="src-3"><a href="https://doi.org/10.1111/bjc.12408"><span>The delayed, durable effect of expressive writing on depression, anxiety and stress: a meta-analytic review of studies with long-term follow-ups (British Journal of Clinical Psychology, 2023)</span> — doi.org</a> — abstract read</li>
+            <li id="src-4"><a href="https://doi.org/10.1080/10615800902785608"><span>The durability of beneficial health effects associated with expressive writing (Anxiety, Stress &amp; Coping, 2009)</span> — doi.org</a> — abstract read</li>
+            <li id="src-5"><a href="https://doi.org/10.1037/0096-3445.130.3.520"><span>Expressive writing can increase working memory capacity (Journal of Experimental Psychology: General, 2001)</span> — doi.org</a> — abstract read</li>
+            <li id="src-6"><a href="https://doi.org/10.1348/135910707X252440"><span>Working memory capacity can be improved by expressive writing: a randomized experiment in a Japanese sample (British Journal of Health Psychology, 2008)</span> — doi.org</a> — abstract read</li>
+            <li id="src-7"><a href="https://doi.org/10.2466/pr0.103.2.619-621"><span>Diary keeping and well-being (Psychological Reports, 2008)</span> — doi.org</a> — abstract read</li>
+            <li id="src-8"><a href="https://doi.org/10.1037/0022-3514.72.4.863"><span>Linguistic predictors of adaptive bereavement (Journal of Personality and Social Psychology, 1997)</span> — doi.org</a> — abstract read</li>
+            <li id="src-9"><a href="https://doi.org/10.2139/ssrn.2414478"><span>Learning by Thinking: How Reflection Can Spur Progress Along the Learning Curve (Harvard Business School working paper 14-093)</span> — doi.org</a> — working paper, not peer reviewed; the copy archived in February 2023 was read</li>
+            <li id="src-10"><a href="https://www.wgbh.org/news/education-news/2025-05-25/in-extremely-rare-move-harvard-revokes-tenure-and-cuts-ties-with-star-business-professor"><span>In extremely rare move, Harvard revokes tenure and cuts ties with star business professor</span> — wgbh.org</a></li>
+            <li id="src-11"><a href="https://www.nbcnews.com/news/us-news/know-harvard-professor-francesca-gino-tenure-revoked-data-fraud-invest-rcna209219"><span>What to know about the Harvard professor whose tenure was revoked</span> — nbcnews.com</a></li>
+            <li id="src-12"><a href="https://doi.org/10.2196/55664"><span>Effects of a Smartphone-Based Positive Reflection Diary on Work Engagement Among Japanese Workers: Randomized Controlled Trial (JMIR mHealth and uHealth, 2025)</span> — doi.org</a></li>
+            <li id="src-13"><a href="https://doi.org/10.5465/amj.2011.0272"><span>Building positive resources: effects of positive events and positive reflection on work stress and health (Academy of Management Journal, 2013)</span> — doi.org</a> — abstract read</li>
+            <li id="src-14"><a href="https://doi.org/10.1109/TSE.2019.2938525"><span>Enabling Good Work Habits in Software Developers through Reflective Goal-Setting (IEEE Transactions on Software Engineering, 2021)</span> — doi.org</a></li>
+            <li id="src-15"><a href="https://doi.org/10.1145/3610184"><span>Cultivating a Team Mindset about Productivity with a Nudge: A Field Study in Hybrid Development Teams (Proceedings of the ACM on Human-Computer Interaction, 2023)</span> — doi.org</a></li>
+            <li id="src-16"><a href="https://doi.org/10.1002/smi.3311"><span>A randomized controlled trial comparing the effects of self-reflective writing focused on successful and unsuccessful coping experiences on resilience (Stress and Health, 2024)</span> — doi.org</a> — abstract read</li>
+            <li id="src-17"><a href="https://doi.org/10.1111/apps.70137"><span>How daily work reflection influences exploration behaviour: a randomised field experiment (Applied Psychology, 2026)</span> — doi.org</a> — abstract read</li>
+            <li id="src-18"><a href="https://doi.org/10.1016/j.obhdp.2009.05.003"><span>Reflection as a strategy to enhance task performance after feedback (Organizational Behavior and Human Decision Processes, 2009)</span> — doi.org</a> — abstract read</li>
+            <li id="src-19"><a href="https://doi.org/10.31234/osf.io/p3m2k_v1"><span>Benefit or Bottleneck? Assessing the Impact of Structured Reflection on Learning from AI-Driven Explanatory Feedback (PsyArXiv, 2026)</span> — doi.org</a> — preprint, not peer reviewed</li>
+            <li id="src-20"><a href="https://doi.org/10.1177/0018720812448394"><span>Do team and individual debriefs enhance performance? A meta-analysis (Human Factors, 2013)</span> — doi.org</a></li>
+            <li id="src-21"><a href="https://doi.org/10.1037/apl0000821"><span>A meta-analysis of the effectiveness of the after-action review (or debrief) and factors that influence its effectiveness (Journal of Applied Psychology, 2021)</span> — doi.org</a></li>
+            <li id="src-22"><a href="https://scrumguides.org/scrum-guide.html"><span>The Scrum Guide (2020)</span> — scrumguides.org</a></li>
+            <li id="src-23"><a href="https://doi.org/10.1145/3571849"><span>A Theory of Scrum Team Effectiveness (ACM Transactions on Software Engineering and Methodology, 2023)</span> — doi.org</a> — preprint read; the first author works for a Scrum training company</li>
+            <li id="src-24"><a href="https://doi.org/10.1007/s10664-016-9464-2"><span>Recurring opinions or productive improvements: what agile teams actually discuss in retrospectives (Empirical Software Engineering, 2017)</span> — doi.org</a></li>
+            <li id="src-25"><a href="https://arxiv.org/abs/1805.10310"><span>Learning in the Large: An Exploratory Study of Retrospectives in Large-Scale Agile Development (XP 2018; arXiv:1805.10310)</span> — arxiv.org</a></li>
+            <li id="src-26"><a href="https://doi.org/10.1007/s10664-021-10043-z"><span>Game-based Sprint retrospectives: multiple action research (Empirical Software Engineering, 2022)</span> — doi.org</a></li>
+            <li id="src-27"><a href="https://www.easyagile.com/blog/improve-sprint-retrospective-action-items"><span>Why Your Retrospective Isn&#x27;t Broken, But Your Follow-Through Might Be</span> — easyagile.com</a> — vendor&#x27;s own usage data; Easy Agile sells a retrospective tool</li>
+            <li id="src-28"><a href="https://www.infoq.com/news/2017/08/retrospectives-report/"><span>First Annual Retrospective Report Published</span> — infoq.com</a> — report on a vendor survey; Retrium sells retrospective software</li>
+            <li id="src-29"><a href="https://www.retrium.com/ultimate-guide-to-agile-retrospectives/the-one-about-follow-through"><span>The One About Follow-Through</span> — retrium.com</a> — vendor survey; Retrium sells retrospective software</li>
+            <li id="src-30"><a href="https://doi.org/10.1016/j.cpr.2024.102414"><span>A meta-analytic review of anger management activities that increase or decrease arousal: what fuels or douses rage? (Clinical Psychology Review, 2024)</span> — doi.org</a></li>
+            <li id="src-31"><a href="https://doi.org/10.1207/S15324796ABM2403_10"><span>Journaling about stressful events: effects of cognitive processing and emotional expression (Annals of Behavioral Medicine, 2002)</span> — doi.org</a> — abstract read</li>
+            <li id="src-32"><a href="https://doi.org/10.1037/a0013451"><span>Healing the wounds of organizational injustice: examining the benefits of expressive writing (Journal of Applied Psychology, 2009)</span> — doi.org</a> — abstract read</li>
+            <li id="src-33"><a href="https://doi.org/10.1177/2167702612469801"><span>Expressive writing can impede emotional recovery following marital separation (Clinical Psychological Science, 2013)</span> — doi.org</a></li>
+            <li id="src-34"><a href="https://doi.org/10.1097/PSY.0000000000000475"><span>Impact of narrative expressive writing on heart rate, heart rate variability, and blood pressure after marital separation (Psychosomatic Medicine, 2017)</span> — doi.org</a> — abstract read</li>
+            <li id="src-35"><a href="https://doi.org/10.1111/j.1467-9280.2005.01600.x"><span>When asking &quot;why&quot; does not hurt: distinguishing rumination from reflective processing of negative emotions (Psychological Science, 2005)</span> — doi.org</a></li>
+            <li id="src-36"><a href="https://doi.org/10.1037/xge0000374"><span>The effects of bedtime writing on difficulty falling asleep: a polysomnographic study comparing to-do lists and completed activity lists (Journal of Experimental Psychology: General, 2018)</span> — doi.org</a></li>
+            <li id="src-37"><a href="https://doi.org/10.1037/a0024192"><span>Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals (Journal of Personality and Social Psychology, 2011)</span> — doi.org</a></li>
+            <li id="src-38"><a href="https://doi.org/10.1111/joop.12137"><span>Successfully leaving work at work: the self-regulatory underpinnings of psychological detachment (Journal of Occupational and Organizational Psychology, 2016)</span> — doi.org</a> — abstract read</li>
+            <li id="src-39"><a href="https://doi.org/10.1111/1467-6486.00387"><span>An Exploratory Study of Employee Silence: Issues that Employees Don&#x27;t Communicate Upward and Why (Journal of Management Studies, 2003)</span> — doi.org</a> — authors&#x27; manuscript read</li>
+            <li id="src-40"><a href="https://doi.org/10.5465/amj.2007.26279183"><span>Leadership Behavior and Employee Voice: Is the Door Really Open? (Academy of Management Journal, 2007)</span> — doi.org</a> — abstract read</li>
+            <li id="src-41"><a href="https://doi.org/10.2307/2666999"><span>Psychological Safety and Learning Behavior in Work Teams (Administrative Science Quarterly, 1999)</span> — doi.org</a> — abstract read</li>
+            <li id="src-42"><a href="https://doi.org/10.1111/peps.12183"><span>Psychological Safety: A Meta-Analytic Review and Extension (Personnel Psychology, 2017)</span> — doi.org</a> — abstract read</li>
+            <li id="src-43"><a href="https://doi.org/10.1037/apl0000816"><span>Keeping it between us: managerial endorsement of public versus private voice (Journal of Applied Psychology, 2021)</span> — doi.org</a> — abstract read</li>
+            <li id="src-44"><a href="https://ceur-ws.org/Vol-4211/paper01.pdf"><span>Psychological Safety as a Perceived Outcome of Agile Practices: Evidence from Scrum Teams (CEUR Workshop Proceedings, 2026)</span> — ceur-ws.org</a></li>
+            <li id="src-45"><a href="https://arxiv.org/abs/1910.08763"><span>Towards Empirically Validated Remedies for Scrum Retrospective Headaches (HICSS 2020; arXiv:1910.08763)</span> — arxiv.org</a></li>
+            <li id="src-46"><a href="https://doi.org/10.1080/00140130050084978"><span>Social processes and group decision making: anonymity in group decision support systems (Ergonomics, 2000)</span> — doi.org</a></li>
+            <li id="src-47"><a href="https://doi.org/10.3389/fpsyg.2021.801073"><span>Following Up on Employee Surveys: A Conceptual Framework and Systematic Review (Frontiers in Psychology, 2021)</span> — doi.org</a></li>
+            <li id="src-48"><a href="https://doi.org/10.1145/1735223.1735243"><span>Beyond total capture: a constructive critique of lifelogging (Communications of the ACM, 2010)</span> — doi.org</a></li>
+            <li id="src-49"><a href="https://doi.org/10.1108/EBHRM-11-2019-0102"><span>Motivating reflection habits and raising employee awareness of learning (Evidence-based HRM, 2020)</span> — doi.org</a> — abstract read</li>
+            <li id="src-50"><a href="https://doi.org/10.2196/14567"><span>Objective User Engagement With Mental Health Apps: Systematic Search and Panel-Based Usage Analysis (Journal of Medical Internet Research, 2019)</span> — doi.org</a></li>
+            <li id="src-51"><a href="https://doi.org/10.1136/bmjopen-2018-022695"><span>Forty-five good things: a prospective pilot study of the Three Good Things well-being intervention in the USA for healthcare worker emotional exhaustion, depression, work-life balance and happiness (BMJ Open, 2019)</span> — doi.org</a></li>
+            <li id="src-52"><a href="https://doi.org/10.1037/1089-2680.9.2.111"><span>Pursuing happiness: the architecture of sustainable change (Review of General Psychology, 2005)</span> — doi.org</a></li>
+            <li id="src-53"><a href="https://doi.org/10.1348/135910707X250910"><span>Effects of (very) brief writing on health: the two-minute miracle (British Journal of Health Psychology, 2008)</span> — doi.org</a> — abstract read</li>
+            <li id="src-54"><a href="https://doi.org/10.1111/peps.12514"><span>A meta-analysis of the effects of electronic performance monitoring on work outcomes (Personnel Psychology, 2023)</span> — doi.org</a></li>
+            <li id="src-55"><a href="https://doi.org/10.1016/j.chbr.2022.100227"><span>The impact of electronic monitoring on employees&#x27; job satisfaction, stress, performance, and counterproductive work behavior: a meta-analysis (Computers in Human Behavior Reports, 2022)</span> — doi.org</a> — abstract read</li>
+            <li id="src-56"><a href="https://doi.org/10.1177/0001839212453028"><span>The Transparency Paradox: A Role for Privacy in Organizational Learning and Operational Control (Administrative Science Quarterly, 2012)</span> — doi.org</a> — abstract read</li>
+            <li id="src-57"><a href="https://www.apa.org/pubs/reports/work-in-america/2023-work-america-ai-monitoring"><span>2023 Work in America Survey: Artificial intelligence, monitoring technology, and psychological well-being</span> — apa.org</a> — survey by a professional association</li>
+            <li id="src-58"><a href="https://doi.org/10.1521/jscp.2007.26.3.362"><span>Written emotional disclosure: testing whether social disclosure matters (Journal of Social and Clinical Psychology, 2007)</span> — doi.org</a></li>
+            <li id="src-59"><a href="https://www.dailybot.com/academy/product/intelligence/smart-summaries/"><span>Smart summaries: how they work</span> — dailybot.com</a> — product documentation</li>
+            <li id="src-60"><a href="https://help.geekbot.com/en/articles/10571073-ask-geekbot-opt-in-documentation"><span>Ask Geekbot: Opt-in Documentation</span> — help.geekbot.com</a> — product documentation</li>
+            <li id="src-61"><a href="https://success.15five.com/hc/en-us/articles/50988786696475-Check-in-visibility-and-hierarchy-options-overview"><span>Check-in visibility and hierarchy: options overview</span> — success.15five.com</a> — product documentation</li>
+            <li id="src-62"><a href="https://success.15five.com/hc/en-us/articles/51336018236699-AI-Assisted-Reviews-Employee-Guide-Beta"><span>AI Assisted Reviews Employee Guide (Beta)</span> — success.15five.com</a> — product documentation</li>
+            <li id="src-63"><a href="https://lattice.com/blog/introducing-the-lattice-ai-agent-in-1-1s"><span>Introducing the Lattice AI Agent in 1:1s</span> — lattice.com</a> — product announcement</li>
+            <li id="src-64"><a href="https://learn.microsoft.com/en-us/viva/viva-privacy"><span>Understand how privacy works in Microsoft Viva</span> — learn.microsoft.com</a> — product documentation</li>
+            <li id="src-65"><a href="https://www.microsoft.com/en-us/copilot/blog/2020/12/01/our-commitment-to-privacy-in-microsoft-productivity-score/"><span>Our commitment to privacy in Microsoft Productivity Score</span> — microsoft.com</a> — company statement</li>
+            <li id="src-66"><a href="https://slack.com/help/articles/25076892548883-Guide-to-AI-features-in-Slack"><span>Guide to AI features in Slack</span> — slack.com</a> — product documentation</li>
+            <li id="src-67"><a href="https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy"><span>Data, Privacy, and Security for Microsoft 365 Copilot</span> — learn.microsoft.com</a> — product documentation</li>
+            <li id="src-68"><a href="https://dayoneapp.com/guides/day-one-sync/end-to-end-encryption-faq/"><span>End-to-End Encryption FAQ</span> — dayoneapp.com</a> — product documentation</li>
+            <li id="src-69"><a href="https://dayoneapp.com/guides/labs/ai-features/"><span>AI Features</span> — dayoneapp.com</a> — product documentation</li>
+            <li id="src-70"><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"><span>Regulation (EU) 2024/1689 (Artificial Intelligence Act), Articles 3(39) and 5(1)(f), Annex III point 4</span> — eur-lex.europa.eu</a></li>
+            <li id="src-71"><a href="https://ec.europa.eu/newsroom/dae/redirection/document/112367"><span>Commission Guidelines on prohibited artificial intelligence practices, C(2025) 5052 final</span> — ec.europa.eu</a> — non-binding guidance</li>
+            <li id="src-72"><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng"><span>Regulation (EU) 2026/1744 (Digital Omnibus on AI)</span> — eur-lex.europa.eu</a></li>
+            <li id="src-73"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/monitoring-workers/data-protection-and-monitoring-workers/"><span>Data protection and monitoring workers</span> — ico.org.uk</a> — regulator guidance, under review</li>
+            <li id="src-74"><a href="https://sre.google/static/pdf/login_spring17_09_lunney.pdf"><span>Postmortem Action Items: Plan the Work and Work the Plan (USENIX ;login:, 2017)</span> — sre.google</a> — practitioner guidance from Google</li>
+            <li id="src-75"><a href="https://sre.google/sre-book/postmortem-culture/"><span>Site Reliability Engineering, chapter 15: Postmortem Culture: Learning from Failure</span> — sre.google</a> — practitioner guidance from Google</li>
+            <li id="src-76"><a href="https://doi.org/10.1016/S0065-2601(06)38002-1"><span>Implementation Intentions and Goal Achievement: A Meta-analysis of Effects and Processes (Advances in Experimental Social Psychology, 2006)</span> — doi.org</a> — abstract read</li>
+          </ol>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Stephen Groff.</p>
+  </footer>
+</body>
+</html>

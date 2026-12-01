@@ -144,8 +144,8 @@
         "story": null,
         "caseStudy": {
           "name": "Execution Diagnostics",
-          "summary": "No shared end-of-day team log has been tested directly; private writing and team debriefs each have support.",
-          "href": "/case-studies/end-of-day-reflection/"
+          "summary": "Gains from journaling are small and fade within months. Team debriefs have the strongest evidence, and the loop between the two is untested.",
+          "href": "/case-studies/execution-diagnostics/"
         }
       }
     ]
