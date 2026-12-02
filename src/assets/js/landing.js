@@ -600,6 +600,12 @@
      and on load (the browser may also re-apply the fragment then), so land again until the visitor scrolls. */
   if (location.hash === '#builds' || location.hash === '#case-studies') { arriving = true; arrive('arrive'); }
   function reArrive() { if (arriving && !off()) arrive('arrive'); }
-  if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(reArrive, 0); });
+  if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(reArrive, 0); setTimeout(arrived, 2000); });
+  else setTimeout(arrived, 2000);
+  function arrived() { arriving = false; }
+  /* the browser can re-apply the fragment a moment after load (seen in Chromium on Linux), moving the page off the
+     landing. While arriving, a scroll the visitor didn't make lands again; a press (a scrollbar drag) ends it. */
+  window.addEventListener('scroll', function () { if (arriving && !flyRaf && Math.abs(window.scrollY - G.T) > 1) reArrive(); }, { passive: true });
+  window.addEventListener('pointerdown', arrived, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); reArrive(); });
 })();

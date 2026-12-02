@@ -275,6 +275,23 @@ test('arriving with /#builds lands with the tab row in view and the hero faded, 
   }
 });
 
+test('arriving: a late re-scroll by the browser (its fragment, after load) lands again', async () => {
+  for (const path of ['/#builds', '/#case-studies']) {
+    await withPage({ path }, async (page) => {
+      await page.waitForLoadState('load');
+      await page.waitForTimeout(300);
+      const t = await target(page);
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), t - 22);
+      await page.waitForTimeout(200);
+      assert.equal(await page.evaluate(() => window.scrollY), t, `${path}: back at the explorer`);
+      await page.waitForTimeout(2000);
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), t - 22);
+      await page.waitForTimeout(200);
+      assert.equal(await page.evaluate(() => window.scrollY), t - 22, `${path}: left alone 2 s after load`);
+    });
+  }
+});
+
 test('arriving with /#case-studies lands on the Case Studies tab with the tab row in view, without announcing', async () => {
   for (const vp of [DESK, PHONE]) {
     await withPage({ viewport: vp, path: '/#case-studies' }, async (page, errors) => {
