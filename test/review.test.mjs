@@ -27,17 +27,20 @@ after(async () => {
   await server.close();
 });
 
-test('résumé without JavaScript: footer links stay visible and only the theme toggle is hidden', async () => {
+test('résumé without JavaScript: every role is in the page, the first role is open, footer links show', async () => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto(server.url + '/resume/');
-  assert.equal(await page.locator('.ws-footer a').first().isVisible(), true);
-  assert.equal(await page.locator('.ws-nav button.ws-icon-btn').isVisible(), false);
+  assert.equal(await page.locator('.sh-foot-links a').first().isVisible(), true);
+  assert.equal(await page.locator('details.rs-role').count(), 5);
+  assert.equal(await page.locator('details.rs-role[open]').count(), 1);
+  assert.equal(await page.locator('details.rs-role').first().locator('.rs-bullets li').first().isVisible(), true);
+  assert.equal(await page.locator('[data-rs-toggle-all]').isVisible(), false);
   await ctx.close();
 });
 
 test('case-study title and summary are escaped exactly once in <title>, description and og tags', () => {
-  const html = renderTemplate('layouts/base.njk', {
+  const html = renderTemplate('layouts/shell.njk', {
     site, page: { url: '/projects/x/' }, content: '',
     cs: { title: `R&D it's "big"`, summary: `A & B's <summary>` },
   });
@@ -72,11 +75,11 @@ test('a project card links to its case study when it has one and no explicit hre
   assert.doesNotMatch(html, /href="\/projects\/z\/"/);
 });
 
-test('résumé button renders in the navbar only when site.resume is set', () => {
-  const base = { page: { url: '/' }, content: '', title: 'Home' };
-  const withResume = renderTemplate('layouts/base.njk', { ...base, site: { ...site, resume: '/resume.pdf' } });
-  assert.match(withResume, /<a class="ws-btn ws-btn-quiet" href="\/resume\.pdf">[\s\S]*Résumé<\/a>/);
-  const without = renderTemplate('layouts/base.njk', { ...base, site: { ...site, resume: '' } });
+test('Résumé link renders in the shell nav only when site.resume is set', () => {
+  const base = { page: { url: '/projects/' }, content: '', title: 'Projects' };
+  const withResume = renderTemplate('layouts/shell.njk', { ...base, site: { ...site, resume: '/resume/' } });
+  assert.match(withResume, /<a class="cv" href="\/resume\/">Résumé<\/a>/);
+  const without = renderTemplate('layouts/shell.njk', { ...base, site: { ...site, resume: '' } });
   assert.doesNotMatch(without, /Résumé/);
 });
 
@@ -84,7 +87,7 @@ test('375px: nav, footer, breadcrumb and mailto links meet the 44px touch target
   const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
   const lacking = [];
   for (const [path, sels] of [
-    ['/resume/', ['.ws-nav-brand', '.ws-nav .ws-link', '.ws-footer .ws-link']],
+    ['/resume/', ['.sh-brand', '.sh-foot-links a', '.rs-contact a', '.rs-pdf', '.rs-jump a', '.rs-role summary', '.rs-more']],
     ['/', ['#lp-links a', '.tb', '.pk', 'a.tw', '.dz-read']],
     ['/projects/', ['.sh-brand', '.sh-menu-btn', '.sh-foot-links a', '.sh-links a']],
     ['/projects/data-central/', ['.sh-brand', '.sh-foot-links a', '.ws-crumbs .ws-link']],
