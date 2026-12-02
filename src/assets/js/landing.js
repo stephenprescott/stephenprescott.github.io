@@ -546,26 +546,13 @@
     if (link) { focusQuiet(TABS[st.b]); say(where()); }
     return link ? flyTo(G.T) : jump(G.T);
   }
-  /* Case Studies: the case-study line of the pair showing, or of the #case-studies pair when this one has none (the
-     swap first eases the page to its new height, so the glide waits 320 ms); the foot warms once as the glide lands */
+  /* Case Studies: the Case Studies tab. The swap first eases the page to its new height, so the glide waits 320 ms */
   function goCases(how) {
-    var link = how === 'link', wait = 0, foot = footOn();
-    if (!foot) {
-      var c = caseHome();
-      if (!c) return goBuilds(how);
-      select(c.id, c.p, { quiet: true });
-      foot = footOn();
-      if (!foot) return goBuilds(how);
-      wait = link && !RM ? 320 : 0;
-    }
-    clearTimeout(hlT); foot.classList.remove('hl');
-    if (link) {
-      var f = $('.dz-read, .dz-soon', foot);
-      if (f) focusQuiet(f);
-      say(where());
-      if (!RM) { void foot.offsetWidth; hlT = setTimeout(function () { foot.classList.add('hl'); }, wait + FLY - 300); }
-    }
-    function go() { return link ? flyTo(footY(foot)) : jump(footY(foot)); }
+    var link = how === 'link', wait = 0;
+    if (IDS.indexOf('case-studies') < 0) return goBuilds(how);
+    if (IDS[st.b] !== 'case-studies') { select('case-studies', 0, { quiet: true }); wait = link && !RM ? 320 : 0; }
+    if (link) { focusQuiet(TABS[st.b]); say(where()); }
+    function go() { return link ? flyTo(G.T) : jump(G.T); }
     clearTimeout(goT);
     if (!wait) return go();
     return new Promise(function (done) { goT = setTimeout(function () { go().then(done); }, wait); });

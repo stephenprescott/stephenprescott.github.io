@@ -107,25 +107,25 @@ test('tab click swaps in place with one comet', async () => {
     // during the swap the old build stays where it was, fading out
     const mid = await page.evaluate(() => {
       const old = document.querySelector('section.lp-build.on'), y0 = old.getBoundingClientRect().top;
-      document.querySelector('button.tb[data-build="task-telemetry"]').click();
+      document.querySelector('button.tb[data-build="case-studies"]').click();
       return { shown: old.getClientRects().length > 0, out: old.classList.contains('lp-out'), inert: old.inert, dy: old.getBoundingClientRect().top - y0 };
     });
     assert.deepEqual(mid, { shown: true, out: true, inert: true, dy: 0 }, 'the old build fades out in place');
     await page.waitForTimeout(450);
-    await page.click('button.tb[data-build="ops-telemetry"]');
+    await page.click('button.tb[data-build="applied-productivity"]');
     await page.waitForTimeout(450);
     assert.equal(await page.evaluate(() => location.pathname + location.hash), path, 'no navigation');
-    assert.deepEqual(await shownBuilds(page), ['ops-telemetry']);
+    assert.deepEqual(await shownBuilds(page), ['applied-productivity']);
     const s = await state(page);
-    assert.equal(s.build, 'ops-telemetry');
+    assert.equal(s.build, 'applied-productivity');
     assert.equal(s.pair, 0);
     assert.equal(s.comets, c0 + 2, 'one comet per change');
-    assert.equal(await page.getAttribute('button.tb[data-build="ops-telemetry"]', 'aria-selected'), 'true');
+    assert.equal(await page.getAttribute('button.tb[data-build="applied-productivity"]', 'aria-selected'), 'true');
     assert.equal(await page.getAttribute('button.tb[data-build="data-central"]', 'aria-selected'), 'false');
-    assert.equal(await page.getAttribute('button.tb[data-build="ops-telemetry"]', 'tabindex'), '0');
-    assert.equal(await page.textContent('#lp-say'), 'Ops Telemetry: Ops Telemetry and Reimagined Ops Calendar');
+    assert.equal(await page.getAttribute('button.tb[data-build="applied-productivity"]', 'tabindex'), '0');
+    assert.equal(await page.textContent('#lp-say'), 'Applied Productivity: Task Telemetry and Agile in the AI Era');
     // clicking the selected tab again changes nothing and sends no comet
-    await page.click('button.tb[data-build="ops-telemetry"]');
+    await page.click('button.tb[data-build="applied-productivity"]');
     assert.equal((await state(page)).comets, c0 + 2);
     assert.equal(await fadeLeft(page), 0);
     assert.deepEqual(errors, []);
@@ -155,7 +155,7 @@ test('pair picker swaps the dossier with one comet', async () => {
     assert.equal(await page.getAttribute('section.lp-build[data-build="data-central"] .pk[data-pair="0"]', 'aria-checked'), 'false');
     assert.equal(await page.textContent('#lp-say'), 'Data Lifecycle: AI Data Lifecycle and DLM - AI-Assisted');
     // a new build starts on its first pair; coming back to Data Lifecycle starts it on its first pair again
-    await page.click('button.tb[data-build="task-telemetry"]');
+    await page.click('button.tb[data-build="applied-productivity"]');
     await page.click('button.tb[data-build="data-central"]');
     await page.waitForTimeout(450);
     assert.deepEqual(await shownPairs(page, 'data-central'), [0]);
@@ -244,7 +244,7 @@ test('Other projects menu: keyboard, Esc, click outside, and no comet on opening
     assert.equal(await visText(page, trig), 'Other projects · Pulse Ledger');
 
     // a main tab afterwards resets the trigger
-    await page.click('button.tb[data-build="task-telemetry"]');
+    await page.click('button.tb[data-build="applied-productivity"]');
     await page.waitForTimeout(450);
     assert.equal(await visText(page, trig), 'Other projects');
     assert.equal(await page.getAttribute(trig, 'aria-selected'), 'false');
@@ -257,8 +257,8 @@ test('keyboard reaches everything, with a ring only for keyboard focus', async (
   await withPage({}, async (page, errors) => {
     await toExplorer(page);
     // mouse clicks show no outline
-    await page.click('button.tb[data-build="task-telemetry"]');
-    assert.equal((await active(page)).build, 'task-telemetry');
+    await page.click('button.tb[data-build="applied-productivity"]');
+    assert.equal((await active(page)).build, 'applied-productivity');
     assert.deepEqual(await ringOn(page), { fv: false, outline: false });
     await page.click('button.tb[data-build="data-central"]');
     await page.waitForTimeout(400);
@@ -284,8 +284,8 @@ test('keyboard reaches everything, with a ring only for keyboard focus', async (
     // arrows move along the tabs, and selection follows focus
     await page.focus('button.tb[data-build="data-central"]');
     await page.keyboard.press('ArrowRight');
-    assert.equal((await active(page)).build, 'task-telemetry');
-    assert.equal((await state(page)).build, 'task-telemetry');
+    assert.equal((await active(page)).build, 'applied-productivity');
+    assert.equal((await state(page)).build, 'applied-productivity');
     assert.deepEqual(await ringOn(page), { fv: true, outline: true });
     await page.keyboard.press('ArrowLeft');
     assert.equal((await active(page)).build, 'data-central');
@@ -293,8 +293,8 @@ test('keyboard reaches everything, with a ring only for keyboard focus', async (
     await page.keyboard.press('End');
     assert.match((await active(page)).cls, /tb-other/);
     assert.equal((await state(page)).build, 'data-central', 'landing on Other projects changes nothing');
-    // ArrowLeft from "Other projects": the last main build
-    const lastMain = builds.filter((b) => b.group === 'main').at(-1).id;
+    // ArrowLeft from "Other projects": the Case Studies tab, the last tab before it
+    const lastMain = 'case-studies';
     await page.keyboard.press('ArrowLeft');
     assert.equal((await active(page)).build, lastMain);
     assert.equal((await state(page)).build, lastMain);
@@ -378,7 +378,7 @@ test('rapid clicks: the last build wins, the fade settles, at most one comet in 
     const r = await page.evaluate(async () => {
       let maxFly = 0, run = true;
       (function sample() { maxFly = Math.max(maxFly, window.Landing.state().flying); if (run) requestAnimationFrame(sample); })();
-      const ids = ['task-telemetry', 'ops-telemetry', 'baseline-telemetry', 'telemetry-debrief', 'data-central', 'ops-telemetry'];
+      const ids = ['applied-productivity', 'case-studies', 'data-central', 'case-studies', 'data-central', 'applied-productivity'];
       // the point is clicks landing mid-swap: count those made while the previous change is still fading (.3 s)
       let midFade = 0;
       const t0 = performance.now();
@@ -396,8 +396,8 @@ test('rapid clicks: the last build wins, the fade settles, at most one comet in 
     // not a wall-clock limit (a slow runner once took 320 ms for all six): each click after the first came mid-fade
     assert.equal(r.midFade, 5, `clicks 2-6 landed during the previous fade (${r.midFade} of 5; six clicks took ${Math.round(r.took)} ms)`);
     assert.ok(r.maxFly <= 1, `flying reached ${r.maxFly}`);
-    assert.deepEqual(await shownBuilds(page), ['ops-telemetry']);
-    assert.equal((await state(page)).build, 'ops-telemetry');
+    assert.deepEqual(await shownBuilds(page), ['applied-productivity']);
+    assert.equal((await state(page)).build, 'applied-productivity');
     assert.equal(await fadeLeft(page), 0, 'no element still carries a fade class after 1 s');
     assert.equal(await page.evaluate(() => document.querySelectorAll('section.lp-build[inert], article.dz[inert], section.lp-build[aria-hidden]').length), 0);
     assert.deepEqual(errors, []);
@@ -408,11 +408,11 @@ test('reduced motion: tab clicks swap instantly and send no comets', async () =>
   await withPage({ reducedMotion: 'reduce' }, async (page, errors) => {
     await toExplorer(page);
     const r = await page.evaluate(() => {
-      document.querySelector('button.tb[data-build="ops-telemetry"]').click();
+      document.querySelector('button.tb[data-build="applied-productivity"]').click();
       const shown = [...document.querySelectorAll('section.lp-build')].filter((e) => e.getClientRects().length).map((e) => e.dataset.build);
       return { shown, fade: document.querySelectorAll('.lp-in, .lp-out, .lp-anim').length };
     });
-    assert.deepEqual(r.shown, ['ops-telemetry'], 'swapped in the same task');
+    assert.deepEqual(r.shown, ['applied-productivity'], 'swapped in the same task');
     assert.equal(r.fade, 0);
     await page.click('button.tb[data-build="data-central"]');
     await page.click('section.lp-build[data-build="data-central"] .pk[data-pair="2"]');
@@ -456,10 +456,10 @@ test('phone (390 x 844): the tabs scroll sideways and the menu panel is fully on
     assert.equal(row.ox, 'auto');
     assert.ok(row.fr, 'the right edge fades while more tabs are off to the right');
     // choosing a far tab brings it into the row's view
-    await page.evaluate(() => document.querySelector('button.tb[data-build="telemetry-debrief"]').click());
+    await page.evaluate(() => document.querySelector('button.tb[data-build="case-studies"]').click());
     await page.waitForTimeout(800);
     const far = await page.evaluate(() => {
-      const t = document.querySelector('.lp-tabs'), b = document.querySelector('button.tb[data-build="telemetry-debrief"]').getBoundingClientRect(), w = t.getBoundingClientRect();
+      const t = document.querySelector('.lp-tabs'), b = document.querySelector('button.tb[data-build="case-studies"]').getBoundingClientRect(), w = t.getBoundingClientRect();
       return { sl: t.scrollLeft, inView: b.left >= w.left - 1 && b.right <= w.right + 1, fl: document.querySelector('.lp-tabsw').classList.contains('fl') };
     });
     assert.ok(far.sl > 0, 'the row scrolled');
@@ -510,11 +510,11 @@ test('after the fail-safe gives up (html.lp-off), the explorer controls do nothi
     });
     const c0 = (await state(page)).comets;
     await page.evaluate(() => {
-      document.querySelector('button.tb[data-build="ops-telemetry"]').click();
+      document.querySelector('button.tb[data-build="applied-productivity"]').click();
       document.querySelector('.pk[data-pair="1"]').click();
       document.querySelector('button.tb-other').click();
     });
-    assert.equal(await page.evaluate(() => window.Landing.select('task-telemetry')), false);
+    assert.equal(await page.evaluate(() => window.Landing.select('applied-productivity')), false);
     const s = await state(page);
     assert.equal(s.build, 'data-central');
     assert.equal(s.pair, 0);
@@ -544,8 +544,8 @@ test('fail-safe after the builds are wrapped: the stacked builds keep their 30px
       return { wrapped: !!document.querySelector('.lp-stk'), shown: s.filter((e) => e.getClientRects().length).length, gaps };
     });
     assert.equal(r.wrapped, true, 'the wrapper was made before the throw');
-    assert.equal(r.shown, builds.length, 'every build shows');
-    assert.deepEqual(r.gaps, builds.slice(1).map(() => 30));
+    assert.equal(r.shown, builds.length + 1, 'every build and the Case Studies panel show');
+    assert.deepEqual(r.gaps, builds.map(() => 30));
   } finally {
     await ctx.close();
   }

@@ -3,6 +3,7 @@
     server-rendered from home.capabilities and buildsData. landing.js enhances this markup through the ids,
     classes and data- hooks below (one card and one build at a time); universe.js draws on the two canvases. -#}
 {% from "components/dossier.njk" import dossier -%}
+{% from "components/case-studies-panel.njk" import caseStudiesPanel -%}
 {% from "components/shell-footer.njk" import shellFooter -%}
 
 <canvas id="lp-sky" aria-hidden="true"></canvas>
@@ -51,7 +52,7 @@
 <button type="button" class="lp-nudge l" tabindex="-1" aria-hidden="true" data-dir="-1"></button>
 <div class="lp-tabs" role="tablist" aria-label="AI Builds">
 {% for b in buildsData.main %}<button type="button" role="tab" class="tb" id="lp-tab-{{ b.id }}" data-build="{{ b.id }}" aria-controls="lp-build-{{ b.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}">{{ b.name }}</button>
-{% endfor %}{% if buildsData.other | length %}<button type="button" role="tab" class="tb tb-other" id="lp-tab-other" aria-haspopup="menu" aria-expanded="false" aria-controls="lp-other" aria-selected="false" tabindex="-1"><span class="tbo-l">Other projects</span><span class="tbo-v" hidden></span><span class="chev" aria-hidden="true"></span></button>
+{% endfor %}<button type="button" role="tab" class="tb" id="lp-tab-case-studies" data-build="case-studies" aria-controls="lp-build-case-studies" aria-selected="false" tabindex="-1">Case Studies</button>{% if buildsData.other | length %}<button type="button" role="tab" class="tb tb-other" id="lp-tab-other" aria-haspopup="menu" aria-expanded="false" aria-controls="lp-other" aria-selected="false" tabindex="-1"><span class="tbo-l">Other projects</span><span class="tbo-v" hidden></span><span class="chev" aria-hidden="true"></span></button>
 {% endif %}</div>
 <button type="button" class="lp-nudge r" tabindex="-1" aria-hidden="true" data-dir="1"></button>
 {% if buildsData.other | length %}<ul class="lp-omenu" id="lp-other" role="menu" aria-label="Other projects" hidden>
@@ -66,9 +67,9 @@
 {% for p in b.pairs %}<button type="button" role="radio" class="pk" data-pair="{{ loop.index0 }}" aria-checked="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}"><span class="pn">{{ p.tool.name }}</span>{% if p.caseStudy %}<span class="pc">{{ p.caseStudy.pickerName or p.caseStudy.name }}</span>{% endif %}</button>
 {% endfor %}</div>
 {% endif %}{% for p in b.pairs %}{% set caseAnchor = p.caseStudy and not (firstCase | length) %}{% if caseAnchor %}{% set _ = firstCase.push(b.id) %}{% endif -%}
-{{ dossier(p, loop.index0, caseAnchor) }}
+{{ dossier(p, loop.index0, false) }}
 {% endfor %}</section>
-{% endfor %}<p class="sr-only" id="lp-say" aria-live="polite"></p>
+{% endfor %}{{ caseStudiesPanel(buildsData) }}<p class="sr-only" id="lp-say" aria-live="polite"></p>
 </div>
 {#- The footer sits inside the stage, as in the mockup: the legal line only (the link row above holds LinkedIn and
     Email); on wide screens at the stage's bottom left, on phones under the explorer, beside the parked AI button. -#}

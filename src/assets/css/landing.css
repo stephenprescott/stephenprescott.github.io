@@ -380,3 +380,28 @@ a.tw:focus-visible{transform:translateY(-4px)}
   .lp-stk .lp-build,.lp-stk .dz{position:static!important;opacity:1!important;transform:none!important}
   .dz{break-inside:avoid}
 }
+
+/* ---------- the Case Studies tab: newest study as a card, the rest as a list tagged by build ---------- */
+.cs-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:stretch;margin-top:26px}
+.cs-feat{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:280px;padding:36px;border-radius:20px;color:inherit;text-decoration:none;isolation:isolate;
+  background:radial-gradient(70% 55% at 0% 0%,rgba(79,216,235,.075),rgba(79,216,235,0) 64%);box-shadow:inset 0 0 0 1px rgba(154,167,187,.14),inset 0 1px 0 rgba(255,255,255,.04);transition:box-shadow .3s var(--ease)}
+.cs-feat:hover{box-shadow:inset 0 0 0 1px rgba(154,167,187,.3),inset 0 1px 0 rgba(255,255,255,.04)}
+.cs-feat>*:not(.cs-art){position:relative;z-index:1;max-width:min(24em,56%)}
+.cs-art{position:absolute;z-index:0;right:20px;top:50%;width:44%;transform:translateY(-50%);opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.cs-art svg{display:block;width:100%;height:auto}
+.cs-t{margin-top:12px;font:500 clamp(28px,1.2rem + 1.6vw,40px)/1.08 var(--sans);letter-spacing:-.03em;color:var(--white);text-wrap:balance}
+.cs-feat:hover .cs-t{color:var(--accent-hi)}
+.cs-s{margin-top:12px;font-size:18px;line-height:1.5;color:var(--muted)}
+.cs-read{margin-top:auto;padding-top:24px;font:500 15px/1 var(--sans);color:var(--accent)}
+.cs-list{margin:0;padding:0;list-style:none}
+.cs-list li{border-top:1px solid var(--hair)}
+.cs-list a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;color:inherit;text-decoration:none}
+.cs-n{font:500 17px/1.3 var(--sans);color:var(--white);transition:color .2s}
+.cs-list a:hover .cs-n{color:var(--accent-hi)}
+.cs-list .dz-ey{flex:none;text-align:right}
+@media (max-width:760px){
+  .cs-wrap{grid-template-columns:1fr}
+  .cs-feat>*:not(.cs-art){max-width:none}
+  .cs-art{display:none}
+  .cs-list a{flex-direction:column;align-items:flex-start;gap:6px}
+}

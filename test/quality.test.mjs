@@ -16,10 +16,9 @@ const buildsData = buildBuildsData(JSON.parse(readFileSync(join(root, 'src/_data
 const allPairs = buildsData.all.flatMap((b) => b.pairs);
 const toolLinks = allPairs.filter((x) => x.tool.open).length;
 const caseLinks = allPairs.filter((x) => x.caseStudy && x.caseStudy.href).length;
-// Pages with the light/dark theme toggle (the old shell), and pages on the dark-only shell.
-const THEMED = ['/resume/'];
-const SHELL = ['/', '/projects/', '/projects/data-central/', '/404.html'];
-const PAGES = [...THEMED, ...SHELL];
+// Every page is on the dark-only shell (there is no light theme).
+const SHELL = ['/', '/projects/', '/projects/data-central/', '/resume/', '/404.html'];
+const PAGES = [...SHELL];
 
 let server;
 let browser;
@@ -31,23 +30,6 @@ after(async () => {
   await browser.close();
   await server.close();
 });
-
-for (const theme of ['dark', 'light']) {
-  test(`axe: no serious or critical violations in ${theme} theme`, async () => {
-    for (const p of THEMED) {
-      const ctx = await browser.newContext();
-      await ctx.addInitScript((t) => localStorage.setItem('ws-theme', t), theme);
-      const page = await ctx.newPage();
-      await page.goto(server.url + p);
-      assert.equal(await page.getAttribute('html', 'data-theme'), theme);
-      await settleReveals(page);
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      const bad = violations.filter((v) => ['serious', 'critical'].includes(v.impact));
-      assert.deepEqual(bad.map((v) => `${p} ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`), []);
-      await ctx.close();
-    }
-  });
-}
 
 test('axe: no serious or critical violations on the dark shell pages', async () => {
   for (const p of SHELL) {
@@ -128,7 +110,8 @@ test('print: / and a case study print dark text on white, without the nav, skip 
         return out;
       }, p === '/' && {
         '.lp-name': 1, '.lp-card h2': home.capabilities.length, '.lp-card p': home.capabilities.length,
-        'section.lp-build .lp-bname': buildsData.all.length, 'article.dz .dz-n': allPairs.length,
+        'section.lp-build .lp-bname': buildsData.all.length + 1, // + the Case Studies panel
+        'article.dz .dz-n': allPairs.length,
         'a.tw': toolLinks, 'a.dz-read': caseLinks,
       });
       assert.equal(r.body, 'rgb(0, 0, 0)', p + ' body text');
@@ -183,7 +166,7 @@ test('without JavaScript the landing page shows the name, every card, every buil
   };
   assert.equal(await page.innerText('h1'), 'Stephen Groff');
   await shown('.lp-card', home.capabilities.length);
-  await shown('section.lp-build', buildsData.all.length);
+  await shown('section.lp-build', buildsData.all.length + 1); // + the Case Studies panel
   await shown('a.tw', toolLinks);
   await shown('a.dz-read', caseLinks);
   // the controls need the script, so they are not shown
@@ -329,22 +312,17 @@ test('JavaScript off at 320 and 390 px: the link cluster fits, no horizontal pag
   assert.deepEqual(lacking, []);
 });
 
-// The résumé keeps the old shell and its light/dark chat panel: axe with the panel open in both themes.
-for (const theme of ['dark', 'light']) {
-  test(`chat panel open on /resume/: axe finds no serious or critical violations in ${theme} theme`, async () => {
-    const live = await serve(await build('development', { chatEndpoint: 'https://chat.test/ask' }));
-    try {
-      const ctx = await browser.newContext();
-      await ctx.addInitScript((t) => localStorage.setItem('ws-theme', t), theme);
-      const page = await ctx.newPage();
-      await page.goto(live.url + '/resume/');
-      assert.equal(await page.getAttribute('html', 'data-theme'), theme);
-      await page.click('[data-chat-launcher]');
-      assert.equal(await page.locator('[role=dialog]').isVisible(), true);
-      assert.deepEqual(await axeBad(page), []);
-      await ctx.close();
-    } finally {
-      await live.close();
-    }
-  });
-}
+test('chat panel open on /resume/: axe finds no serious or critical violations', async () => {
+  const live = await serve(await build('development', { chatEndpoint: 'https://chat.test/ask' }));
+  try {
+    const ctx = await browser.newContext();
+    const page = await ctx.newPage();
+    await page.goto(live.url + '/resume/');
+    await page.click('[data-chat-launcher]');
+    assert.equal(await page.locator('[role=dialog]').isVisible(), true);
+    assert.deepEqual(await axeBad(page), []);
+    await ctx.close();
+  } finally {
+    await live.close();
+  }
+});
