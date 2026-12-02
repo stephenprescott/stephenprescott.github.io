@@ -6,16 +6,49 @@ permalink: /case-studies/steppenwolf/
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Steppenwolf: Can a Small Account Find a Crypto Rule That Survives Fees? — Stephen Groff</title>
-<meta name="description" content="Five generations of crypto trading rules tested for a small account, why none was worth trading, and what the testing method got right.">
+<title>Can a Rules-Based Agent Out-Trade a Human? Step One Said Not Yet — Stephen Groff</title>
+<meta name="description" content="A $5,000 crypto account, five generations of trading rules, and the outside evidence on human traders, rule-based funds and AI agents. No rule was worth handing to an agent.">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Steppenwolf: Can a Small Account Find a Crypto Rule That Survives Fees?">
-<meta property="og:description" content="Five generations of crypto trading rules tested for a small account, why none was worth trading, and what the testing method got right.">
+<meta property="og:title" content="Can a Rules-Based Agent Out-Trade a Human? Step One Said Not Yet">
+<meta property="og:description" content="A $5,000 crypto account, five generations of trading rules, and the outside evidence on human traders, rule-based funds and AI agents. No rule was worth handing to an agent.">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <link rel="stylesheet" href="/assets/css/case-study.css">
+<style>
+  .sw-d{background:var(--panel);box-shadow:inset 0 0 0 1px var(--hair);border-radius:16px;padding:24px;margin-top:24px}
+  .sw-d p{margin:0}
+  .sw-g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .sw-c{min-width:0;display:flex;flex-direction:column}
+  .sw-c+.sw-c{padding-left:28px;border-left:1px solid var(--hair)}
+  .sw-k{font-weight:500;font-size:12px;line-height:1;letter-spacing:.15em;text-transform:uppercase;color:var(--tert)}
+  .sw-t{margin-top:8px!important;font-weight:500;font-size:16px;line-height:1.35;color:var(--white)}
+  .sw-d ul.sw-s{list-style:none;padding:0;margin:14px 0 0;flex:1}
+  .sw-s li{padding:10px 12px;border-radius:10px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:1.45;color:var(--ink)}
+  .sw-b .sw-s li{box-shadow:inset 0 0 0 1px rgba(79,216,235,.35)}
+  .sw-ar{margin:10px 0 0!important;text-align:center;font-size:15px;line-height:1;color:var(--muted)}
+  .sw-o{margin-top:10px;padding:12px 14px;border-radius:10px}
+  .sw-o.sw-y{box-shadow:inset 0 0 0 1.5px var(--cyan)}
+  .sw-o.sw-n{background:var(--fill-accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .sw-ot{font-weight:500;font-size:14px;line-height:1.3;color:var(--white)}
+  .sw-y .sw-ot{color:var(--cyan-pale)}
+  .sw-od{margin-top:6px!important;font-size:13px;line-height:1.45;color:var(--ink)}
+  .sw-l{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin-top:24px;padding-top:20px;border-top:1px solid var(--hair)}
+  .sw-r{padding:10px 12px;border-radius:10px;background:var(--fill)}
+  .sw-r.sw-ra{box-shadow:inset 0 0 0 1px rgba(79,216,235,.35)}
+  .sw-rt{font-weight:500;font-size:14px;line-height:1.3;color:var(--white)}
+  .sw-rd{margin-top:4px!important;font-size:12px;line-height:1.4;color:var(--muted)}
+  .sw-la{align-self:center;color:var(--tert);font-size:15px}
+  .sw-cap{margin-top:14px!important;font-size:14px;line-height:1.5;color:var(--tert)}
+  .sw-note{font-size:14px;line-height:1.5;color:var(--tert)}
+  @media (max-width:800px){
+    .sw-g{grid-template-columns:1fr}
+    .sw-c+.sw-c{padding-left:0;padding-top:24px;border-left:0;border-top:1px solid var(--hair)}
+    .sw-l{grid-template-columns:1fr}
+    .sw-la{justify-self:center;transform:rotate(90deg)}
+  }
+</style>
 </head>
 <body>
 <nav class="top" aria-label="Quick links">
@@ -24,96 +57,124 @@ permalink: /case-studies/steppenwolf/
 <main>
   <header class="dz">
     <div class="dz-h">
-      <p class="ey k">Case study</p>
-      <h1>Steppenwolf: Can a Small Account Find a Crypto Rule That Survives Fees?</h1>
-      <p class="lede">Five generations of crypto trading rules tested for a small account, why none was worth trading, and what the testing method got right.</p>
-      <p class="meta">Project review · November 2026 · 5 sources</p>
+      <p class="ey k">Pulse Ledger · Case study</p>
+      <h1>Can a Rules-Based Agent Out-Trade a Human? Step One Said Not Yet</h1>
+      <p class="lede">The goal was an agent that makes the buy and sell calls under a fixed set of rules, and makes them better than a person would. Before any agent could trade, its rules had to show a profit. None did, and most lost money before a single fee was charged.</p>
+      <p class="meta">Archived November 2026 · 5 model generations, 100+ trials with rules fixed in advance, no live trades · About 10 min read</p>
     </div>
     <div class="dz-p">
-      <div class="pa"><p class="gk k">Question</p><p>Is there a crypto trading rule for a $5,000 account that still makes money after fees?</p></div>
-      <div class="pa"><p class="gk k">Evidence</p><p>Backtests under written pass marks, an independent audit and the project's decision log.</p></div>
-      <div class="pa"><p class="gk k">Finding</p><p>No tested rule is worth trading. Fees decided most outcomes; the testing method held up.</p></div>
+      <div class="pa"><p class="gk k">Problem</p><p>People trade badly. They sell winners too early, hold losers too long and trade too often. A rules-based agent doesn't flinch. The open question was whether one could actually make money for a $5,000 Kraken account.</p></div>
+      <div class="pa"><p class="gk k">Approach</p><p>Look for signals and rules an agent could follow for entries, exits, coin choice and size. Fix every rule and pass mark before any run, lock the test years and log every failure. Then compare the findings with outside evidence on human traders, rule-based funds and AI trading agents.</p></div>
+      <div class="pa"><p class="gk k">Result</p><p>Nothing worth handing an agent. My own design lost money in all ten versions, even before fees. Fixed rules remove human bias, but they can't create an edge that isn't there. AI agents that decide for themselves have no record yet of beating the market after costs.</p></div>
     </div>
   </header>
 
   <div class="layout">
-    <aside><nav aria-label="On this page"><p class="k">On this page</p><ul><li><a href="#executive-summary">Executive summary</a></li><li><a href="#background-and-method">Background and method</a></li><li><a href="#problem-1-a-model-that-predicted-too-little">Problem 1: A model that predicted too little</a></li><li><a href="#problem-2-simple-rules-still-no-pass">Problem 2: Simple rules, still no pass</a></li><li><a href="#problem-3-fees-decided-the-outcome">Problem 3: Fees decided the outcome</a></li><li><a href="#problem-4-signals-and-attention-data-did-not-rescue-it">Problem 4: Signals and attention data did not rescue it</a></li><li><a href="#model-v3-copying-a-method">Model v3: copying a method</a></li><li><a href="#what-worked">What worked</a></li><li><a href="#comparative-analysis">Comparative analysis</a></li><li><a href="#risks">Risks</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#recommendation-and-pilot">Recommendation and pilot</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#sources">Sources</a></li></ul></nav></aside>
+    <aside><nav aria-label="On this page"><p class="k">On this page</p><ul><li><a href="#sec-1">1. A better decision-maker</a></li><li><a href="#sec-2">2. Humans, rules and AI, measured</a></li><li><a href="#sec-3">3. An edge has to exist</a></li><li><a href="#sec-4">4. The test that came first</a></li><li><a href="#sec-5">5. Conclusion</a></li><li><a href="#sources">Sources</a></li></ul></nav></aside>
     <article>
-<section id="executive-summary"><h2>Executive summary</h2>
-<p>Steppenwolf was a research project to find a crypto trading rule for a $5,000 account on Kraken, buying only, that would still make money after fees. It built no trading bot. Nothing in it places orders.</p>
-<ul><li><strong>Five generations:</strong> a machine-learning model, daily rules, intraday rules, a signal-based model (v2) and a core-plus-sleeves model (v3). None produced a rule ready to trade<sup><a href="#s1" aria-label="Source 1">1</a> <a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Fees:</strong> across the 47 intraday test accounts that traded, price moves netted about -$1,266 while fees and spread took $59,757<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Closest result:</strong> a daily Bitcoin trend rule made money in all eight variants but did not beat holding Bitcoin for the risk taken<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Newest attempt:</strong> v3 applied a method from a public video series to crypto. It was stopped after practice runs failed three of five pass marks. Its one-time final test was never run<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</li><li><strong>What held up:</strong> the way of working. Rules and pass marks were written first, test years were kept locked, and failures were recorded, not deleted<sup><a href="#s1" aria-label="Source 1">1</a> <a href="#s2" aria-label="Source 2">2</a></sup>.</li></ul>
-<p><strong>Recommendation:</strong> do not trade any tested rule. Start any next attempt from the fee: slow rules, few trades, and a goal stated in one sentence before anything is built.</p>
+<section id="sec-1"><h2>The core tension: a better decision-maker than me</h2>
+<p>I wanted an agent that would make my buy and sell decisions by following a set of rules. Signals would tell me, or a bot, when to buy and sell, and the model would pick the coin and the size<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
+<p>Ideally the orders would go in automatically, but only after the model had passed its tests<sup><a href="#s2" aria-label="Source 2">2</a></sup>. So the plan had an order built in: find rules that work first, then let an agent act on them.</p>
+<p>The setup was $5,000 on Kraken, spot only, buying only. There was no fixed holding time. The model only had to find good points to get in and out. Stops sat at the latest support level, and both the stop and the profit target counted the fee, so the fee set how much profit was enough<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
+<p>An agent might win because a human's worst habits are well measured (section 2). Rules can't panic, chase a headline or hold a loser hoping it comes back.</p>
+<p>This study keeps two kinds of agent apart:</p>
+<ul><li><strong>Algorithmic:</strong> fixed rules written in advance, which the machine only follows. This is all Steppenwolf ever tested.</li><li><strong>Agentic:</strong> an AI model reads the market and makes the call itself. Steppenwolf never let an AI make a trading decision, so everything here about agentic trading comes from outside evidence.</li></ul>
 </section>
-<section id="background-and-method"><h2>Background and method</h2>
-<p>The question was practical: with a small account at retail fees, is there a rule, written in exact numbers, that is worth running? The work started as a machine-learning system scoring altcoins and narrowed over time to simpler, slower rules.</p>
-<p>Each stage followed the same discipline. Rules and pass marks were fixed before a run. Data was split into building years and locked years. Dead and delisted coins were kept in. A final exam period, 2 April to 30 September 2026, was set aside and never opened.</p>
-<p>This report is a review of the project's own records: its decision log, an independent read-only audit done on 27 October 2026, and the v3 design and results. The numbers are backtests, not real trades.</p>
-<div class="tw"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td data-h="Term">Backtest</td><td data-h="Meaning">Running a rule over past prices to see what it would have done.</td></tr><tr><td data-h="Term">Pass marks</td><td data-h="Meaning">Conditions written before a test that a rule must meet. "Failed" means it missed these, not always that it lost money.</td></tr><tr><td data-h="Term">Locked test</td><td data-h="Meaning">A stretch of data used only once, after every rule is fixed.</td></tr><tr><td data-h="Term">Drawdown</td><td data-h="Meaning">The fall from a high point to the low that follows.</td></tr><tr><td data-h="Term">Return per drawdown</td><td data-h="Meaning">Yearly return divided by the worst drawdown. Higher is better.</td></tr><tr><td data-h="Term">Fee per side</td><td data-h="Meaning">The charge on each buy and each sale. Kraken's rate for immediate orders at this account size was taken as 0.80%.</td></tr><tr><td data-h="Term">Core and sleeves</td><td data-h="Meaning">One slow main holding (core) plus small short-term strategies (sleeves).</td></tr></tbody></table></div>
+
+<section id="sec-2"><h2>Current reality: humans, rules and AI agents, measured</h2>
+<h3>Humans: the bar to beat</h3>
+<ul><li><strong>Taiwan, 1992 to 2006:</strong> of about 360,000 day traders a year, around 13 to 15% made a profit after fees in a given year. Fewer than 1% were profitable reliably enough to predict from one year to the next<sup><a href="#s6" aria-label="Source 6">6</a></sup>.</li><li><strong>Brazil futures, 2013 to 2015:</strong> 97% of the 1,551 people who day traded for 300 days or more lost money. Only 0.5% earned more than a bank teller's starting pay<sup><a href="#s7" aria-label="Source 7">7</a></sup>.</li><li><strong>US households, 1991 to 1996:</strong> the most active traders earned 11.4% a year while the market made 17.9%. Most of the damage came from the cost of trading<sup><a href="#s8" aria-label="Source 8">8</a></sup>.</li><li><strong>Crypto:</strong> the Bank for International Settlements estimates that 73 to 81% of retail app users lost money on Bitcoin<sup><a href="#s9" aria-label="Source 9">9</a></sup>. That figure is a model of holders, not a count of active traders. No exchange has published how many spot crypto traders make a profit.</li></ul>
+<h3>Fixed rules against human judgment</h3>
+<ul><li><strong>Rules remove a bias people keep.</strong> On NASDAQ Copenhagen, human day traders sold winners far more readily than losers, a 12-point gap. Trading algorithms showed almost none (1 point). These were institutional algorithms, not retail ones<sup><a href="#s10" aria-label="Source 10">10</a></sup>.</li><li><strong>Robo-advice helps somewhat.</strong> It cut the same winner-loser gap by about 30%, though a person still clicked the button<sup><a href="#s11" aria-label="Source 11">11</a></sup>.</li><li><strong>Rules don't win on returns by default.</strong> Across more than 9,000 hedge funds from 1996 to 2014, rule-based and discretionary funds did about the same after fees once risk was taken into account. The authors work at a systematic fund<sup><a href="#s12" aria-label="Source 12">12</a></sup>.</li><li><strong>The pattern holds outside markets.</strong> Across studies of health and behavior, mechanical prediction was about 10% more accurate than expert judgment on average, and experts were clearly better in only 6 to 16% of studies<sup><a href="#s13" aria-label="Source 13">13</a></sup>. That shows rules are steadier. It says nothing about whether a market has a signal to find.</li></ul>
+<h3>AI agents that decide for themselves</h3>
+<ul><li><strong>Alpha Arena, season 1 (real money, crypto, Oct to Nov 2025):</strong> six AI models got $10,000 each for about two weeks. Two made money (+22% and +5%), and the other four lost 42 to 59%. In a later stock season with eight models, one finished up. These figures come from a secondary archive, because Nof1's own pages could not be read<sup><a href="#s14" aria-label="Source 14">14</a></sup>.</li><li><strong>HKU Business School (real money, currencies, six weeks in 2026):</strong> ten agents ranged from +9.9% to -15.1%. The agents that traded most and used the most leverage did worst. The press release names two different winners<sup><a href="#s15" aria-label="Source 15">15</a></sup>.</li><li><strong>A live crypto test with fees (four weeks):</strong> buy-and-hold made 11.6% and the best AI method made 3.7%. In backtests, none of the AI methods made money<sup><a href="#s16" aria-label="Source 16">16</a></sup>.</li><li><strong>StockBench (simulated stocks, 82 days):</strong> the best of 13 models made 2.5% against 0.4% for buy-and-hold, with no trading costs charged<sup><a href="#s17" aria-label="Source 17">17</a></sup>.</li></ul>
+<p>The tests are short, the winner changes each time, and most entries lose money or trail buy-and-hold. No AI agent has shown a profit after costs with real money over a meaningful stretch.</p>
+<h3>The hype</h3>
+<p>The method copied for v3 came from a YouTube creator. Every result in the videos was a backtest, the creator's own numbers didn't support the drawdown claim, and the final process was tuned until it beat the benchmark. Several "profitable AI trader" videos showed no results at all<sup><a href="#s5" aria-label="Source 5">5</a></sup>.</p>
 </section>
-<section id="problem-1-a-model-that-predicted-too-little"><h2>Problem 1: A model that predicted too little</h2>
-<h3>The first design</h3>
-<p>A machine-learning model (LightGBM) scored about 80 altcoins each day and issued Buy, Neutral, Exit or Short signals over a seven-day horizon<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
-<h3>It failed its own tests</h3>
-<p>It was retired after failing its pass marks<sup><a href="#s1" aria-label="Source 1">1</a></sup>. The audit later found that its live daily log was not useful evidence: on one day it said Buy on 72 of 77 coins, with 58 of them given identical odds. In its only graded period Buy was right 7% of the time against a 14% base rate over eight days<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
+
+<section id="sec-3"><h2>The blind spot: an agent can only follow an edge that exists</h2>
+<p>Placing orders on Kraken is a solved problem, so the agent was never the hard part. Step one was: rules that make money. Steppenwolf found three separate reasons it never got past that step.</p>
+<h3>1. The rules lost money even before fees (v2)</h3>
+<p>v2 was my own design: stops at support levels, five entry signals, counts of coin mentions on X (Twitter), and profit after fees as the only goal. It ran once on 253 coins, in ten versions, at $500 a trade<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
+<p>All ten versions lost money after costs, $41,949 in total over 2,554 trades. With every fee and spread added back they still lost <strong>$29,328</strong>. Every version was negative before costs, by $815 to $7,039. About one trade in four made money<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</p>
+<p>Fees added about $12,600 to a loss that was already there<sup><a href="#s3" aria-label="Source 3">3</a></sup>. And 79% of the losing trades were ahead at some point, yet no rule tested could hold on to those gains. Buying only in up-trends did not separate winners from losers<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
+<p class="sw-note">The before-fee figures were summed from the saved trade records after the results came in, as a read-only check. They were not part of the test that was fixed in advance.</p>
+<h3>2. Where an edge was close to zero, the fee ate it (intraday tests)</h3>
+<div class="tw"><table><thead><tr><th>47 simulated $5,000 accounts, 3,206 intraday trades</th><th>Result</th></tr></thead><tbody><tr><td data-h="47 simulated $5,000 accounts, 3,206 intraday trades">Net from price moves</td><td data-h="Result">about -$1,266<sup><a href="#s4" aria-label="Source 4">4</a></sup></td></tr><tr><td data-h="47 simulated $5,000 accounts, 3,206 intraday trades">Fees and spread</td><td data-h="Result">$59,757<sup><a href="#s4" aria-label="Source 4">4</a></sup></td></tr></tbody></table></div>
+<p>At Kraken's entry rate (0.40% maker, 0.80% taker), a full $5,000 round trip costs $80 at taker rates before the spread<sup><a href="#s18" aria-label="Source 18">18</a></sup>. One round trip a week comes to about $4,160 a year, which is 83% of the account. Coinbase's entry rate of 0.50% and 0.90% is higher<sup><a href="#s19" aria-label="Source 19">19</a></sup>.</p>
+<p>Fees fall as trading volume grows, and a $5,000 account that trades reaches cheaper tiers quickly. That is why v2 paid about 0.85% per round trip instead of 1.6%<sup><a href="#s3" aria-label="Source 3">3</a></sup>. Even at the best tier a small account can reach, a rule has to beat roughly 0.2 to 0.7% per trade before it earns anything<sup><a href="#s18" aria-label="Source 18">18</a></sup>.</p>
+<p>One caveat: the tests charged today's fees to all of history. At the lower fees of the time, 44 of the 47 intraday variants still lose<sup><a href="#s4" aria-label="Source 4">4</a></sup>.</p>
+<h3>3. The goal drifted before it was tested</h3>
+<p>Early generations ran on the AI build's translation of the goal: a seven-day signal, short selling, "beat Bitcoin on risk," and a dozen statistical pass marks. I marked most of it wrong. There was no fixed time window, and the account never sells short<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
+<p>To me, the pass marks looked like a search for reasons not to invest. Each one guarded against a real failure, but none was explained in terms of my money<sup><a href="#s1" aria-label="Source 1">1</a></sup>. Fixing the goal in v2 cost time and didn't change the answer.</p>
 </section>
-<section id="problem-2-simple-rules-still-no-pass"><h2>Problem 2: Simple rules, still no pass</h2>
-<h3>Daily rules</h3>
-<p>Five rule systems (Bitcoin trend, breakout, momentum rotation, volatility squeeze and a combination) ran in 21 trials. None passed. The Bitcoin trend family returned 18% to 30% a year in all eight variants but trailed holding Bitcoin on return per unit of risk<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
-<h3>Intraday rules</h3>
-<p>Eight families on 1- to 240-minute candles ran in 80 trials. None passed. Of 56 variants, 9 never traded and 46 lost money. The one small gain, about 1.4% a year, failed 8 of 11 judged marks<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
-<h3>Later single tests</h3>
-<p>A set of further, separately registered rules (an hourly volatility rule, a vote rule and batches from a published strategy catalog) also ended as not qualified<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
+
+<section id="sec-4"><h2>The transformation: from the agent we wanted to the test that came first</h2>
+<p>The plan was an agent that trades. What got built and run was the test the agent's rules had to pass first.</p>
+<figure class="sw-d" aria-label="Before and after: the agent as designed, and the test that was built and run">
+  <div class="sw-g">
+    <div class="sw-c sw-b">
+      <p class="sw-k">Before</p>
+      <p class="sw-t">The agent as designed</p>
+      <ul class="sw-s"><li>Signals scan coins all day</li><li>Model picks coin and size by confidence</li><li>Stop at support, target clears the fee</li><li>Alert me, or place the order itself</li></ul>
+      <p class="sw-ar" aria-hidden="true">↓</p>
+      <div class="sw-o sw-y"><p class="sw-ot">Trades for profit</p></div>
+    </div>
+    <div class="sw-c">
+      <p class="sw-k">After</p>
+      <p class="sw-t">What was built and run</p>
+      <ul class="sw-s"><li>Every rule and pass mark fixed before any run</li><li>Test years locked, dead and delisted coins kept in</li><li>Backtester checked with a planted edge, noise and a cheating signal</li><li>One run, nothing re-run, every failure logged</li></ul>
+      <p class="sw-ar" aria-hidden="true">↓</p>
+      <div class="sw-o sw-n"><p class="sw-ot">Gate: profit after fees?</p><p class="sw-od">No rule passed. The agent was never switched on.</p></div>
+    </div>
+  </div>
+  <div class="sw-l">
+    <div class="sw-r"><p class="sw-rt">Human</p><p class="sw-rd">Biased; about 13 to 15% make a profit in a year</p></div>
+    <span class="sw-la" aria-hidden="true">→</span>
+    <div class="sw-r"><p class="sw-rt">Fixed rules</p><p class="sw-rd">Steadier; no edge found here</p></div>
+    <span class="sw-la" aria-hidden="true">→</span>
+    <div class="sw-r sw-ra"><p class="sw-rt">AI agent</p><p class="sw-rd">Unproven after costs</p></div>
+  </div>
+  <figcaption class="sw-cap">The agent sat behind one gate: its rules had to make a profit after fees. None did, so the next rung was never reached.</figcaption>
+</figure>
+<h3>What changed over five generations</h3>
+<ul><li><strong>Generation 1:</strong> a machine-learning model scoring about 80 altcoins. It failed its own tests, and on one day it said Buy on 72 of 77 coins<sup><a href="#s4" aria-label="Source 4">4</a></sup>.</li><li><strong>Generation 2, daily rules:</strong> none passed. A daily Bitcoin trend rule made money in all eight variants but didn't beat holding Bitcoin once risk was counted<sup><a href="#s2" aria-label="Source 2">2</a> <a href="#s4" aria-label="Source 4">4</a></sup>.</li><li><strong>Generation 3, intraday rules:</strong> none passed either. Fees and spread took most of the money (section 3). Generations 2 and 3 together ran more than 100 trials<sup><a href="#s2" aria-label="Source 2">2</a> <a href="#s4" aria-label="Source 4">4</a></sup>.</li><li><strong>Generation 4 (v2):</strong> I reset the goal to plain profit after fees, dropped the Bitcoin benchmarks and added my own inputs. It ran once, and all ten versions lost (section 3)<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Generation 5 (v3):</strong> a copied core-plus-sleeves method. Its source tested it at 0.05% fees, a sixteenth of Kraken's entry rate. Practice runs failed 3 of 5 pass marks, and the project stopped before its one-time locked test, which stays unused<sup><a href="#s2" aria-label="Source 2">2</a> <a href="#s5" aria-label="Source 5">5</a></sup>.</li></ul>
 </section>
-<section id="problem-3-fees-decided-the-outcome"><h2>Problem 3: Fees decided the outcome</h2>
-<h3>What the trades showed</h3>
-<div class="tw"><table><thead><tr><th>Intraday accounts, 3,206 trades</th><th>Result</th></tr></thead><tbody><tr><td data-h="Intraday accounts, 3,206 trades">Net from price moves</td><td data-h="Result">about -$1,266<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr><tr><td data-h="Intraday accounts, 3,206 trades">Fees and spread</td><td data-h="Result">$59,757<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr></tbody></table></div>
-<p>These are sums across 47 separate simulated $5,000 accounts, not one account.</p>
-<h3>A caution about the fee</h3>
-<p>The tests charged today's Kraken fees to all of history, by choice: the question was whether a trade would pay now. Past fees were two to three times lower, so the past looks worse than it was. The size of that effect on the loss totals has not been measured<sup><a href="#s2" aria-label="Source 2">2</a></sup>. A higher fee tier changed one intraday variant from +1.4% to +4.3% a year, still not a pass, and that variant was picked after the fact<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
+
+<section id="sec-5"><h2>Conclusion: is a rules-based agent a better trader than a human?</h2>
+<p><strong>Steppenwolf's own answer is not yet, because there was nothing to automate.</strong> No signal or rule it found made money after Kraken fees. My own design lost money before fees, so cheaper fees could not have saved it.</p>
+<h3>What the outside evidence adds</h3>
+<ul><li><strong>On discipline, rules beat people.</strong> They don't sell winners early or hold losers out of hope.</li><li><strong>On returns, rules don't beat people by default.</strong> At the fund level the two roughly tie after fees, and a rule with no edge just loses more consistently.</li><li><strong>AI agents that decide for themselves are unproven.</strong> The real-money tests last weeks, and most entries lose or trail buy-and-hold.</li></ul>
+<h3>For anyone building a trading agent</h3>
+<ul><li><strong>Find the edge before the agent.</strong> Test the rules before fees first. If they lose there, stop: no agent, model or fee tier will fix it.</li><li><strong>Start from the fee.</strong> For a small account the fee decides how often you can trade. Work out the tier you can reach, then only consider rules that clear it.</li><li><strong>Pin the goal down first.</strong> Write it in one plain sentence, and have the person whose money it is sign it off before any code.</li><li><strong>Explain each guardrail in dollars.</strong> "This stops you trading a rule that only worked in 2021" makes sense to the person whose money it is. The name of a statistic doesn't.</li><li><strong>Keep the discipline that makes a "no" believable:</strong> rules fixed in advance, locked test years, one run, and every failure logged.</li></ul>
+<p>Human judgment stays in charge of the goal, the risk and the money at stake, and of deciding whether any backtest deserves real money. Nothing in this project placed an order, and nothing here is trading advice.</p>
 </section>
-<section id="problem-4-signals-and-attention-data-did-not-rescue-it"><h2>Problem 4: Signals and attention data did not rescue it</h2>
-<p>Model v2 changed the goal to plain profit after fees and added five signal types, stops at support levels and counts of coin mentions on X. All ten versions were run once. All failed every check and none made a profit, losing between $3,823 and $9,079 at $500 a trade<sup><a href="#s1" aria-label="Source 1">1</a> <a href="#s4" aria-label="Source 4">4</a></sup>.</p>
-<p>Follow-up reading found no bug that changed a result. A filter for buying only in rising markets did not separate winners from losers. Most losing trades had been briefly ahead, but no rule was shown that could have kept that gain<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
-</section>
-<section id="model-v3-copying-a-method"><h2>Model v3: copying a method</h2>
-<h3>The idea</h3>
-<p>The last attempt took one source, a public series of 27 videos on testing strategies with AI, and applied its method to crypto<sup><a href="#s5" aria-label="Source 5">5</a></sup>. The account was $5,000. The core held Bitcoin or Ether above its 200-day average. Sleeves added dip buys and breakouts. AI wrote and checked the code; fixed rules made the trades.</p>
-<p>To pass, the account had to meet five marks on years it had never seen: make a profit; beat holding Bitcoin on return per drawdown; beat 95% of 1,000 random-entry runs; beat a plain Bitcoin 200-day rule; and take no more than half its profit from one year<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</p>
-<h3>What the practice runs showed</h3>
-<p>Before the one-time test, the code was rehearsed on 2022 and 2023, years already used to build it. These numbers prove nothing about the future.</p>
-<div class="tw"><table><thead><tr><th>Pass mark, 2022-2023 rehearsal</th><th>Design revision 2</th><th>Design revision 3</th></tr></thead><tbody><tr><td data-h="Pass mark, 2022-2023 rehearsal">Profit</td><td data-h="Design revision 2">Yes, $894</td><td data-h="Design revision 3">Yes, $1,000</td></tr><tr><td data-h="Pass mark, 2022-2023 rehearsal">Beat holding Bitcoin</td><td data-h="Design revision 2">Yes (0.49 vs -0.07)</td><td data-h="Design revision 3">Yes (0.36 vs -0.07)</td></tr><tr><td data-h="Pass mark, 2022-2023 rehearsal">Beat 95% of random runs</td><td data-h="Design revision 2">No (83.4%)</td><td data-h="Design revision 3">No (81.2%)</td></tr><tr><td data-h="Pass mark, 2022-2023 rehearsal">Beat the Bitcoin 200-day rule</td><td data-h="Design revision 2">No (0.49 vs 1.86)</td><td data-h="Design revision 3">No (0.36 vs 1.86)</td></tr><tr><td data-h="Pass mark, 2022-2023 rehearsal">No year over half the profit</td><td data-h="Design revision 2">No</td><td data-h="Design revision 3">No</td></tr></tbody></table></div>
-<p>Only one revision was allowed. The project stopped here<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</p>
-<h3>Why it stopped</h3>
-<ul><li><strong>Sleeves did not earn their place.</strong> The one sleeve added in the revision 3 rehearsal lost on all 9 trades. In practice v3 was one rule: hold Ether above its 200-day average, a gold token below it<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</li><li><strong>The fee.</strong> At 0.80% a side, a round trip costs 1.6%. The source tested at 0.05%, sixteen times cheaper. Every dip-buy sleeve failed on every coin<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</li><li><strong>Coins move together.</strong> Sleeves on other coins added little<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</li><li><strong>The benchmark.</strong> A core in Ether is judged against Bitcoin, so two pass marks turned on Ether against Bitcoin, which no rule controls<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</li><li><strong>A stop did not help.</strong> For the rotation sleeve, both an 8% and a 25% stop did worse than no stop<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</li></ul>
-<p>The locked years (2024 to April 2026) were left unused, since they can serve only once.</p>
-</section>
-<section id="what-worked"><h2>What worked</h2>
-<div class="tw"><table><thead><tr><th>Practice</th><th>What it protected against</th></tr></thead><tbody><tr><td data-h="Practice">Pass marks written before any run</td><td data-h="What it protected against">Moving the goal after seeing results</td></tr><tr><td data-h="Practice">Locked test years and a sealed exam</td><td data-h="What it protected against">Judging a rule on data it was tuned to</td></tr><tr><td data-h="Practice">Dead and delisted coins kept in</td><td data-h="What it protected against">Flattering results from survivors only</td></tr><tr><td data-h="Practice">Testing the backtester with a planted edge, noise and a cheating signal (v3)</td><td data-h="What it protected against">A bug or look-ahead that creates fake profit</td></tr><tr><td data-h="Practice">Rehearsing on build years (v3)</td><td data-h="What it protected against">Spending the one-time test on a design already failing</td></tr><tr><td data-h="Practice">Independent audit</td><td data-h="What it protected against">Self-grading; it found no look-ahead or accounting fault in the engines read<sup><a href="#s2" aria-label="Source 2">2</a></sup></td></tr><tr><td data-h="Practice">Every failure logged</td><td data-h="What it protected against">Repeating a dead end</td></tr></tbody></table></div>
-</section>
-<section id="comparative-analysis"><h2>Comparative analysis</h2>
-<div class="tw"><table><thead><tr><th>Generation</th><th>Approach</th><th>Result</th></tr></thead><tbody><tr><td data-h="Generation">1</td><td data-h="Approach">Machine-learning scores, seven-day signals</td><td data-h="Result">Failed its tests; retired</td></tr><tr><td data-h="Generation">2</td><td data-h="Approach">Daily rules</td><td data-h="Result">None passed; Bitcoin trend profitable but behind holding Bitcoin on risk</td></tr><tr><td data-h="Generation">3</td><td data-h="Approach">Intraday rules</td><td data-h="Result">None passed; costs took most of the money</td></tr><tr><td data-h="Generation">4 (v2)</td><td data-h="Approach">Signals, support stops, X mentions</td><td data-h="Result">All ten versions lost money</td></tr><tr><td data-h="Generation">5 (v3)</td><td data-h="Approach">Core plus sleeves, method taken from a video series</td><td data-h="Result">Stopped before the final test; neither passed nor failed it</td></tr></tbody></table></div>
-<p><strong>Author's inference, not a tested result.</strong> The slower the rule, the better it tended to fare. At this fee, the number of trades matters more than how clever the signal is.</p>
-</section>
-<section id="risks"><h2>Risks</h2>
-<ul><li><strong>False comfort from a backtest.</strong> Even a passing result would not show a rule works live; there are no live trades.</li><li><strong>Search wears out the data.</strong> Well over a hundred trials were run on overlapping history. A later "winner" could be luck.</li><li><strong>Source claims are unverified.</strong> The v3 method came from a public video series. Its figures were never checked<sup><a href="#s5" aria-label="Source 5">5</a></sup>.</li></ul>
-</section>
-<section id="limitations"><h2>Limitations</h2>
-<ul><li>Fees: today's schedule applied to all history, as above.</li><li>The findings cover these rules, this account size and this history. They do not show that profitable trading is impossible<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li>Some later data timing effects found by the audit were measured only partly<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li>This report summarizes records and did not rerun any test.</li></ul>
-</section>
-<section id="recommendation-and-pilot"><h2>Recommendation and pilot</h2>
-<p>This section is the author's proposal, not a tested protocol.</p>
-<h3>Recommended approach</h3>
-<ol><li><strong>State the goal first.</strong> "Beat holding Bitcoin" and "hold crypto with smaller falls" lead to different tests. The audit's first advice was to choose<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</li><li><strong>Start with the fee.</strong> Work out the fee tier actually reachable. At 0.80% a side, only rules that trade a few times a year are plausible.</li><li><strong>Keep the method.</strong> Pre-registration, a tested backtester, a rehearsal and one use of the locked years.</li></ol>
-<h3>Pilot</h3>
-<p>If a new idea appears: write it and its pass marks in one page, rehearse on build years, and open the locked years only if the rehearsal passes. Paper trade before any real money.</p>
-</section>
-<section id="conclusion"><h2>Conclusion</h2>
-<p>Steppenwolf did not find a rule worth trading. It did show, with its own records, why: small, frequent trades at retail fees lose, and the one slow rule that made money did not beat simply holding Bitcoin for the risk taken. The tests were built to stop the project from fooling itself, so this negative result can be trusted more than a promising one would have been. The final exam and the v3 test years remain unused.</p>
-</section>
-      <section id="sources"><h2>Sources</h2><ol class="src"><li id="s1"><span>Project record</span> Project overview and decision log</li><li id="s2"><span>Project record</span> Independent audit of the project, 27 October 2026</li><li id="s3"><span>Project record</span> Model v3 design, decisions and practice-run report</li><li id="s4"><span>Project record</span> Model v2 test run and follow-up reviews</li><li id="s5"><span>Project record</span> Summary of the 27-video source series</li></ol></section>
+
+      <section id="sources"><h2>Sources</h2><ol class="src">
+<li id="s1"><span>Project record</span> Plain-English model review with my corrections, 28 October 2026</li>
+<li id="s2"><span>Project record</span> Project decision log</li>
+<li id="s3"><span>Project record</span> v2 trade records, before-fee totals (read-only check, 2 December 2026)</li>
+<li id="s4"><span>Project record</span> Independent audit of the project, 27 October 2026</li>
+<li id="s5"><span>Project record</span> Model v3 source reviews, 21 November 2026</li>
+<li id="s6"><a href="https://faculty.haas.berkeley.edu/odean/papers/day%20traders/Day%20Trading%20Skill%20110523.pdf"><span>Barber, Lee, Liu &amp; Odean, "The Cross-Section of Speculator Skill"</span> · faculty.haas.berkeley.edu</a></li>
+<li id="s7"><a href="https://ideas.repec.org/p/fgv/eesptd/525.html"><span>Chague, De-Losso &amp; Giovannetti, "Day Trading for a Living?"</span> · ideas.repec.org</a></li>
+<li id="s8"><a href="https://ideas.repec.org/a/bla/jfinan/v55y2000i2p773-806.html"><span>Barber &amp; Odean, "Trading Is Hazardous to Your Wealth" (2000)</span> · ideas.repec.org</a></li>
+<li id="s9"><a href="https://www.bis.org/publ/work1049.htm"><span>Auer et al., BIS Working Paper 1049 (2022)</span> · bis.org</a></li>
+<li id="s10"><a href="https://bse.eu/sites/default/files/working_paper_pdfs/1133.pdf"><span>Liaudinskas, disposition effect in algorithmic and human traders, BSE Working Paper 1133</span> · bse.eu</a></li>
+<li id="s11"><a href="https://www.fdic.gov/promises-and-pitfalls-robo-advising.pdf"><span>D'Acunto, Prabhala &amp; Rossi, "The Promises and Pitfalls of Robo-Advising"</span> · fdic.gov</a></li>
+<li id="s12"><a href="https://people.duke.edu/~charvey/Research/Published_Papers/P130_Man_vs_machine.pdf"><span>Harvey, Rattray, Sinclair &amp; Van Hemert, "Man vs. Machine" (2017)</span> · people.duke.edu</a></li>
+<li id="s13"><a href="https://experts.umn.edu/en/publications/clinical-versus-mechanical-prediction-a-meta-analysis/"><span>Grove et al., "Clinical versus Mechanical Prediction: A Meta-Analysis" (2000)</span> · experts.umn.edu</a></li>
+<li id="s14"><a href="https://traderank.ai/alpha-arena-leaderboard"><span>Alpha Arena leaderboard archive (secondary)</span> · traderank.ai</a></li>
+<li id="s15"><a href="https://hkubs.hku.hk/media/press-release/testing-ai-in-the-real-world-hku-business-school-released-ai-agents-trading-performance/"><span>HKU Business School press release, 14 July 2026</span> · hkubs.hku.hk</a></li>
+<li id="s16"><a href="https://arxiv.org/abs/2609.34510"><span>"Can AI Make Money in Crypto?" arXiv 2609.34510</span> · arxiv.org</a></li>
+<li id="s17"><a href="https://arxiv.org/abs/2510.02209"><span>StockBench, arXiv 2510.02209 (v2, 2 March 2026)</span> · arxiv.org</a></li>
+<li id="s18"><a href="https://www.kraken.com/pro/fees"><span>Kraken Pro fee schedule (read 2 December 2026)</span> · kraken.com</a></li>
+<li id="s19"><a href="https://www.securities.io/coinbase-lowers-advanced-trading-fees-with-tiers-starting-at-10-000/"><span>Coinbase Advanced fee change, 16 September 2026 (secondary)</span> · securities.io</a></li>
+</ol></section>
     </article>
   </div>
 </main>
-<footer>© 2026 Stephen Groff.</footer>
+<footer><p>© 2026 Stephen Groff.</p></footer>
 </body>
 </html>

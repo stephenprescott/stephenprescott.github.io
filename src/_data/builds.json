@@ -200,11 +200,11 @@
           "result": "Closed and archived. No tested rule was worth trading. Not trading advice."
         },
         "caseStudy": {
-          "name": "Algorithmic Signal Detection",
-          "summary": "Five generations of crypto trading rules for a small account: none worth trading, but the testing method held up.",
+          "name": "Agent vs. Human Trader",
+          "summary": "A trading agent needs rules that make money first. Five generations of crypto rules for a $5,000 account found none, and most lost before fees.",
           "href": "/case-studies/steppenwolf/",
-          "published": "2026-11-29",
-          "blurb": "Can a rule-based model trade crypto profitably? No rule was worth trading, but the testing method held up."
+          "published": "2026-12-02",
+          "blurb": "Can a rules-based agent trade better than a person? Step one said not yet: no rule made money after fees, so there was nothing to automate."
         }
       }
     ]
