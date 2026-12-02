@@ -95,7 +95,7 @@ permalink: /case-studies/unmonitored-lifecycle/
             <li><strong>Where do they fail, and what does it cost?</strong> Unclear ownership and missing disposal keep turning up where auditors and regulators have looked. Fines and losses are documented case by case. The widely repeated cost figures, such as wasted compute and hours lost, are estimates, or have no published method.</li>
           </ul>
           <h3>The thesis, revised</h3>
-          <p>The starting thesis was that buying more monitoring tools does not fix a broken data lifecycle. That is an argument. This review found no study that tests it. The evidence supports a narrower claim. <strong>A monitoring tool reports on what is connected to it. In the cases reviewed here, the failures sat in three kinds of place: data that did not reach the monitor, data and systems with no clear owner, and deletion rules that were written and not followed.</strong></p>
+          <p>The starting thesis was that buying more monitoring tools does not fix a broken data lifecycle. That is an argument, and this review found no study that tests it. The evidence supports a narrower claim. <strong>A monitoring tool reports on what is connected to it. In the cases reviewed here, the failures sat in three kinds of place: data that did not reach the monitor, data and systems with no clear owner, and deletion rules that were written and not followed.</strong></p>
           <p>Three common assumptions were checked against the evidence:</p>
           <ul>
             <li><strong><em>If the pipeline jobs succeed, the data is healthy.</em></strong> This is false by definition. A scheduler records that a task ran, not that the data was right. This review found no measure of how often the two differ.</li>
@@ -105,12 +105,12 @@ permalink: /case-studies/unmonitored-lifecycle/
           <h3>How this was researched</h3>
           <p>The review draws on 87 sources: regulator orders and court decisions, government audits, laws and standards, research papers, product documentation, companies' own statements, press, and surveys paid for by software companies. A source with a commercial interest in its own finding is marked in the Sources list.</p>
           <p>Each figure and quotation was checked a second time against the original document or an archived copy of it. The quotation from the CNIL's November 2026 decision is this review's translation from French. The Danish findings are paraphrased. Figures that could not be read at the source were left out.</p>
-          <p>A list of cases is not a rate. The cases show what a failure looks like when it surfaces, not how common it is.</p>
+          <p>The cases show what a failure looks like when it surfaces. A list of cases is not a rate, so they do not show how common it is.</p>
         </section>
 
         <section id="sec-2">
           <h2>Current state: monitoring reality and tool coverage</h2>
-          <p>Two questions are often treated as one. Is there a rule? And is the rule followed?</p>
+          <p>Two questions are often treated as one: whether there is a rule, and whether the rule is followed.</p>
 
           <h3>A written rule is not a running rule</h3>
           <p>Regulators in three European countries found companies holding data that their own rules, or the law, said should be gone. In the United States the Federal Trade Commission (FTC) made the same charge in two settled cases.</p>
@@ -145,8 +145,8 @@ permalink: /case-studies/unmonitored-lifecycle/
               <tr><td data-h="Stage">8. Retirement</td><td data-h="What a named tool watches">Amazon S3 Lifecycle rules move or delete objects by age. BigQuery deletes a table when its expiration time passes<sup><a href="#src-32" aria-label="Source 32">32</a> <a href="#src-33" aria-label="Source 33">33</a></sup></td><td data-h="What its documentation leaves out">A BigQuery default expiration set later applies to "only new tables". Neither page describes checking what depends on an object before it is deleted</td></tr>
             </tbody>
           </table></div>
-          <p>Two things stand out. A documented tool exists at every stage, including both ends. And each one answers a narrow question about the systems connected to it.</p>
-          <p>The platforms are widening their reach. Snowflake and Databricks both document ways to bring outside systems into their lineage<sup><a href="#src-34" aria-label="Source 34">34</a> <a href="#src-35" aria-label="Source 35">35</a></sup>. The connecting is the customer's job.</p>
+          <p>A documented tool exists at every stage, including both ends, and each one answers a narrow question about the systems connected to it.</p>
+          <p>The platforms are widening their reach. Snowflake and Databricks both document ways to bring outside systems into their lineage<sup><a href="#src-34" aria-label="Source 34">34</a> <a href="#src-35" aria-label="Source 35">35</a></sup>. The customer has to do the connecting.</p>
 
           <h3>When the data was wrong or missing</h3>
           <p>Apache Airflow, an open-source scheduler, marks a task as a success when "The task finished running without errors"<sup><a href="#src-14" aria-label="Source 14">14</a></sup>. That state says nothing about the data the task moved.</p>
@@ -175,8 +175,8 @@ permalink: /case-studies/unmonitored-lifecycle/
             <li><strong>UK government:</strong> the National Audit Office found in 2019 "a culture of tolerating and working around poor-quality data"<sup><a href="#src-48" aria-label="Source 48">48</a></sup>.</li>
             <li><strong>Morgan Stanley (oversight of a vendor):</strong> two of its banks paid USD 60 million in 2020 over the closure of two data centers. The OCC found they "failed to maintain appropriate inventory of customer data stored on the decommissioned hardware devices". In a related 2022 case, Morgan Stanley Smith Barney agreed to pay USD 35 million. It had hired a moving company "with no experience or expertise in data destruction services". Neither case involved an admission<sup><a href="#src-49" aria-label="Source 49">49</a> <a href="#src-50" aria-label="Source 50">50</a> <a href="#src-51" aria-label="Source 51">51</a></sup>.</li>
           </ul>
-          <p>A second Google study, in 2021, interviewed 53 AI practitioners. 92% reported a data problem that grew worse downstream. But handoffs were not the main trigger. Missing documentation between organizations or teams set off the problem for about one in five (20.8%), the least common of the four triggers the study named<sup><a href="#src-52" aria-label="Source 52">52</a></sup>.</p>
-          <p>So unclear ownership keeps turning up where auditors look. The evidence does not show that most failures happen at handoffs.</p>
+          <p>A 2021 Google study interviewed 53 AI practitioners. 92% reported a data problem that grew worse downstream. But handoffs were not the main trigger. Missing documentation between organizations or teams set off the problem for about one in five (20.8%), the least common of the four triggers the study named<sup><a href="#src-52" aria-label="Source 52">52</a></sup>.</p>
+          <p>Unclear ownership keeps turning up where auditors look, but the evidence does not show that most failures happen at handoffs.</p>
 
           <h3>Failure 2: keeping everything</h3>
           <p>Storage may be cheap. Keeping data that is no longer needed is not safe.</p>
@@ -203,7 +203,7 @@ permalink: /case-studies/unmonitored-lifecycle/
           </ul>
 
           <h3>Failure 3: time lost to data problems</h3>
-          <p>This review found no source that measures the time engineers spend tracing lineage by hand. The figures that circulate measure something else, or nothing.</p>
+          <p>This review found no source that measures the time engineers spend tracing lineage by hand. The figures that circulate either measure something else or have no published method.</p>
           <div class="tw"><table>
             <thead><tr><th>The claim as usually repeated</th><th>What it really is</th></tr></thead>
             <tbody>
@@ -227,7 +227,7 @@ permalink: /case-studies/unmonitored-lifecycle/
 
         <section id="sec-4">
           <h2>The transformation: from separate tools to checks at each end</h2>
-          <p>The usual picture is a move from separate tools to one unified system. The evidence does not show a unified system. It shows three mechanisms aimed at specific gaps, each with stated limits.</p>
+          <p>The usual picture is a move from separate tools to one unified system. The evidence shows no such system. It shows three mechanisms aimed at specific gaps, each with stated limits.</p>
 
           <div class="ul" role="img" aria-label="Before and after diagram in two panels, each with four rows covering the eight lifecycle stages in pairs. Before, what the record shows. Stages 1 and 2, generation and ingestion, marked as a documented gap: data that did not reach the monitor at JPMorgan, and a load that left out records at Public Health England. Stages 3 and 4, processing and storage: each platform records its own work, and outside systems have to be sent in or registered. Stages 5 and 6, governance, analysis and AI, marked as a documented gap: ownership unclear at European banks and Citibank, and outdated documents cutting model accuracy in a benchmark. Stages 7 and 8, visualization and retirement, marked as a documented gap: retention rules that were not followed in France and Denmark, and hardware retired without a proper inventory at Morgan Stanley; no visualization case was found. Summary: each tool reports on what is connected to it; in the cases reviewed, the failures were data that did not reach a monitor, unclear ownership and rules that were not followed. After, what the mechanisms do and where they stop. Stages 1 and 2: schema checks at the source with Confluent Schema Registry, which checks shape, not meaning. Stages 3 and 4: lineage recorded by the platform in Snowflake, Databricks and Google, and dbt contracts when a model builds; inside the platform only, unless sent in. Stages 5 and 6: a named owner, and limits on Copilot search; contract formats have fields for team and roles, and Restricted Content Discovery hides sites from Copilot search while permissions are fixed. Stages 7 and 8: expiry rules that run on their own, such as S3 Lifecycle and BigQuery expiration; one copy at a time, and recovery copies last days longer. Summary: documented as mechanisms, with no independent measure of the results found." style="background: var(--panel); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 16px; padding: 24px; margin-top: 24px;">
             <p class="ul-h">Before and after: the same eight stages, with checks added at each end</p>
@@ -266,7 +266,7 @@ permalink: /case-studies/unmonitored-lifecycle/
             <li><strong>Open Data Contract Standard:</strong> an open file format for contracts, with sections for schema, data quality, team and roles. It grew out of PayPal's template<sup><a href="#src-69" aria-label="Source 69">69</a> <a href="#src-70" aria-label="Source 70">70</a></sup>.</li>
           </ul>
           <p>Two company accounts are quoted here. In 2022, six months in, GoCardless had about 30 contracts covering about 60% of the asynchronous events passed between its services. Its author wrote that data quality "has started to improve" and gave no figure<sup><a href="#src-71" aria-label="Source 71">71</a></sup>. Whatnot wrote in 2023 that it keeps monitoring its warehouse as well, because enforcement "won't be perfect"<sup><a href="#src-72" aria-label="Source 72">72</a></sup>.</p>
-          <p>There is indirect support. In a 2023 study of open-source data pipeline projects, wrong data types were the largest single cause of data problems, at 33%<sup><a href="#src-73" aria-label="Source 73">73</a></sup>.</p>
+          <p>A 2023 study of open-source data pipeline projects gives indirect support: wrong data types were the largest single cause of data problems, at 33%<sup><a href="#src-73" aria-label="Source 73">73</a></sup>.</p>
           <p>Two limits apply. These checks cover shape: none of them claims to catch a value whose meaning changed. And this review found no independent study that counts data incidents before and after contracts.</p>
 
           <h3>Shift 2: metadata the systems report themselves</h3>
@@ -277,7 +277,7 @@ permalink: /case-studies/unmonitored-lifecycle/
             <li><strong>Google:</strong> lineage is recorded automatically and kept "for only 30 days"<sup><a href="#src-23" aria-label="Source 23">23</a></sup>.</li>
           </ul>
           <p>Two large companies explain why they collect metadata automatically. Google's internal catalog indexed more than 26 billion data sets in 2016, and more than 5% of them were deleted every day<sup><a href="#src-74" aria-label="Source 74">74</a></sup>. LinkedIn wrote in 2019 that it rebuilt its metadata system so that each source pushes its own records, after finding that a central fleet of crawlers "quickly becomes a nightmare"<sup><a href="#src-75" aria-label="Source 75">75</a></sup>.</p>
-          <p>The limits are concrete. Each platform records its own work. Microsoft is retiring the classic Purview data catalog and moving data governance into Microsoft Fabric<sup><a href="#src-29" aria-label="Source 29">29</a></sup>. This review found no measurement of how fast a hand-kept catalog goes out of date, or of the benefit of the automatic kind.</p>
+          <p>Each platform records only its own work. Microsoft is retiring the classic Purview data catalog and moving data governance into Microsoft Fabric<sup><a href="#src-29" aria-label="Source 29">29</a></sup>. This review found no measurement of how fast a hand-kept catalog goes out of date, or of the benefit of the automatic kind.</p>
 
           <h3>Shift 3: expiry rules that run on their own</h3>
           <p>The storage systems reviewed here can delete or expire data after a set time. Some do it on their own. Delta Lake needs the command to be run. Each setting removes one copy. Other copies stay for a while.</p>
