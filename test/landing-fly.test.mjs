@@ -113,48 +113,54 @@ test('AI Builds glides for 1.5 s and lands on the build tabs, focus on the selec
   }
 });
 
-// Every build now has a case study, so these tests take AI Job Search's foot away to reach the no-case-study path.
-test('Case Studies lands on a case study: from a build with none it switches to Data Lifecycle first, and warms the foot', async () => {
+// The focused control after a link: the selected tab, and which build it chooses.
+const focusTab = (page) => page.evaluate(() => {
+  const a = document.activeElement;
+  return { cls: a.className, selected: a.getAttribute('aria-selected'), build: a.dataset.build || null, shown: a.getClientRects().length > 0 };
+});
+
+// Case Studies is its own tab (no pair, no foot): the link selects it and glides to the tab row.
+test('Case Studies selects its tab from another build, glides to the tab row after the swap, focus on the tab', async () => {
   for (const vp of [DESK, PHONE]) {
     await withPage({ viewport: vp }, async (page, errors) => {
       assert.equal(await page.evaluate(() => window.Landing.select('role-telemetry')), true);
       await page.waitForTimeout(400);
-      await page.evaluate(() => { document.querySelectorAll('section.lp-build[data-build="role-telemetry"] .dz-case').forEach((f) => f.remove()); });
+      const to = await target(page);
       await record(page);
       await page.click('a[data-go="cases"]');
       await page.waitForTimeout(60);
-      assert.equal((await page.evaluate(() => window.Landing.state())).build, 'data-central', 'switched to Data Lifecycle first');
+      assert.equal((await page.evaluate(() => window.Landing.state())).build, 'case-studies', 'switched to the Case Studies tab first');
       await page.waitForTimeout(2200);
       const m = await moved(page);
       assert.ok(m.first >= 360, `${vp.width}: the glide waits for the swap (started at ${Math.round(m.first)} ms)`);
-      const a = await active(page);
-      assert.match(a.cls, /\bdz-(read|soon)\b/, `focus on ${a.cls}`);
-      assert.equal(a.build, 'data-central');
-      assert.equal(a.shown, true);
-      const foot = await page.evaluate(() => {
-        const f = document.activeElement.closest('.dz-case');
-        f.setAttribute('data-t', '1');
-        return { hl: f.classList.contains('hl'), inOn: !!f.closest('article.dz.on') };
-      });
-      assert.equal(foot.inOn, true);
-      assert.equal(foot.hl, true, 'the foot warms as the glide lands');
-      const v = await inView(page, '[data-t="1"]');
-      assert.ok(v.ok, `${vp.width}: case-study foot fully in view ${JSON.stringify(v)}`);
+      assert.ok(Math.abs(m.end - to) <= 1, `${vp.width}: landed at ${m.end}, target ${to}`);
+      const a = await focusTab(page);
+      assert.match(a.cls, /\btb\b/, `focus on ${a.cls}`);
+      assert.equal(a.build, 'case-studies');
+      assert.equal(a.selected, 'true');
+      const tabs = await inView(page, '.lp-tabs');
+      assert.ok(tabs.ok, `${vp.width}: tab row in view ${JSON.stringify(tabs)}`);
+      assert.equal((await inView(page, '#case-studies')).shown, true, 'the case studies are shown');
+      assert.equal(await say(page), 'Case Studies: ');
       assert.deepEqual(errors, []);
     });
   }
 });
 
-test('Case Studies stays on a build that has a case study', async () => {
+test('Case Studies from the Case Studies tab itself glides at once and stays on it', async () => {
   await withPage({}, async (page) => {
-    await page.evaluate(() => window.Landing.select('ops-telemetry'));
+    await page.evaluate(() => window.Landing.select('case-studies'));
     await page.waitForTimeout(400);
+    const to = await target(page);
+    await record(page);
     await page.click('a[data-go="cases"]');
     await page.waitForTimeout(1800);
-    assert.equal((await page.evaluate(() => window.Landing.state())).build, 'ops-telemetry');
-    const a = await active(page);
-    assert.match(a.cls, /\bdz-(read|soon)\b/);
-    assert.equal(a.build, 'ops-telemetry');
+    assert.equal((await page.evaluate(() => window.Landing.state())).build, 'case-studies');
+    const m = await moved(page);
+    assert.ok(Math.abs(m.end - to) <= 1, `landed at ${m.end}, target ${to}`);
+    const a = await focusTab(page);
+    assert.equal(a.build, 'case-studies');
+    assert.equal(a.selected, 'true');
   });
 });
 
@@ -180,7 +186,7 @@ test('wheel cancels the glide', async () => {
 test('PageDown cancels the glide, with focus on the tab or on the case-study link', async () => {
   for (const go of ['builds', 'cases']) {
     await withPage({}, async (page) => {
-      if (go === 'cases') { await page.evaluate(() => window.Landing.select('ops-telemetry')); await page.waitForTimeout(400); }
+      if (go === 'cases') { await page.evaluate(() => window.Landing.select('applied-productivity')); await page.waitForTimeout(400); }
       await page.click(`a[data-go="${go}"]`);
       await page.waitForTimeout(500);
       const focus = (await active(page)).cls;
@@ -242,18 +248,14 @@ test('reduced motion jumps instantly', async () => {
     assert.match((await active(page)).cls, /\btb\b/);
     await page.evaluate(() => { window.scrollTo({ top: 0, behavior: 'instant' }); window.Landing.select('role-telemetry'); });
     await page.waitForTimeout(80);
-    await page.evaluate(() => { document.querySelectorAll('section.lp-build[data-build="role-telemetry"] .dz-case').forEach((f) => f.remove()); });
     await page.click('a[data-go="cases"]');
     await page.waitForTimeout(80);
-    const a = await active(page);
-    assert.match(a.cls, /\bdz-(read|soon)\b/);
-    assert.equal(a.build, 'data-central');
-    const v = await page.evaluate(() => {
-      const f = document.activeElement.closest('.dz-case'), r = f.getBoundingClientRect();
-      return { ok: r.top >= document.getElementById('lp-bar').getBoundingClientRect().bottom - 1 && r.bottom <= window.innerHeight + 1, hl: f.classList.contains('hl') };
-    });
-    assert.equal(v.ok, true, 'foot in view at once');
-    assert.equal(v.hl, false, 'no warm flash under reduced motion');
+    assert.equal((await page.evaluate(() => window.Landing.state())).build, 'case-studies');
+    const a = await focusTab(page);
+    assert.equal(a.build, 'case-studies');
+    assert.equal(a.selected, 'true');
+    assert.equal(await page.evaluate(() => window.scrollY), await target(page), 'at the tab row at once');
+    assert.ok((await inView(page, '.lp-tabs')).ok, 'tab row in view at once');
   });
 });
 
@@ -273,16 +275,19 @@ test('arriving with /#builds lands with the tab row in view and the hero faded, 
   }
 });
 
-test('arriving with /#case-studies lands on a visible case-study foot, without announcing', async () => {
+test('arriving with /#case-studies lands on the Case Studies tab with the tab row in view, without announcing', async () => {
   for (const vp of [DESK, PHONE]) {
     await withPage({ viewport: vp, path: '/#case-studies' }, async (page, errors) => {
       await page.waitForLoadState('load');
       await page.waitForTimeout(800);
-      const v = await inView(page, '#case-studies');
-      assert.ok(v.ok, `${vp.width}: #case-studies fully in view ${JSON.stringify(v)}`);
+      assert.equal((await page.evaluate(() => window.Landing.state())).build, 'case-studies');
+      const tabs = await inView(page, '.lp-tabs');
+      assert.ok(tabs.ok, `${vp.width}: tab row in view ${JSON.stringify(tabs)}`);
+      assert.equal((await inView(page, '#case-studies')).shown, true, `${vp.width}: the case studies are shown`);
+      assert.ok(Math.abs((await page.evaluate(() => window.scrollY)) - (await target(page))) <= 1, `at the explorer ${vp.width}: ${await page.evaluate(() => window.scrollY)} vs ${await target(page)}, max ${await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)}`);
       assert.equal(await say(page), '', 'nothing announced on arrival');
       // select's quiet option (used on arrival) leaves the live region alone; without it, the place is said
-      await page.evaluate(() => window.Landing.select('ops-telemetry', 1, { quiet: true }));
+      await page.evaluate(() => window.Landing.select('applied-productivity', 1, { quiet: true }));
       await page.waitForTimeout(200);
       assert.equal(await say(page), '', 'quiet select');
       await page.evaluate(() => window.Landing.select('data-central', 0));
@@ -293,16 +298,16 @@ test('arriving with /#case-studies lands on a visible case-study foot, without a
   }
 });
 
-test('a hash change to #case-studies glides there from another build', async () => {
+test('a hash change to #case-studies glides to the Case Studies tab from another build', async () => {
   await withPage({}, async (page) => {
     await page.evaluate(() => window.Landing.select('role-telemetry'));
     await page.waitForTimeout(400);
-    await page.evaluate(() => { document.querySelectorAll('section.lp-build[data-build="role-telemetry"] .dz-case').forEach((f) => f.remove()); });
     await page.evaluate(() => { location.hash = '#case-studies'; });
     await page.waitForTimeout(2400);
-    assert.equal((await page.evaluate(() => window.Landing.state())).build, 'data-central');
-    const v = await inView(page, '#case-studies');
+    assert.equal((await page.evaluate(() => window.Landing.state())).build, 'case-studies');
+    const v = await inView(page, '.lp-tabs');
     assert.ok(v.ok, JSON.stringify(v));
+    assert.equal((await inView(page, '#case-studies')).shown, true);
   });
 });
 

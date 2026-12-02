@@ -98,12 +98,12 @@ test('footer on /: only the legal line, no links (the link row above holds them)
   assert.equal(text($('footer.sh-foot')), '© 2026 Stephen Groff.');
 });
 
-test('tabs: the five main builds, then "Other projects" with its menu', async () => {
+test('tabs: the main builds, then "Case Studies", then "Other projects" with its menu', async () => {
   const $ = await page();
   const list = $('#builds [role=tablist]');
   assert.equal(list.length, 1);
-  assert.deepEqual(list.find('.tb').map((_, b) => text($(b))).get(), [...buildsData.main.map((b) => b.name), 'Other projects']);
-  list.find('button.tb[role=tab]:not(.tb-other)').each((i, b) => assert.equal(b.attribs['data-build'], buildsData.main[i].id));
+  assert.deepEqual(list.find('.tb').map((_, b) => text($(b))).get(), [...buildsData.main.map((b) => b.name), 'Case Studies', 'Other projects']);
+  list.find('button.tb[role=tab]:not(.tb-other)').each((i, b) => assert.equal(b.attribs['data-build'], [...buildsData.main.map((x) => x.id), 'case-studies'][i]));
   const other = list.find('button.tb.tb-other[role=tab][aria-haspopup=menu]');
   assert.equal(other.length, 1);
   const menu = $('#builds ul#lp-other[role=menu]');
@@ -111,10 +111,10 @@ test('tabs: the five main builds, then "Other projects" with its menu', async ()
   assert.deepEqual(menu.find('li[role=menuitemradio]').map((_, li) => li.attribs['data-build']).get(), buildsData.other.map((b) => b.id));
 });
 
-test('every build rendered: one section per build, in data order', async () => {
+test('every build rendered: one section per build, in data order, then the Case Studies panel', async () => {
   const $ = await page();
-  assert.deepEqual($('#builds section.lp-build').map((_, s) => s.attribs['data-build']).get(), buildsData.all.map((b) => b.id));
-  assert.deepEqual($('section.lp-build h2.lp-bname').map((_, h) => text($(h))).get(), buildsData.all.map((b) => b.name));
+  assert.deepEqual($('#builds section.lp-build').map((_, s) => s.attribs['data-build']).get(), [...buildsData.all.map((b) => b.id), 'case-studies']);
+  assert.deepEqual($('section.lp-build h2.lp-bname').map((_, h) => text($(h))).get(), [...buildsData.all.map((b) => b.name), 'Case Studies']);
   for (const b of buildsData.all) {
     const s = $(`section.lp-build[data-build="${b.id}"]`);
     assert.equal(s.find('article.dz').length, b.pairs.length, b.name);
@@ -335,7 +335,7 @@ test('no-JS completeness: all cards, every build and every tool and case-study l
         assert.equal(overlap, false, `cards ${i} and ${j} overlap`);
       }
     }
-    assert.equal(await visible('section.lp-build'), buildsData.all.length);
+    assert.equal(await visible('section.lp-build'), buildsData.all.length + 1); // + the Case Studies panel
     assert.equal(await visible('article.dz'), allPairs.length);
     assert.equal(await visible('.dz-tool .dz-n'), allPairs.length);
     assert.equal(await visible('a.tw'), toolLinks);
@@ -348,7 +348,7 @@ test('no-JS completeness: all cards, every build and every tool and case-study l
   }
 });
 
-test('a new bare build renders: its tab sits before "Other projects", "Tool coming soon", no story, no foot', async () => {
+test('a new bare build renders: its tab sits before "Case Studies" and "Other projects", "Tool coming soon", no story, no foot', async () => {
   const extra = {
     id: 'new-build', name: 'New Build', group: 'main',
     pairs: [{ tool: { name: 'New Tool', summary: null, open: null, drawing: 'graph' }, story: null, caseStudy: null }],
@@ -358,7 +358,7 @@ test('a new bare build renders: its tab sits before "Other projects", "Tool comi
   const out = await build('development', { buildsData: buildBuildsData(all) });
   const $ = cheerio.load(readFileSync(join(out, 'index.html'), 'utf8'));
   const tabs = $('.tb').map((_, b) => text($(b))).get();
-  assert.deepEqual(tabs.slice(-2), ['New Build', 'Other projects']);
+  assert.deepEqual(tabs.slice(-3), ['New Build', 'Case Studies', 'Other projects']);
   const s = $('section.lp-build[data-build="new-build"]');
   assert.equal(s.length, 1);
   assert.match(text(s.find('div.tw.tw-soon')), /Tool coming soon/);
