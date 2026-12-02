@@ -98,15 +98,15 @@ permalink: /case-studies/ai-readiness-gap/
       <article>
         <section id="sec-1">
           <h2>Executive summary and thesis</h2>
-          <p>In a 2025 survey of 505 data and analytics leaders at large enterprises, 88% reported that their data was ready for AI. In the same survey, 43% named data readiness as their biggest obstacle to AI<sup><a href="#src-1" aria-label="Source 1">1</a></sup>. Both answers came from the same group of people.</p>
-          <p>That contradiction is the subject of this case study. Companies are putting AI to work on data they manage with uneven care, and AI adds new places for that data to be stored. This review asks three questions and answers each one from published evidence.</p>
+          <p>In a 2025 survey of 505 data and analytics leaders at large enterprises, 88% reported that their data was ready for AI. In the same survey, 43% named data readiness as their biggest obstacle to AI<sup><a href="#src-1" aria-label="Source 1">1</a></sup>.</p>
+          <p>Companies are putting AI to work on data they manage with uneven care, and AI adds new places for that data to be stored. Each of the three questions below is answered from published evidence.</p>
           <ul>
             <li><strong>Are companies using AI in their data lifecycle?</strong> Yes, for a few narrow jobs: tagging sensitive columns, drafting table descriptions and writing pipeline code. A person usually approves the result. No survey measures how widespread this is.</li>
             <li><strong>Do companies understand their data lifecycle?</strong> Where it has been measured, complete data management is the exception. Many measured organizations sit in the middle: the basics are in place and the work is unfinished.</li>
             <li><strong>How will AI change the data lifecycle?</strong> It adds copies, and it feeds its own output back in. Search indexes, caches, assistant memory and fine-tuned models each hold company data. Each one needs an owner, a lineage record (where the data came from and where it went) and a deletion rule.</li>
           </ul>
           <h3>The thesis, revised</h3>
-          <p>The starting thesis was that AI does not fix a broken data lifecycle; it exposes and accelerates its flaws. The evidence supports a narrower claim. <strong>AI does not replace the data lifecycle. It adds new copies and new inputs to it, and the automation that works today runs on tags, rules and definitions that people wrote first.</strong></p>
+          <p>The starting thesis was that AI does not fix a broken data lifecycle; it exposes and accelerates its flaws. The evidence supports a narrower claim. <strong>AI adds new copies and new inputs to the data lifecycle, and the automation that works today runs on tags, rules and definitions that people wrote first.</strong></p>
           <p>Three popular claims did not survive the checking:</p>
           <ul>
             <li><strong>"Most AI projects stall before production."</strong> The surveys disagree with each other, and the best-known figures are estimates.</li>
@@ -173,7 +173,7 @@ permalink: /case-studies/ai-readiness-gap/
           <p>Every figure in the table is self-reported, and three of the four sources have a commercial interest in the answer. The widely quoted figure that more than 80% of AI projects fail appears in a RAND report as an outside estimate. RAND did not measure it<sup><a href="#src-16" aria-label="Source 16">16</a></sup>.</p>
           <p>On causes, the most careful evidence is RAND's own: interviews with 65 experienced data scientists and engineers, published in 2024<sup><a href="#src-16" aria-label="Source 16">16</a></sup>. Among the 50 who worked in industry, 84% named a leadership failure as the primary reason AI projects fail. Data problems were the second most common reason, and 30 of the 50 described persistent data quality issues.</p>
           <p>The report flags its own limit. Most interviewees were engineers, not managers, which may tilt the result toward blaming leadership.</p>
-          <p>The model itself is still on the list. RAND's fifth cause is technology that is not yet mature enough for the task, and the MIT NANDA report lists concerns about model output quality among its five top barriers<sup><a href="#src-16" aria-label="Source 16">16</a> <a href="#src-14" aria-label="Source 14">14</a></sup>. Data is a leading cause of failure. It is not the only one.</p>
+          <p>The model itself is still on the list. RAND's fifth cause is technology that is not yet mature enough for the task, and the MIT NANDA report lists concerns about model output quality among its five top barriers<sup><a href="#src-16" aria-label="Source 16">16</a> <a href="#src-14" aria-label="Source 14">14</a></sup>. Data is a leading cause of failure, and one of several.</p>
         </section>
 
         <section id="sec-3">
@@ -187,7 +187,7 @@ permalink: /case-studies/ai-readiness-gap/
               <tr><td data-h="Who was measured">US federal agencies, National Archives, 2024 data<sup><a href="#src-19" aria-label="Source 19">19</a></sup></td><td data-h="Result">34% had fully implemented electronic recordkeeping systems. 61% scored low risk on managing electronic records</td><td data-h="Limit">Self-assessment, partly validated by the National Archives</td></tr>
             </tbody>
           </table></div>
-          <p>The picture is unfinished work, not darkness. About half of the organizations in the benchmark sit in the middle bands. The banks and the federal agencies both improved between reports.</p>
+          <p>What the measurements show is unfinished work. About half of the organizations in the benchmark sit in the middle bands. The banks and the federal agencies both improved between reports.</p>
           <p>Leaders' own answers contradict each other. In the survey that opened this page, 88% reported data readiness and 43% named it their biggest obstacle<sup><a href="#src-1" aria-label="Source 1">1</a></sup>. In an October 2025 survey of more than 230 people involved in AI data decisions, 7% reported that their organization's data was completely ready for AI<sup><a href="#src-20" aria-label="Source 20">20</a></sup>. Both surveys were sponsored by companies that sell data software.</p>
 
           <h3>Unstructured data: the famous number has no source</h3>
@@ -240,7 +240,7 @@ permalink: /case-studies/ai-readiness-gap/
             <li><strong>Data kept too long:</strong> France's CNIL found that Free Mobile had kept millions of former subscribers' records for an excessive period without justification, and ordered the data sorted and purged within six months<sup><a href="#src-34" aria-label="Source 34">34</a></sup>. The fines in that case, €42 million in total, were given for security failures. The US FTC ordered Blackbaud to delete data it no longer needed and to adopt a retention schedule, with no monetary penalty<sup><a href="#src-35" aria-label="Source 35">35</a></sup>.</li>
             <li><strong>Data deleted too soon:</strong> the US National Archives handled 86 cases of unauthorized disposal of federal records in 2024, involving 47 agencies<sup><a href="#src-19" aria-label="Source 19">19</a></sup>.</li>
           </ul>
-          <p>The backup finding matters for the next section. Deletion already misses backup copies in ordinary systems. AI adds more kinds of copy.</p>
+          <p>Deletion already misses backup copies in ordinary systems, and AI adds more kinds of copy (section 4).</p>
         </section>
 
         <section id="sec-4">
@@ -405,7 +405,7 @@ permalink: /case-studies/ai-readiness-gap/
             <li><strong>Erasure:</strong> People decide what to do when data is still inside a trained model, because no method removes it reliably.</li>
             <li><strong>Oversight of high-risk AI:</strong> The EU AI Act makes human oversight a legal duty for high-risk systems.</li>
           </ul>
-          <p>The readiness gap is real, but it is not the one usually described. It is not a gap between old pipelines and new models. It is the distance between the places company data is now stored and the places a company can account for.</p>
+          <p>The readiness gap is real, though it is not the one usually described. It is the distance between the places company data is now stored and the places a company can account for.</p>
           <p>Closing it is ordinary data management work: owners, lineage, retention and deletion, extended to every copy an AI tool makes. That work comes before the AI tool is switched on.</p>
         </section>
 

@@ -74,7 +74,7 @@ permalink: /case-studies/calendar-devops-productivity/
         </div>
         <div class="pa">
           <p class="gk"><span class="k">Result</span></p>
-          <p>The problem is documented, the popular numbers are overstated, and the fix is a design to pilot, not a proven cure.</p>
+          <p>The problem is documented and the popular numbers are overstated. The fix has not been tested, so it is a design to pilot.</p>
         </div>
       </div>
     </div>
@@ -107,7 +107,7 @@ permalink: /case-studies/calendar-devops-productivity/
             <li><strong>Are AI tools reducing meetings, or adding noise?</strong> Neither is shown. In the one randomized trial, workers given Microsoft 365 Copilot by lottery spent less time on email and the same time in meetings. This review found no measurement of whether AI recaps are read.</li>
             <li><strong>Where is the line between protecting focus and surveillance?</strong> In the design: what the tool collects and who can see it. Across 94 research samples, electronic monitoring brought no performance gain and more stress.</li>
           </ul>
-          <p><strong>The problem is documented, the popular numbers are overstated, and the fix is a design to pilot, not a proven cure.</strong></p>
+          <p><strong>The problem is documented and the popular numbers are overstated. The fix has not been tested, so it is a design to pilot.</strong></p>
 
           <h3>Claims checked</h3>
           <div class="tw"><table>
@@ -170,8 +170,8 @@ permalink: /case-studies/calendar-devops-productivity/
             <li><strong>ING, 185 teams:</strong> across 2,208 epics, which are large pieces of work that span several sprints, late delivery went with larger projects, more dependencies and a history of lateness. The study did not measure meetings or people's availability<sup><a href="#src-5" aria-label="Source 5">5</a></sup>.</li>
             <li><strong>A 2024 review of 82 studies of agile estimation:</strong> eight of them examined why estimates go wrong. The reasons included unclear requirements, overlooked tasks and staff turnover. None was meetings, interruptions or availability<sup><a href="#src-22" aria-label="Source 22">22</a></sup>.</li>
           </ul>
-          <p>This review found no study that measures sprint outcomes against the meeting load on engineers' calendars. The link between meetings and missed sprints is untested. It is not disproved.</p>
-          <p>One written rule budgets for interrupt work. Google's 2016 guidance for its site reliability engineering teams caps purely operational work at 50% of each engineer's time, with no more than 25% spent on call<sup><a href="#src-23" aria-label="Source 23">23</a></sup>. It is a cap for one kind of team, not a measured effect.</p>
+          <p>This review found no study that measures sprint outcomes against the meeting load on engineers' calendars. The link between meetings and missed sprints is untested, though not disproved.</p>
+          <p>One written rule budgets for interrupt work. Google's 2016 guidance for its site reliability engineering teams caps purely operational work at 50% of each engineer's time, with no more than 25% spent on call<sup><a href="#src-23" aria-label="Source 23">23</a></sup>. It is a cap for one kind of team and does not measure any effect.</p>
 
           <h3>The comparison matrix</h3>
           <p>The third column describes a design, so its cells state what the design would do. Sprint-aware means the calendar knows each person's sprint tasks. Async is short for asynchronous: a written update that people read when they choose, in place of a live meeting. A commit is a saved change to the code. A pull request is a proposed code change, posted for teammates to review. A deployment freeze is a period in which no new code is released.</p>
@@ -328,7 +328,7 @@ permalink: /case-studies/calendar-devops-productivity/
           <p>Automatic focus blocks have one randomized trial. At one large US technology company, 48 of 89 engineers were given automatic Focus Time blocks for three weeks<sup><a href="#src-7" aria-label="Source 7">7</a></sup>. They reported larger gains in their own performance and in immersion in their work than the other 41, and they worked a slightly shorter day. Their coding time did not increase. The performance gain fell short of the usual threshold for statistical significance, and nothing about delivery was measured. Microsoft Research ran the trial on a Microsoft feature.</p>
           <p>Two cautions apply to the block itself.</p>
           <ul>
-            <li><strong>Length:</strong> half a day in Graham's 2009 essay, two hours in Clockwise's data and one, two or four hours in Viva Insights are conventions and settings, not tested lengths.</li>
+            <li><strong>Length:</strong> half a day in Graham's 2009 essay, two hours in Clockwise's data and one, two or four hours in Viva Insights are conventions and settings. None of these lengths has been tested.</li>
             <li><strong>Over-scheduling:</strong> in eight lab and field studies with consumers and students, free time that ended in a scheduled commitment felt shorter than the same amount of open time, and people did less with it<sup><a href="#src-60" aria-label="Source 60">60</a></sup>.</li>
           </ul>
           <p><strong>Evidence status: tested once</strong> for automatic focus blocks. Showing freezes and on-call shifts on the calendar is untested.</p>
@@ -336,7 +336,7 @@ permalink: /case-studies/calendar-devops-productivity/
           <h3>Shift 3: status from the repository, live meetings for problems</h3>
           <p>Routine status would come from the work itself. A digest built from commits, pull requests and ticket changes would answer "what changed" without a meeting. The stand-up would keep its problem-solving and drop its status round.</p>
           <p>In 146 open-source projects, pull requests whose descriptions were partly written by an early GitHub Copilot preview were reviewed about 19 hours faster than similar pull requests without it. That study compared existing pull requests and did not run an experiment<sup><a href="#src-61" aria-label="Source 61">61</a></sup>.</p>
-          <p>A digest does not remove a meeting by itself. The randomized Copilot trial showed that. The team has to agree to drop the status round.</p>
+          <p>The randomized Copilot trial showed that a digest does not remove a meeting by itself. The team has to agree to drop the status round.</p>
           <p><strong>Evidence status: indirect.</strong> The stand-up study supports moving status out of the meeting. This review found no study that tests an AI-written status digest against meeting time or delivery.</p>
 
           <h3>What the evidence cannot yet tell us</h3>
@@ -375,8 +375,8 @@ permalink: /case-studies/calendar-devops-productivity/
           <h3>Where human judgment stays mandatory</h3>
           <ul>
             <li><strong>Ambiguous decisions and architectural trade-offs:</strong> media richness theory, published in 1986, holds that face-to-face talk suits ambiguous issues that people read differently, and that written media suit standard data<sup><a href="#src-63" aria-label="Source 63">63</a></sup>. The stand-up researchers reached a matching conclusion: the meeting is "necessary for effective decision-making in agile teams"<sup><a href="#src-41" aria-label="Source 41">41</a></sup>.</li>
-            <li><strong>Mentoring:</strong> at a Fortune 500 online retailer, software engineers who sat near their teammates got 18.3% more feedback on their code, and the gain went mostly to newer and younger engineers<sup><a href="#src-64" aria-label="Source 64">64</a></sup>. It is a working paper about sitting together, not about meetings.</li>
-            <li><strong>Conflict and leading people:</strong> no study in this review tests either against written updates. Both are on this list as judgment, not as a finding.</li>
+            <li><strong>Mentoring:</strong> at a Fortune 500 online retailer, software engineers who sat near their teammates got 18.3% more feedback on their code, and the gain went mostly to newer and younger engineers<sup><a href="#src-64" aria-label="Source 64">64</a></sup>. It is a working paper, and it did not study meetings.</li>
+            <li><strong>Conflict and leading people:</strong> no study in this review tests either against written updates. They are on this list on judgment alone.</li>
           </ul>
           <p>Joining the calendar and the tracker is a reasonable design. The evidence supports testing it, with the monitoring line fixed before the first block is booked.</p>
         </section>
