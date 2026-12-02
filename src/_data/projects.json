@@ -45,7 +45,7 @@
   },
   {
     "slug": "kyber-praxis",
-    "title": "Kyber Praxis",
+    "title": "Task Telemetry",
     "eyebrow": "Personal project · 2026",
     "summary": "A personal agile board for cards, projects, sprints, check-ins and retrospectives, with backup and restore built in.",
     "image": "",
@@ -76,7 +76,7 @@
   },
   {
     "slug": "praxis-fasti",
-    "title": "Praxis Fasti",
+    "title": "Ops Telemetry",
     "eyebrow": "Personal project · 2026",
     "summary": "A time-block planner with Day, Week, Month and Recap views, plus a Sandbox mode, and a shared demo that opens with sample data.",
     "image": "",
@@ -110,7 +110,7 @@
   },
   {
     "slug": "jobscan-board",
-    "title": "Jobscan Board",
+    "title": "Jobscan",
     "eyebrow": "Personal project · 2026",
     "summary": "The tool I built to find and rank job postings for my own job search: it collects postings three times a day, removes duplicates, scores them against written rules and shows the results in a small web app.",
     "image": "",
@@ -142,7 +142,7 @@
   },
   {
     "slug": "steppenwolf",
-    "title": "Steppenwolf",
+    "title": "Quant Radar",
     "eyebrow": "Personal project · 2026",
     "summary": "A research project that tested whether a systematic model can score altcoins and issue Buy, Neutral, Exit or Short signals, judged on return after trading costs.",
     "image": "",
