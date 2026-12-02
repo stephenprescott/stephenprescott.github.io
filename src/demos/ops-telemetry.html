@@ -2,7 +2,7 @@
 permalink: /demos/ops-telemetry/
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -93,8 +93,6 @@ h2.sec { margin: 0; font-family: var(--font-display); font-weight: 500; font-siz
 @media (prefers-reduced-motion: reduce) { .sandbox { animation: none; box-shadow: 0 0 0 3px rgb(255 212 0 / 0.3); } }
 .views { display: flex; background: var(--sunk); border-radius: 9px; padding: 3px; gap: 2px; flex-wrap: wrap; }
 .views button { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; color: var(--muted); font-weight: 500; }
-.st-theme { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.st-theme-l { font-size: 13px; font-weight: 600; }
 .views button[aria-checked="true"],
 .views button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
 .btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 12px; font-weight: 500; }
@@ -637,15 +635,6 @@ legend { font-size: 12px; color: var(--muted); font-weight: 500; padding: 0; mar
 <dialog id="settings" aria-labelledby="st-heading">
   <form id="st-form" novalidate>
     <h2 id="st-heading">Settings</h2>
-    <div class="st-theme">
-      <span class="st-theme-l">Appearance</span>
-      <div class="views" role="radiogroup" aria-label="Appearance" id="st-theme">
-        <button type="button" role="radio" data-theme-set="auto">Match system</button>
-        <button type="button" role="radio" data-theme-set="light">Light</button>
-        <button type="button" role="radio" data-theme-set="dark">Dark</button>
-      </div>
-      <span class="rate-key">Applies right away, on this device</span>
-    </div>
     <div class="row3">
       <label class="fld">Tracking since<input type="date" id="st-since"></label>
       <label class="fld">Wake up<input type="time" id="st-wake" step="900"></label>
@@ -717,7 +706,7 @@ legend { font-size: 12px; color: var(--muted); font-weight: 500; padding: 0; mar
     view: 'day', cursor: parseYmd('2026-09-10'), events: [], recaps: new Map(), settings: cleanSettings(null),
     col: null, db: null, sample: null, canWrite: null, readOnly: false, loaded: false, recapsLoaded: false,
     full: false, editingId: null, pending: new Set(), drafts: new Map(), analyzing: null, stats: new Map(), base: new Map(),
-    series: new Map(), seriesLive: false, eventsLive: false, extended: false, scope: null, recapMode: 'week', theme: 'auto', mode: 'both',
+    series: new Map(), seriesLive: false, eventsLive: false, extended: false, scope: null, recapMode: 'week', theme: 'dark', mode: 'both',
   };
 
   // ---- date and time helpers ----
@@ -2365,11 +2354,6 @@ Reply with only a JSON object in this shape:
       </span></div>`).join('');
     $('st-add').disabled = stAreas.length >= 10;
   }
-  $('st-theme').addEventListener('click', ev => {
-    const b = ev.target.closest('[data-theme-set]');
-    if (!b) return;
-    S.theme = b.dataset.themeSet; applyTheme(); savePrefs();
-  });
   function openSettings() {
     stAreas = S.settings.areas.map(a => ({ ...a }));
     $('st-since').value = S.settings.since;
@@ -2759,18 +2743,14 @@ Reply with only a JSON object in this shape:
     render();
   }
   function savePrefs() { try { localStorage.setItem('daybook.prefs', JSON.stringify({ view: S.view, full: S.full, recapMode: S.recapMode, theme: S.theme, mode: S.mode })); } catch (_) {} }
-  // Appearance: follow the system, or force light or dark, for this device only.
-  function applyTheme() {
-    if (S.theme === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = S.theme;
-    for (const b of document.querySelectorAll('[data-theme-set]')) b.setAttribute('aria-checked', String(b.dataset.themeSet === S.theme));
-  }
+  // The site is dark only: the demo always shows its dark theme.
+  function applyTheme() { document.documentElement.dataset.theme = 'dark'; }
   function loadPrefs() {
     try {
       const p = JSON.parse(localStorage.getItem('daybook.prefs') || '{}');
       if (VIEWS.includes(p.view)) S.view = p.view;
       S.full = p.full === true;
       if (p.recapMode === 'month') S.recapMode = 'month';
-      if (p.theme === 'light' || p.theme === 'dark') S.theme = p.theme;
       if (MODES[p.mode]) S.mode = p.mode;
     } catch (_) {}
     applyTheme();

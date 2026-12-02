@@ -1,0 +1,234 @@
+/* Quiet Navy: greyscale sans layout with navy as the single accent.
+   Navy (#1f3a5f, 11.6:1 on white) only on lead-in marker squares, links, the active jump marker
+   and Download PDF. Steel blue (#4a6b8a, 5.6:1 on white, 5.3:1 on #f6f7f9) only for dates and meta.
+   Lead-in text stays semibold ink. Everything else is neutral grey. */
+
+:root {
+  --ground: #ffffff;
+  --panel: #f6f7f9;
+  --ink: #111827;
+  --body: #374151;
+  --muted: #4b5563;
+  --rule: #e5e7eb;
+  --rule-strong: #d1d5db;
+  --accent: #1f3a5f;      /* navy: the single accent */
+  --accent-hover: #142a47;
+  --steel: #4a6b8a;       /* dates and meta only */
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 16px/1.6 var(--sans);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: rgba(31,58,95,.4); }
+a:hover { text-decoration-color: currentColor; }
+a:hover { color: var(--accent-hover); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--sans); font-weight: 600; margin: 0; letter-spacing: -.015em; }
+ul { margin: 0; padding: 0; }
+
+/* Stripe motif */
+.stripes { display: flex; height: 3px; }
+.stripes span { flex: 1; }
+
+/* Site nav */
+.site-nav { border-bottom: 1px solid var(--rule); background: var(--ground); }
+.site-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.brand { font: 600 17px/1.2 var(--sans); letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+/* Wider outer margins on large screens; main column text stays at ~620px+ */
+@media (min-width: 1100px) { .wrap { padding-left: 40px; padding-right: 40px; } }
+@media (min-width: 1280px) { .wrap { max-width: 1100px; padding-left: 60px; padding-right: 60px; } }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 64px; }
+
+/* Sidebar: a soft grey panel */
+.sidebar {
+  position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 24px 22px 26px; scrollbar-width: thin;
+}
+.eyebrow { font: 600 11.5px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.name { font-size: 32px; line-height: 1.1; font-weight: 650; letter-spacing: -.03em; }
+.headline { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.headline strong { color: var(--ink); font-weight: 600; display: block; font-size: 15.5px; letter-spacing: -.01em; margin-bottom: 2px; }
+.contact { list-style: none; margin: 20px 0 0; font-size: 14px; display: grid; gap: 7px; }
+.contact li { display: flex; gap: 10px; align-items: center; }
+.contact svg { flex: none; width: 15px; height: 15px; stroke: var(--muted); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.contact a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.contact a:hover { color: var(--accent); text-decoration: underline; }
+.btn-pdf {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+  background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px;
+  padding: 10px 16px; border-radius: 8px; box-shadow: 0 1px 2px rgba(17,24,39,.12);
+}
+.btn-pdf:hover { background: var(--accent-hover); color: #fff; }
+.btn-pdf svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.side-block { border-top: 1px solid var(--rule-strong); margin-top: 22px; padding-top: 18px; }
+.jump { list-style: none; display: grid; gap: 2px; font-size: 14px; }
+.jump a { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; padding: 3px 0; }
+.jump a::before { content: ""; width: 10px; height: 2px; border-radius: 1px; background: var(--rule-strong); transition: width .15s, background .15s; }
+.jump a:hover::before, .jump a.active::before { width: 18px; background: var(--accent); }
+.jump a.active { font-weight: 600; }
+
+/* Skills: compact pill tags. The " · " separators stay in the text (copy/paste, screen readers) at zero size. */
+.skills { display: grid; gap: 14px; }
+.skills h3 { font: 600 12.5px/1.3 var(--sans); letter-spacing: -.005em; color: var(--ink); margin-bottom: 6px; }
+.skills p { margin: 0; font-size: 0; line-height: 0; }
+.skills .tag {
+  display: inline-block; max-width: 100%; vertical-align: top;
+  margin: 0 4px 5px 0; padding: 3px 9px;
+  font: 500 12px/1.35 var(--sans); color: var(--body);
+  background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+}
+.side-list { list-style: none; display: grid; gap: 9px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.side-list strong { color: var(--ink); font-weight: 600; }
+
+/* Main */
+.main section + section { margin-top: 56px; }
+.sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.sec-head h2 { font-size: 21px; font-weight: 650; letter-spacing: -.025em; }
+.sec-head::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+.summary p { margin: 0; font-size: 18px; line-height: 1.65; color: #1f2937; letter-spacing: -.005em; }
+.stats {
+  list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 28px;
+  border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); overflow: hidden;
+}
+.stats li { padding: 14px 16px; }
+.stats li + li { border-left: 1px solid var(--rule); }
+.stats b { display: block; font-size: 26px; line-height: 1.1; font-weight: 650; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stats span { font-size: 13px; color: var(--muted); line-height: 1.35; display: block; margin-top: 5px; }
+
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.project {
+  background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 20px 22px;
+  box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 2px 8px rgba(17,24,39,.03);
+}
+.project.wide { grid-column: 1 / -1; }
+.project header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.project h3 { font-size: 18px; letter-spacing: -.02em; }
+.project h3 a { color: var(--ink); text-decoration: none; }
+.project h3 a:hover { color: var(--accent); text-decoration: underline; }
+.project .meta { font-size: 12.5px; font-weight: 500; color: var(--steel); }
+.project .more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.project .more:hover { text-decoration: underline; }
+
+/* Bullets: a small accent square is the lead-in's left marker; lead-in in semibold ink, rest in body grey */
+.project ul, .role ul { list-style: none; display: grid; }
+.project ul { gap: 8px; font-size: 15px; }
+.role ul { gap: 8px; font-size: 15.5px; }
+.project li, .role li, .earlier p { position: relative; padding-left: 18px; color: var(--body); }
+.project li::before, .role li::before, .earlier p::before {
+  content: ""; position: absolute; left: 1px; top: .66em; width: 6px; height: 6px; border-radius: 1.5px; background: var(--accent);
+}
+/* Emphasis rule (3C): every bullet opens with a short lead-in, nothing else bold */
+.lead { font-weight: 600; color: var(--ink); }
+
+.role { padding: 4px 0 24px; }
+.role + .role { border-top: 1px solid var(--rule); padding-top: 24px; }
+.role-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 24px; align-items: baseline; margin-bottom: 12px; }
+.role-head h3 { font-size: 17.5px; line-height: 1.35; letter-spacing: -.02em; }
+.role-head .org { text-align: right; font-weight: 600; font-size: 14.5px; color: var(--ink); }
+.role-head .where { font-size: 13.5px; color: var(--muted); }
+.role-head .dates { text-align: right; font-size: 13.5px; color: var(--steel); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.earlier { list-style: none; display: grid; gap: 18px; }
+.earlier li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; }
+.earlier h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -.015em; }
+.earlier .org { color: var(--muted); font-size: 13.5px; }
+.earlier .dates { font-size: 13.5px; color: var(--steel); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.earlier p { grid-column: 1 / -1; margin: 6px 0 0; font-size: 15px; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--rule); background: var(--panel); }
+.site-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 28px; font-size: 14px; color: var(--muted); }
+.site-footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 40px; padding-top: 28px; }
+  .sidebar { position: static; max-height: none; overflow: visible; }
+  .side-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .projects { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .sidebar { padding: 20px 18px 22px; }
+  .name { font-size: 28px; }
+  .side-block { margin-top: 18px; padding-top: 14px; }
+  .side-cols { display: block; }
+  .jump { grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .summary p { font-size: 16.5px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats li { padding: 12px 14px; }
+  .stats li + li { border-left: 0; }
+  .stats li:nth-child(even) { border-left: 1px solid var(--rule); }
+  .stats li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .stats b { font-size: 22px; }
+  .main section + section { margin-top: 44px; }
+  .role-head { grid-template-columns: 1fr; }
+  .role-head .org, .role-head .dates { text-align: left; }
+  .role-head .org { order: 2; }
+  .role-head .dates { order: 3; }
+  .role-head .where { order: 4; }
+  .role ul { font-size: 15px; }
+  .earlier li { grid-template-columns: 1fr; }
+  .earlier .dates { text-align: left; }
+  .project { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  @page { size: Letter; margin: 0.45in 0.5in; }
+  .site-nav, .site-footer, .btn-pdf, .jump-block, .project .more { display: none; }
+  body { padding: 0; font-size: 10pt; line-height: 1.45; }
+  .wrap { max-width: none; padding: 0; }
+  /* One column: name and contact, then the main column, then skills/training/education. */
+  .layout { display: flex; flex-direction: column; padding: 0; gap: 0; }
+  .sidebar { display: contents; }
+  .sidebar > .eyebrow { display: none; }
+  .contact { padding-bottom: 10pt; border-bottom: 1px solid var(--rule-strong); margin-bottom: 12pt; }
+  .main { order: 1; }
+  .side-cols { order: 2; margin-top: 14pt; }
+  .stats { display: none; }
+  .name { font-size: 22pt; }
+  .contact { display: flex; flex-wrap: wrap; gap: 3pt 14pt; margin-top: 8pt; font-size: 9pt; }
+  .side-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 20pt; }
+  .side-block { margin-top: 10pt; padding-top: 8pt; }
+  .skills { gap: 6pt; }
+  /* Skills print as plain " · " lists instead of pills. */
+  .skills p { font-size: 8.5pt; line-height: 1.4; color: var(--body); }
+  .skills .tag { display: inline; padding: 0; margin: 0; border: 0; background: none; font-size: 8.5pt; }
+  .skills h3 { margin-bottom: 1pt; font-size: 9pt; }
+  .side-list { font-size: 8.5pt; gap: 4pt; }
+  .main section + section { margin-top: 16pt; }
+  .sec-head { margin-bottom: 8pt; }
+  .sec-head h2 { font-size: 13pt; }
+  .summary p { font-size: 10.5pt; line-height: 1.5; }
+  .stats { margin-top: 10pt; }
+  .stats li { padding: 6pt 9pt; }
+  .stats b { font-size: 15pt; }
+  .stats span { font-size: 8pt; margin-top: 2pt; }
+  .project { box-shadow: none; padding: 10pt 12pt; }
+  .project ul, .role ul { gap: 4pt; font-size: 9.5pt; }
+  .role { padding: 2pt 0 10pt; }
+  .role + .role { padding-top: 10pt; }
+  .role-head { margin-bottom: 5pt; break-after: avoid; }
+  .role li, .project li, .sec-head { break-inside: avoid; }
+  .sec-head { break-after: avoid; }
+  .role-head h3 { font-size: 11pt; }
+  .earlier { gap: 8pt; }
+  .earlier li { break-inside: avoid; }
+  .earlier p { font-size: 9.5pt; margin-top: 3pt; }
+  a { text-decoration: none; }
+}

@@ -2,9 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chromium } from 'playwright';
 import { build } from './helpers/build.mjs';
-import { serve } from './helpers/serve.mjs';
 import { renderMacro, assertMatchesGolden } from './helpers/render.mjs';
 
 const links = [
@@ -45,36 +43,12 @@ test('Footer matches golden', () => {
   }));
 });
 
-test('built résumé page (old shell): theme script precedes stylesheets, which load tokens, bundle, site, motion; skip link present', async () => {
+test('built résumé page sits on the dark shell: no theme toggle, theme script or light tokens', async () => {
   const dir = await build();
   const html = readFileSync(join(dir, 'resume/index.html'), 'utf8');
-  const script = html.indexOf("localStorage.getItem('ws-theme')");
-  const first = html.indexOf('rel="stylesheet"');
-  assert.ok(script > -1 && first > -1 && script < first, 'theme script must come before first stylesheet');
-  const css = [...html.matchAll(/href="(\/assets\/css\/[^"]+\.css)"/g)].map((m) => m[1]);
-  assert.deepEqual(css, ['/assets/css/tokens.css', '/assets/css/bundle.css', '/assets/css/site.css', '/assets/css/motion.css', '/assets/css/print.css']);
-  assert.match(html, /<a class="ws-skip" href="#main">/);
+  assert.match(html, /<html lang="en" class="sh">/);
+  assert.match(html, /<body class="sh-root">/);
+  assert.doesNotMatch(html, /data-theme|ws-theme|theme\.js|tokens\.css|ws-icon-btn/);
+  assert.match(html, /<a class="sh-skip" href="#main">/);
   assert.match(html, /<main id="main">/);
-});
-
-test('résumé theme toggle switches data-theme even when localStorage throws', async () => {
-  const dir = await build();
-  const server = await serve(dir);
-  const browser = await chromium.launch();
-  try {
-    const page = await browser.newPage();
-    await page.addInitScript(() => {
-      Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
-    });
-    await page.goto(server.url + '/resume/');
-    const before = await page.getAttribute('html', 'data-theme');
-    assert.ok(['dark', 'light'].includes(before));
-    await page.click('.ws-icon-btn');
-    const after = await page.getAttribute('html', 'data-theme');
-    assert.notEqual(after, before);
-    assert.match(await page.getAttribute('.ws-icon-btn', 'aria-label'), /Switch to/);
-  } finally {
-    await browser.close();
-    await server.close();
-  }
 });

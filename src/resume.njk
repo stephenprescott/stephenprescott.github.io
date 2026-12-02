@@ -1,39 +1,139 @@
 ---
-layout: layouts/base.njk
+layout: layouts/shell.njk
 title: Résumé
 description: Résumé of Stephen Groff, Senior BI Developer in Minneapolis–Saint Paul.
 permalink: /resume/
+styles: ["/assets/css/resume.css"]
+scripts: ["/assets/js/resume.js"]
 ---
-{% from "components/section-heading.njk" import sectionHeading -%}
-{% from "components/skill-group.njk" import skillGroup -%}
-{% from "components/article-list.njk" import articleList -%}
-{% from "components/button.njk" import button -%}
-{% macro roles(items) -%}
-<ol class="ws-root ws-timeline ws-resume-roles">{% for r in items %}<li><p class="ws-eyebrow">{{ r.period }}</p><h3 class="ws-timeline-title">{{ r.title }}</h3><p class="ws-timeline-org">{{ r.org }}</p><ul class="ws-resume-bullets">{% for b in r.bullets %}<li class="ws-card-body">{{ b }}</li>{% endfor %}</ul></li>{% endfor %}</ol>
-{%- endmacro %}
-<section class="ws-section ws-resume"><div class="ws-container">
-<header class="ws-resume-head">
-{{ sectionHeading("Résumé", resume.contact.name) }}
-<p class="ws-card-body">{{ resume.contact.title }}</p>
-<p class="ws-card-body">{{ resume.contact.location }} · <a class="ws-link" href="tel:{{ resume.contact.phone }}">{{ resume.contact.phone }}</a> · <a class="ws-link" href="mailto:{{ resume.contact.email }}">{{ resume.contact.email }}</a> · <a class="ws-link" href="https://www.{{ resume.contact.linkedin }}">{{ resume.contact.linkedin }}</a></p>
-<p class="ws-resume-download">{{ button("Download PDF", "/resume/stephen-groff-resume.pdf", "primary", "file-pdf") }}</p>
-</header>
+{#- The web résumé. Content: src/_data/resume.json (shared with /resume/pdf/, which the PDF is printed from);
+    projects and case studies: the main AI Builds in src/_data/builds.json (the "other" group stays off the résumé).
+    Without script every role is readable: <details> open natively. -#}
+{%- set c = resume.contact -%}
+{%- macro bullet(b) -%}<li><b class="rs-lead">{{ b.lead }}</b> {{ b.text }}</li>{%- endmacro -%}
+<div class="sh-container rs" data-rs>
+<aside class="rs-side" aria-label="Profile">
+  <p class="sh-eyebrow">Résumé</p>
+  <h1 class="rs-name">{{ c.name }}</h1>
+  <p class="rs-headline"><strong>{{ c.title }}</strong>{{ c.headline }}</p>
+  <ul class="rs-contact" aria-label="Contact">
+    <li>{{ c.location }}</li>
+    <li><a href="tel:{{ c.phoneHref }}">{{ c.phone }}</a></li>
+    <li><a href="mailto:{{ c.email }}">{{ c.email }}</a></li>
+    <li><a href="{{ c.linkedinHref }}">{{ c.linkedin }}</a></li>
+  </ul>
+  <a class="sh-btn primary rs-pdf" href="/resume/stephen-groff-resume.pdf" download>Download PDF</a>
+  <nav class="rs-block rs-jump" aria-label="Jump to section">
+    <p class="rs-side-label">Jump to</p>
+    <ul>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#case-studies">Case studies</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#earlier">Earlier career</a></li>
+      <li><a href="#training">Training</a></li>
+    </ul>
+  </nav>
+  <section class="rs-block rs-skills" aria-labelledby="skills-h">
+    <h2 class="rs-side-label" id="skills-h">Skills</h2>
+    {% for g in resume.skills %}<div class="rs-skill-group">
+      <h3>{{ g.title }}</h3>
+      <p>{% for s in g.skills %}{{ s.name }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    </div>
+    {% endfor %}
+  </section>
+</aside>
 
-<h3 class="ws-eyebrow">Summary</h3>
-<p class="ws-card-body">{{ resume.summary }}</p>
+<div class="rs-main">
+  <section id="summary" class="rs-sec" aria-labelledby="summary-h">
+    <h2 class="rs-h2" id="summary-h">Summary</h2>
+    <p class="rs-summary">{{ resume.summary }}</p>
+  </section>
 
-{{ sectionHeading("", "Experience") }}
-{{ roles(resume.experience) }}
+  <section id="projects" class="rs-sec" aria-labelledby="projects-h">
+    <h2 class="rs-h2" id="projects-h">Projects</h2>
+    {#- Nunjucks loop variables do not leak, so the featured build ids are collected as text: |data-central| -#}
+    {%- set featuredIds %}{% for p in resume.projects %}|{{ p.build }}|{% endfor %}{% endset %}
+    {% for p in resume.projects %}
+    <article class="rs-card rs-feature">
+      <header class="rs-card-head">
+        <h3><a href="{{ p.href }}">{{ p.title }}</a></h3>
+        <span class="rs-meta">{{ p.meta }}</span>
+      </header>
+      <p class="rs-card-body">{{ p.blurb }}</p>
+      {% for fb in buildsData.main %}{% if fb.id == p.build %}<p class="rs-parts"><span class="rs-parts-k">Watch</span>{% for pair in fb.pairs %}{% if pair.tool.open %}<a href="{{ pair.tool.open }}">{{ pair.tool.name }}</a>{% endif %}{% endfor %}</p>{% endif %}{% endfor %}
+      <a class="rs-more" href="{{ p.href }}">View project →</a>
+    </article>
+    {% endfor %}
+    <div class="rs-grid">
+      {% for b in buildsData.main %}{% if ('|' + b.id + '|') not in featuredIds %}{% for pair in b.pairs %}{% if pair.tool.open %}
+      <article class="rs-card">
+        <header class="rs-card-head">
+          <h3><a href="{{ pair.tool.open }}">{{ pair.tool.name }}</a></h3>
+          <span class="rs-meta">{{ b.name }}</span>
+        </header>
+        {% if resume.projectBlurbs[pair.tool.name] %}<p class="rs-card-body">{{ resume.projectBlurbs[pair.tool.name] }}</p>{% endif %}
+        <a class="rs-more" href="{{ pair.tool.open }}">Open the demo →</a>
+      </article>
+      {% endif %}{% endfor %}{% endif %}{% endfor %}
+    </div>
+  </section>
 
-{{ sectionHeading("", "Earlier Operations Career") }}
-{{ roles(resume.earlier) }}
+  <section id="case-studies" class="rs-sec" aria-labelledby="cs-h">
+    <h2 class="rs-h2" id="cs-h">Case studies</h2>
+    <ul class="rs-cs">
+      {% for b in buildsData.main %}{% for pair in b.pairs %}{% if pair.caseStudy and pair.caseStudy.href %}<li><a href="{{ pair.caseStudy.href }}"><span class="rs-cs-title">{{ pair.caseStudy.name }}</span><span class="rs-cs-meta">{{ b.name }}</span></a></li>
+      {% endif %}{% endfor %}{% endfor %}
+    </ul>
+  </section>
 
-{{ sectionHeading("", "Skills") }}
-<div class="ws-resume-skills">{% for g in resume.skills %}{{ skillGroup(g.title, g.skills) }}{% endfor %}</div>
+  <section id="experience" class="rs-sec" aria-labelledby="exp-h">
+    <div class="rs-sec-head">
+      <h2 class="rs-h2" id="exp-h">Experience</h2>
+      <button type="button" class="rs-toggle-all" data-rs-toggle-all hidden>Expand all</button>
+    </div>
+    {% for r in resume.experience %}<details class="rs-role"{% if loop.first %} open{% endif %}>
+      <summary>
+        <span class="rs-role-title">{{ r.title }}</span>
+        <span class="rs-role-org">{{ r.org }}<span class="rs-where"> · {{ r.where }}</span></span>
+        <span class="rs-dates">{{ r.dates }}</span>
+        <span class="rs-count">{{ r.bullets.length }} highlights</span>
+      </summary>
+      <ul class="rs-bullets">{% for b in r.bullets %}{{ bullet(b) }}{% endfor %}</ul>
+    </details>
+    {% endfor %}
+  </section>
 
-<h3 class="ws-eyebrow">Training</h3>
-<ul class="ws-resume-bullets">{% for t in resume.training %}<li class="ws-card-body">{{ t }}</li>{% endfor %}</ul>
+  <section id="earlier" class="rs-sec" aria-labelledby="earlier-h">
+    <h2 class="rs-h2" id="earlier-h">Earlier career</h2>
+    <ul class="rs-earlier">
+      {% for r in resume.earlier %}<li>
+        <div class="rs-earlier-head"><h3>{{ r.title }}</h3><span class="rs-dates">{{ r.dates }}</span></div>
+        <p class="rs-role-org">{{ r.org }}</p>
+        <ul class="rs-bullets">{{ bullet(r) }}</ul>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
 
-<h3 class="ws-eyebrow">Education</h3>
-{{ articleList(resume.education) }}
-</div></section>
+  <section id="training" class="rs-sec" aria-labelledby="training-h">
+    <h2 class="rs-h2" id="training-h">Training &amp; education</h2>
+    <div class="rs-cols">
+      <div>
+        <h3 class="rs-side-label">Training</h3>
+        <ul class="rs-list">
+          {% for t in resume.training %}<li>{% for n in t.names %}<strong>{{ n }}</strong>{% if not loop.last %} and {% endif %}{% endfor %}{{ t.rest }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3 class="rs-side-label">Education</h3>
+        <ul class="rs-list">
+          {% for e in resume.education %}<li><strong>{{ e.title }}</strong><br>{{ e.school }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+</div>

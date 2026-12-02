@@ -1,6 +1,13 @@
 # stephenprescott.github.io
 
-Stephen Groff's portfolio site (Eleventy 3 + Nunjucks), with an "Ask Stephen's AI" chat Worker in `chat/`. It has two page shells: the dark shell (`src/_includes/layouts/shell.njk`, `src/assets/css/shell.css`, Space Grotesk) for `/`, `/projects/`, the case studies and the 404 page; and the WARMING STRIPES design-system shell (`src/_includes/layouts/base.njk`, light/dark theme toggle), now used only by `/resume/`.
+Stephen Groff's portfolio site (Eleventy 3 + Nunjucks), with an "Ask Stephen's AI" chat Worker in `chat/`. Every page uses the dark shell (`src/_includes/layouts/shell.njk`, `src/assets/css/shell.css`, Space Grotesk). The site is dark only: there is no light theme or theme toggle, and the hosted demos are pinned to their dark themes.
+
+## Résumé
+
+One data file, two outputs. Edit only `src/_data/resume.json` (the content of the approved "Quiet Navy" résumé; every bullet is a `lead` ending in a colon plus plain `text`).
+
+- `/resume/` (`src/resume.njk`, `src/assets/css/resume.css`, `src/assets/js/resume.js`): the web résumé on the dark shell, in the Résumé link's cyan instead of the site's orange. The sidebar holds the profile, Download PDF, a Jump to list that marks the section in view, and the skills. Roles expand and collapse. Projects and Case studies come from the main AI Builds in `builds.json` (Data Central first, with its résumé bullets; the "other" builds stay off the résumé).
+- `/resume/pdf/` (`src/resume-pdf.njk`, styles in `src/_includes/resume/pdf.css`): the print design the PDF is made from, light on purpose, `noindex` and out of the sitemap. `node scripts/build-resume-pdf.mjs _site` prints it to `/resume/stephen-groff-resume.pdf` (Letter, 3 pages), which the Download PDF button serves.
 
 Toolchain verified: Node v24.22.3, npm 11.19.1, git 2.55.0. The deploy workflow builds on Node 24.
 
@@ -41,4 +48,4 @@ Commands: `npm run dev` (preview), `npm run build`, `npm run build:prod` (fails 
 
 **Local chat widget.** The widget renders only when an endpoint is set. Run the Worker with `npx wrangler dev` in `chat/` (port 8787), then start the site with the endpoint, e.g. PowerShell `$env:CHAT_ENDPOINT='http://localhost:8787/'; npm run dev` (bash: `CHAT_ENDPOINT=http://localhost:8787/ npm run dev`). `http://localhost:8080` is in the Worker's `ALLOWED_ORIGINS`.
 
-**Resume PDF.** The PDF is generated after a build by `node scripts/build-resume-pdf.mjs _site` (the deploy workflow does this). On a plain local build the Download PDF link 404s until you run it.
+**Resume PDF.** The PDF is generated after a build by `node scripts/build-resume-pdf.mjs _site` (the deploy workflow does this); it prints `/resume/pdf/`. On a plain local build the Download PDF link 404s until you run it.

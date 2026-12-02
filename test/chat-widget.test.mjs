@@ -457,18 +457,3 @@ for (const path of ['/', '/projects/']) test(`shell chat restyle on ${path}: Spa
   await ctx.close();
 });
 
-// /resume/ keeps its own chat panel: values captured before the shell restyle (Task 7).
-for (const [theme, bg] of [['light', 'rgb(216, 222, 233)'], ['dark', 'rgb(13, 17, 23)']]) {
-  test(`/resume/ chat panel unchanged in ${theme} theme`, async () => {
-    const { ctx, page } = await open();
-    await ctx.addInitScript((t) => localStorage.setItem('ws-theme', t), theme);
-    await page.goto(live.url + '/resume/');
-    await page.click('[data-chat-launcher]');
-    const s = await page.evaluate(() => {
-      const g = (sel) => getComputedStyle(document.querySelector(sel));
-      return { bg: g('.ws-chat-panel').backgroundColor, font: g('.ws-chat-panel').fontFamily, launcherRadius: g('.ws-chat-launcher').borderTopLeftRadius, sendRadius: g('[data-chat-send]').borderTopLeftRadius };
-    });
-    assert.deepEqual(s, { bg, font: 'Georgia, Gelasio, serif', launcherRadius: '4px', sendRadius: '4px' });
-    await ctx.close();
-  });
-}
