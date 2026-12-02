@@ -63,7 +63,7 @@
           "summary": "This review of 64 sources asks whether an ontology for AI exists as a product and whether anyone independent has shown it works. Its four promises all exist, but rarely in one finished product, and several are still previews. No independent, controlled proof of benefit was found. It ends with a ten-question checklist.",
           "href": "/case-studies/agentic-ontology/",
           "published": "2026-12-01",
-          "blurb": "Does an ontology for AI exist as a product, and does it work? The promises all exist, rarely in one finished product, and no independent proof was found."
+          "blurb": "Does an ontology for AI exist as a product, and does it work? Each promised piece exists, though rarely in one finished product, and no independent proof turned up."
         }
       }
     ]
@@ -130,7 +130,7 @@
           "summary": "A three-minute morning gratitude list is sold as a fix for mood, stress and focus. This review of 42 sources finds a small, real lift in mood and no trial showing a gain in focus or work output. It ends with a decision matrix and a four-week personal test.",
           "href": "/case-studies/cognitive-grounding/",
           "published": "2026-11-30",
-          "blurb": "Is a morning gratitude list worth the time? A small, real lift in mood, and no trial shows a gain in focus or output."
+          "blurb": "Is a morning gratitude list worth the time? Mood improves a little but measurably. No trial shows a gain in focus or output."
         }
       },
       {
@@ -177,7 +177,7 @@
           "summary": "Paid job-search subscriptions sell AI writing tools and a closed network. This review of 30 sources finds a free chatbot can do the writing. The network's payoff rests on the platform's own figures, which no one has tested. It ends with eight questions to ask before paying.",
           "href": "/case-studies/paywalls-vs-prompts/",
           "published": "2026-11-30",
-          "blurb": "Do paid job-search subscriptions beat a free chatbot? The writing can be done free. The network's payoff rests on untested claims."
+          "blurb": "Do paid job-search subscriptions beat a free chatbot? A free chatbot can do the writing. The networking payoff rests on claims no one has tested."
         }
       }
     ]
