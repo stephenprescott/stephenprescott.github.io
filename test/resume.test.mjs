@@ -134,6 +134,9 @@ test('pdf script writes a 3-page Letter PDF from /resume/pdf/', async () => {
   const s = pdf.toString('latin1');
   const pages = (s.match(/\/Type\s*\/Page[^s]/g) || []).length;
   assert.ok(pages >= 1 && pages <= 3, `${pages} pages`);
+  // Only the bundled font, so the page count is the same on every machine.
+  const fonts = [...new Set([...s.matchAll(/\/BaseFont\s*\/[A-Z]{6}\+([^\s/>]+)/g)].map((m) => m[1]))];
+  assert.ok(fonts.length > 0 && fonts.every((f) => f.startsWith('Selawik')), `fonts: ${fonts.join(', ')}`);
   assert.match(s, /\/MediaBox\s*\[\s*0 0 612 792\s*\]/);
 });
 
