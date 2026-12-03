@@ -124,7 +124,8 @@
         if (t > 0) {
           x.textAlign = 'center'; x.font = '600 ' + (narrow ? 8 : w < 900 ? 11 : 13) + 'px ' + FONT; x.fillStyle = 'rgba(240,240,250,' + (t * dim) + ')';
           // A total never overlaps the one before it (December is only two days wide).
-          var lbl = Math.round(q.t / 1e6) + 'M', tw = x.measureText(lbl).width;
+          // 0M to 999M, then 1.0B to 999.9B.
+          var lbl = Math.round(q.t / 1e6) < 1000 ? Math.round(q.t / 1e6) + 'M' : (q.t / 1e9).toFixed(1) + 'B', tw = x.measureText(lbl).width;
           var tx = Math.min(w - 4 - tw / 2, Math.max(q.cx, prevR + 6 + tw / 2)); prevR = tx + tw / 2;
           x.fillText(lbl, tx, TY);
           var fl = Math.max(0, 1 - Math.abs(age - 1.1) / 0.5);
