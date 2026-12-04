@@ -1,4 +1,4 @@
-{"fields":["date", "Opus", "Sonnet", "Fable", "Haiku", "Kimi K3", "DeepSeek", "Gemini", "Ollama", "Grok", "claude_simulated"],"days":[["2026-01-01",0,0,0,0,0,0,0,0,0,1],
+{"fields":["date", "Opus", "Sonnet", "Fable", "Haiku", "Kimi K3", "DeepSeek", "Gemini", "Ollama", "Grok", "claude_dim"],"days":[["2026-01-01",0,0,0,0,0,0,0,0,0,1],
 ["2026-01-02",1405956,5814770,0,43585,0,0,0,0,0,1],
 ["2026-01-03",2010918,6455447,0,51104,0,0,0,0,0,1],
 ["2026-01-04",0,0,0,0,0,0,0,6408171,0,1],

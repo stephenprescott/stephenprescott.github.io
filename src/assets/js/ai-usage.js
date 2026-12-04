@@ -1,5 +1,5 @@
 // AI Utilization 2026: the year plays day by day as a stacked aurora over water, split by model, with a running total.
-// Dim = simulated (Claude before Oct 14, and every non-Claude model), bright = measured Claude days. Plays once; the restart button replays it.
+// Bright = measured Claude days (from Oct 14); everything else is drawn dim. Plays once; the restart button replays it.
 (function () {
   var COL = ['#e8875f', '#6fa8dc', '#b88be0', '#93c47d', '#4fd1d9', '#f1c75b', '#f07ab8', '#cfd3dc', '#e04848'];
   var M = COL.length;
@@ -9,7 +9,7 @@
   function lakeChart(host, RAW) {
     var NAMES = ['Opus', 'Sonnet', 'Fable', 'Haiku', 'Kimi K3', 'DeepSeek', 'Gemini', 'Ollama', 'Grok'];
     var sum = function (a) { return a.reduce(function (s, v) { return s + v; }, 0); };
-    // Claude (first four) is simulated before Oct 14; the other models are always simulated.
+    // ms: 1 = drawn dim. Claude (first four) is bright from Oct 14; the other models are always dim.
     var days = RAW.map(function (r) { var v = r.slice(1, 1 + M); return { doy: r[0], v: v, t: sum(v), sim: r[1 + M], ms: v.map(function (_, i) { return i < 4 ? r[1 + M] : 1; }) }; });
     var maxT = Math.max.apply(null, [1].concat(days.map(function (d) { return d.t; }))), N = days.length;
     var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -27,7 +27,7 @@
     var c = document.createElement('canvas');
     c.width = w * dpr; c.height = h * dpr; c.style.height = h + 'px';
     c.setAttribute('role', 'img');
-    c.setAttribute('aria-label', 'Animated chart of AI tokens per day in 2026, stacked by model, with a running total. Claude from October 14 is measured; everything else is simulated and drawn dimmer.');
+    c.setAttribute('aria-label', 'Animated chart of AI tokens per day in 2026, stacked by model, with a running total. Claude from October 14 is measured.');
     host.replaceChildren(c);
     var x = c.getContext('2d'); x.scale(dpr, dpr);
     var oc = document.createElement('canvas'); oc.width = w * dpr; oc.height = hz * dpr;
@@ -163,7 +163,7 @@
     return { stop: function () { cancelAnimationFrame(raf); } };
   }
 
-  // Days as [day of year, Opus, Sonnet, Fable, Haiku, Kimi K3, DeepSeek, Gemini, Ollama, Grok, Claude simulated].
+  // Days as [day of year, Opus, Sonnet, Fable, Haiku, Kimi K3, DeepSeek, Gemini, Ollama, Grok, Claude dim].
   function toRaw(rows) {
     return rows.map(function (r) { return [Math.round((Date.parse(r[0]) - Date.UTC(2026, 0, 1)) / 864e5)].concat(r.slice(1)); });
   }
