@@ -123,7 +123,7 @@ test('tab click swaps in place with one comet', async () => {
     assert.equal(await page.getAttribute('button.tb[data-build="applied-productivity"]', 'aria-selected'), 'true');
     assert.equal(await page.getAttribute('button.tb[data-build="data-central"]', 'aria-selected'), 'false');
     assert.equal(await page.getAttribute('button.tb[data-build="applied-productivity"]', 'tabindex'), '0');
-    assert.equal(await page.textContent('#lp-say'), 'Applied Productivity: Task Telemetry and Agile in the AI Era');
+    assert.equal(await page.textContent('#lp-say'), 'Applied Productivity: Task Execution and Ceremony vs. Velocity: Is Agile Failing in the AI Era, and What Replaces Legacy Tools?');
     // clicking the selected tab again changes nothing and sends no comet
     await page.click('button.tb[data-build="applied-productivity"]');
     assert.equal((await state(page)).comets, c0 + 2);
@@ -153,7 +153,7 @@ test('pair picker swaps the dossier with one comet', async () => {
     assert.equal(await page.getAttribute(pk, 'aria-checked'), 'true');
     assert.equal(await page.getAttribute(pk, 'tabindex'), '0');
     assert.equal(await page.getAttribute('section.lp-build[data-build="data-central"] .pk[data-pair="0"]', 'aria-checked'), 'false');
-    assert.equal(await page.textContent('#lp-say'), 'Data Lifecycle: AI Data Lifecycle and DLM - AI-Assisted');
+    assert.equal(await page.textContent('#lp-say'), 'Data Lifecycle: AI Data Lifecycle and The AI Readiness Gap: How Artificial Intelligence is Reshaping the Enterprise Data Lifecycle');
     // a new build starts on its first pair; coming back to Data Lifecycle starts it on its first pair again
     await page.click('button.tb[data-build="applied-productivity"]');
     await page.click('button.tb[data-build="data-central"]');
@@ -217,7 +217,7 @@ test('Other projects menu: keyboard, Esc, click outside, and no comet on opening
     assert.equal(await page.getAttribute(trig, 'aria-selected'), 'true');
     assert.equal(await page.getAttribute(trig, 'tabindex'), '0');
     assert.equal(await page.getAttribute('#lp-other [data-build="role-telemetry"]', 'aria-checked'), 'true');
-    assert.equal(await page.textContent('#lp-say'), 'AI Job Search: Jobscan and Paywalls vs. Prompts');
+    assert.equal(await page.textContent('#lp-say'), 'AI Job Search: Jobscan and Paywalls vs. Prompts: Are Job Search Subscriptions Worth It in an Era of Free AI?');
 
     // Esc closes it without choosing, and focus returns to the trigger
     await page.keyboard.press('ArrowDown');
@@ -482,7 +482,8 @@ test('pair picker: its right edge fades whenever it overflows, at every width, a
   const multi = builds.find((b) => b.pairs.length > 1);
   if (!multi) return;
   for (const width of [900, 1440, 390]) {
-    await withPage({ viewport: { width, height: 900 } }, async (page) => {
+    // 900 wide: tall enough that fit() does not shrink the build (a shrunk build gives the picker room, so it fits)
+    await withPage({ viewport: { width, height: width === 900 ? 2400 : 900 } }, async (page) => {
       await page.evaluate((id) => window.Landing.select(id, 0, { quiet: true }), multi.id);
       await toExplorer(page);
       const read = () => page.evaluate((id) => {

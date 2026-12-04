@@ -17,13 +17,10 @@
           "result": "A public film of under six minutes, nothing to install, all data synthetic. The row ends in a decision: one clinic drives the longer wait, and the operations director approves a fix. It is archived at seven years and deleted at ten unless a legal hold applies. A companion page covers owners, rules and what breaks."
         },
         "caseStudy": {
-          "name": "Data Lifecycle Management - The Baseline",
-          "nameHtml": "<b>D</b>ata <b>L</b>ifecycle <b>M</b>anagement - The Baseline",
-          "pickerName": "DLM - The Baseline",
-          "summary": "This review of 87 sources asks whether companies monitor their data from creation to deletion. No survey measures it, and each stage's tools cover only part of it. The failures: unmonitored data, no clear owner, and deletion rules not followed. It ends with a 10-question checklist.",
+          "name": "The Unmonitored Lifecycle: Where Enterprise Data Management Breaks",
+          "summary": "This review found no measure of how many companies watch their data from creation to deletion. The documented failures sit at both ends of that path. The page separates what is documented from what is only repeated.",
           "href": "/case-studies/unmonitored-lifecycle/",
-          "published": "2026-11-30",
-          "blurb": "Do companies monitor their data from creation to deletion? No survey measures it, and each stage's tools cover only part of it."
+          "published": "2026-11-30"
         }
       },
       {
@@ -39,11 +36,10 @@
           "result": "A public film of about six minutes, nothing to install, all data synthetic. It ends at deletion: the source row goes once the data owner approves and legal confirms no hold, but its two AI copies remain. Every tool claim was checked against vendor documentation; a companion page lists the tools by stage."
         },
         "caseStudy": {
-          "name": "DLM - AI-Assisted",
-          "summary": "This review of 68 sources asks whether companies use AI to manage their data. Complete data management is rare. AI does a few narrow jobs with a person approving, and no tool yet deletes a record from every AI copy. It ends with a 12-question checklist.",
+          "name": "The AI Readiness Gap: How Artificial Intelligence is Reshaping the Enterprise Data Lifecycle",
+          "summary": "AI adds new copies of company data: search indexes, caches, assistant memory and trained models. This review asks whether the data lifecycle underneath is ready for them, and corrects the popular claims the evidence does not support.",
           "href": "/case-studies/ai-readiness-gap/",
-          "published": "2026-11-30",
-          "blurb": "Do companies use AI to manage their data? A few narrow jobs, with a person approving. No tool yet deletes every AI copy."
+          "published": "2026-11-30"
         }
       },
       {
@@ -59,11 +55,10 @@
           "result": "A public film of about five minutes, nothing to install, all data synthetic. It ends in a closed loop: the operations director approves faster lab results, AI proposes an urgent blood panel as an unsigned order, a clinician signs it, a record is kept, and the result comes back as new rows. It closes on early days: the tools are young, and people still make the calls."
         },
         "caseStudy": {
-          "name": "Agentic Ontology",
-          "summary": "This review of 64 sources asks whether an ontology for AI exists as a product and whether anyone independent has shown it works. Its four promises all exist, but rarely in one finished product, and several are still previews. No independent, controlled proof of benefit was found. It ends with a ten-question checklist.",
+          "name": "Agentic Ontology: Does It Exist, and Does It Actually Work?",
+          "summary": "An ontology is sold as the layer that lets AI understand a company's data, respect its access rules and safely change its systems. This review tests four promises on two questions: does it exist today, and has anyone independent shown that it works?",
           "href": "/case-studies/agentic-ontology/",
-          "published": "2026-12-01",
-          "blurb": "Does an ontology for AI exist as a product, and does it work? Each promised piece exists, though rarely in one finished product, and no independent proof turned up."
+          "published": "2026-12-01"
         }
       }
     ]
@@ -75,9 +70,9 @@
     "pairs": [
       {
         "tool": {
-          "name": "Task Telemetry",
+          "name": "Task Execution",
           "summary": "A personal sprint board I built with Claude for two-week sprints. Work moves from Backlog to Committed, Now and Done, with a short daily check-in and a Look Back at the end of each sprint: what went well, what did not, and one change for the next. The demo is filled with made-up data for a six-person team. It opens read-only, and Sandbox mode lets you try every feature without saving anything.",
-          "open": "https://stephenprescott.github.io/demos/task-telemetry/",
+          "open": "https://stephenprescott.github.io/demos/task-execution/",
           "drawing": "kanban"
         },
         "story": {
@@ -86,18 +81,17 @@
           "result": "A corrected thesis, a before-and-after delivery diagram, DORA's five metrics and an eight-question audit, each tied to a documented finding."
         },
         "caseStudy": {
-          "name": "Agile in the AI Era",
-          "summary": "This review of 93 sources asks whether Agile is failing and whether AI helps delivery. AI speeds up writing code, about 16% of a developer's week, but the delays sit in review, approval and release. It ends with DORA's five metrics and an eight-question audit.",
+          "name": "Ceremony vs. Velocity: Is Agile Failing in the AI Era, and What Replaces Legacy Tools?",
+          "summary": "AI coding tools write code faster. The measured delays sit after the code: review, approval and release. This review checks popular claims about Agile, AI and project tools against the evidence, and corrects the ones it does not support.",
           "href": "/case-studies/agile-modern-tools/",
-          "published": "2026-11-29",
-          "blurb": "Is Agile failing, and does AI help delivery? AI speeds up writing code, but the delays sit in review, approval and release."
+          "published": "2026-11-29"
         }
       },
       {
         "tool": {
-          "name": "Ops Telemetry",
+          "name": "Calendar Execution",
           "summary": "A personal time-block planner I built with Claude. I plan each day as named blocks, then review it: did each block go as planned, how productive was it, and what helped or got in the way. Week and Month views and a Recap turn those reviews into hours of focus work, hours of recharge and the share of plans that held.",
-          "open": "https://stephenprescott.github.io/demos/ops-telemetry/",
+          "open": "https://stephenprescott.github.io/demos/calendar-execution/",
           "drawing": "timeblock"
         },
         "story": {
@@ -106,11 +100,10 @@
           "result": "In daily use since 2 November 2026. The public demo opens with invented sample data, and Sandbox mode lets a visitor try every feature, then clears the changes. The planner is personal: it does not read a work tracker, so it does not test the merged tool the case study below describes. Every rating is my own judgment, and whether the planner improves my output is not measured."
         },
         "caseStudy": {
-          "name": "Reimagined Ops Calendar",
-          "summary": "Teams plan work in a tracker and time in a calendar, and none of the trackers checked reads the calendar. This review of 64 sources finds the split is real, its cost is overstated, and no one has tested a merged tool. It ends with a four-rule charter and an eight-question audit.",
+          "name": "The Maker Schedule Collision: Why Disconnected Calendars and DevOps Tools Hurt Team Productivity",
+          "summary": "Software teams plan their work in one tool and their time in another. This review checks the popular claims about meetings, lost focus, AI assistants and monitoring against the published evidence.",
           "href": "/case-studies/calendar-devops-productivity/",
-          "published": "2026-11-30",
-          "blurb": "Should work and time be planned in one place? The split between tracker and calendar is real, its cost is overstated, and no one has tested a merged tool."
+          "published": "2026-11-30"
         }
       },
       {
@@ -126,11 +119,10 @@
           "result": "Version 1 has been live since 29 November 2026. The demo on this site opens with invented sample data and saves nothing. The case study below found the plain list did least of six gratitude exercises and advises against streaks; version 1 has both. Whether the log changes my workday is not yet measured."
         },
         "caseStudy": {
-          "name": "Cognitive Grounding",
-          "summary": "A three-minute morning gratitude list is sold as a fix for mood, stress and focus. This review of 42 sources finds a small, real lift in mood and no trial showing a gain in focus or work output. It ends with a decision matrix and a four-week personal test.",
+          "name": "Signal vs. Sentiment: Does Morning Gratitude Actually Improve Your Day—or Just Your Mood?",
+          "summary": "A three-minute morning gratitude list is recommended as a fix for mood, stress and focus. This review checks that advice against the controlled trials: what the list changes, for how long, and what it has never been tested for.",
           "href": "/case-studies/cognitive-grounding/",
-          "published": "2026-11-30",
-          "blurb": "Is a morning gratitude list worth the time? Mood improves a little but measurably. No trial shows a gain in focus or output."
+          "published": "2026-11-30"
         }
       },
       {
@@ -146,11 +138,10 @@
           "result": "In use since late November 2026, Monday to Friday. The demo on this site opens with invented sample data and saves nothing. Whether the log changes my work is not yet measured."
         },
         "caseStudy": {
-          "name": "Execution Diagnostics",
-          "summary": "Writing things down is sold as the way to work better later. This review of 76 sources finds gains from journaling small and short-lived, and team debriefs the best-supported practice. The loop between the two is untested. It ends with four graded design rules.",
+          "name": "Closing the Loop: The Long-Term Value of Private Workday Reflection vs. Team Retrospectives",
+          "summary": "Journals and team retrospectives make the same promise: write down what happened and you will do better later. This review checks that promise against the evidence, and marks what lasts, what fades and what has never been tested.",
           "href": "/case-studies/execution-diagnostics/",
-          "published": "2026-11-30",
-          "blurb": "Does writing things down help you work better later? The gains are small and short-lived. Team debriefs are better supported."
+          "published": "2026-11-30"
         }
       }
     ]
@@ -173,11 +164,10 @@
           "result": "A working tool, open source on GitHub. It runs on a paid Claude plan and took repeated fixes to become dependable. Whether it wins more interviews than a paid service is not measured."
         },
         "caseStudy": {
-          "name": "Paywalls vs. Prompts",
-          "summary": "Paid job-search subscriptions sell AI writing tools and a closed network. This review of 30 sources finds a free chatbot can do the writing. The network's payoff rests on the platform's own figures, which no one has tested. It ends with eight questions to ask before paying.",
+          "name": "Paywalls vs. Prompts: Are Job Search Subscriptions Worth It in an Era of Free AI?",
+          "summary": "A paid job-search subscription bundles two things: writing tools a general AI chatbot can also do, and access to a closed network that no prompt can open. This review separates the two and checks what has been measured.",
           "href": "/case-studies/paywalls-vs-prompts/",
-          "published": "2026-11-30",
-          "blurb": "Do paid job-search subscriptions beat a free chatbot? A free chatbot can do the writing. The networking payoff rests on claims no one has tested."
+          "published": "2026-11-30"
         }
       }
     ]
@@ -200,11 +190,10 @@
           "result": "Closed and archived. No tested rule was worth trading. Not trading advice."
         },
         "caseStudy": {
-          "name": "Agent vs. Human Trader",
-          "summary": "A trading agent needs rules that make money first. Five generations of crypto rules for a $5,000 account found none, and most lost before fees.",
+          "name": "Can a Rules-Based Agent Out-Trade a Human? Step One Said Not Yet",
+          "summary": "The goal was an agent that makes the buy and sell calls under a fixed set of rules, and makes them better than a person would. Before any agent could trade, its rules had to show a profit. None did, and most lost money before a single fee was charged.",
           "href": "/case-studies/steppenwolf/",
-          "published": "2026-12-02",
-          "blurb": "Can a rules-based agent trade better than a person? Step one said not yet: no rule made money after fees, so there was nothing to automate."
+          "published": "2026-12-02"
         }
       }
     ]

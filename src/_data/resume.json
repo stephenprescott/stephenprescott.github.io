@@ -57,8 +57,8 @@
     }
   ],
   "projectBlurbs": {
-    "Task Telemetry": "A two-week sprint board with daily check-ins and an end-of-sprint look back.",
-    "Ops Telemetry": "A time-block day planner that turns daily reviews into weekly and monthly recaps.",
+    "Task Execution": "A two-week sprint board with daily check-ins and an end-of-sprint look back.",
+    "Calendar Execution": "A time-block day planner that turns daily reviews into weekly and monthly recaps.",
     "First Light": "A three-minute morning log: energy, the day's top priority and a plan for setbacks.",
     "Last Light": "A three-minute end-of-day log: the win, the lesson and what is still open."
   },
@@ -107,11 +107,11 @@
       "Data Quality",
       "Executive Dashboards"
     ],
-    "Task Telemetry": [
+    "Task Execution": [
       "Agile",
       "Applied AI"
     ],
-    "Ops Telemetry": [
+    "Calendar Execution": [
       "Applied AI"
     ]
   },

@@ -43,7 +43,7 @@ test('every case-study link is null or a site path starting with /', () => {
 test('AI Job Search links the Paywalls vs. Prompts case study', () => {
   const rt = builds.find((b) => b.name === 'AI Job Search');
   assert.equal(rt.pairs.length, 1);
-  assert.equal(rt.pairs[0].caseStudy.name, 'Paywalls vs. Prompts');
+  assert.equal(rt.pairs[0].caseStudy.name, 'Paywalls vs. Prompts: Are Job Search Subscriptions Worth It in an Era of Free AI?');
   assert.equal(rt.pairs[0].caseStudy.href, '/case-studies/paywalls-vs-prompts/');
 });
 
@@ -93,6 +93,6 @@ test('no placeholder words in builds data', () => {
 test('never-show names are absent from builds data and capabilities', () => {
   const text = JSON.stringify([builds, home.capabilities]);
   for (const name of ['Kyber Praxis', 'Praxis Fasti', 'Steppenwolf', 'Sprint Telemetry', 'Jobscan Board', 'Journal']) {
-    assert.ok(!text.includes(name), name);
+    assert.ok(!new RegExp(`\\b${name}\\b`).test(text), name); // whole words: "Journals" in a study intro is fine
   }
 });

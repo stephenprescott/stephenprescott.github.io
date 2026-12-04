@@ -1,13 +1,13 @@
 ---
-permalink: /demos/task-telemetry/
+permalink: /demos/task-execution/
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Task Telemetry Demo</title>
-<meta name="description" content="A working demo of Task Telemetry, a sprint board for two-week sprints, filled with made-up data.">
+<title>Task Execution Demo</title>
+<meta name="description" content="A working demo of Task Execution, a sprint board for two-week sprints, filled with made-up data.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Archivo:wght@400&display=swap">
@@ -380,7 +380,7 @@ input[type=text],input[type=date],select,textarea{border-radius:8px}
   }
 
   /* ---------- views ---------- */
-  function brand(){return '<h1 aria-label="Task Telemetry"><span class="tt-a">TASK</span> <span class="tt-b">TELEMETRY</span></h1>'}
+  function brand(){return '<h1 aria-label="Task Execution"><span class="tt-a">TASK</span> <span class="tt-b">EXECUTION</span></h1>'}
   function header(){
     var h='<div class="top"><div class="brand"><span class="mark" aria-hidden="true"></span>'+brand()+'</div>';
     if(DEMO)h+='<button type="button" class="sandbox" data-sandbox role="switch" aria-checked="'+sandbox+'" title="Try every feature on a copy of the sample data. Nothing is saved."><span class="sb-knob" aria-hidden="true"></span>Sandbox mode<span class="sb-state">'+(sandbox?'ON':'OFF')+'</span></button>';
