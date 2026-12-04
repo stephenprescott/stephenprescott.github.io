@@ -129,12 +129,12 @@ html.lp-on .lp-bar{position:sticky}
 /* builds with several pairs: the pair picker, short columns, each topped by a hairline that turns orange when chosen */
 .lp-pairs{display:flex;gap:28px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
 .lp-pairs::-webkit-scrollbar{display:none}
-.pk{flex:none;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:168px;min-height:44px;padding:14px 0 4px;border:0;background:none;text-align:left}
+.pk{flex:1 1 0;max-width:280px;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:168px;min-height:44px;padding:14px 0 4px;border:0;background:none;text-align:left}
 .pk::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;border-radius:1px;background:rgba(154,167,187,.2);transition:background .3s var(--ease)}
 .pk:hover::before{background:rgba(154,167,187,.42)}
 .pk[aria-checked="true"]::before{background:var(--accent)}
 .pn{font:500 16px/1.25 var(--sans);color:var(--muted);white-space:nowrap;transition:color .22s}
-.pc{font:400 16px/1.3 var(--sans);color:var(--tert);white-space:nowrap;transition:color .22s}
+.pc{font:400 16px/1.3 var(--sans);color:var(--tert);transition:color .22s}
 .pk:hover .pn{color:var(--ink)}
 .pk[aria-checked="true"] .pn{color:var(--accent)}
 .pk[aria-checked="true"] .pc{color:var(--muted)}
@@ -323,6 +323,29 @@ a.tw:focus-visible{transform:translateY(-4px)}
   .lp-ex{margin-left:var(--padX,40px);width:var(--featW,min(820px,calc(100% - 80px)));padding:var(--exTop,48px) 0 120px}
   .lp-tabsw{width:calc(var(--innerW,100%) + 12px);margin-left:-12px}
 }
+/* ---------- wide, one screen: tabs, pickers and the open dossier fit the window under the bar (Stephen's pick,
+   2026-12-04, option 1 "Tighten"). The tab already names the build, so its heading is kept for screen readers only;
+   picker titles and the case summary stop at two lines; the dossier is denser. Text stays at the 16px floor.
+   A window still too short shrinks the whole explorer to fit (landing.js: fit). ---------- */
+@media (min-width:760px){
+  html.lp-on .lp-stk{margin-top:16px}
+  html.lp-on .lp-bname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html.lp-on .lp-pairs{margin-top:0}
+  .pk{padding-top:10px;gap:4px}
+  .pc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .lp-build>.dz{margin-top:16px}
+  .dz{--pad:26px}
+  .dz-top{padding:18px var(--pad) 14px}
+  .dz-n{margin-top:8px;font-size:25px}
+  .dz-s{margin-top:6px;line-height:1.5}
+  .dz .tw-art{height:80px}
+  .dz-story{padding:14px 0 16px}
+  .dz-part p{margin-top:8px;line-height:1.46}
+  .dz-case{padding:12px var(--pad) 14px}
+  .dz-cl{margin-top:6px}
+  .dz-cn{font-size:18px}
+  .dz-cs{line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
 @media (min-width:760px) and (max-width:1000px){.lp-home{display:none}}
 
 /* ---------- phones: hole on top, then the tabs (they scroll sideways), the build name, and the dossier, all stacked ---------- */
@@ -347,7 +370,7 @@ a.tw:focus-visible{transform:translateY(-4px)}
   #lp-hole{-webkit-mask-image:linear-gradient(#000 calc(100% - 160px),transparent);mask-image:linear-gradient(#000 calc(100% - 160px),transparent)}
   .lp-bname{font-size:34px}
   .lp-pairs{gap:22px;margin:22px -20px 0;padding:0 20px}
-  .pk{min-width:0}
+  .pk{flex:0 0 220px;min-width:0}
   /* the AI button parks at the stage's foot, beside the footer (landing.js: .park), and never sits on the explorer;
      the footer keeps its line clear of it. Not enhanced (the fail-safe gave up), it stays parked there. */
   .lp-stage .sh-foot{padding-right:84px}
@@ -382,7 +405,8 @@ a.tw:focus-visible{transform:translateY(-4px)}
   html.lp-js .lp-card+.lp-card{margin-top:28px}
   .lp-stage{min-height:0!important;padding:0!important}
   .lp-stage .sh-foot{position:static;padding:24px 0 0}
-  .lp-ex{width:auto!important;margin:0!important;padding:24px 0 0!important}
+  .lp-ex{width:auto!important;margin:0!important;padding:24px 0 0!important;min-height:0!important}
+  .lp-build{zoom:1!important}
   .lp-stk{height:auto!important;overflow:visible!important}
   html.lp-on .lp-build:not(.on),html.lp-on .lp-build>.dz:not(.on){display:block}
   html.lp-on .lp-stk>.lp-build+.lp-build{margin-top:30px}

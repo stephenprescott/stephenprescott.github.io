@@ -80,7 +80,9 @@
   function swap(oldEl, newEl, apply) {
     settle();
     if (RM || !oldEl || oldEl === newEl || !stk.offsetHeight) { apply(); return; }
-    var h0 = stk.offsetHeight, top = oldEl.getBoundingClientRect().top - stk.getBoundingClientRect().top;
+    /* rects come back shrunk when fit() shrinks the build; its style.top is in unshrunk px */
+    var z = parseFloat((oldEl.closest('.lp-build') || oldEl).style.zoom) || 1;
+    var h0 = stk.offsetHeight, top = (oldEl.getBoundingClientRect().top - stk.getBoundingClientRect().top) / z;
     apply();
     oldEl.classList.add('lp-out'); oldEl.style.top = top + 'px'; oldEl.inert = true; oldEl.setAttribute('aria-hidden', 'true');
     newEl.classList.add('lp-in');
@@ -137,7 +139,7 @@
     if (pk) $$('.pk', pk).forEach(function (k) { var on = +k.dataset.pair === st.p; k.setAttribute('aria-checked', String(on)); k.tabIndex = on ? 0 : -1; });
     placeInd(); edges();
   }
-  /* the live region: "Ops Telemetry: Ops Telemetry and Reimagined Ops Calendar" (cleared first, so a repeat is heard) */
+  /* the live region: "Calendar Execution: Calendar Execution and Reimagined Ops Calendar" (cleared first, so a repeat is heard) */
   var sayT = 0;
   function say(t) { if (!sayEl) return; clearTimeout(sayT); sayEl.textContent = ''; sayT = setTimeout(function () { sayEl.textContent = t; }, 40); }
   function where() {
@@ -369,8 +371,8 @@
       stage.style.setProperty('--padX', padX + 'px');
       stage.style.setProperty('--featW', featW + 'px');
       stage.style.setProperty('--innerW', inner + 'px');
-      /* tight above the tabs, so the whole dossier fits the first view of the explorer at 1440 x 900 */
-      stage.style.setProperty('--exTop', Math.round(Math.max(24, Math.min(56, stageH * .035))) + 'px');
+      /* tight above the tabs, so the explorer fits one screen (fit() shrinks it if it still doesn't) */
+      stage.style.setProperty('--exTop', Math.round(Math.max(14, Math.min(40, stageH * .035 - 20))) + 'px');
       if (gap) gap.style.height = '';
       if (cue) cue.style.top = '';
     } else {
@@ -410,8 +412,34 @@
     G.N0 = hero.offsetTop + hero.offsetHeight + parseFloat(getComputedStyle(bar).marginTop);
     if (RM) mountMark(D1 / UNIT); else unmountMark();
     /* the tab underline, the tab row's edge fades and the pair picker's end fade follow the new sizes */
+    fit();
     placeInd(true); edges(); pickEnd();
     update();
+  }
+  /* wide: the explorer (tabs to the foot of the build's tallest dossier) fits under the bar. When the window is too
+     short, each tab shrinks only as far as its own tallest pair needs (Stephen, 2026-12-04: "Shrink per tab"), so
+     switching pairs never changes the text size; switching tabs may. Each build carries its own zoom (the tab row
+     keeps its size and place), so a fading-out build keeps its size while the new one fades in. */
+  function fit() {
+    buildEls.forEach(function (s) { s.style.zoom = ''; });
+    lists.style.minHeight = '';
+    if (!G.wide) return;
+    settle();
+    var b0 = st.b, p0 = st.p, talls = buildEls.map(function (s, i) {
+      for (var p = 0, n = Math.max(1, dzOf(s).length), t = 0; p < n; p++) { markOn(i, p); t = Math.max(t, s.offsetHeight); }
+      return t;
+    });
+    markOn(b0, p0);
+    var cs = getComputedStyle(lists), base = parseFloat(cs.paddingTop) + tabsW.offsetHeight + parseFloat(getComputedStyle(stk).marginTop);
+    var room = window.innerHeight - G.barH, tallMax = Math.max.apply(null, talls);
+    if (base + tallMax + 16 <= room) return;
+    /* the section keeps its unshrunk height: the page never shortens, so it can always scroll the section under the bar */
+    lists.style.minHeight = (base + tallMax + parseFloat(cs.paddingBottom)) + 'px';
+    talls.forEach(function (t, i) {
+      /* never below 75% (text ~12px; Stephen, 2026-12-04): past that a small window scrolls a little instead */
+      var z = Math.max(0.75, +((room - base - 16) / t).toFixed(3));
+      buildEls[i].style.zoom = z < 1 ? String(z) : '';
+    });
   }
 
   /* ============ scroll: the descent ============ */
