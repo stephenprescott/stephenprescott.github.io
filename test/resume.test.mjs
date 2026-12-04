@@ -41,52 +41,71 @@ test('resume data has the agreed shape: every bullet opens with one lead-in', ()
   }
 });
 
+test('web page leaves out experience, skills and training; the PDF page keeps them in full', () => {
+  const html = readFileSync(join(dir, 'resume/index.html'), 'utf8');
+  const pdf = readFileSync(join(dir, 'resume/pdf/index.html'), 'utf8');
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+  const has = (h, s) => h.includes(s) || h.includes(esc(s));
+  assert.ok(has(pdf, resume.summary));
+  for (const b of [...resume.experience.flatMap((r) => r.bullets), ...resume.earlier]) {
+    assert.ok(has(pdf, b.text), `pdf: ${b.lead}`);
+    assert.ok(!html.includes(b.lead), `web: ${b.lead} is off the page`);
+  }
+  for (const id of ['summary', 'experience', 'earlier', 'skills', 'training']) assert.doesNotMatch(html, new RegExp(`id="${id}"`), id);
+  assert.doesNotMatch(html, /rs-tag|data-rs-bar|rs-draft|rs-hint/, 'no skill filter left');
+});
+
 test('resume never mentions Steppenwolf, Jobscan or why Stephen left Tactile', () => {
   for (const f of ['resume/index.html', 'resume/pdf/index.html']) {
-    assert.doesNotMatch(readFileSync(join(dir, f), 'utf8'), /steppenwolf|jobscan/i, f);
+    assert.doesNotMatch(readFileSync(join(dir, f), 'utf8'), /steppenwolf|jobscan|quant radar/i, f);
   }
   assert.doesNotMatch(JSON.stringify(resume), /steppenwolf|jobscan/i);
 });
 
-test('web résumé: dark shell, contact, Download PDF link, every role, skills in the sidebar and jump nav', () => {
+test('web résumé: dark shell, contact, Download résumé link, starfield, Projects and Case studies', () => {
   const html = readFileSync(join(dir, 'resume/index.html'), 'utf8');
   assert.match(html, /<body class="sh-root">/);
   assert.match(html, /href="tel:\+16513007201">651-300-7201</);
-  assert.match(html, /<a class="sh-btn primary rs-pdf" href="\/resume\/stephen-groff-resume\.pdf" download>Download PDF<\/a>/);
-  assert.equal((html.match(/<details class="rs-role/g) || []).length, resume.experience.length);
-  for (const r of [...resume.experience, ...resume.earlier]) assert.ok(html.includes(r.dates), r.dates);
-  const side = html.slice(html.indexOf('<aside class="rs-side"'), html.indexOf('</aside>'));
-  for (const g of resume.skills) assert.ok(side.includes(g.title), `skills group ${g.title} in the sidebar`);
-  assert.doesNotMatch(html, /rs-stats|data-skill|rs-tag/, 'no highlight tiles, no skill filter');
-  for (const id of ['summary', 'projects', 'case-studies', 'experience', 'earlier', 'training']) {
-    assert.match(html, new RegExp(`<a href="#${id}">`), `jump link ${id}`);
-    assert.match(html, new RegExp(`id="${id}"`), `section ${id}`);
-  }
+  assert.match(html, /<li><a class="rs-pdf" href="\/resume\/stephen-groff-resume\.pdf" download>Download résumé<\/a><\/li>\s*<\/ul>/, 'last item in the contact row');
+  assert.match(html, /<canvas id="rs-sky"/, 'starfield');
+  assert.doesNotMatch(html, /lp-hole|mountHole/, 'no black hole');
+  for (const id of ['projects', 'case-studies']) assert.match(html, new RegExp(`id="${id}"`), id);
 });
 
-test('web résumé lists the main AI Builds: Data Central first with its films, the other tools, and every case study', () => {
+test('Projects: every main-group tool, linked; Case studies: every main-group study under its page title, newest featured', () => {
   const html = readFileSync(join(dir, 'resume/index.html'), 'utf8');
-  const main = builds.filter((b) => b.group === 'main');
   const projects = html.slice(html.indexOf('id="projects"'), html.indexOf('id="case-studies"'));
-  const studies = html.slice(html.indexOf('id="case-studies"'), html.indexOf('id="experience"'));
-  assert.ok(projects.indexOf('Data Central') < projects.indexOf('rs-grid'), 'Data Central leads');
-  for (const b of main) for (const p of b.pairs) {
-    if (p.tool.open) assert.ok(projects.includes(`href="${p.tool.open}"`), p.tool.name);
-    if (p.caseStudy?.href) assert.ok(studies.includes(`href="${p.caseStudy.href}"`), p.caseStudy.name);
+  const studies = html.slice(html.indexOf('id="case-studies"'));
+  const main = builds.filter((b) => b.group === 'main').flatMap((b) => b.pairs);
+  assert.equal((projects.match(/<a class="tw"/g) || []).length, main.length);
+  for (const p of main) assert.ok(projects.includes(`href="${p.tool.open}"`) && projects.includes(`>${p.tool.name}<`), p.tool.name);
+  const withStudy = main.filter((p) => p.caseStudy?.href);
+  assert.equal((studies.match(/href="\/case-studies\//g) || []).length, withStudy.length);
+  for (const p of withStudy) {
+    const slug = p.caseStudy.href.split('/')[2];
+    const h1 = readFileSync(join(root, 'src/case-studies', slug + '.html'), 'utf8').match(/<h1[^>]*>([^<]+)<\/h1>/)[1].trim();
+    // shown on two lines, split at the first colon (kept for screen readers)
+    const esc = (t) => t.trim().replace(/&/g, '&amp;');
+    const at = h1.indexOf(':');
+    if (at < 0) assert.ok(studies.includes(`>${esc(h1)}<`), `${slug} titled by its page`);
+    else assert.ok(studies.includes(`>${esc(h1.slice(0, at))}<span class="sr-only">:</span></span><span class="cs-sub">${esc(h1.slice(at + 1))}</span>`), `${slug} titled by its page`);
   }
+  const newest = [...withStudy].sort((a, b) => (b.caseStudy.published || '').localeCompare(a.caseStudy.published || ''))[0];
+  assert.match(studies, new RegExp(`<a class="cs-feat" href="${newest.caseStudy.href}"`));
   for (const b of builds.filter((x) => x.group !== 'main')) for (const p of b.pairs) {
+    assert.ok(!html.includes(p.tool.name), `${p.tool.name} stays off the résumé`);
     if (p.caseStudy?.href) assert.ok(!html.includes(`href="${p.caseStudy.href}"`), `${p.caseStudy.name} stays off the résumé`);
   }
 });
 
-test('web résumé uses the Résumé link cyan, flat, in place of the orange accent', async () => {
+test('web résumé uses the orange accent, with no eyebrow, title or headline in the hero', async () => {
   const page = await browser.newPage();
   await page.goto(server.url + '/resume/');
   const s = await page.evaluate(() => {
     const g = (sel) => getComputedStyle(document.querySelector(sel));
-    return { pdf: g('.rs-pdf').backgroundColor, more: g('.rs-more').color, shadow: g('.rs-pdf').textShadow, marker: getComputedStyle(document.querySelector('.rs-bullets li'), '::before').backgroundColor };
+    return { pdf: g('.rs-pdf').color, read: g('.cs-read').color, shadow: g('.rs-pdf').textShadow, arrow: g('.tw-ar').color, extra: document.querySelectorAll('.rs-hero .dz-ey, .rs-title, .rs-headline').length };
   });
-  assert.deepEqual(s, { pdf: 'rgb(95, 230, 247)', more: 'rgb(95, 230, 247)', shadow: 'none', marker: 'rgb(95, 230, 247)' });
+  assert.deepEqual(s, { pdf: 'rgb(255, 138, 92)', read: 'rgb(255, 138, 92)', shadow: 'none', arrow: 'rgb(255, 138, 92)', extra: 0 });
   await page.close();
 });
 
@@ -97,33 +116,6 @@ test('PDF page: the print design, out of the sitemap and not indexed', () => {
   assert.match(html, /--accent: #1f3a5f;/);
   assert.equal((html.match(/<article class="role">/g) || []).length, resume.experience.length);
   assert.doesNotMatch(readFileSync(join(dir, 'sitemap.xml'), 'utf8'), /\/resume\/pdf\//);
-});
-
-test('roles expand and collapse, one at a time or all together', async () => {
-  const page = await browser.newPage();
-  await page.goto(server.url + '/resume/');
-  const open = () => page.locator('details.rs-role[open]').count();
-  assert.equal(await open(), 1);
-  await page.locator('details.rs-role summary').nth(1).click();
-  assert.equal(await open(), 2);
-  const all = page.locator('[data-rs-toggle-all]');
-  assert.match(await all.textContent(), /Expand all/);
-  await all.click();
-  assert.equal(await open(), resume.experience.length);
-  assert.match(await all.textContent(), /Collapse all/);
-  await all.click();
-  assert.equal(await open(), 0);
-  assert.match(await all.textContent(), /Expand all/);
-  await page.close();
-});
-
-test('jump nav marks the section in view', async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-  await page.goto(server.url + '/resume/');
-  await page.locator('#earlier').scrollIntoViewIfNeeded();
-  await page.evaluate(() => document.getElementById('earlier').scrollIntoView({ block: 'start', behavior: 'instant' }));
-  await page.waitForFunction(() => document.querySelector('.rs-jump a.active')?.getAttribute('href') === '#earlier');
-  await page.close();
 });
 
 test('pdf script writes a 3-page Letter PDF from /resume/pdf/', async () => {

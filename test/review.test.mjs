@@ -27,15 +27,14 @@ after(async () => {
   await server.close();
 });
 
-test('résumé without JavaScript: every role is in the page, the first role is open, footer links show', async () => {
+test('résumé without JavaScript: every project and case study shows, footer links show', async () => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto(server.url + '/resume/');
   assert.equal(await page.locator('.sh-foot-links a').first().isVisible(), true);
-  assert.equal(await page.locator('details.rs-role').count(), 5);
-  assert.equal(await page.locator('details.rs-role[open]').count(), 1);
-  assert.equal(await page.locator('details.rs-role').first().locator('.rs-bullets li').first().isVisible(), true);
-  assert.equal(await page.locator('[data-rs-toggle-all]').isVisible(), false);
+  assert.equal(await page.locator('#projects a.tw:visible').count(), await page.locator('#projects a.tw').count());
+  assert.ok(await page.locator('#case-studies .cs-feat').isVisible());
+  assert.equal(await page.locator('#case-studies .cs-list a:visible').count(), await page.locator('#case-studies .cs-list a').count());
   await ctx.close();
 });
 
@@ -87,7 +86,7 @@ test('375px: nav, footer, breadcrumb and mailto links meet the 44px touch target
   const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
   const lacking = [];
   for (const [path, sels] of [
-    ['/resume/', ['.sh-brand', '.sh-foot-links a', '.rs-contact a', '.rs-pdf', '.rs-jump a', '.rs-role summary', '.rs-more']],
+    ['/resume/', ['.sh-brand', '.sh-foot-links a', '.rs-contact a', '.rs-pdf', 'a.tw', '.cs-list a']],
     ['/', ['#lp-links a', '.tb', '.pk', 'a.tw', '.dz-read']],
     ['/projects/', ['.sh-brand', '.sh-menu-btn', '.sh-foot-links a', '.sh-links a']],
     ['/projects/data-central/', ['.sh-brand', '.sh-foot-links a', '.ws-crumbs .ws-link']],
