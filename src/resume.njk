@@ -45,4 +45,4 @@ chatPlaceholder: "Ask me about my experience"
 </section>
 </div>
 {#- The AI button, the same as on / (chatFab leaves out the shell's pill launcher; chat.js shows this and opens the panel). -#}
-{% if chatEndpoint %}<button type="button" class="lp-fab" data-chat-open aria-haspopup="dialog" aria-expanded="false" aria-controls="ws-chat-panel" aria-label="Ask my AI" hidden>AI<span class="lp-tip" aria-hidden="true">Ask my AI</span></button>{% endif %}
+{% if chatEndpoint %}<button type="button" class="lp-fab" data-chat-open aria-haspopup="dialog" aria-expanded="false" aria-controls="ws-chat-panel" aria-label="Ask my AI" hidden>AI<span class="lp-tip" aria-hidden="true">Ask my AI</span></button><a class="lp-usage" href="https://stephenprescott.github.io/ai-usage/">AI Usage</a>{% endif %}

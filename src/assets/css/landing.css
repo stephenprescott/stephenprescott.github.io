@@ -302,6 +302,12 @@ a.tw:focus-visible{transform:translateY(-4px)}
 .lp-tip{position:absolute;right:calc(100% + 10px);top:50%;padding:7px 11px;border-radius:8px;background:rgba(12,16,23,.94);box-shadow:0 0 0 1px var(--hair);font:400 16px/1 var(--sans);font-variant-caps:normal;letter-spacing:0;text-indent:0;color:var(--ink);white-space:nowrap;transform:translate(4px,-50%);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease)}
 .lp-fab:hover .lp-tip,.lp-fab:focus-visible .lp-tip{opacity:1;transform:translate(0,-50%)}
 .lp-fab[aria-expanded="true"] .lp-tip{opacity:0}
+/* the AI Usage link: a short rectangle stacked 10px above the AI button, the same width and ring; it hides with it */
+.lp-usage{position:fixed;right:max(20px,calc(env(safe-area-inset-right) + 16px));bottom:calc(max(20px,calc(env(safe-area-inset-bottom) + 16px)) + 60px);z-index:40;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:50px;height:24px;white-space:nowrap;padding:0;border-radius:7px;border:1px solid rgba(255,138,92,.62);background:rgba(11,15,22,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 4px rgba(255,138,92,.05),0 0 22px rgba(255,138,92,.13),0 8px 24px rgba(0,0,0,.4);font:500 13px/1 var(--sans);font-variant-caps:all-small-caps;letter-spacing:.04em;text-indent:.04em;color:var(--ink);text-decoration:none;transition:border-color .25s,box-shadow .25s,color .25s}
+.lp-fab[hidden]+.lp-usage{display:none}
+.lp-usage:hover,.lp-usage:focus-visible{border-color:var(--accent);color:var(--white);box-shadow:0 0 0 4px rgba(255,138,92,.08),0 0 28px rgba(255,138,92,.22),0 8px 24px rgba(0,0,0,.4)}
+.lp-usage:focus-visible{outline-offset:3px}
+.lp-fab.park+.lp-usage{position:absolute;right:16px;bottom:74px;animation:lp-fab-in .4s var(--ease)}
 
 /* ---------- the footer: the legal line only, inside the stage (the mockup's footer; overrides shell.css .sh-foot).
    16px, not the mockup's 14px: the type floor (constraints.md) wins over the mockup detail. ---------- */
@@ -345,7 +351,10 @@ a.tw:focus-visible{transform:translateY(-4px)}
   /* the AI button parks at the stage's foot, beside the footer (landing.js: .park), and never sits on the explorer;
      the footer keeps its line clear of it. Not enhanced (the fail-safe gave up), it stays parked there. */
   .lp-stage .sh-foot{padding-right:84px}
+  /* the AI Usage link parks above the AI button, so the footer starts higher and the explorer ends clear of it */
+  .lp-stage:has(~.lp-usage) .sh-foot{padding-top:56px}
   html:not(.lp-on) .lp-fab{position:absolute;right:16px;bottom:14px}
+  html:not(.lp-on) .lp-fab+.lp-usage{position:absolute;right:16px;bottom:74px}
 }
 
 /* reduced motion: everything still, fully readable (base.css) */
@@ -365,7 +374,7 @@ a.tw:focus-visible{transform:translateY(-4px)}
    laid out as plain flow. The descent leaves inline opacity on #top and #builds (0 on #builds when printed from the
    top), so both are forced back to full; landing.js also sets the hero's padding inline. */
 @media print{
-  #lp-sky,#lp-hole,.lp-rail,.lp-mark,.lp-cue,.lp-gap,#lp-bar,.lp-fab,.lp-tabsw,.lp-pairs{display:none!important}
+  #lp-sky,#lp-hole,.lp-rail,.lp-mark,.lp-cue,.lp-gap,#lp-bar,.lp-fab,.lp-usage,.lp-tabsw,.lp-pairs{display:none!important}
   #top,#builds{opacity:1!important}
   .lp-top{padding-top:0!important}
   html.lp-js .lp-deck{display:block}

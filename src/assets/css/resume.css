@@ -114,6 +114,11 @@ a.tw:focus-visible{outline:1.5px solid rgba(var(--or),.75);outline-offset:4px}
 .lp-tip{position:absolute;right:calc(100% + 10px);top:50%;padding:7px 11px;border-radius:8px;background:rgba(12,16,23,.94);box-shadow:0 0 0 1px var(--hair);font:400 16px/1 var(--sans);font-variant-caps:normal;letter-spacing:0;text-indent:0;color:var(--ink);white-space:nowrap;transform:translate(4px,-50%);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease)}
 .lp-fab:hover .lp-tip,.lp-fab:focus-visible .lp-tip{opacity:1;transform:translate(0,-50%)}
 .lp-fab[aria-expanded="true"] .lp-tip{opacity:0}
+/* the AI Usage link: a short rectangle stacked 10px above the AI button, the same width and ring; it hides with it */
+.lp-usage{position:fixed;right:max(20px,calc(env(safe-area-inset-right) + 16px));bottom:calc(max(20px,calc(env(safe-area-inset-bottom) + 16px)) + 60px);z-index:40;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:50px;height:24px;white-space:nowrap;padding:0;border-radius:7px;border:1px solid rgba(255,138,92,.62);background:rgba(11,15,22,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 4px rgba(255,138,92,.05),0 0 22px rgba(255,138,92,.13),0 8px 24px rgba(0,0,0,.4);font:500 13px/1 var(--sans);font-variant-caps:all-small-caps;letter-spacing:.04em;text-indent:.04em;color:var(--ink);text-decoration:none;transition:border-color .25s,box-shadow .25s,color .25s}
+.lp-fab[hidden]+.lp-usage{display:none}
+.lp-usage:hover,.lp-usage:focus-visible{border-color:var(--accent);color:var(--white);box-shadow:0 0 0 4px rgba(255,138,92,.08),0 0 28px rgba(255,138,92,.22),0 8px 24px rgba(0,0,0,.4)}
+.lp-usage:focus-visible{outline-offset:3px}
 
 @media (prefers-reduced-motion:reduce){
   .tw-art .halo{animation:none}
@@ -121,6 +126,6 @@ a.tw:focus-visible{outline:1.5px solid rgba(var(--or),.75);outline-offset:4px}
 }
 /* printing this page: the designed print version is the PDF */
 @media print{
-  .lp-fab{display:none!important}
+  .lp-fab,.lp-usage{display:none!important}
   #rs-sky,.rs-pdf{display:none!important}
 }

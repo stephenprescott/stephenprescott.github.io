@@ -78,5 +78,5 @@
 
 {#- The floating AI button: opens the chat panel (chat.js shows it and wires every [data-chat-open]). Only with a chat
     endpoint; the shell then leaves out its own launcher (chatFab). On phones landing.js parks it at the foot (.park). -#}
-{% if fab %}<button type="button" class="lp-fab" data-chat-open aria-haspopup="dialog" aria-expanded="false" aria-controls="ws-chat-panel" aria-label="Ask my AI" hidden>AI<span class="lp-tip" aria-hidden="true">Ask my AI</span></button>
+{% if fab %}<button type="button" class="lp-fab" data-chat-open aria-haspopup="dialog" aria-expanded="false" aria-controls="ws-chat-panel" aria-label="Ask my AI" hidden>AI<span class="lp-tip" aria-hidden="true">Ask my AI</span></button><a class="lp-usage" href="https://stephenprescott.github.io/ai-usage/">AI Usage</a>
 {% endif %}

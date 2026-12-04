@@ -1,9 +1,10 @@
 {#- Floating launcher + dialog panel. Rendered only when a chat endpoint is configured.
     Everything starts hidden; chat.js reveals the launcher. `placeholder` is the question field's prompt.
+    The AI Usage link sits above the launcher (usage=false leaves it out, on /ai-usage/ itself) and hides with it.
     launcher=false leaves the launcher out: the page opens the panel with its own [data-chat-open] button (on /, the AI button). -#}
-{% macro chatPanel(endpoint, starters, siteUrl="", placeholder="Ask a question", launcher=true) -%}
+{% macro chatPanel(endpoint, starters, siteUrl="", placeholder="Ask a question", launcher=true, usage=true) -%}
 <div class="ws-chat" data-chat data-endpoint="{{ endpoint }}" data-site="{{ siteUrl }}" data-starters="{{ starters | dump }}">
-{% if launcher %}<button type="button" class="ws-chat-launcher" data-chat-launcher aria-label="Ask my AI" data-tip="Ask my AI" aria-haspopup="dialog" aria-expanded="false" aria-controls="ws-chat-panel" hidden>AI</button>
+{% if launcher %}<button type="button" class="ws-chat-launcher" data-chat-launcher aria-label="Ask my AI" data-tip="Ask my AI" aria-haspopup="dialog" aria-expanded="false" aria-controls="ws-chat-panel" hidden>AI</button>{% if usage %}<a class="ws-chat-usage" href="https://stephenprescott.github.io/ai-usage/">AI Usage</a>{% endif %}
 {% endif %}<section id="ws-chat-panel" class="ws-chat-panel ws-root" role="dialog" aria-modal="true" aria-label="Ask Stephen's AI" data-chat-panel hidden>
 <header class="ws-chat-head"><h2 class="ws-chat-title">Ask Stephen's AI</h2><button type="button" class="ws-btn ws-btn-quiet" data-chat-close>Close</button></header>
 <p class="ws-chat-note">Answers come from this site and Stephen's resume.</p>
