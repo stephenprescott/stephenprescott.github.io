@@ -6,7 +6,7 @@ Stephen Groff's portfolio site (Eleventy 3 + Nunjucks), with an "Ask Stephen's A
 
 One data file, two outputs. Edit only `src/_data/resume.json` (the content of the approved "Quiet Navy" résumé; every bullet is a `lead` ending in a colon plus plain `text`).
 
-- `/resume/` (`src/resume.njk`, `src/assets/css/resume.css`, `src/assets/js/resume.js`): the web résumé on the dark shell, in the Résumé link's cyan instead of the site's orange. The sidebar holds the profile, Download PDF, a Jump to list that marks the section in view, and the skills. Roles expand and collapse. Projects and Case studies come from the main AI Builds in `builds.json` (Data Central first, with its résumé bullets; the "other" builds stay off the résumé).
+- `/resume/` (`src/resume.njk`, `src/assets/css/resume.css`, `src/assets/js/resume.js`): the web résumé on the dark shell, in the Résumé link's cyan instead of the site's orange. The sidebar holds the profile, Download PDF, a Jump to list that marks the section in view, and the skills. Roles expand and collapse. Projects and Case studies come from the main Projects in `builds.json` (Data Central first, with its résumé bullets; the "other" builds stay off the résumé).
 - `/resume/pdf/` (`src/resume-pdf.njk`, styles in `src/_includes/resume/pdf.css`): the print design the PDF is made from, light on purpose, `noindex` and out of the sitemap. `node scripts/build-resume-pdf.mjs _site` prints it to `/resume/stephen-groff-resume.pdf` (Letter, 3 pages), which the Download PDF button serves.
 
 Toolchain verified: Node v24.22.3, npm 11.19.1, git 2.55.0. The deploy workflow builds on Node 24.
@@ -17,7 +17,7 @@ Add one entry to `src/_data/projects.json`: `slug`, `title`, `eyebrow`, `summary
 
 ## Adding a build
 
-Add an entry (or a pair to an entry) in `src/_data/builds.json`: it appears in the landing page's AI Builds tabs (`"group": "main"`) or under Other projects (`"group": "other"`), in the dossier, and in the chat knowledge pack, with no template edits. Missing text is `null`, never placeholder text; the page shows "Coming soon". The rules are checked on every build (`lib/builds-data.mjs`).
+Add an entry (or a pair to an entry) in `src/_data/builds.json`: it appears in the landing page's Projects tabs (`"group": "main"`) or under Other projects (`"group": "other"`), in the dossier, and in the chat knowledge pack, with no template edits. Missing text is `null`, never placeholder text; the page shows "Coming soon". The rules are checked on every build (`lib/builds-data.mjs`).
 
 ## Where the drawings live
 
@@ -31,7 +31,7 @@ Commands: `npm run dev` (preview), `npm run build`, `npm run build:prod` (fails 
 
 ## Phase 2 / Launch
 
-**What phase 2 adds:** the landing page (v2, "Dossier": the name, five rotating capability cards and the link row over a black hole, then the AI Builds explorer, one build and one tool/case-study dossier at a time; `src/_includes/partials/landing.njk`, `src/assets/js/landing.js`, data in `src/_data/builds.json`), five case studies under `/projects/`, `/resume/` with a PDF download, motion, `/llms.txt`, the chat knowledge pack at `/chat/knowledge.json` and the chat widget. The site is live: the launch steps below have been done and are kept as the record of how it was set up (and what to repeat for a new Worker or a fresh deploy).
+**What phase 2 adds:** the landing page (v2, "Dossier": the name, five rotating capability cards and the link row over a black hole, then the Projects explorer, one build and one tool/case-study dossier at a time; `src/_includes/partials/landing.njk`, `src/assets/js/landing.js`, data in `src/_data/builds.json`), five case studies under `/projects/`, `/resume/` with a PDF download, motion, `/llms.txt`, the chat knowledge pack at `/chat/knowledge.json` and the chat widget. The site is live: the launch steps below have been done and are kept as the record of how it was set up (and what to repeat for a new Worker or a fresh deploy).
 
 **Production gate.** `npm run build:prod` refuses to build while any data node has `"placeholder": true` (none today) or while `chat.json` `endpoint` is empty or not `https://`. Setting `"enabled": false` in `chat.json` skips that check and renders no chat UI. (The site has no contact form, so there is no form key to check.)
 

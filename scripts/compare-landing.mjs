@@ -26,7 +26,7 @@ const out = resolve(outArg);
 await mkdir(out, { recursive: true });
 
 const WIDTHS = [[1440, 900], [1024, 768], [390, 844]];
-// section -> [site selector, mockup selector]: the top (name and capability cards), the AI Builds explorer and the
+// section -> [site selector, mockup selector]: the top (name and capability cards), the Projects explorer and the
 // footer. The --motion shot runs from the top of the page to the top of the explorer.
 const SECTIONS = {
   top: ['#top', '#hero'],

@@ -72,10 +72,10 @@ test('a capability without text shows "Coming soon"', async () => {
   assert.equal(seen($, $('.lp-card').eq(1).find('p')), caps[1].text);
 });
 
-test('link row: Résumé, LinkedIn, Email, AI Builds, Case Studies, and it is the main navigation', async () => {
+test('link row: Résumé, LinkedIn, Email, Projects, Case Studies, and it is the main navigation', async () => {
   const $ = await page();
   const links = $('#lp-links a');
-  assert.deepEqual(links.map((_, a) => text($(a))).get(), ['Résumé', 'LinkedIn', 'Email', 'AI Builds', 'Case Studies']);
+  assert.deepEqual(links.map((_, a) => text($(a))).get(), ['Résumé', 'LinkedIn', 'Email', 'Projects', 'Case Studies']);
   assert.ok(links.eq(0).is('a.cv'));
   assert.equal(links.eq(0).attr('href'), '/resume/');
   const social = Object.fromEntries(site.social.map((s) => [s.label, s.href]));

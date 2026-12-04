@@ -36,7 +36,7 @@
 {% endfor %}</ul>
 <span class="lp-vr" aria-hidden="true"></span>
 <ul class="lp-ql lp-ql-go">
-<li><a href="#builds" data-go="builds">AI Builds</a></li>
+<li><a href="#builds" data-go="builds">Projects</a></li>
 <li><a href="#case-studies" data-go="cases">Case Studies</a></li>
 </ul>
 </nav>
@@ -45,12 +45,12 @@
 <div class="lp-cue" aria-hidden="true"></div>
 
 {% set fab = chatEndpoint and chatFab -%}
-<section class="lp-stage" id="lp-stage" aria-label="AI Builds and Case Studies">
+<section class="lp-stage" id="lp-stage" aria-label="Projects and Case Studies">
 <div class="lp-rail" aria-hidden="true"><canvas id="lp-hole"></canvas></div>
 <div class="lp-ex" id="builds">
 <div class="lp-tabsw">
 <button type="button" class="lp-nudge l" tabindex="-1" aria-hidden="true" data-dir="-1"></button>
-<div class="lp-tabs" role="tablist" aria-label="AI Builds">
+<div class="lp-tabs" role="tablist" aria-label="Projects">
 {% for b in buildsData.main %}<button type="button" role="tab" class="tb" id="lp-tab-{{ b.id }}" data-build="{{ b.id }}" aria-controls="lp-build-{{ b.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}">{{ b.name }}</button>
 {% endfor %}<button type="button" role="tab" class="tb" id="lp-tab-case-studies" data-build="case-studies" aria-controls="lp-build-case-studies" aria-selected="false" tabindex="-1">Case Studies</button>{% if buildsData.other | length %}<button type="button" role="tab" class="tb tb-other" id="lp-tab-other" aria-haspopup="menu" aria-expanded="false" aria-controls="lp-other" aria-selected="false" tabindex="-1"><span class="tbo-l">Other projects</span><span class="tbo-v" hidden></span><span class="chev" aria-hidden="true"></span></button>
 {% endif %}</div>

@@ -122,7 +122,7 @@ test('phones (JS on, 390 and 320): Résumé stays in the bar beside the menu but
       await page.goto(server.url + path);
       const at = `${width} ${path}`;
       const box = (sel) => page.$eval(sel, (e) => e.getBoundingClientRect().toJSON());
-      const others = ['LinkedIn', 'Email', 'AI Builds', 'Case Studies'];
+      const others = ['LinkedIn', 'Email', 'Projects', 'Case Studies'];
       const visible = async (label) => page.locator('#sh-links').getByRole('link', { name: label, exact: true }).isVisible();
       // closed: Résumé shows in the bar, between the name and the menu button, and the other four are hidden
       if (!(await page.locator('#sh-links a.cv').isVisible())) lacking.push(`${at} Résumé hidden`);
@@ -150,7 +150,7 @@ test('phone (390): the shell menu button on /projects/ flips aria-expanded and s
   try {
     const page = await ctx.newPage();
     await page.goto(server.url + '/projects/');
-    const four = ['LinkedIn', 'Email', 'AI Builds', 'Case Studies'];
+    const four = ['LinkedIn', 'Email', 'Projects', 'Case Studies'];
     const shown = () => Promise.all(four.map((l) => page.locator('#sh-links').getByRole('link', { name: l, exact: true }).isVisible()));
     const btn = page.locator('.sh-menu-btn');
     assert.equal(await btn.getAttribute('aria-expanded'), 'false');

@@ -59,8 +59,8 @@
   "projectBlurbs": {
     "Task Telemetry": "A two-week sprint board with daily check-ins and an end-of-sprint look back.",
     "Ops Telemetry": "A time-block day planner that turns daily reviews into weekly and monthly recaps.",
-    "ZeroPoint": "A three-minute morning log: energy, the day's top priority and a plan for setbacks.",
-    "MirrorLog": "A three-minute end-of-day log: the win, the lesson and what is still open."
+    "First Light": "A three-minute morning log: energy, the day's top priority and a plan for setbacks.",
+    "Last Light": "A three-minute end-of-day log: the win, the lesson and what is still open."
   },
   "tagStatus": "draft",
   "tagList": [

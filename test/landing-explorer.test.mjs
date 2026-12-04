@@ -1,4 +1,4 @@
-// The v2 landing page's AI Builds explorer (src/assets/js/landing.js) in a real browser: build tabs, the
+// The v2 landing page's Projects explorer (src/assets/js/landing.js) in a real browser: build tabs, the
 // "Other projects" menu, the pair picker, the swap fade, one comet per change, keyboard use, reduced motion,
 // axe and the phone layout. Headless Chromium has no GPU, so these check state and geometry, never frame rate.
 import test, { before, after } from 'node:test';

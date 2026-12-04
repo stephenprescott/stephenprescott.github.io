@@ -13,12 +13,12 @@ const chat = JSON.parse(readFileSync(join(root, 'src/_data/chat.json'), 'utf8'))
 const $ = (html) => cheerio.load(html);
 const C = 'components/';
 
-test('shellNav: Main nav, brand, the landing link cluster (Résumé a.cv · LinkedIn · Email | AI Builds · Case Studies), no theme toggle', () => {
+test('shellNav: Main nav, brand, the landing link cluster (Résumé a.cv · LinkedIn · Email | Projects · Case Studies), no theme toggle', () => {
   const d = $(renderMacro(C + 'shell-nav.njk', 'shellNav', { site }));
   assert.equal(d('nav[aria-label="Main"]').length, 1);
   assert.equal(d('a.sh-brand').attr('href'), '/');
   const nav = d('nav[aria-label="Main"] a');
-  assert.deepEqual(nav.map((_, a) => d(a).text()).get(), ['Résumé', 'LinkedIn', 'Email', 'AI Builds', 'Case Studies']);
+  assert.deepEqual(nav.map((_, a) => d(a).text()).get(), ['Résumé', 'LinkedIn', 'Email', 'Projects', 'Case Studies']);
   assert.ok(nav.eq(0).is('a.cv'));
   assert.equal(nav.eq(0).attr('href'), '/resume/');
   assert.equal(nav.eq(1).attr('href'), site.social[0].href);
