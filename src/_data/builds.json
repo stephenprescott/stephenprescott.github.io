@@ -191,7 +191,7 @@
         "tool": {
           "name": "Quant Radar",
           "summary": "A research project that tested whether a systematic model can score altcoins and issue Buy, Neutral, Exit or Short signals, judged on return after trading costs.",
-          "open": null,
+          "open": "https://stephenprescott.github.io/demos/quant-radar/",
           "drawing": "signal"
         },
         "story": {
