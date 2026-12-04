@@ -53,7 +53,7 @@
 {% if not pageFooter %}{{ shellFooter(site) }}{% endif %}
 {#- chatFab (front matter, on /): the page's own AI button opens the panel, so the launcher is left out and the
     question field takes chatPlaceholder. -#}
-{% if chatEndpoint %}{{ chatPanel(chatEndpoint, chat.starters, site.url, (chatPlaceholder or "Ask a question") if chatFab else "Ask a question", not chatFab) }}
+{% if chatEndpoint %}{{ chatPanel(chatEndpoint, chat.starters, site.url, (chatPlaceholder or "Ask a question") if chatFab else "Ask a question", not chatFab, page.url != "/ai-usage/") }}
 <script src="/assets/js/chat.js" defer></script>
 {% endif %}
 {% if not hideShellNav %}<script>
