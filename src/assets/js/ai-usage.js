@@ -1,4 +1,4 @@
-// AI Usage Over Time: the year plays day by day as a stacked aurora over water, split by model, with a running total.
+// AI Utilization 2026: the year plays day by day as a stacked aurora over water, split by model, with a running total.
 // Dim = simulated (Claude before Oct 14, and every non-Claude model), bright = measured Claude days. Plays once; the restart button replays it.
 (function () {
   var COL = ['#e8875f', '#6fa8dc', '#b88be0', '#93c47d', '#4fd1d9', '#f1c75b', '#f07ab8', '#cfd3dc', '#e04848'];

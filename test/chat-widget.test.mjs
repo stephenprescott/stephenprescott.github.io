@@ -446,9 +446,11 @@ for (const path of ['/', '/projects/']) test(`shell chat restyle on ${path}: Spa
   assert.match(s.sendFont, /^"?Space Grotesk/);
   assert.equal(s.panelBg, 'rgb(13, 17, 23)');
   assert.equal(s.panelInk, 'rgb(216, 222, 233)');
-  assert.deepEqual([s.sendBorder, s.closeBorder, s.launcherBorder], ['0px', '0px', '0px']);
+  assert.deepEqual([s.sendBorder, s.closeBorder], ['0px', '0px']);
+  // the launcher is the landing's round AI button: a thin accent ring on a dark fill
+  if (launcherBg) assert.equal(s.launcherBorder, '1px');
   assert.equal(s.sendBg, 'rgb(255, 138, 92)');
-  if (launcherBg) assert.equal(launcherBg, 'rgb(255, 138, 92)');
+  if (launcherBg) assert.equal(launcherBg, 'rgba(11, 15, 22, 0.82)');
   for (const r of s.radii) assert.ok(r >= 22, `pill radius ${r}`);
   // a barely visible border on the input at rest (low alpha), a little stronger while it has focus
   const alpha = (c) => Number((c.match(/rgba\([^)]*,\s*([\d.]+)\)/) || [])[1]);
