@@ -1,13 +1,16 @@
 // AI Usage Over Time: the year plays day by day as a stacked aurora over water, split by model, with a running total.
-// Dim = simulated days (Jan 1 to Oct 13), bright = measured days. Plays once; the restart button replays it.
+// Dim = simulated (Claude before Oct 14, and every non-Claude model), bright = measured Claude days. Plays once; the restart button replays it.
 (function () {
-  var COL = ['#e8875f', '#6fa8dc', '#b88be0', '#93c47d'];
+  var COL = ['#e8875f', '#6fa8dc', '#b88be0', '#93c47d', '#4fd1d9', '#f1c75b', '#f07ab8', '#cfd3dc', '#e04848'];
+  var M = COL.length;
   var FONT = '"Space Grotesk", system-ui, sans-serif';
   var restartAt = 0;
 
   function lakeChart(host, RAW) {
-    var NAMES = ['Opus', 'Sonnet', 'Fable', 'Haiku'];
-    var days = RAW.map(function (r) { return { doy: r[0], v: r.slice(1, 5), t: r[1] + r[2] + r[3] + r[4], sim: r[5] }; });
+    var NAMES = ['Opus', 'Sonnet', 'Fable', 'Haiku', 'Kimi K3', 'DeepSeek', 'Gemini', 'Ollama', 'Grok'];
+    var sum = function (a) { return a.reduce(function (s, v) { return s + v; }, 0); };
+    // Claude (first four) is simulated before Oct 14; the other models are always simulated.
+    var days = RAW.map(function (r) { var v = r.slice(1, 1 + M); return { doy: r[0], v: v, t: sum(v), sim: r[1 + M], ms: v.map(function (_, i) { return i < 4 ? r[1 + M] : 1; }) }; });
     var maxT = Math.max.apply(null, [1].concat(days.map(function (d) { return d.t; }))), N = days.length;
     var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     var MSTART = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
@@ -17,14 +20,14 @@
     var dateOf = function (doy) { var d = new Date(Date.UTC(2026, 0, 1 + doy)); return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate(); };
     var hf = function (t) { return Math.pow(t / maxT, 0.35); };
     var cum = [], mcum = [];
-    (function () { var r = 0, m = [0, 0, 0, 0]; days.forEach(function (d) { cum.push(r += d.t); d.v.forEach(function (v, i) { m[i] += v; }); mcum.push(m.slice()); }); })();
+    (function () { var r = 0, m = COL.map(function () { return 0; }); days.forEach(function (d) { cum.push(r += d.t); d.v.forEach(function (v, i) { m[i] += v; }); mcum.push(m.slice()); }); })();
 
     // Canvas and the water layer: the aurora is drawn above the x-axis, then mirrored below it.
     var h = 520, w = host.clientWidth || 600, dpr = window.devicePixelRatio || 1, hz = Math.round(h * 0.6);
     var c = document.createElement('canvas');
     c.width = w * dpr; c.height = h * dpr; c.style.height = h + 'px';
     c.setAttribute('role', 'img');
-    c.setAttribute('aria-label', 'Animated chart of Claude tokens per day in 2026, stacked by model, with a running total. Days before October 14 are simulated and drawn dimmer.');
+    c.setAttribute('aria-label', 'Animated chart of AI tokens per day in 2026, stacked by model, with a running total. Claude from October 14 is measured; everything else is simulated and drawn dimmer.');
     host.replaceChildren(c);
     var x = c.getContext('2d'); x.scale(dpr, dpr);
     var oc = document.createElement('canvas'); oc.width = w * dpr; oc.height = hz * dpr;
@@ -58,7 +61,8 @@
       d.v.forEach(function (v, i) {
         if (!v) return; var sh = ht * v / d.t, g = sky.createLinearGradient(0, y - sh, 0, y);
         var last = y - sh <= top + 0.5;
-        g.addColorStop(0, rgba(COL[i], last ? 0 : al * 0.9)); g.addColorStop(1, rgba(COL[i], al * 0.55));
+        var a = al * (d.ms[i] ? 0.55 : 0.9);
+        g.addColorStop(0, rgba(COL[i], last ? 0 : a * 0.9)); g.addColorStop(1, rgba(COL[i], a * 0.55));
         sky.fillStyle = g; sky.fillRect(px - cw / 2, y - sh, cw, sh); y -= sh;
       });
     }
@@ -70,16 +74,16 @@
       x.fillText('tokens through ' + dateOf(d.doy), 26, 76);
     }
 
-    var cw = (w - 40) / 365 * 1.3, AH = hz - 110;
+    var cw = (w - 40) / 365 * 1.3;
     var SPEED = 28, PLAY = N / SPEED;
     var lastLoop = -1, prevEl = 0;
-    // On narrow screens the four model readouts wrap to two rows.
-    var narrow = w < 500;
+    // Model readouts: Claude on one row and the others on a second on wide screens; three columns on narrow ones.
+    var narrow = w < 500, AH = hz - (narrow ? 142 : 130);
     var MON = MONTHS.map(function (m, mi) {
-      var ds = days.filter(function (d) { return d.doy >= MSTART[mi] && (mi === 11 || d.doy < MSTART[mi + 1]); }), v = [0, 0, 0, 0];
+      var ds = days.filter(function (d) { return d.doy >= MSTART[mi] && (mi === 11 || d.doy < MSTART[mi + 1]); }), v = COL.map(function () { return 0; });
       ds.forEach(function (d) { d.v.forEach(function (a, i) { v[i] += a; }); });
       var endDoy = mi === 11 ? days[N - 1].doy + 1 : MSTART[mi + 1];
-      return { m: m, v: v, t: v[0] + v[1] + v[2] + v[3], end: ds.length ? days.indexOf(ds[ds.length - 1]) : -1, sim: ds.every(function (d) { return d.sim; }), cx: X((MSTART[mi] + endDoy) / 2), x0: X(MSTART[mi]) + 2, x1: X(endDoy) - 2, born: null };
+      return { m: m, v: v, t: sum(v), end: ds.length ? days.indexOf(ds[ds.length - 1]) : -1, sim: ds.every(function (d) { return d.sim; }), cx: X((MSTART[mi] + endDoy) / 2), x0: X(MSTART[mi]) + 2, x1: X(endDoy) - 2, born: null };
     }).filter(function (q) { return q.t; });
 
     function frame(el) {
@@ -91,7 +95,7 @@
         var d = days[i]; if (!d.t) continue;
         var age = p - i, flare = Math.max(0, 1 - age / 6), wb = Math.exp(-Math.pow((i - p) / 14, 2));
         var ht = hf(d.t) * AH * ease(age / 4) * (0.9 + 0.07 * Math.sin(el * 1.6 - d.doy * 0.09) + 0.12 * wb);
-        var px = X(d.doy) + Math.sin(el * 0.7 + d.doy * 0.05) * 4, al = (d.sim ? 0.55 : 0.9) * (1 + 0.5 * flare + 0.4 * wb);
+        var px = X(d.doy) + Math.sin(el * 0.7 + d.doy * 0.05) * 4, al = 1 + 0.5 * flare + 0.4 * wb;
         stackCurtain(d, px, hz - ht, hz, cw * (1 + 0.6 * flare), al);
       }
       // Ripples: each new day stirs the water under it by its size, and the stir fades as the year moves on.
@@ -136,9 +140,10 @@
       if (p < N) { x.fillStyle = 'rgba(255,255,255,0.14)'; x.fillRect(hx, 20, 1, hz - 20); }
       counter(pi);
       NAMES.forEach(function (nm, i) {
-        var cx = 26 + (narrow ? (i % 2) * 150 : i * 120), cy = narrow ? 100 + Math.floor(i / 2) * 18 : 104;
-        x.fillStyle = COL[i]; x.beginPath(); x.arc(cx + 4, cy - 4, 4, 0, 2 * Math.PI); x.fill();
-        x.textAlign = 'left'; x.font = '12px ' + FONT; x.fillStyle = '#9a9ab0'; x.fillText(nm, cx + 14, cy);
+        var col = narrow ? i % 3 : i < 4 ? i : i - 4, rw = narrow ? Math.floor(i / 3) : i < 4 ? 0 : 1;
+        var cx = 26 + col * (narrow ? (w - 40) / 3 : 124), cy = (narrow ? 100 : 104) + rw * (narrow ? 16 : 19);
+        x.fillStyle = COL[i]; x.beginPath(); x.arc(cx + 4, cy - 4, narrow ? 3.5 : 4, 0, 2 * Math.PI); x.fill();
+        x.textAlign = 'left'; x.font = (narrow ? '10px ' : '12px ') + FONT; x.fillStyle = '#9a9ab0'; x.fillText(nm, cx + 14, cy);
         x.fillStyle = '#e6e6ee'; x.fillText(fmt(mcum[pi][i]), cx + 14 + x.measureText(nm + ' ').width, cy);
       });
     }
@@ -158,9 +163,9 @@
     return { stop: function () { cancelAnimationFrame(raf); } };
   }
 
-  // Days as [day of year, Opus, Sonnet, Fable, Haiku, simulated].
+  // Days as [day of year, Opus, Sonnet, Fable, Haiku, Kimi K3, DeepSeek, Gemini, Ollama, Grok, Claude simulated].
   function toRaw(rows) {
-    return rows.map(function (r) { return [Math.round((Date.parse(r[0]) - Date.UTC(2026, 0, 1)) / 864e5), r[1], r[2], r[3], r[4], r[5]]; });
+    return rows.map(function (r) { return [Math.round((Date.parse(r[0]) - Date.UTC(2026, 0, 1)) / 864e5)].concat(r.slice(1)); });
   }
 
   var host = document.getElementById('ai-usage-chart');
