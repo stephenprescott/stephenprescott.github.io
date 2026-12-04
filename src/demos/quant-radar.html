@@ -1,0 +1,532 @@
+---
+permalink: /demos/quant-radar/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quant Radar: Every Version, Every Fee, No Edge — Stephen Groff</title>
+<meta name="description" content="An interactive look at a crypto trading research project: five generations of rules and an AI judge, tested on a $5,000 Kraken account. None found an edge.">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d1117">
+<link rel="stylesheet" href="/assets/css/case-study.css">
+<style>
+  .qr{max-width:1080px;margin:0 auto;padding:40px 24px 64px}
+  .qr-ey{font-weight:500;font-size:var(--fs-label);letter-spacing:.15em;text-transform:uppercase;color:var(--tert)}
+  .qr h1{margin-top:12px;font-weight:500;font-size:clamp(2rem,1rem + 3vw,3.4rem);line-height:1.08;letter-spacing:-.03em;color:var(--white);max-width:18ch}
+  .qr-lede{margin-top:18px;max-width:62ch;font-size:19px;line-height:1.55;color:var(--muted)}
+  .qr-lede strong{color:var(--ink);font-weight:500}
+  .qr-back{display:inline-block;margin-top:18px;font-size:15px;color:var(--cyan-hi);text-decoration:none;border-bottom:1px solid rgba(79,216,235,.35)}
+  .qr-back:hover{color:var(--cyan-pale)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+  /* BANs */
+  .bans{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:40px;background:var(--hair);border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--hair)}
+  .ban{background:var(--panel);padding:22px 22px 20px}
+  .ban-n{white-space:nowrap;font-weight:300;font-size:var(--fs-num);line-height:1;letter-spacing:-.04em;color:var(--white)}
+  .ban-n.c{color:var(--cyan-hi)} .ban-n.o{color:var(--accent)}
+  .ban-n small{font-size:.45em;letter-spacing:-.01em;color:var(--muted);font-weight:400}
+  .ban-l{margin-top:12px;font-size:14px;line-height:1.45;color:var(--muted)}
+  .ban-l b{color:var(--ink);font-weight:500}
+
+  /* sections */
+  .sec{margin-top:72px}
+  .sec-k{font-weight:500;font-size:var(--fs-label);letter-spacing:.15em;text-transform:uppercase;color:var(--cyan)}
+  .sec h2{margin-top:10px;font-weight:300;font-size:var(--fs-h2);line-height:1.15;letter-spacing:-.02em;color:var(--white);max-width:26ch}
+  .sec-p{margin-top:14px;max-width:66ch;color:var(--muted);font-size:17px;line-height:1.6}
+  .sec-p strong{color:var(--ink);font-weight:500}
+  .card{margin-top:24px;background:var(--panel);border-radius:16px;box-shadow:inset 0 0 0 1px var(--hair);padding:24px}
+  .card-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+  .card-t{font-weight:500;font-size:16px;color:var(--white)}
+  .card-s{font-size:13px;color:var(--tert)}
+  .src{margin-top:14px;font-size:13px;line-height:1.5;color:var(--tert)}
+  .src a{color:var(--muted)}
+  svg text{font-family:var(--sans)}
+  .chart{width:100%;height:auto;margin-top:16px;overflow:visible}
+  .two{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+  .two>.card{margin-top:24px}
+
+  /* table twins */
+  details.tbl{margin-top:16px}
+  details.tbl summary{cursor:pointer;font-size:14px;color:var(--muted);width:max-content}
+  details.tbl summary:hover{color:var(--ink)}
+  details.tbl table{margin-top:12px;width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  details.tbl th,details.tbl td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+  details.tbl th{font-weight:500;color:var(--tert);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  details.tbl td.n{text-align:right}
+
+  /* tooltip */
+  .tip{position:fixed;z-index:20;pointer-events:none;max-width:260px;padding:10px 12px;border-radius:10px;background:#0a0f16;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.5);font-size:13px;line-height:1.45;color:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+  .tip.on{opacity:1;transform:none}
+  .tip b{display:block;color:var(--white);font-weight:500;margin-bottom:2px}
+  .hit{cursor:default}
+  .hit:focus{outline:none}
+  .hit:focus-visible .ring,.hit:hover .ring{stroke:var(--accent);stroke-width:2}
+
+  /* fee slider */
+  .slider-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-top:18px}
+  .slider-row label{display:block;font-size:14px;color:var(--muted)}
+  .slider-row output{font-weight:500;font-size:15px;color:var(--white);font-variant-numeric:tabular-nums;min-width:12ch;text-align:right}
+  input[type=range]{width:100%;margin-top:10px;accent-color:var(--accent);height:28px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{border:0;border-radius:999px;padding:6px 12px;font-size:13px;background:var(--fill);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+  .chip:hover{color:var(--ink)}
+  .chip[aria-pressed=true]{background:var(--fill-accent);color:var(--white);box-shadow:inset 0 0 0 1px var(--accent)}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  .ro{padding:16px;border-radius:12px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line)}
+  .ro-k{font-size:13px;color:var(--muted)}
+  .ro-n{margin-top:6px;font-weight:300;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.03em;line-height:1;color:var(--white)}
+  .ro-d{margin-top:8px;font-size:13px;line-height:1.45;color:var(--tert)}
+  .verdict{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--fill-accent);box-shadow:inset 0 0 0 1px rgba(255,138,92,.45);font-size:15px;color:var(--ink)}
+
+  /* waffle */
+  .waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:18px}
+  .waffle span{aspect-ratio:1;border-radius:3px;background:rgba(154,167,187,.22)}
+  .waffle span.b{background:var(--cyan)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+  /* gallery */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .gal{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .gal li[hidden]{display:none}
+  .vc{width:100%;height:100%;text-align:left;border:0;border-radius:14px;padding:16px 16px 14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--hair);display:flex;flex-direction:column;gap:8px;transition:box-shadow .15s}
+  .vc:hover{box-shadow:inset 0 0 0 1px var(--soft)}
+  .vc[aria-expanded=true]{box-shadow:inset 0 0 0 1px rgba(79,216,235,.5)}
+  .vc-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--tert)}
+  .vc-name{font-weight:500;font-size:17px;line-height:1.25;color:var(--white)}
+  .vc-n{font-weight:300;font-size:28px;letter-spacing:-.03em;line-height:1.05;color:var(--ink)}
+  .vc-n.neg{color:var(--accent)}
+  .vc-n.ai{color:var(--cyan-hi)}
+  .vc-sub{font-size:13px;color:var(--muted)}
+  .vc-more{font-size:14px;line-height:1.5;color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+  .tag.f{color:var(--accent);box-shadow:inset 0 0 0 1px rgba(255,138,92,.45)}
+  .vc-hint{margin-top:auto;font-size:12px;color:var(--tert)}
+
+  .close{margin-top:72px;padding:28px;border-radius:16px;background:linear-gradient(180deg,rgba(79,216,235,.07),rgba(79,216,235,0));box-shadow:inset 0 0 0 1px rgba(79,216,235,.25)}
+  .close h2{font-weight:300;font-size:var(--fs-h2);letter-spacing:-.02em;color:var(--white)}
+  .close ul{margin-top:14px;padding-left:20px;color:var(--ink);line-height:1.6}
+  .close li+li{margin-top:6px}
+  .fine{margin-top:28px;font-size:13px;line-height:1.6;color:var(--tert);max-width:80ch}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (max-width:860px){
+    .bans{grid-template-columns:1fr 1fr}
+    .two{grid-template-columns:1fr;gap:0}
+    .readout{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .ban{padding:18px 16px}
+    .ban-n{font-size:clamp(30px,9vw,44px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Quick links">
+  <a class="home" href="/">Stephen Groff</a>
+</nav>
+<main class="qr">
+  <header>
+    <p class="qr-ey">Pulse Ledger · Quant Radar · Interactive results</p>
+    <h1>Every version, every fee, no edge</h1>
+    <p class="qr-lede">A research project looked for trading rules, and finally an AI agent, that could grow a <strong>$5,000 Kraken account</strong> after fees. It tested five generations of rules and an AI judge. <strong>None of them found an edge</strong>, and most lost money before a single fee was charged.</p>
+    <a class="qr-back" href="/case-studies/steppenwolf/">Read the case study →</a>
+  </header>
+
+  <section class="bans" aria-label="Headline numbers">
+    <div class="ban"><p class="ban-n" data-count="0">0</p><p class="ban-l"><b>Rules worth trading</b>, across every generation and the AI judge</p></div>
+    <div class="ban"><p class="ban-n o" data-count="-29328" data-money>−$29,328</p><p class="ban-l"><b>Loss before any fee</b> for my own design (v2), over 2,554 trades</p></div>
+    <div class="ban"><p class="ban-n c"><span data-count="10">10</span><small> of 100</small></p><p class="ban-l"><b>Random copies the AI judge beat.</b> It needed 90</p></div>
+    <div class="ban"><p class="ban-n">1.6%</p><p class="ban-l"><b>Round-trip fee</b> at Kraken's entry tier (0.80% taker each way)</p></div>
+  </section>
+
+  <!-- 1. Waterfall -->
+  <section class="sec" aria-labelledby="h-before">
+    <p class="sec-k">1 · Before the fee</p>
+    <h2 id="h-before">The loss was there before any fee was charged</h2>
+    <p class="sec-p">v2 was my own design. It ran once, in ten versions, at $500 a trade. Add every fee and spread back and it still lost <strong>$29,328</strong>. Fees made the loss bigger. The trades caused it.</p>
+    <div class="two">
+      <figure class="card">
+        <div class="card-h"><figcaption class="card-t">v2, all 10 versions: from price moves to the final loss</figcaption><span class="card-s">US dollars</span></div>
+        <svg class="chart" id="wf" viewBox="0 0 560 300" role="img" aria-labelledby="wf-t"><title id="wf-t">Waterfall: a loss of $29,328 from price moves, then $10,930 in Kraken fees and $1,692 in spread and slippage, for a total loss of $41,949.</title></svg>
+        <details class="tbl"><summary>Show the numbers</summary>
+          <table><thead><tr><th>Step</th><th class="n">Dollars</th></tr></thead><tbody>
+            <tr><td>Result from price moves (before any cost)</td><td class="n">−$29,328</td></tr>
+            <tr><td>Kraken fees</td><td class="n">−$10,930</td></tr>
+            <tr><td>Spread and slippage</td><td class="n">−$1,692</td></tr>
+            <tr><td>Result after all trading costs</td><td class="n">−$41,949</td></tr>
+          </tbody></table></details>
+      </figure>
+      <figure class="card">
+        <div class="card-h"><figcaption class="card-t">Each version, after trading costs</figcaption><span class="card-s">10 of 10 lost</span></div>
+        <svg class="chart" id="v2bars" viewBox="0 0 420 300" role="img" aria-labelledby="v2-t"><title id="v2-t">Bar chart of the ten v2 versions. All ten lost money after trading costs, from $993 to $9,079.</title></svg>
+        <details class="tbl"><summary>Show the numbers</summary>
+          <table><thead><tr><th>Version</th><th class="n">Trades</th><th class="n">After costs</th></tr></thead><tbody id="v2-tb"></tbody></table></details>
+      </figure>
+    </div>
+    <p class="src">Source: v2 trade records, run 30 October 2026, with fees and spread added back in a read-only check on 2 December 2026. Version totals leave out the cost of X data (versions 7 to 10), which the −$41,949 also leaves out.</p>
+  </section>
+
+  <!-- 2. Fee slider -->
+  <section class="sec" aria-labelledby="h-fee">
+    <p class="sec-k">2 · The fee slider</p>
+    <h2 id="h-fee">Make trading free. Does anything turn a profit?</h2>
+    <p class="sec-p">The two tests failed in different ways. In the intraday tests the price moves came out close to even, and fees did the damage. In v2 the trades themselves lost. Drag the fee down to zero and <strong>neither line crosses into profit.</strong></p>
+    <div class="card">
+      <div class="slider-row">
+        <div>
+          <label for="fee">Fees and spread, as a share of what was actually charged</label>
+          <input type="range" id="fee" min="0" max="150" step="5" value="100" aria-describedby="fee-help">
+        </div>
+        <output for="fee" id="fee-out">100%</output>
+      </div>
+      <p id="fee-help" class="sr">0% means trading is free. 100% is what the tests actually paid. 150% is half as much again.</p>
+      <div class="presets" role="group" aria-label="Fee presets">
+        <button class="chip" type="button" data-fee="0" aria-pressed="false">Free trading (0%)</button>
+        <button class="chip" type="button" data-fee="50" aria-pressed="false">Half the fees</button>
+        <button class="chip" type="button" data-fee="100" aria-pressed="true">As charged (100%)</button>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div class="ro"><p class="ro-k">v2, my design · 2,554 trades</p><p class="ro-n" id="ro-v2">−$41,949</p><p class="ro-d" id="ro-v2d"></p></div>
+        <div class="ro"><p class="ro-k">Intraday tests · 47 accounts, 3,206 trades</p><p class="ro-n" id="ro-id">−$61,023</p><p class="ro-d" id="ro-idd"></p></div>
+      </div>
+      <svg class="chart" id="feechart" viewBox="0 0 720 300" role="img" aria-labelledby="fc-t"><title id="fc-t">Line chart: total result against the fee level. Both lines stay below zero at every fee level, including zero. At zero fees, v2 loses $29,328 and the intraday tests lose $1,266.</title></svg>
+      <div class="legend" aria-hidden="true"><span><i style="background:var(--white)"></i>v2, my design</span><span><i style="background:var(--accent)"></i>Intraday tests</span><span><i style="background:var(--cyan)"></i>Break-even ($0)</span></div>
+      <p class="verdict" id="verdict">At every setting, from free to half as much again, both tests lose money.</p>
+    </div>
+    <p class="src">Sources: v2 trade records (above); project audit, 27 October 2026, for the intraday tests (price moves about −$1,266, fees and spread $59,757). The slider scales the costs each test actually paid, so 0% and 100% are measured results and the points between are straight arithmetic. Kraken Pro fee schedule, read 2 December 2026: 0.40% maker and 0.80% taker at the entry tier.</p>
+  </section>
+
+  <!-- 3. Agent vs random -->
+  <section class="sec" aria-labelledby="h-rand">
+    <p class="sec-k">3 · Rules and the AI against random buying</p>
+    <h2 id="h-rand">Could any of them beat a coin toss?</h2>
+    <p class="sec-p">The last round set one hard test. Take each version's coins, trade count and exits, give them <strong>random entry days</strong>, and do it 100 times. A version with a real edge should beat at least 90 of those random copies. None came close, and the AI judge did worst of all.</p>
+    <figure class="card">
+      <div class="card-h"><figcaption class="card-t">Random copies beaten, out of 100</figcaption><span class="card-s">Pass mark: 90</span></div>
+      <svg class="chart" id="dots" viewBox="0 0 720 360" role="img" aria-labelledby="dots-t"><title id="dots-t">Dot plot of random copies beaten out of 100. Rules V1 69, V2 16, V3 85, V4 57, V5 72. AI judge clean test 10. AI judge practice windows 29, 23, 4 and 0. All are below the pass mark of 90.</title></svg>
+      <div class="legend" aria-hidden="true"><span><i style="background:var(--white);border-radius:50%"></i>Rules (V1 to V5)</span><span><i style="background:var(--cyan);border-radius:50%"></i>AI judge, the scored test</span><span><i style="background:var(--tert);border-radius:50%"></i>AI judge, practice windows (not scored)</span></div>
+      <details class="tbl"><summary>Show the numbers</summary>
+        <table><thead><tr><th>Version</th><th class="n">Beaten</th><th class="n">Profit</th><th class="n">Closed trades</th></tr></thead><tbody id="dots-tb"></tbody></table></details>
+    </figure>
+    <div class="two">
+      <figure class="card">
+        <div class="card-h"><figcaption class="card-t">The AI judge's scored test, July to September 2026</figcaption></div>
+        <div class="waffle" role="img" aria-label="100 squares: 10 random copies beaten by the AI judge, 90 that beat it."></div>
+        <div class="legend"><span><i style="background:var(--cyan)"></i>10 beaten</span><span><i style="background:rgba(154,167,187,.22)"></i>90 beat the AI</span></div>
+        <p class="sec-p" style="font-size:15px">The judge was Claude Opus, making one decision a week. These months came after its training data ends, so it couldn't remember them. It made <strong>$82</strong> and passed three of the four checks, but failed the random-copy test, the one it had to pass.</p>
+      </figure>
+      <figure class="card">
+        <div class="card-h"><figcaption class="card-t">Profit on closed trades, same test</figcaption><span class="card-s">US dollars</span></div>
+        <svg class="chart" id="v7bars" viewBox="0 0 420 220" role="img" aria-labelledby="v7-t"><title id="v7-t">Bar chart: the AI judge made $94 on closed trades. The middle random copy made $422, and the copy at the 90th percentile made $767.</title></svg>
+      </figure>
+    </div>
+    <p class="src">Source: project decision log, entries D-134 (V1 to V5, one run on 2016 to March 2026) and D-136 (the AI judge, practice windows and the one scored test). Random copies use fixed seeds.</p>
+  </section>
+
+  <!-- 4. Gallery -->
+  <section class="sec" aria-labelledby="h-gal">
+    <p class="sec-k">4 · Every version</p>
+    <h2 id="h-gal">Every version, and how each one failed</h2>
+    <p class="sec-p">Every rule and pass mark was fixed before its run, and every failure went in the log. Filter by kind or open a card for details.</p>
+    <div class="filters" role="group" aria-label="Filter versions">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-f="rules" aria-pressed="false">Fixed rules</button>
+      <button class="chip" type="button" data-f="ai" aria-pressed="false">AI</button>
+      <button class="chip" type="button" data-f="ml" aria-pressed="false">Machine learning</button>
+    </div>
+    <p class="sr" id="gal-count" aria-live="polite"></p>
+    <ul class="gal" id="gal"></ul>
+    <p class="src">Sources: project decision log (D-001 to D-138), project audit of 27 October 2026, v2 trade records, and the v3 source reviews of 21 November 2026.</p>
+  </section>
+
+  <section class="close" aria-labelledby="h-close">
+    <h2 id="h-close">What the numbers say</h2>
+    <ul>
+      <li>No signal had an edge. Most versions lost money before fees, and the rest made too few trades to prove anything.</li>
+      <li>Free trading still leaves every test at a loss. Fees only matter once a rule makes money without them.</li>
+      <li>The AI judge did worse than the rules. Buying on random days beat it 90 times out of 100.</li>
+    </ul>
+    <a class="qr-back" href="/case-studies/steppenwolf/">Read the full case study →</a>
+  </section>
+
+  <p class="fine">Nothing here placed a real order. All results are backtests and simulations on past prices. This page shows research results only and is not investment advice. The project closed on 3 December 2026 with no edge found, and the order-book version (V6) was cancelled before it ran.</p>
+</main>
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+<footer><p>© 2026 Stephen Groff.</p></footer>
+
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const C = { ink: css('--ink'), white: '#fff', muted: css('--muted'), tert: css('--tert'), line: css('--line'), cyan: css('--cyan'), orange: css('--accent'), panel: css('--panel') };
+  const money = (n, dp = 0) => (n < 0 ? '−' : n > 0 ? '+' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  const moneyAbs = (n) => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
+  const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const txt = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, fill: C.muted, 'font-size': 13, ...attrs }, parent); t.textContent = s; return t; };
+
+  /* ---------- tooltip (hover and keyboard focus) ---------- */
+  const tip = document.getElementById('tip');
+  const showTip = (target, html) => {
+    tip.innerHTML = html; tip.classList.add('on');
+    const r = target.getBoundingClientRect(), tr = tip.getBoundingClientRect();
+    let x = r.left + r.width / 2 - tr.width / 2, y = r.top - tr.height - 10;
+    if (y < 8) y = r.bottom + 10;
+    x = Math.max(8, Math.min(x, innerWidth - tr.width - 8));
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  };
+  const hideTip = () => tip.classList.remove('on');
+  const hit = (g, label, html) => {
+    g.setAttribute('class', 'hit'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'img'); g.setAttribute('aria-label', label);
+    g.addEventListener('mouseenter', () => showTip(g, html)); g.addEventListener('mouseleave', hideTip);
+    g.addEventListener('focus', () => showTip(g, html)); g.addEventListener('blur', hideTip);
+  };
+  addEventListener('scroll', hideTip, { passive: true });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+
+  /* ---------- BAN count-up ---------- */
+  if (!RM) {
+    const nums = document.querySelectorAll('[data-count]');
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (!en.isIntersecting) return; io.unobserve(en.target);
+      const n = en.target, end = +n.dataset.count, isM = n.hasAttribute('data-money'), t0 = performance.now(), d = 1100;
+      if (end === 0) return;
+      const fin = n.textContent, vis = document.createElement('span'), sr = document.createElement('span');
+      vis.setAttribute('aria-hidden', 'true'); sr.className = 'sr'; sr.textContent = fin; n.replaceChildren(vis, sr);
+      const step = (t) => { const p = Math.min(1, (t - t0) / d), v = Math.round(end * (1 - Math.pow(1 - p, 3))); vis.textContent = isM ? moneyAbs(v) : v; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: .4 });
+    nums.forEach((n) => io.observe(n));
+  }
+
+  /* ---------- 1a. waterfall ---------- */
+  (() => {
+    const svg = document.getElementById('wf');
+    const W = 560, H = 300, L = 70, R = 16, T = 30, B = 46, max = 45000;
+    const y = (v) => T + (v / max) * (H - T - B);   // v is a loss (positive = down)
+    for (let v = 0; v <= 40000; v += 10000) {
+      el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: C.line, 'stroke-width': 1 }, svg);
+      txt(svg, L - 8, y(v) + 4, v === 0 ? '$0' : '−$' + v / 1000 + 'k', { 'text-anchor': 'end', fill: C.tert, 'font-size': 12 });
+    }
+    const steps = [
+      { k: 'Price moves', from: 0, to: 29328, c: C.muted, lab: '−$29,328', d: 'The result of the trades themselves, before any fee or spread.' },
+      { k: 'Kraken fees', from: 29328, to: 40258, c: C.orange, lab: '−$10,930', d: 'About 0.86% per round trip. v2 bought with cheap limit orders most of the time.' },
+      { k: 'Spread', from: 40258, to: 41950, c: C.orange, lab: '−$1,692', d: 'Spread and slippage.' },
+      { k: 'Final loss', from: 0, to: 41949, c: C.white, lab: '−$41,949', d: 'After all trading costs, over 2,554 trades in 10 versions.' },
+    ];
+    const bw = 76, gap = (W - L - R - bw * 4) / 4;
+    steps.forEach((s, i) => {
+      const x = L + gap / 2 + i * (bw + gap);
+      const g = el('g', {}, svg);
+      el('rect', { x: x - gap / 2, y: T - 20, width: bw + gap, height: H - T - B + 40, fill: 'transparent' }, g);
+      const top = y(s.from), h = Math.max(2, y(s.to) - y(s.from));
+      const r = el('rect', { class: 'ring', x, y: top, width: bw, height: RM ? h : 0, rx: 4, fill: s.c, 'fill-opacity': i === 3 ? .9 : .85 }, g);
+      if (!RM) requestAnimationFrame(() => setTimeout(() => { r.style.transition = 'height .7s cubic-bezier(.2,.7,.2,1)'; r.setAttribute('height', h); }, 120 * i));
+      if (i < 3) el('line', { x1: x + bw, x2: x + bw + gap, y1: y(s.to), y2: y(s.to), stroke: C.tert, 'stroke-width': 1 }, svg);
+      txt(g, x + bw / 2, y(s.to) + 18, s.lab, { 'text-anchor': 'middle', fill: C.white, 'font-size': 13, 'font-weight': 500 });
+      txt(g, x + bw / 2, H - B + 22, s.k, { 'text-anchor': 'middle', fill: C.muted, 'font-size': 13 });
+      hit(g, `${s.k}: ${s.lab}. ${s.d}`, `<b>${s.k}: ${s.lab}</b>${s.d}`);
+    });
+  })();
+
+  /* ---------- 1b. v2 versions ---------- */
+  (() => {
+    const V = [
+      [1, 'Support bounce', 'split exit', 552, -4860], [2, 'Support bounce', 'ride-all exit', 552, -4665],
+      [3, 'Breakout and retest', 'split exit', 416, -8525], [4, 'Breakout and retest', 'ride-all exit', 416, -9079],
+      [5, 'New higher low', 'split exit', 225, -4517], [6, 'New higher low', 'ride-all exit', 225, -5443],
+      [7, 'X attention spike', 'split exit', 27, -998], [8, 'X attention spike', 'ride-all exit', 27, -993],
+      [9, 'Bounce with attention', 'split exit', 57, -1304], [10, 'Bounce with attention', 'ride-all exit', 57, -1565],
+    ];
+    document.getElementById('v2-tb').innerHTML = V.map((v) => `<tr><td>${v[0]}. ${v[1]}, ${v[2]}</td><td class="n">${v[3].toLocaleString()}</td><td class="n">${moneyAbs(v[4])}</td></tr>`).join('');
+    const svg = document.getElementById('v2bars');
+    const W = 420, H = 300, L = 54, R = 10, T = 20, B = 40, max = 10000;
+    const y = (v) => T + (-v / max) * (H - T - B);
+    for (let v = 0; v <= 10000; v += 2500) {
+      el('line', { x1: L, x2: W - R, y1: y(-v), y2: y(-v), stroke: C.line }, svg);
+      txt(svg, L - 8, y(-v) + 4, v === 0 ? '$0' : '−$' + (v / 1000) + 'k', { 'text-anchor': 'end', fill: C.tert, 'font-size': 12 });
+    }
+    const slot = (W - L - R) / V.length, bw = slot - 8;
+    V.forEach((v, i) => {
+      const x = L + i * slot + 4, g = el('g', {}, svg);
+      el('rect', { x: x - 4, y: T, width: slot, height: H - T - B, fill: 'transparent' }, g);
+      const h = y(v[4]) - y(0);
+      const r = el('rect', { class: 'ring', x, y: y(0), width: bw, height: RM ? h : 0, rx: 4, fill: C.muted, 'fill-opacity': .8 }, g);
+      if (!RM) setTimeout(() => { r.style.transition = 'height .6s cubic-bezier(.2,.7,.2,1)'; r.setAttribute('height', h); }, 300 + 50 * i);
+      txt(g, x + bw / 2, H - B + 18, String(v[0]), { 'text-anchor': 'middle', fill: C.tert, 'font-size': 12 });
+      hit(g, `Version ${v[0]}, ${v[1]}, ${v[2]}: ${moneyAbs(v[4])} over ${v[3]} trades`, `<b>${v[0]}. ${v[1]}</b>${v[2]} · ${v[3]} trades<br>${moneyAbs(v[4])} after trading costs`);
+    });
+    txt(svg, (L + W) / 2, H - 6, 'Version', { 'text-anchor': 'middle', fill: C.tert, 'font-size': 12 });
+  })();
+
+  /* ---------- 2. fee slider ---------- */
+  (() => {
+    const S = { v2: { base: -29328, cost: 12622 }, id: { base: -1266, cost: 59757 } };
+    const val = (s, pct) => s.base - s.cost * pct / 100;
+    const svg = document.getElementById('feechart');
+    const W = 720, H = 300, L = 70, R = 120, T = 24, B = 40, ymin = -95000, ymax = 10000;
+    const x = (p) => L + (p / 150) * (W - L - R), y = (v) => T + ((ymax - v) / (ymax - ymin)) * (H - T - B);
+    for (let v = 0; v >= -90000; v -= 30000) {
+      el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? C.cyan : C.line, 'stroke-width': v === 0 ? 1.5 : 1 }, svg);
+      txt(svg, L - 8, y(v) + 4, v === 0 ? '$0' : '−$' + (-v / 1000) + 'k', { 'text-anchor': 'end', fill: v === 0 ? C.cyan : C.tert, 'font-size': 12 });
+    }
+    txt(svg, W - R + 8, y(0) + 4, 'Break-even', { fill: C.cyan, 'font-size': 12 });
+    [0, 50, 100, 150].forEach((p) => txt(svg, x(p), H - B + 20, p + '%', { 'text-anchor': 'middle', fill: C.tert, 'font-size': 12 }));
+    txt(svg, x(75), H - 4, 'Fees and spread, share of what was charged', { 'text-anchor': 'middle', fill: C.tert, 'font-size': 12 });
+    const line = (s, c) => el('line', { x1: x(0), y1: y(val(s, 0)), x2: x(150), y2: y(val(s, 150)), stroke: c, 'stroke-width': 2, 'stroke-linecap': 'round' }, svg);
+    line(S.v2, C.white); line(S.id, C.orange);
+    txt(svg, x(150) + 8, y(val(S.v2, 150)) + 4, 'v2', { fill: C.white, 'font-size': 13, 'font-weight': 500 });
+    txt(svg, x(150) + 8, y(val(S.id, 150)) + 4, 'Intraday', { fill: C.orange, 'font-size': 13, 'font-weight': 500 });
+    const cursor = el('line', { y1: T, y2: H - B, stroke: C.tert, 'stroke-width': 1 }, svg);
+    const dv2 = el('circle', { r: 6, fill: C.white, stroke: C.panel, 'stroke-width': 2 }, svg);
+    const did = el('circle', { r: 6, fill: C.orange, stroke: C.panel, 'stroke-width': 2 }, svg);
+    const lv2 = txt(svg, 0, 0, '', { fill: C.white, 'font-size': 13, 'font-weight': 500 });
+    const lid = txt(svg, 0, 0, '', { fill: C.orange, 'font-size': 13, 'font-weight': 500 });
+    const input = document.getElementById('fee'), out = document.getElementById('fee-out');
+    const chips = document.querySelectorAll('[data-fee]');
+    const upd = () => {
+      const p = +input.value, a = val(S.v2, p), b = val(S.id, p);
+      out.textContent = p === 0 ? '0% (free)' : p + '%';
+      input.setAttribute('aria-valuetext', `${p}% of the fees and spread charged. v2 ${moneyAbs(a)}, intraday ${moneyAbs(b)}`);
+      document.getElementById('ro-v2').textContent = moneyAbs(a);
+      document.getElementById('ro-id').textContent = moneyAbs(b);
+      document.getElementById('ro-v2d').textContent = `${moneyAbs(S.v2.base)} from price moves, ${moneyAbs(-S.v2.cost * p / 100)} in costs`;
+      document.getElementById('ro-idd').textContent = `${moneyAbs(S.id.base)} from price moves, ${moneyAbs(-S.id.cost * p / 100)} in costs`;
+      cursor.setAttribute('x1', x(p)); cursor.setAttribute('x2', x(p));
+      dv2.setAttribute('cx', x(p)); dv2.setAttribute('cy', y(a)); did.setAttribute('cx', x(p)); did.setAttribute('cy', y(b));
+      const right = p < 120, ax = x(p) + (right ? 12 : -12), anc = right ? 'start' : 'end';
+      lv2.textContent = moneyAbs(a); lid.textContent = moneyAbs(b);
+      lv2.setAttribute('x', ax); lv2.setAttribute('text-anchor', anc);
+      lid.setAttribute('x', ax); lid.setAttribute('text-anchor', anc);
+      // keep the two labels apart where the lines cross
+      let ya = y(a) - 10, yb = y(b) + 20;
+      if (b < a) { ya = y(a) - 10; yb = y(b) + 20; } else { ya = y(a) + 20; yb = y(b) - 10; }
+      if (Math.abs(ya - yb) < 16) { yb = ya + (b < a ? 16 : -16); }
+      lv2.setAttribute('y', ya); lid.setAttribute('y', yb);
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(+c.dataset.fee === p)));
+      const v = document.getElementById('verdict');
+      v.textContent = p === 0
+        ? 'Even with free trading, both lose. v2 lost $29,328 on its picks alone, and the intraday price moves came to about −$1,266.'
+        : p < 60
+          ? 'Cheaper fees shrink the intraday loss fastest, because fees were most of it. They barely move v2, which lost on its picks.'
+          : 'At every setting, from free to half as much again, both tests lose money.';
+    };
+    input.addEventListener('input', upd);
+    chips.forEach((c) => c.addEventListener('click', () => { input.value = c.dataset.fee; upd(); }));
+    upd();
+  })();
+
+  /* ---------- 3a. dot plot ---------- */
+  const DOTS = [
+    { k: 'V1 · Support bounce', b: 69, p: 28.16, n: 3, t: 'rules' },
+    { k: 'V2 · Breakout', b: 16, p: -140.34, n: 5, t: 'rules' },
+    { k: 'V3 · Network growth', b: 85, p: -389.12, n: 94, t: 'rules' },
+    { k: 'V4 · Cheap by MVRV', b: 57, p: -1947.06, n: 380, t: 'rules' },
+    { k: 'V5 · Breakout plus growth', b: 72, p: 44.08, n: 2, t: 'rules' },
+    { k: 'V7 · AI judge, scored test', b: 10, p: 82.46, n: 53, t: 'ai' },
+    { k: 'AI practice 1 · 2018–19', b: 29, p: -714.44, n: 31, t: 'pr' },
+    { k: 'AI practice 2 · 2020–21', b: 23, p: 142.48, n: 48, t: 'pr' },
+    { k: 'AI practice 3 · 2021', b: 4, p: -456.55, n: 65, t: 'pr' },
+    { k: 'AI practice 4 · 2024–25', b: 0, p: -640.77, n: 73, t: 'pr' },
+  ];
+  (() => {
+    document.getElementById('dots-tb').innerHTML = DOTS.map((d) => `<tr><td>${d.k}</td><td class="n">${d.b} of 100</td><td class="n">${money(d.p, 2)}</td><td class="n">${d.n}</td></tr>`).join('');
+    const svg = document.getElementById('dots');
+    const W = 720, H = 360, L = 200, R = 20, T = 28, B = 34, row = (H - T - B) / DOTS.length;
+    const x = (v) => L + (v / 100) * (W - L - R);
+    el('rect', { x: x(90), y: T - 10, width: x(100) - x(90), height: H - T - B + 10, fill: C.cyan, 'fill-opacity': .07 }, svg);
+    for (let v = 0; v <= 100; v += 25) {
+      el('line', { x1: x(v), x2: x(v), y1: T - 10, y2: H - B, stroke: C.line }, svg);
+      txt(svg, x(v), H - B + 20, String(v), { 'text-anchor': 'middle', fill: C.tert, 'font-size': 12 });
+    }
+    el('line', { x1: x(90), x2: x(90), y1: T - 14, y2: H - B, stroke: C.cyan, 'stroke-width': 1.5 }, svg);
+    txt(svg, x(90), T - 18, 'Pass: 90', { 'text-anchor': 'middle', fill: C.cyan, 'font-size': 12, 'font-weight': 500 });
+    DOTS.forEach((d, i) => {
+      const cy = T + row * i + row / 2, g = el('g', {}, svg);
+      el('rect', { x: 0, y: cy - row / 2, width: W, height: row, fill: 'transparent' }, g);
+      txt(g, L - 14, cy + 4, d.k, { 'text-anchor': 'end', fill: d.t === 'ai' ? C.cyan : d.t === 'pr' ? C.tert : C.ink, 'font-size': 13, 'font-weight': d.t === 'ai' ? 500 : 400 });
+      el('line', { x1: x(0), x2: x(d.b), y1: cy, y2: cy, stroke: d.t === 'ai' ? C.cyan : C.tert, 'stroke-opacity': .45, 'stroke-width': 2 }, g);
+      const fill = d.t === 'ai' ? C.cyan : d.t === 'pr' ? C.tert : C.white;
+      const c = el('circle', { class: 'ring', cx: RM ? x(d.b) : x(0), cy, r: d.t === 'ai' ? 8 : 6, fill, stroke: C.panel, 'stroke-width': 2 }, g);
+      if (!RM) setTimeout(() => { c.style.transition = 'cx .8s cubic-bezier(.2,.7,.2,1)'; c.setAttribute('cx', x(d.b)); }, 80 * i);
+      if (d.t === 'ai') txt(g, x(d.b) + 14, cy + 4, '10', { fill: C.cyan, 'font-size': 13, 'font-weight': 500 });
+      const note = d.t === 'pr' ? ' Practice window, information only.' : '';
+      hit(g, `${d.k}: beat ${d.b} of 100 random copies. Profit ${money(d.p, 2)} on ${d.n} closed trades.${note}`,
+        `<b>${d.k}</b>Beat ${d.b} of 100 random copies<br>Profit ${money(d.p, 2)} · ${d.n} closed trades${note ? '<br>' + note.trim() : ''}`);
+    });
+  })();
+
+  /* ---------- 3b. waffle + V7 bars ---------- */
+  (() => {
+    const w = document.querySelector('.waffle');
+    for (let i = 0; i < 100; i++) { const s = document.createElement('span'); if (i < 10) s.className = 'b'; w.appendChild(s); }
+    const svg = document.getElementById('v7bars');
+    const B = [
+      { k: 'AI judge', v: 94.36, c: C.cyan, d: 'Profit on its 53 closed trades.' },
+      { k: 'Middle random copy', v: 422.14, c: C.muted, d: 'Half of the 100 random copies made more than this.' },
+      { k: '90th-percentile copy', v: 767.37, c: C.muted, d: 'To pass, the AI had to beat this copy and the 89 below it.' },
+    ];
+    const W = 420, L = 150, R = 70, T = 14, rowH = 60, max = 800;
+    const x = (v) => L + (v / max) * (W - L - R);
+    B.forEach((b, i) => {
+      const yy = T + i * rowH, g = el('g', {}, svg);
+      el('rect', { x: 0, y: yy, width: W, height: rowH - 6, fill: 'transparent' }, g);
+      txt(g, L - 12, yy + 27, b.k, { 'text-anchor': 'end', fill: i === 0 ? C.cyan : C.ink, 'font-size': 13, 'font-weight': i === 0 ? 500 : 400 });
+      const wd = x(b.v) - L;
+      const r = el('rect', { class: 'ring', x: L, y: yy + 12, width: RM ? wd : 0, height: 22, rx: 4, fill: b.c, 'fill-opacity': i === 0 ? 1 : .55 }, g);
+      if (!RM) setTimeout(() => { r.style.transition = 'width .7s cubic-bezier(.2,.7,.2,1)'; r.setAttribute('width', wd); }, 150 * i);
+      txt(g, x(b.v) + 8, yy + 28, money(b.v).replace('+', ''), { fill: C.white, 'font-size': 13, 'font-weight': 500 });
+      hit(g, `${b.k}: ${money(b.v, 2).replace('+', '')}. ${b.d}`, `<b>${b.k}: ${money(b.v, 2).replace('+', '')}</b>${b.d}`);
+    });
+  })();
+
+  /* ---------- 4. gallery ---------- */
+  (() => {
+    const G = [
+      { g: 'Generation 1', name: 'Machine-learning scores', t: 'ml', big: 'Failed', neg: true, sub: 'Scored about 80 altcoins', more: 'A model scored about 80 altcoins and gave Buy, Neutral, Exit or Short signals. It failed its own tests, and on one day it said Buy on 72 of 77 coins.' },
+      { g: 'Generation 2', name: 'Daily rules', t: 'rules', big: 'None passed', neg: true, sub: 'With generation 3, 100+ trials', more: 'A daily Bitcoin trend rule made money in all eight variants, but it didn\'t beat simply holding Bitcoin once risk was counted. No daily rule passed.' },
+      { g: 'Generation 3', name: 'Intraday rules', t: 'rules', big: '−$1,266', neg: true, sub: 'Before $59,757 in costs', more: '47 simulated $5,000 accounts made 3,206 intraday trades. Price moves came out about even. Fees and spread took $59,757. At the lower fees of the time, 44 of the 47 still lose.' },
+      { g: 'Generation 4 · v2', name: 'My own design', t: 'rules', big: '−$41,949', neg: true, sub: '10 versions, 2,554 trades', more: 'Stops at support, five entry signals and counts of coin mentions on X. All ten versions lost after costs. Before any fee or spread they still lost $29,328. About one trade in four made money.' },
+      { g: 'Generation 5 · v3', name: 'A copied method', t: 'rules', big: '3 of 5 failed', neg: true, sub: 'Pass marks in practice runs', more: 'A core-plus-sleeves method from a YouTube creator, whose own tests charged 0.05% fees, a sixteenth of Kraken\'s entry rate. Practice runs failed 3 of 5 pass marks. The project stopped before its one locked test.' },
+      { g: 'Reopen · V1', name: 'Support bounce', t: 'rules', big: '+$28', sub: '3 trades · beat 69 of 100', more: 'Buy near the 60-day low on an up day with high volume. It found only 3 signals in ten years. A $28 profit on 3 trades proves nothing.' },
+      { g: 'Reopen · V2', name: 'Breakout', t: 'rules', big: '−$140', neg: true, sub: '5 trades · beat 16 of 100', more: 'Buy a close above the 55-day high on heavy volume. The 12% stop cap skipped 554 of its 562 signals, because a breakout\'s stop sits far below.' },
+      { g: 'Reopen · V3', name: 'Network growth', t: 'rules', big: '−$389', neg: true, sub: '94 trades · beat 85 of 100', more: 'Buy when a coin\'s active addresses rise 20% above their 90-day average. It came closest on the random test but lost money, and only 3 of 14 nudged settings made a profit.' },
+      { g: 'Reopen · V4', name: 'Cheap by MVRV', t: 'rules', big: '−$1,947', neg: true, sub: '380 trades · beat 57 of 100', more: 'Buy when holders sit on unusually small gains (low MVRV). It traded the most and lost the most: $1,947 with maker fees, $3,089 if every fill paid the taker fee.' },
+      { g: 'Reopen · V5', name: 'Breakout plus growth', t: 'rules', big: '+$44', sub: '2 trades · beat 72 of 100', more: 'V2\'s breakout and V3\'s address growth within five days of each other. Two trades in ten years. Too few to judge.' },
+      { g: 'Reopen · V6', name: 'Order-book pressure', t: 'rules', big: 'Cancelled', sub: 'Never run', more: 'Buy when waiting buy orders outweigh sell orders for three hours in a row. Its rules were locked, but it needed months of recorded order books, and the project closed first.' },
+      { g: 'Reopen · V7', name: 'The AI judge', t: 'ai', big: '+$82', ai: true, sub: '53 trades · beat 10 of 100', more: 'Claude Opus made every call, once a week, on months after its training data. It made $82. Random entry days made a median $422 on closed trades against its $94. Not qualified.' },
+    ];
+    const ul = document.getElementById('gal');
+    ul.innerHTML = G.map((v, i) => `<li data-t="${v.t}"><button class="vc" type="button" aria-expanded="false" aria-controls="vm-${i}">
+      <span class="vc-top"><span>${v.g}</span><span class="tag${v.big === 'Cancelled' ? '' : ' f'}">${v.big === 'Cancelled' ? 'Cancelled' : 'Failed'}</span></span>
+      <span class="vc-name">${v.name}</span>
+      <span class="vc-n${v.neg ? ' neg' : ''}${v.ai ? ' ai' : ''}">${v.big}</span>
+      <span class="vc-sub">${v.sub}</span>
+      <span class="vc-more" id="vm-${i}" hidden>${v.more}</span>
+      <span class="vc-hint" aria-hidden="true">Details +</span></button></li>`).join('');
+    ul.querySelectorAll('.vc').forEach((b) => b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      b.querySelector('.vc-more').hidden = !open;
+      b.querySelector('.vc-hint').textContent = open ? 'Hide −' : 'Details +';
+    }));
+    const fs = document.querySelectorAll('[data-f]'), count = document.getElementById('gal-count');
+    fs.forEach((f) => f.addEventListener('click', () => {
+      fs.forEach((o) => o.setAttribute('aria-pressed', String(o === f)));
+      let n = 0;
+      ul.querySelectorAll('li').forEach((li) => { const show = f.dataset.f === 'all' || li.dataset.t === f.dataset.f; li.hidden = !show; if (show) n++; });
+      count.textContent = `Showing ${n} version${n === 1 ? '' : 's'}`;
+    }));
+  })();
+})();
+</script>
+</body>
+</html>
