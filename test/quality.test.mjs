@@ -318,7 +318,7 @@ test('chat panel open on /resume/: axe finds no serious or critical violations',
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
     await page.goto(live.url + '/resume/');
-    await page.click('[data-chat-launcher]');
+    await page.click('[data-chat-open]');
     assert.equal(await page.locator('[role=dialog]').isVisible(), true);
     assert.deepEqual(await axeBad(page), []);
     await ctx.close();

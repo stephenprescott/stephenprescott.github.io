@@ -459,3 +459,19 @@ for (const path of ['/', '/projects/']) test(`shell chat restyle on ${path}: Spa
   await ctx.close();
 });
 
+
+test('on /resume/: the same AI button as on / replaces the launcher and opens the panel', async () => {
+  const { ctx, page } = await open();
+  await page.goto(live.url + '/resume/');
+  await page.waitForSelector(FAB, { state: 'visible' });
+  assert.equal(await page.locator('[data-chat-launcher]').count(), 0);
+  const look = (p) => p.$eval(FAB, (b) => { const s = getComputedStyle(b); return { w: s.width, h: s.height, r: s.borderTopLeftRadius, border: s.borderTopColor, bg: s.backgroundColor, pos: s.position, tip: b.querySelector('.lp-tip').textContent.trim() }; });
+  const here = await look(page);
+  await page.click(FAB);
+  assert.equal(await page.locator('#ws-chat-panel').isVisible(), true);
+  assert.equal(await page.getAttribute('[data-chat-input]', 'placeholder'), 'Ask me about my experience');
+  await page.goto(live.url + '/');
+  await page.waitForSelector(FAB, { state: 'visible' });
+  assert.deepEqual(here, await look(page));
+  await ctx.close();
+});
