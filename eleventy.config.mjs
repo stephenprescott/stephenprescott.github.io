@@ -22,7 +22,7 @@ export default function (eleventyConfig) {
   eleventyConfig.setNunjucksEnvironmentOptions({ autoescape: true });
 
   const readData = (n) => JSON.parse(readFileSync(new URL(`./src/_data/${n}.json`, import.meta.url), 'utf8'));
-  // AI Builds explorer: builds split into the main tabs and the "Other projects" menu.
+  // Projects explorer: builds split into the main tabs and the "Other projects" menu.
   // A test override (supplied through addGlobalData before this file runs) wins.
   if (!('buildsData' in (eleventyConfig.globalData ?? {}))) {
     eleventyConfig.addGlobalData('buildsData', () => buildBuildsData(readData('builds')));

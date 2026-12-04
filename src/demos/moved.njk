@@ -1,0 +1,22 @@
+---
+pagination:
+  data: moved
+  size: 1
+  alias: m
+moved:
+  - { from: zeropoint, to: first-light, name: First Light Demo }
+  - { from: mirrorlog, to: last-light, name: Last Light Demo }
+permalink: "/demos/{{ m.from }}/"
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ m.name }}</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/demos/{{ m.to }}/">
+<link rel="canonical" href="{{ site.url }}/demos/{{ m.to }}/">
+</head>
+<body><p><a href="/demos/{{ m.to }}/">{{ m.name }}</a></p></body>
+</html>

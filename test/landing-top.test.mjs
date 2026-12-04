@@ -335,7 +335,7 @@ test('keyboard focus shows a ring on the link row', async () => {
       assert.ok(r.style !== 'none' && r.w > 0, `${r.el}: keyboard focus ring (${r.style} ${r.w})`);
       await page.keyboard.press('Tab');
     }
-    assert.deepEqual(seenNames, ['Résumé', 'LinkedIn', 'Email', 'AI Builds', 'Case Studies']);
+    assert.deepEqual(seenNames, ['Résumé', 'LinkedIn', 'Email', 'Projects', 'Case Studies']);
   });
 });
 

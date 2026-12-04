@@ -115,9 +115,9 @@
       },
       {
         "tool": {
-          "name": "ZeroPoint",
+          "name": "First Light",
           "summary": "A private morning log for the work week. Seven questions take about three minutes: energy and calm on arrival, three things I am grateful for, the day's top priority, how I will show up, one person to appreciate or help, and an if-then plan for a setback.",
-          "open": "https://stephenprescott.github.io/demos/zeropoint/",
+          "open": "https://stephenprescott.github.io/demos/first-light/",
           "drawing": "graph"
         },
         "story": {
@@ -135,9 +135,9 @@
       },
       {
         "tool": {
-          "name": "MirrorLog",
+          "name": "Last Light",
           "summary": "A private end-of-day log for the work week. Eight questions take about three minutes: two ratings, whether the top priority got done, the day's main pressure, one win, one lesson, how I showed up with others, and what is still open.",
-          "open": "https://stephenprescott.github.io/demos/mirrorlog/",
+          "open": "https://stephenprescott.github.io/demos/last-light/",
           "drawing": "graph"
         },
         "story": {

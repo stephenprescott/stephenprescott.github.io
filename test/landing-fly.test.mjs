@@ -1,5 +1,5 @@
 // The v2 landing page's fly-down, arriving links and the floating AI button (src/assets/js/landing.js, the chat
-// partial and shell) in a real browser: the 1.5 s glide for AI Builds and Case Studies, cancelling it, reduced motion,
+// partial and shell) in a real browser: the 1.5 s glide for Projects and Case Studies, cancelling it, reduced motion,
 // arriving with /#builds and /#case-studies, and the AI button opening the real chat on / only.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -48,7 +48,7 @@ async function withPage(opts, fn) {
   }
 }
 
-// Where AI Builds lands: the explorer just under the sticky bar.
+// Where Projects lands: the explorer just under the sticky bar.
 const target = (page) => page.evaluate(() => {
   const s = document.getElementById('lp-stage'), bar = document.getElementById('lp-bar');
   return Math.round(s.getBoundingClientRect().top + window.scrollY - bar.offsetHeight);
@@ -80,7 +80,7 @@ const active = (page) => page.evaluate(() => {
 });
 const say = (page) => page.evaluate(() => document.getElementById('lp-say').textContent);
 
-test('AI Builds glides for 1.5 s and lands on the build tabs, focus on the selected tab', async () => {
+test('Projects glides for 1.5 s and lands on the build tabs, focus on the selected tab', async () => {
   for (const vp of [DESK, PHONE]) {
     await withPage({ viewport: vp }, async (page, errors) => {
       const to = await target(page);

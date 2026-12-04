@@ -8,7 +8,7 @@
      scroll    the scroll-linked descent: hero fade, hole travel, sticky bar
      cards     the rotating capability cards
      explorer  one build and one pair at a time: tabs, the Other projects menu, the pair picker, the swap fade, comets
-     fly       the 1.5 s fly-down, the two orange links (AI Builds, Case Studies), arriving with #builds or #case-studies
+     fly       the 1.5 s fly-down, the two orange links (Projects, Case Studies), arriving with #builds or #case-studies
 
    window.Landing = { state() -> { card, build, pair, comets, flying }, select(buildId, pairIndex = 0, { quiet }) -> bool, flyTo(y) -> Promise<void> }
      comets: comets launched so far; flying: comets in flight (0 or 1). select shows a build and pair with no comet;
@@ -539,7 +539,7 @@
   /* land where the whole foot is in view (on short screens it can sit below the first view of the explorer) */
   function footY(foot) { return Math.max(G.T, Math.round(foot.getBoundingClientRect().bottom + window.scrollY + 28 - G.vh)); }
 
-  /* AI Builds: the build tabs. how: 'link' glides, focuses the selected tab and says where the visitor is;
+  /* Projects: the build tabs. how: 'link' glides, focuses the selected tab and says where the visitor is;
      'arrive' (a hash on load) jumps there quietly and leaves focus alone */
   function goBuilds(how) {
     var link = how === 'link';

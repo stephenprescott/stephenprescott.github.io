@@ -91,16 +91,16 @@ test('profile (with the hero facts) cites the résumé', () => {
   assert.match(src.text, /10\+ years of enterprise reporting/);
 });
 
-test('an "AI Builds" source cites /#builds with the public build, tool and case-study names and summaries', () => {
-  const src = buildKnowledgePack(data).sources.find((s) => s.title === 'AI Builds');
-  assert.ok(src, 'AI Builds source');
+test('an "Projects" source cites /#builds with the public build, tool and case-study names and summaries', () => {
+  const src = buildKnowledgePack(data).sources.find((s) => s.title === 'Projects');
+  assert.ok(src, 'Projects source');
   assert.equal(src.url, `${data.site.url}/#builds`);
   for (const n of ['Task Telemetry', 'Quant Radar', 'Ops Telemetry', 'Jobscan', 'Agile in the AI Era', 'Agent vs. Human Trader']) assert.ok(src.text.includes(n), n);
   assert.match(src.text, /systematic model can score altcoins/, 'tool summary');
 });
 
-test('the AI Builds source carries the approved story lines and no null or placeholder text', () => {
-  const src = buildKnowledgePack(data).sources.find((s) => s.title === 'AI Builds');
+test('the Projects source carries the approved story lines and no null or placeholder text', () => {
+  const src = buildKnowledgePack(data).sources.find((s) => s.title === 'Projects');
   for (const b of data.builds) for (const p of b.pairs) for (const line of Object.values(p.story || {})) {
     assert.ok(src.text.includes(line), `story line missing: ${line}`);
   }
@@ -120,5 +120,5 @@ test('project sources use the public names; no source title or text has a never-
 test('build passes the builds data to /chat/knowledge.json', async () => {
   const out = await build();
   const pack = JSON.parse(readFileSync(join(out, 'chat/knowledge.json'), 'utf8'));
-  assert.ok(pack.sources.some((s) => s.title === 'AI Builds' && s.url.endsWith('/#builds')));
+  assert.ok(pack.sources.some((s) => s.title === 'Projects' && s.url.endsWith('/#builds')));
 });

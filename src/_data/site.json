@@ -6,7 +6,7 @@
   "email": "groff.stephen@gmail.com",
   "resume": "/resume/",
   "nav": [
-    { "label": "AI Builds", "href": "/#builds" },
+    { "label": "Projects", "href": "/#builds" },
     { "label": "Case Studies", "href": "/#case-studies" }
   ],
   "social": [
@@ -18,7 +18,7 @@
       {
         "title": "Site",
         "links": [
-          { "label": "AI Builds", "href": "/#builds" },
+          { "label": "Projects", "href": "/#builds" },
           { "label": "Case Studies", "href": "/#case-studies" }
         ]
       },

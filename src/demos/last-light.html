@@ -1,13 +1,13 @@
 ---
-permalink: /demos/mirrorlog/
+permalink: /demos/last-light/
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MirrorLog Demo</title>
-<meta name="description" content="A working demo of MirrorLog, an end-of-day reflection log for the work week, filled with made-up entries.">
+<title>Last Light Demo</title>
+<meta name="description" content="A working demo of Last Light, an end-of-day reflection log for the work week, filled with made-up entries.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,7 +91,7 @@ ul.plain { margin: 0; padding-left: 18px; } ul.plain li { margin-bottom: 4px; ov
 
 <div class="wrap">
   <div class="top">
-    <div class="brand"><span class="mark" aria-hidden="true"></span><h1 aria-label="MirrorLog"><span class="w1">MIRROR</span> <span class="w2">LOG</span></h1></div>
+    <div class="brand"><span class="mark" aria-hidden="true"></span><h1 aria-label="Last Light"><span class="w1">LAST</span> <span class="w2">LIGHT</span></h1></div>
     <button type="button" class="sandbox" id="sandbox-btn" role="switch" aria-checked="false" hidden title="Try every feature on a copy of the sample data. Nothing is saved."><span class="sb-knob" aria-hidden="true"></span>Sandbox <span class="sb-state">OFF</span></button>
     <div class="views" role="tablist" aria-label="Views">
       <button role="tab" data-v="day" aria-selected="true">Today</button>
@@ -148,7 +148,7 @@ var DEMO = null;
 try { var slot = document.getElementById('demo-data').textContent.trim(); if (slot) DEMO = JSON.parse(slot); } catch (e) { DEMO = null; }
 var sandbox = false;
 var APP = {
-  "id": "mirrorlog",
+  "id": "last-light",
   "tagline": "Daily reflection log · close the workday",
   "fields": [
     {
