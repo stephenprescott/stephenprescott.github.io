@@ -29,29 +29,29 @@
       "label": "of those reports retired, leaving 168"
     },
     {
-      "value": "12+",
-      "label": "semantic models serving four business units"
+      "value": "15+",
+      "label": "semantic models serving six business units"
     }
   ],
   "projects": [
     {
       "title": "Data Central",
       "build": "data-central",
-      "blurb": "An interactive demo that follows one synthetic patient record through eight stages of the data lifecycle, failure path included.",
+      "blurb": "Three short films that follow one row of synthetic patient data through the eight stages of the data lifecycle, each backed by a published research case study. Built with Claude.",
       "href": "https://stephenprescott.github.io/projects/data-central/",
-      "meta": "Designer and builder · 2026",
+      "meta": "Director · built with Claude · 2026",
       "bullets": [
         {
-          "lead": "One patient record, eight stages:",
-          "text": "built a public, interactive demo that follows one synthetic patient record at a fictional health system through eight stages of the data lifecycle, from generation to an executive dashboard, at Overview, Standard and Expert depth."
+          "lead": "Three films, one row of data:",
+          "text": "public short films that follow one row of synthetic patient data through eight stages of the data lifecycle: as it runs today, with AI drafting each step and a named person deciding, and with an ontology. Nothing to install."
         },
         {
-          "lead": "Modeled the failure path:",
-          "text": "not just the happy path. A quality gate, dead-letter queue and de-duplicated alerts hold back a bad batch while production keeps its last good numbers."
+          "lead": "Three research case studies:",
+          "text": "one behind each film, on 87, 68 and 64 sources, with each figure checked a second time against the original."
         },
         {
-          "lead": "Cited research, golden-master tests:",
-          "text": "grounded every page in a cited research map of data lifecycle practice; golden-master tests check each built page against approved records. Maps each component to Databricks, Snowflake and Microsoft Fabric equivalents."
+          "lead": "Built with Claude:",
+          "text": "set the content, accuracy rules and research direction, and approved each design, proof and draft; Claude researched, wrote the code and ran the fact-checks."
         }
       ]
     }
@@ -79,11 +79,14 @@
     "ETL/ELT",
     "dbt",
     "Databricks",
+    "Redshift",
     "Delta Lake",
     "PySpark",
     "Spark SQL",
     "VBA",
+    "Excel",
     "Copilot Agents",
+    "Power Platform",
     "Applied AI",
     "Data Lifecycle",
     "Data Quality",
@@ -104,8 +107,7 @@
   "projectTags": {
     "Data Central": [
       "Data Lifecycle",
-      "Data Quality",
-      "Executive Dashboards"
+      "Applied AI"
     ],
     "Task Execution": [
       "Agile",
@@ -158,7 +160,7 @@
           "webText": "senior of three BI developers; I represent BI with business and IT leadership."
         },
         {
-          "lead": "12+ semantic models, four business units:",
+          "lead": "15+ semantic models, six business units:",
           "text": "lead their development for self-service reporting and custom director and executive dashboards, defining and measuring KPIs with data stewards and business stakeholders.",
           "tags": [
             "Semantic Modeling",
@@ -197,12 +199,12 @@
         },
         {
           "lead": "Built Microsoft Copilot agents:",
-          "text": "on my own initiative, grounded in team SharePoint content; my team and one other business unit use them to ask what is happening on their projects, documents and email.",
+          "text": "on my own initiative: four Copilot Studio agents for Sales, Patient Services and Customer Service, grounded in team SharePoint content and email, plus personal Copilot agents shared with my team.",
           "tags": [
             "Copilot Agents",
             "Applied AI"
           ],
-          "webText": "on my own initiative, grounded in team SharePoint and used by my team and another business unit."
+          "webText": "four Copilot Studio agents for Sales, Patient Services and Customer Service, built on my own initiative."
         },
         {
           "lead": "Built C-suite reporting:",
@@ -231,43 +233,42 @@
       "dates": "11/2022 – 01/2023",
       "bullets": [
         {
-          "lead": "Self-service analytics in Sigma:",
-          "text": "stood up pre-built dbt models in Sigma Computing, supplying the data behind the dashboards leadership used for product and revenue reporting.",
+          "lead": "Sigma dashboards on dbt models:",
+          "text": "built them on dbt models in Redshift, including a state-by-state view of managed-property attrition and a cash-inflow view, both requested and signed off by leadership.",
           "tags": [
             "Sigma",
             "dbt",
-            "Self-Service Analytics",
+            "Redshift",
             "Executive Dashboards"
           ],
-          "webText": "stood up dbt models in Sigma behind leadership's product and revenue dashboards."
+          "webText": "built Sigma dashboards on dbt models in Redshift that leadership requested and signed off."
         },
         {
-          "lead": "Helped restructure dbt models:",
-          "text": "created readable tables from the bronze layer and a repeatable pattern for cleaning data.",
+          "lead": "Reviewed dbt pull requests:",
+          "text": "one of several approvers on dbt model pull requests in GitHub, and caught join and filter errors before production. Curated raw data, including nested JSON, into the datasets engineers built models from.",
           "tags": [
             "dbt",
-            "Data Modeling",
-            "Medallion Architecture",
-            "SQL"
+            "SQL",
+            "Data Quality"
           ],
-          "webText": "built readable tables from the bronze layer and a repeatable cleaning pattern."
+          "webText": "reviewed dbt pull requests in GitHub, caught join and filter errors, and curated raw JSON into datasets for engineers."
         }
       ]
     },
     {
       "title": "Senior Data Consultant",
       "org": "Bright Health",
-      "where": "Minneapolis–Saint Paul, MN (Remote)",
+      "where": "Minneapolis–Saint Paul, MN (Hybrid)",
       "dates": "12/2019 – 01/2023",
       "bullets": [
         {
           "lead": "Regulatory compliance reporting:",
-          "text": "built it from the ground up for a startup health plan. Worked with the compliance manager to define what regulators required, located the source data, and built the models and reports for Commercial MLR, Medicare Advantage (Part C) and Prescription Drug Plans (Part D), and Medicaid Managed Care (MCAS and quality).",
+          "text": "built it from the ground up for a startup health plan. Worked with the compliance manager to define what regulators required, located the source data, and built the models and reports for Commercial MLR, Medicare Advantage (Part C), Prescription Drug Plans (Part D) and Market Conduct Annual Statements (MCAS) for state insurance regulators. By 2022 that covered 17 states for MLR, 16 for MCAS and 6 for Part C and D.",
           "tags": [
             "Regulatory Reporting",
             "Data Modeling"
           ],
-          "webText": "built it from scratch for a startup health plan, covering Commercial MLR, Medicare Parts C and D, and Medicaid Managed Care."
+          "webText": "built it from scratch for a startup health plan, covering Commercial MLR, Medicare Parts C and D, and Market Conduct Annual Statements across up to 17 states."
         },
         {
           "lead": "Developed data models and ETL:",
@@ -295,11 +296,12 @@
         },
         {
           "lead": "Databricks cluster performance:",
-          "text": "worked with data engineering to resolve recurring cluster performance problems and set up dedicated compute; helped engineering extract data from parquet files.",
+          "text": "flagged recurring cluster failures to data engineering, who set up dedicated compute. Extracted data from parquet files myself in PySpark.",
           "tags": [
-            "Databricks"
+            "Databricks",
+            "PySpark"
           ],
-          "webText": "fixed recurring cluster problems with data engineering and set up dedicated compute."
+          "webText": "flagged recurring cluster failures; data engineering set up dedicated compute."
         }
       ]
     },
@@ -319,32 +321,34 @@
         },
         {
           "lead": "Rebuilt 48+ established KPIs:",
-          "text": "on new tools to Caterpillar's corporate standard formulas, replacing figures kept in individual Excel files. Found that most were calculated incorrectly because the plant lacked key data, and built a process that traced every KPI back to its data origin, so plant decisions rested on validated numbers.",
+          "text": "on new tools to Caterpillar's corporate standard formulas, replacing figures kept in individual Excel files. Found the figures came from printouts, notes and emails rather than the plant's assembly and manufacturing systems, so I mapped every KPI to its source data and plant decisions rested on validated numbers.",
           "tags": [
             "KPI Standardization",
             "Quality Analytics"
           ],
-          "webText": "to corporate standard formulas. Most had been calculated wrong, so I traced each one to its data origin."
+          "webText": "to corporate standard formulas. The old figures came from printouts, notes and emails, so I mapped each KPI to its source data."
         },
         {
-          "lead": "SAP HANA access and data models:",
-          "text": "worked with Caterpillar's corporate data team in Peoria to get the facility access to SAP HANA data, then built the data models that started the facility's BI build-out on HANA.",
+          "lead": "SAP HANA access and SQL datasets:",
+          "text": "secured SAP HANA access through Caterpillar's corporate data team in Peoria, then built reusable SQL datasets that fed the facility's first BI dashboards.",
           "tags": [
             "SAP HANA",
             "Data Modeling",
             "SQL"
           ],
-          "webText": "got the plant onto SAP HANA through the corporate data team and built the models that started its BI build-out."
+          "webText": "secured HANA access through the corporate data team and built the reusable SQL datasets behind the plant's first BI dashboards."
         },
         {
           "lead": "Tableau and Power BI dashboards:",
-          "text": "replaced manual Excel reporting with dashboards tracking defect metrics (DPMO, DPM) and operational performance across the facility.",
+          "text": "replaced manual Excel reporting with dashboards tracking defect metrics (DPMO, DPM) and operational performance, shown on 50+ wall displays across the facility, with assembly screens refreshing every 5 minutes or less. Automated PowerPoint report decks with Power BI and Flow, and built a Power Apps app for attaching photos to defects.",
           "tags": [
             "Tableau",
             "Power BI",
-            "Quality Analytics"
+            "Quality Analytics",
+            "Report Automation",
+            "Power Platform"
           ],
-          "webText": "replaced manual Excel reporting with dashboards for defect metrics (DPMO, DPM) and plant performance."
+          "webText": "replaced manual Excel reporting with dashboards for defect metrics (DPMO, DPM) and plant performance on 50+ wall displays, with assembly screens refreshing every 5 minutes or less."
         }
       ]
     },
@@ -356,36 +360,36 @@
       "bullets": [
         {
           "lead": "40,000 sq ft parts warehouse layout:",
-          "text": "brought on for operations expertise to design the floor layout of a new on-site parts warehouse at Delta's second-largest maintenance hub: rack placement, slotting, bin locations, and pick process.",
+          "text": "brought on for operations expertise to design the floor layout of a new on-site parts warehouse at Delta's second-largest maintenance hub, starting from an empty floor: rack placement, slotting by size and pick rate, bin locations, and pick process.",
           "tags": [
             "Supply Chain & Logistics"
           ],
-          "webText": "designed it for Delta's second-largest maintenance hub."
+          "webText": "designed it from an empty floor for Delta's second-largest maintenance hub, slotting parts by size and pick rate."
         },
         {
-          "lead": "Fully stocked at launch:",
-          "text": "forecast stocking needs from historical parts usage, and set up the kanban replenishment system for the 3,200-SKU ground maintenance supermarket that kept parts in stock after go-live.",
+          "lead": "Kanban instead of forecast stocking:",
+          "text": "ran a moving-average usage forecast that showed stocking to forecast would overrun the space, so I set up kanban replenishment for the 3,200-SKU ground maintenance supermarket (fill-to-capacity shelves) and two-bin racks. Stockouts were rare after go-live.",
           "tags": [
             "Supply Chain & Logistics",
-            "Lean"
+            "Lean",
+            "Excel"
           ],
-          "webText": "forecast stock from historical usage and set up kanban replenishment for a 3,200-SKU supermarket."
+          "webText": "the usage forecast showed forecast stocking would overrun the space, so I set up kanban for a 3,200-SKU supermarket."
         },
         {
           "lead": "Dangerous goods tracking tool:",
-          "text": "built a VBA tool to track all dangerous goods shipments in and out, including the shipper and record details required under FAA regulations, replacing the manual tracking and reporting the records owner did by hand.",
+          "text": "built a VBA tool to track all inbound and outbound dangerous goods shipments at the MSP hub, including the shipper and record details required under FAA regulations, replacing paper logs and a manual spreadsheet.",
           "tags": [
             "VBA",
             "Regulatory Reporting"
           ],
-          "webText": "built in VBA to keep the shipment records FAA rules require, replacing manual logs."
+          "webText": "built in VBA to keep the shipment records FAA rules require, replacing paper logs and a manual spreadsheet."
         },
         {
           "lead": "Reporting beyond the original scope:",
-          "text": "automated monthly management reports on turnover, employee hours, ship rates, and shipping and receiving turnaround, loading visuals directly into PowerPoint so managers only had to add commentary.",
+          "text": "automated monthly management reports on turnover, employee hours, ship rates, and shipping and receiving turnaround, loading visuals directly into PowerPoint so my manager only had to add commentary.",
           "tags": [
-            "Report Automation",
-            "SQL"
+            "Report Automation"
           ],
           "webText": "automated monthly management reports straight into PowerPoint."
         }
@@ -398,48 +402,49 @@
       "dates": "04/2015 – 10/2015",
       "org": "Kalmar Solutions, Ottawa, KS",
       "lead": "Supervised 31 direct reports:",
-      "text": "a union manufacturing operation; responsible for department metrics, budget, OSHA compliance and standard work practices. Implemented a new inventory program and a Lean transition built on Kaizen events.",
+      "text": "a union manufacturing operation; managed the materials budget, OSHA safety compliance and standard work practices. Implemented the department's first inventory program (kanban, parts supermarket, barcoding and labels), led the first 5 Kaizen events of the plant's Lean transition, and led material handling in the plant-wide PFEP. Ran training workshops, conducted annual reviews and recommended raises.",
       "tags": [
         "Team Leadership",
         "Lean"
       ],
-      "webText": "in a union plant; owned metrics, budget and OSHA compliance, and led a Lean transition."
+      "webText": "in a union plant; ran the materials budget and OSHA compliance, built the first inventory program and led the first 5 Kaizen events."
     },
     {
       "title": "Warehouse & Inventory Manager",
       "dates": "07/2014 – 04/2015",
       "org": "Smart Warehousing, Lenexa, KS",
       "lead": "Inventory for 1,800 customers:",
-      "text": "oversaw it across 20+ U.S. warehouse facilities; traveled the country as interim manager, leading teams of 2 to 20 employees at individual sites. Implemented root cause corrective action, process planning and quality controls, and led change management across multiple facilities.",
+      "text": "oversaw it across 20+ U.S. warehouse facilities and served as interim manager at 7 warehouses in 7 states, leading teams of 2 to 20. Traced inventory discrepancies to mishandled returns and set a 2-hour returns put-away standard, rolled out company-wide; rebuilt site procedures from the ground up at a 20-person warehouse. Offered a West Coast director role.",
       "tags": [
         "Team Leadership",
         "Supply Chain & Logistics"
       ],
-      "webText": "across 20+ U.S. warehouses, as interim site manager for teams of 2 to 20."
+      "webText": "across 20+ U.S. warehouses; interim manager at 7 sites in 7 states, with teams of 2 to 20."
     },
     {
       "title": "Ocean Freight Logistics Manager",
       "dates": "06/2013 – 06/2014",
       "org": "Valley Forge Fabrics, Fort Lauderdale, FL",
       "lead": "Global shipping strategy:",
-      "text": "mapped the current state of inventory and logistics for ocean and domestic freight from departmental data, and implemented a new strategy built on available technology.",
+      "text": "mapped the current state of inventory and logistics for ocean and domestic freight from departmental data. Built the company's first view of global inbound inventory in Excel and decided port routing against due dates, which lowered freight costs and made inbound deliveries predictable.",
       "tags": [
-        "Supply Chain & Logistics"
+        "Supply Chain & Logistics",
+        "Excel"
       ],
-      "webText": "mapped ocean and domestic freight and built a new strategy on existing technology."
+      "webText": "built the first view of global inbound inventory and routed freight to ports against due dates."
     },
     {
       "title": "Process Engineer",
       "dates": "08/2011 – 02/2013",
       "org": "Caterpillar Inc., Joliet, IL",
-      "lead": "30,000-part warehouse restructuring:",
-      "text": "designed and implemented it around a centralized inventory system, using Lean principles and SAP warehousing technology. Implemented SOPs for cellular assembly design, an inventory record accuracy system, cycle counting and root-cause analysis.",
+      "lead": "30,000 parts into centralized supermarkets:",
+      "text": "restructured 30,000 parts across two cab facilities into centralized supermarkets with Lean principles and SAP warehousing, as an SAP superuser during the rollout. Wrote material handling and ordering SOPs for new assembly cells, working with the line engineers who designed them, and applied the plant's inventory record accuracy, cycle-count and root-cause process in the supermarkets. Barcode-scan ordering cut a half-day paper task to 30 minutes or less.",
       "tags": [
         "Lean",
         "SAP",
         "Supply Chain & Logistics"
       ],
-      "webText": "centralized inventory using Lean and SAP warehousing."
+      "webText": "restructured 30,000 parts across two cab facilities into centralized supermarkets using Lean and SAP."
     }
   ],
   "skills": [
@@ -472,6 +477,18 @@
         },
         {
           "name": "KPI Standardization"
+        },
+        {
+          "name": "Power BI Report Server"
+        },
+        {
+          "name": "Salesforce CRM Analytics"
+        },
+        {
+          "name": "Excel (Power Query, Power Pivot)"
+        },
+        {
+          "name": "Minitab"
         }
       ]
     },
@@ -507,6 +524,18 @@
         },
         {
           "name": "Microsoft Fabric"
+        },
+        {
+          "name": "Amazon Redshift"
+        },
+        {
+          "name": "Snowflake"
+        },
+        {
+          "name": "Boomi"
+        },
+        {
+          "name": "Azure Cosmos DB"
         }
       ]
     },
@@ -527,6 +556,9 @@
         },
         {
           "name": "Python (AI-assisted)"
+        },
+        {
+          "name": "SOQL"
         }
       ]
     },
@@ -534,7 +566,7 @@
       "title": "Applied AI",
       "skills": [
         {
-          "name": "Microsoft Copilot agents (built for my team and one other business unit)"
+          "name": "Microsoft Copilot Studio agents (4, for three business units)"
         },
         {
           "name": "AI-assisted data modeling and scripting"
@@ -568,7 +600,7 @@
       "title": "Domain",
       "skills": [
         {
-          "name": "Healthcare and Regulatory Reporting (Medicare Advantage, Medicaid, Commercial MLR)"
+          "name": "Healthcare and Regulatory Reporting (Medicare Advantage, Part D, Commercial MLR, MCAS)"
         },
         {
           "name": "Manufacturing Quality Analytics"
@@ -595,6 +627,21 @@
         },
         {
           "name": "Stakeholder Engagement"
+        },
+        {
+          "name": "Power Apps"
+        },
+        {
+          "name": "Power Automate"
+        },
+        {
+          "name": "SharePoint"
+        },
+        {
+          "name": "Confluence"
+        },
+        {
+          "name": "Salesforce Flows"
         }
       ]
     }
