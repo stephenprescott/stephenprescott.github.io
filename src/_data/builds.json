@@ -101,7 +101,7 @@
           "result": "In daily use since 2 November 2026. The public demo opens with invented sample data, and Sandbox mode lets a visitor try every feature, then clears the changes. The planner is personal: it does not read a work tracker, so it does not test the merged tool the case study below describes. Every rating is my own judgment, and whether the planner improves my output is not measured."
         },
         "caseStudy": {
-          "name": "The Maker Schedule Collision: Why Disconnected Calendars and DevOps Tools Hurt Team Productivity",
+          "name": "The Maker Schedule Collision: Do Disconnected Calendars and DevOps Tools Hurt Team Productivity?",
           "summary": "Software teams plan their work in one tool and their time in another. This review checks the popular claims about meetings, lost focus, AI assistants and monitoring against the published evidence.",
           "href": "/case-studies/calendar-devops-productivity/",
           "published": "2026-11-30"
