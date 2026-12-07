@@ -11,7 +11,7 @@ const read = (dir, p) => readFileSync(join(dir, p), 'utf8');
 
 test('projects index page has heading, filterable grid and footer', async () => {
   const html = read(await build(), 'projects/index.html');
-  assert.match(html, /<h2 class="ws-section-title">Projects<\/h2>/);
+  assert.match(html, /<h1 class="ws-section-title">Projects<\/h1>/);
   assert.match(html, /ws-grid-wrap/);
   assert.match(html, /class="ws-tags ws-filter" hidden/);
   assert.match(html, /\/assets\/js\/filter\.js/);

@@ -1,10 +1,10 @@
 ---
 layout: layouts/index-page.njk
 title: Projects
-description: Selected projects and case studies.
+description: Tools I built with Claude, each paired with a case study that checks the idea behind it against published evidence.
 permalink: /projects/
 ---
 {% from "components/section-heading.njk" import sectionHeading -%}
 {% from "components/project-grid.njk" import projectGrid -%}
-{{ sectionHeading("Work", "Projects") }}
+{{ sectionHeading("Work", "Projects", 1) }}
 {{ projectGrid(projects) }}
