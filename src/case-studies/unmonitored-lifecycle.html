@@ -47,18 +47,18 @@ permalink: /case-studies/unmonitored-lifecycle/
       <div class="dz-h">
         <div class="ey"><span class="k">Data Central · Case study</span></div>
         <h1>The Unmonitored Lifecycle: Where Enterprise Data Management Breaks</h1>
-        <p class="lede">This review found no measure of how many companies watch their data from creation to deletion. The documented failures sit at both ends of that path. The page separates what is documented from what is only repeated.</p>
+        <p class="lede">No published measure shows how many companies watch their data from creation to deletion. The failures that are documented sit at both ends of that path, and several of the most repeated cost figures turn out to be estimates or have no published method at all.</p>
         <p class="meta">Evidence review · November 2026 · 87 sources · about 22 min read</p>
       </div>
 
       <div class="dz-p">
         <div class="pa">
           <p class="gk"><span class="k">Problem</span></p>
-          <p>Each monitoring tool watches the systems connected to it. The documented failures include data that did not reach a monitor, unclear ownership and deletion rules that were not followed.</p>
+          <p>A monitoring tool sees the systems that feed it. The documented failures include data that never reached a monitor, data with no clear owner, and deletion rules that were written down and not followed.</p>
         </div>
         <div class="pa">
           <p class="gk"><span class="k">Approach</span></p>
-          <p>An evidence review of four questions across eight lifecycle stages, using regulator orders, audits, research papers, product documentation and companies' own statements. Every figure was re-checked.</p>
+          <p>Four questions, asked across eight lifecycle stages and answered from regulator orders, audits, research papers, product documentation and what companies have said about themselves. Every figure was checked twice.</p>
         </div>
         <div class="pa">
           <p class="gk"><span class="k">Result</span></p>
@@ -85,35 +85,35 @@ permalink: /case-studies/unmonitored-lifecycle/
       <article>
         <section id="sec-1">
           <h2>Executive summary and thesis</h2>
-          <p>In November 2026 France's data protection regulator, the CNIL, fined a company EUR 5 million for weak security and for keeping data too long. The company had a retention policy, a written rule for how long each kind of data is kept. The CNIL found that it "did not follow its own retention policy". It kept customer connection data past the one-year limit it had set itself, and kept contact-form data for more than 10 years<sup><a href="#src-1" aria-label="Source 1">1</a></sup>.</p>
-          <p>A Danish hotel group had the same problem. It held about 500,000 customer profiles past its own deletion deadlines, and a Danish court fined it DKK 1 million in 2023<sup><a href="#src-2" aria-label="Source 2">2</a></sup>. On paper, both companies managed their data. In practice, the rule was not followed.</p>
-          <p>This case study is about the distance between the rule and the practice. The data lifecycle is the path a record takes from creation to deletion. Data lifecycle management (DLM) is the practice of controlling each step. This review asks four questions and answers each from published evidence.</p>
+          <p>In November 2026 the CNIL, France's data protection regulator, fined a company EUR 5 million for weak security and for keeping data too long. The company had a retention policy (a written rule for how long each kind of data is kept), but the CNIL found that it "did not follow its own retention policy". Customer connection data stayed past the one-year limit the company had set for itself, and contact-form data stayed for more than 10 years<sup><a href="#src-1" aria-label="Source 1">1</a></sup>. A Danish hotel group held about 500,000 customer profiles past its own deletion deadlines, and a Danish court fined it DKK 1 million in 2023<sup><a href="#src-2" aria-label="Source 2">2</a></sup>.</p>
+          <p>Both companies had rules for their data on paper. Neither followed them.</p>
+          <p>That distance between the rule and what actually happens is the subject here. A record's data lifecycle runs from the moment it's created to the moment it's deleted, and data lifecycle management (DLM) means controlling each step along the way. Four questions follow, each answered from published evidence. Where the page says no study, survey or measure exists, that means none turned up in the sources reviewed.</p>
           <ul>
-            <li><strong>Do companies understand their data lifecycle end to end?</strong> This review found no measure for companies in general. Regulators have found data that its owner had lost track of or could not remove: an archive with no delete function, and retired servers with no proper inventory of the customer data on them.</li>
-            <li><strong>Do they monitor every stage and keep a working practice?</strong> This review found no survey that measures monitoring by stage. The enforcement record shows written retention rules that were not followed. It is heaviest at the end of the lifecycle, which is also where privacy regulators look hardest.</li>
-            <li><strong>Do their tools cover every stage?</strong> A documented tool exists at every stage. Each one watches the systems connected to it and covers part of the stage. Work outside a platform has to be sent in or registered.</li>
-            <li><strong>Where do they fail, and what does it cost?</strong> Unclear ownership and missing disposal keep turning up where auditors and regulators have looked. Fines and losses are documented case by case. The widely repeated cost figures, such as wasted compute and hours lost, are estimates, or have no published method.</li>
+            <li><strong>Do companies understand their data lifecycle end to end?</strong> There's no measure for companies in general, but regulators have turned up data its owner had lost track of or couldn't remove, such as an archive with no delete function and retired servers with no proper inventory of the customer data on them.</li>
+            <li><strong>Do they monitor every stage and keep a working practice?</strong> No survey measures monitoring stage by stage. The enforcement record does show written retention rules going unfollowed, and most of it sits at the end of the lifecycle, which is also where privacy regulators look hardest.</li>
+            <li><strong>Do their tools cover every stage?</strong> Every stage has a documented tool, but each one watches its own connected systems and covers part of the stage. Work that happens outside a platform has to be sent in or registered.</li>
+            <li><strong>Where do they fail, and what does it cost?</strong> Wherever auditors and regulators have looked, unclear ownership and missing disposal keep turning up. Fines and losses are documented one case at a time, while the widely repeated cost figures, like wasted compute and hours lost, are estimates or come with no published method.</li>
           </ul>
           <h3>The thesis, revised</h3>
-          <p>The starting thesis was that buying more monitoring tools does not fix a broken data lifecycle. That is an argument, and this review found no study that tests it. The evidence supports a narrower claim. <strong>A monitoring tool reports on what is connected to it. In the cases reviewed here, the failures sat in three kinds of place: data that did not reach the monitor, data and systems with no clear owner, and deletion rules that were written and not followed.</strong></p>
-          <p>Three common assumptions were checked against the evidence:</p>
+          <p>The starting thesis was that buying more monitoring tools doesn't fix a broken data lifecycle. That's an argument, and no study has tested it. What the evidence does support is narrower. <strong>A monitoring tool reports on what is connected to it. In the cases reviewed here, the failures sat in three kinds of place: data that did not reach the monitor, data and systems with no clear owner, and deletion rules that were written and not followed.</strong></p>
+          <p>Three assumptions come up often, and each was checked against the evidence:</p>
           <ul>
-            <li><strong><em>If the pipeline jobs succeed, the data is healthy.</em></strong> This is false by definition. A scheduler records that a task ran, not that the data was right. This review found no measure of how often the two differ.</li>
-            <li><strong><em>Storage is cheap, so keeping everything is safe.</em></strong> The first half may be true. The second half is not: regulators have treated keeping unneeded data as a failure in its own right.</li>
-            <li><strong><em>A data catalog solves lifecycle visibility.</em></strong> A catalog shows what its connected systems report to it. The claim that catalogs go stale "within weeks" comes from vendor pages that cite no data.</li>
+            <li><strong><em>If the pipeline jobs succeed, the data is healthy.</em></strong> False by definition, since a scheduler records that a task ran and says nothing about whether the data was right. How often the two differ hasn't been measured.</li>
+            <li><strong><em>Storage is cheap, so keeping everything is safe.</em></strong> The first half may be true, but regulators have treated keeping unneeded data as a failure in its own right, so the second half doesn't follow.</li>
+            <li><strong><em>A data catalog solves lifecycle visibility.</em></strong> A catalog shows what its connected systems report to it. The claim that catalogs go stale "within weeks" traces back to vendor pages that cite no data.</li>
           </ul>
           <h3>How this was researched</h3>
-          <p>The review draws on 87 sources: regulator orders and court decisions, government audits, laws and standards, research papers, product documentation, companies' own statements, press, and surveys paid for by software companies. A source with a commercial interest in its own finding is marked in the Sources list.</p>
-          <p>Each figure and quotation was checked a second time against the original document or an archived copy of it. The quotation from the CNIL's November 2026 decision is this review's translation from French. The Danish findings are paraphrased. Figures that could not be read at the source were left out.</p>
-          <p>The cases show what a failure looks like when it surfaces. A list of cases is not a rate, so they do not show how common it is.</p>
+          <p>The review draws on 87 sources: regulator orders and court decisions, government audits, laws and standards, research papers, product documentation, companies' own statements, press, and surveys paid for by software companies. Where a source has a commercial interest in its own finding, the Sources list marks it.</p>
+          <p>Every figure and quotation was checked a second time against the original document or an archived copy. The quotation from the CNIL's November 2026 decision is this review's translation from French, and the Danish findings are paraphrased. Any figure that couldn't be read at the source was left out.</p>
+          <p>None of the cases below is a rate. Each one shows what a failure looks like when it surfaces, and a list of them says nothing about how common that is.</p>
         </section>
 
         <section id="sec-2">
           <h2>Current state: monitoring reality and tool coverage</h2>
-          <p>Two questions are often treated as one: whether there is a rule, and whether the rule is followed.</p>
+          <p>Having a rule and following it are often treated as the same thing.</p>
 
           <h3>A written rule is not a running rule</h3>
-          <p>Regulators in three European countries found companies holding data that their own rules, or the law, said should be gone. In the United States the Federal Trade Commission (FTC) made the same charge in two settled cases.</p>
+          <p>Regulators in three European countries found companies holding data that their own rules, or the law, said should have been gone, and the US Federal Trade Commission (FTC) made the same charge in two settled cases.</p>
           <div class="tw"><table>
             <thead><tr><th>Case</th><th>The rule</th><th>What the regulator found or alleged</th><th>Outcome</th></tr></thead>
             <tbody>
@@ -125,13 +125,12 @@ permalink: /case-studies/unmonitored-lifecycle/
               <tr><td data-h="Case">Amazon Alexa, United States<sup><a href="#src-8" aria-label="Source 8">8</a></sup></td><td data-h="The rule">Recordings deleted when a parent asks</td><td data-h="What the regulator found or alleged">The FTC alleged that Amazon "failed to delete transcripts of what kids said from all its databases"</td><td data-h="Outcome">A USD 25 million civil penalty, 2023</td></tr>
             </tbody>
           </table></div>
-          <p>The Berlin regulator added in 2019: "We frequently come across data graveyards like the one we found at Deutsche Wohnen SE"<sup><a href="#src-5" aria-label="Source 5">5</a></sup>. That is one regulator's experience, not a count.</p>
-          <p>Government audits show the same gap. US auditors reviewed 17 federal agencies in 2020. Three had no records management program. Many of the rest "did not have policies and procedures to fully incorporate recordkeeping functionalities into electronic systems"<sup><a href="#src-9" aria-label="Source 9">9</a></sup>.</p>
-          <p>The evidence runs the other way too. About a quarter of the organizations in a 2026 industry benchmark rated their data management operations Achieved or Enhanced<sup><a href="#src-10" aria-label="Source 10">10</a></sup>. The US National Archives reported for 2024 that high-risk levels among federal agencies fell<sup><a href="#src-11" aria-label="Source 11">11</a></sup>. The companion review, <a href="/case-studies/ai-readiness-gap/">The AI Readiness Gap</a>, covers those measured groups in detail.</p>
+          <p>Berlin's regulator added in 2019 that "We frequently come across data graveyards like the one we found at Deutsche Wohnen SE"<sup><a href="#src-5" aria-label="Source 5">5</a></sup>, though that's one regulator's experience rather than a count. Government audits show the same gap. When US auditors reviewed 17 federal agencies in 2020, three had no records management program, and many of the rest "did not have policies and procedures to fully incorporate recordkeeping functionalities into electronic systems"<sup><a href="#src-9" aria-label="Source 9">9</a></sup>.</p>
+          <p>Some evidence points the other way. About a quarter of the organizations in a 2026 industry benchmark rated their data management operations Achieved or Enhanced<sup><a href="#src-10" aria-label="Source 10">10</a></sup>, and the US National Archives reported that high-risk levels among federal agencies fell in 2024<sup><a href="#src-11" aria-label="Source 11">11</a></sup>. The companion review, <a href="/case-studies/ai-readiness-gap/">The AI Readiness Gap</a>, covers those measured groups in detail.</p>
 
           <h3>Stage by stage: what the tools watch</h3>
-          <p>This review found no survey that measures which lifecycle stages companies monitor. The table below shows something narrower. It lists what named tools watch, according to their documentation as read on 30 November 2026, and what that documentation leaves out or does not mention. It does not show how many companies use them.</p>
-          <p>Five terms recur. A pipeline is a chain of jobs that moves and changes data. A schema is the shape of a data set: its column names and types. Lineage is the record of where data came from and where it went. A data catalog is a searchable list of data sets. A data contract is a formal agreement between the team that produces data and the teams that use it.</p>
+          <p>No survey measures which lifecycle stages companies monitor, so the table below shows something narrower: what named tools watch according to their documentation (as read on 30 November 2026), and what that documentation leaves out or doesn't mention. It doesn't show how many companies use them.</p>
+          <p>Five terms recur. A pipeline is a chain of jobs that moves and changes data. A schema is the shape of a data set, meaning its column names and types. Lineage is the record of where data came from and where it went. A data catalog is a searchable list of data sets, and a data contract is a formal agreement between the team that produces data and the teams that use it.</p>
           <div class="tw"><table>
             <thead><tr><th>Stage</th><th>What a named tool watches</th><th>What its documentation leaves out</th></tr></thead>
             <tbody>
@@ -145,12 +144,10 @@ permalink: /case-studies/unmonitored-lifecycle/
               <tr><td data-h="Stage">8. Retirement</td><td data-h="What a named tool watches">Amazon S3 Lifecycle rules move or delete objects by age. BigQuery deletes a table when its expiration time passes<sup><a href="#src-32" aria-label="Source 32">32</a> <a href="#src-33" aria-label="Source 33">33</a></sup></td><td data-h="What its documentation leaves out">A BigQuery default expiration set later applies to "only new tables". Neither page describes checking what depends on an object before it is deleted</td></tr>
             </tbody>
           </table></div>
-          <p>A documented tool exists at every stage, including both ends, and each one answers a narrow question about the systems connected to it.</p>
-          <p>The platforms are widening their reach. Snowflake and Databricks both document ways to bring outside systems into their lineage<sup><a href="#src-34" aria-label="Source 34">34</a> <a href="#src-35" aria-label="Source 35">35</a></sup>. The customer has to do the connecting.</p>
+          <p>Every stage has a documented tool, both ends included, and each one answers a narrow question about the systems connected to it. Snowflake and Databricks both document ways to bring outside systems into their lineage<sup><a href="#src-34" aria-label="Source 34">34</a> <a href="#src-35" aria-label="Source 35">35</a></sup>, but the customer has to do the connecting.</p>
 
           <h3>When the data was wrong or missing</h3>
-          <p>Apache Airflow, an open-source scheduler, marks a task as a success when "The task finished running without errors"<sup><a href="#src-14" aria-label="Source 14">14</a></sup>. That state says nothing about the data the task moved.</p>
-          <p>Four public incidents show data going wrong or missing inside working systems. None of the sources says what the scheduler or the monitoring showed at the time.</p>
+          <p>Apache Airflow, an open-source scheduler, marks a task a success when "The task finished running without errors"<sup><a href="#src-14" aria-label="Source 14">14</a></sup>, which says nothing about the data the task moved. In the four public incidents below, data went wrong or went missing inside systems that were working. None of the sources says what the scheduler or the monitoring showed at the time.</p>
           <div class="tw"><table>
             <thead><tr><th>Incident</th><th>What went wrong</th><th>Cost</th><th>How it was found</th></tr></thead>
             <tbody>
@@ -160,33 +157,32 @@ permalink: /case-studies/unmonitored-lifecycle/
               <tr><td data-h="Incident">JPMorgan Chase, 2014 to 2023<sup><a href="#src-39" aria-label="Source 39">39</a> <a href="#src-40" aria-label="Source 40">40</a> <a href="#src-41" aria-label="Source 41">41</a></sup></td><td data-h="What went wrong">The bank failed to watch "billions of instances" of trading on "at least 30 global trading venues". Its own annual report says some trading and order data "was not feeding into its trade surveillance platforms"</td><td data-h="Cost">USD 250 million and about USD 98.2 million in 2024 penalties from two US bank regulators, the Office of the Comptroller of the Currency (OCC) and the Federal Reserve</td><td data-h="How it was found">The bank says it "self-identified" the gap</td></tr>
             </tbody>
           </table></div>
-          <p>The JPMorgan case is the closest fit to the thesis. The regulators describe gaps in venue coverage and weak data controls. The OCC lifted its companion cease and desist order in March 2026<sup><a href="#src-42" aria-label="Source 42">42</a></sup>.</p>
-          <p>Monitoring was part of the fix in two cases. Unity said it was "deploying monitoring, alerting and recovery systems". Equifax said its move to the cloud would "provide additional controls and monitoring"<sup><a href="#src-37" aria-label="Source 37">37</a> <a href="#src-38" aria-label="Source 38">38</a></sup>.</p>
+          <p>JPMorgan is the closest fit to the thesis: the regulators describe gaps in venue coverage and weak data controls. The OCC lifted its companion cease and desist order in March 2026<sup><a href="#src-42" aria-label="Source 42">42</a></sup>.</p>
+          <p>Two of the companies made monitoring part of the fix. Unity said it was "deploying monitoring, alerting and recovery systems", and Equifax said its move to the cloud would "provide additional controls and monitoring"<sup><a href="#src-37" aria-label="Source 37">37</a> <a href="#src-38" aria-label="Source 38">38</a></sup>.</p>
         </section>
 
         <section id="sec-3">
           <h2>The blind spot: where it fails and what it costs</h2>
-          <p>Where auditors, regulators and researchers have looked, two things keep turning up: unclear ownership and missing disposal. This review found no study that ranks them against other causes.</p>
+          <p>Unclear ownership and missing disposal keep turning up wherever auditors, regulators and researchers have looked. No study ranks them against other causes.</p>
 
           <h3>Failure 1: no clear owner</h3>
           <ul>
             <li><strong>European banks:</strong> inspectors from the European Central Bank reported in 2025 that at the banks they visited, "data ownership is inappropriately assigned"<sup><a href="#src-43" aria-label="Source 43">43</a></sup>.</li>
             <li><strong>Citibank:</strong> the OCC fined the bank USD 400 million in 2020, citing "data quality errors" and "an absence of clearly defined roles and responsibilities". It added USD 75 million in 2024 and found that "the Bank lacks processes to monitor the impact of data quality concerns on regulatory reporting"<sup><a href="#src-44" aria-label="Source 44">44</a> <a href="#src-45" aria-label="Source 45">45</a> <a href="#src-46" aria-label="Source 46">46</a> <a href="#src-47" aria-label="Source 47">47</a></sup>.</li>
             <li><strong>UK government:</strong> the National Audit Office found in 2019 "a culture of tolerating and working around poor-quality data"<sup><a href="#src-48" aria-label="Source 48">48</a></sup>.</li>
-            <li><strong>Morgan Stanley (oversight of a vendor):</strong> two of its banks paid USD 60 million in 2020 over the closure of two data centers. The OCC found they "failed to maintain appropriate inventory of customer data stored on the decommissioned hardware devices". In a related 2022 case, Morgan Stanley Smith Barney agreed to pay USD 35 million. It had hired a moving company "with no experience or expertise in data destruction services". Neither case involved an admission<sup><a href="#src-49" aria-label="Source 49">49</a> <a href="#src-50" aria-label="Source 50">50</a> <a href="#src-51" aria-label="Source 51">51</a></sup>.</li>
+            <li><strong>Morgan Stanley (oversight of a vendor):</strong> two of its banks paid USD 60 million in 2020 over the closure of two data centers, after the OCC found they "failed to maintain appropriate inventory of customer data stored on the decommissioned hardware devices". Morgan Stanley Smith Barney had hired a moving company "with no experience or expertise in data destruction services", and in a related 2022 case it agreed to pay USD 35 million. Neither case involved an admission<sup><a href="#src-49" aria-label="Source 49">49</a> <a href="#src-50" aria-label="Source 50">50</a> <a href="#src-51" aria-label="Source 51">51</a></sup>.</li>
           </ul>
-          <p>A 2021 Google study interviewed 53 AI practitioners. 92% reported a data problem that grew worse downstream. But handoffs were not the main trigger. Missing documentation between organizations or teams set off the problem for about one in five (20.8%), the least common of the four triggers the study named<sup><a href="#src-52" aria-label="Source 52">52</a></sup>.</p>
-          <p>Unclear ownership keeps turning up where auditors look, but the evidence does not show that most failures happen at handoffs.</p>
+          <p>The evidence doesn't show that most failures happen at handoffs. A 2021 Google study interviewed 53 AI practitioners, and 92% of them reported a data problem that grew worse downstream, but missing documentation between organizations or teams set off the problem for only about one in five (20.8%). That was the least common of the four triggers the study named<sup><a href="#src-52" aria-label="Source 52">52</a></sup>.</p>
 
           <h3>Failure 2: keeping everything</h3>
-          <p>Storage may be cheap. Keeping data that is no longer needed is not safe.</p>
+          <p>Storage may be cheap, but keeping data nobody needs anymore isn't safe.</p>
           <ul>
             <li><strong>Blackbaud, 2024:</strong> the FTC charged unfair data retention as a separate count. It said the failure to enforce retention policies "further exacerbated the severity of the breach"<sup><a href="#src-7" aria-label="Source 7">7</a></sup>.</li>
             <li><strong>Free Mobile, 2026:</strong> France's CNIL fined the mobile operator for weak security in January 2026. It also found that Free Mobile had kept "millions of pieces of data regarding its subscribers without justification for an excessive period of time"<sup><a href="#src-53" aria-label="Source 53">53</a></sup>.</li>
           </ul>
-          <p>Why companies keep everything is less clear, and the best evidence is old. In a 2010 survey run by an industry council that a software vendor's chief executive founded, 22% of large companies said they were able to dispose of data<sup><a href="#src-54" aria-label="Source 54">54</a></sup>. The survey did not publish its sample size. This review found no survey that asks whether missing lineage is the reason teams avoid deleting.</p>
-          <p>Deleting carries its own risk. In April 2022 Atlassian deleted 883 customer sites in 23 minutes because of "a communication gap between the team that requested the deletion and the team that ran the deletion"<sup><a href="#src-55" aria-label="Source 55">55</a></sup>. US federal agencies reported 86 cases of records destroyed or removed without authority in 2024<sup><a href="#src-11" aria-label="Source 11">11</a></sup>.</p>
-          <p>This review found no independent measurement of how much data goes unused. Three figures are quoted here. Each is an estimate by the people surveyed, and each uses a different term or definition.</p>
+          <p>Why companies keep everything is less clear, and the best evidence is old. In a 2010 survey run by an industry council that a software vendor's chief executive founded, 22% of large companies said they were able to dispose of data<sup><a href="#src-54" aria-label="Source 54">54</a></sup>, and the survey didn't publish its sample size. Whether teams avoid deleting because lineage is missing is a question no survey has asked.</p>
+          <p>Deleting has its own risks. In April 2022 Atlassian deleted 883 customer sites in 23 minutes because of "a communication gap between the team that requested the deletion and the team that ran the deletion"<sup><a href="#src-55" aria-label="Source 55">55</a></sup>, and US federal agencies reported 86 cases of records destroyed or removed without authority in 2024<sup><a href="#src-11" aria-label="Source 11">11</a></sup>.</p>
+          <p>Nobody has independently measured how much data goes unused. The three figures below are estimates by the people surveyed, and each uses a different term or definition.</p>
           <div class="tw"><table>
             <thead><tr><th>Survey</th><th>Who estimated</th><th>The figure and what it means</th></tr></thead>
             <tbody>
@@ -196,14 +192,14 @@ permalink: /case-studies/unmonitored-lifecycle/
             </tbody>
           </table></div>
           <p>All three surveys were paid for by companies that sell storage or data software.</p>
-          <p>The cost of unused data is the weakest part of the record. This review found no published count of warehouse tables that go unread, or of what they cost to keep refreshing. Two nearby figures exist:</p>
+          <p>The cost of unused data is the weakest part of the record. There's no published count of warehouse tables that go unread, or of what it costs to keep them refreshed. The closest figures are these two:</p>
           <ul>
-            <li><strong>Cloud waste, estimated:</strong> 759 cloud decision-makers and users surveyed by Flexera estimated that 27% of their spend on cloud infrastructure and platform services was wasted in 2025. The estimate covers all cloud use. Flexera sells cloud cost software<sup><a href="#src-59" aria-label="Source 59">59</a></sup>.</li>
-            <li><strong>Unused pipeline output, measured:</strong> a 2021 study of 3,000 machine-learning pipelines at Google found that only one in four retraining runs produced a model that was deployed. The authors call the rest "wasted computation". This is one company and one kind of pipeline<sup><a href="#src-60" aria-label="Source 60">60</a></sup>.</li>
+            <li><strong>Cloud waste, estimated:</strong> 759 cloud decision-makers and users surveyed by Flexera estimated that 27% of their spend on cloud infrastructure and platform services was wasted in 2025. The estimate covers all cloud use, and Flexera sells cloud cost software<sup><a href="#src-59" aria-label="Source 59">59</a></sup>.</li>
+            <li><strong>Unused pipeline output, measured:</strong> a 2021 study of 3,000 machine-learning pipelines at Google found that only one in four retraining runs produced a model that was deployed, and the authors call the rest "wasted computation". It covers one company and one kind of pipeline<sup><a href="#src-60" aria-label="Source 60">60</a></sup>.</li>
           </ul>
 
           <h3>Failure 3: time lost to data problems</h3>
-          <p>This review found no source that measures the time engineers spend tracing lineage by hand. The figures that circulate either measure something else or have no published method.</p>
+          <p>No source measures the time engineers spend tracing lineage by hand, and the figures that circulate measure something else or nothing at all.</p>
           <div class="tw"><table>
             <thead><tr><th>The claim as usually repeated</th><th>What it really is</th></tr></thead>
             <tbody>
@@ -214,20 +210,20 @@ permalink: /case-studies/unmonitored-lifecycle/
               <tr><td data-h="The claim as usually repeated">Bad data costs the US USD 3.1 trillion a year</td><td data-h="What it really is">A line in an IBM marketing infographic that was online by 2013. No method was published with it<sup><a href="#src-65" aria-label="Source 65">65</a></sup></td></tr>
             </tbody>
           </table></div>
-          <p>The supported statement is modest. Practitioners report spending a large share of their time preparing and checking data. This review found no independent study that timed it.</p>
+          <p>What the evidence supports is modest. Practitioners report spending a large share of their time preparing and checking data, but no independent study has timed it.</p>
 
           <h3>Failure 4: old and overshared documents reach Copilot</h3>
-          <p>Microsoft says Copilot only reaches content a user is already allowed to open. Old and overshared files that a user can open are within its reach<sup><a href="#src-66" aria-label="Source 66">66</a></sup>.</p>
+          <p>Copilot reaches only content a user is already allowed to open, which puts any old or overshared file that user can open within its reach<sup><a href="#src-66" aria-label="Source 66">66</a></sup>.</p>
           <ul>
             <li><strong>Outdated documents:</strong> in a 2025 benchmark of 96,124 questions, the presence of outdated documents next to current ones cut the accuracy of mainstream language models by at least 20%. The test used public facts, not company file shares<sup><a href="#src-67" aria-label="Source 67">67</a></sup>.</li>
-            <li><strong>Overshared sites:</strong> Microsoft's Restricted Content Discovery hides a SharePoint site from Copilot and from organization-wide search without changing who can open the files. Microsoft describes it as a temporary control<sup><a href="#src-68" aria-label="Source 68">68</a></sup>.</li>
+            <li><strong>Overshared sites:</strong> Microsoft's Restricted Content Discovery hides a SharePoint site from Copilot and from organization-wide search without changing who can open the files. It is meant as a temporary control<sup><a href="#src-68" aria-label="Source 68">68</a></sup>.</li>
           </ul>
           <p><a href="/case-studies/ai-readiness-gap/">The AI Readiness Gap</a> covers it in depth, including why deleting a record does not always reach the copies held in search indexes.</p>
         </section>
 
         <section id="sec-4">
           <h2>The transformation: from separate tools to checks at each end</h2>
-          <p>The usual picture is a move from separate tools to one unified system. The evidence shows no such system. It shows three mechanisms aimed at specific gaps, each with stated limits.</p>
+          <p>The usual picture is a move from separate tools to one unified system, but the evidence doesn't show one. It shows three mechanisms aimed at specific gaps, each with stated limits.</p>
 
           <div class="ul" role="img" aria-label="Before and after diagram in two panels, each with four rows covering the eight lifecycle stages in pairs. Before, what the record shows. Stages 1 and 2, generation and ingestion, marked as a documented gap: data that did not reach the monitor at JPMorgan, and a load that left out records at Public Health England. Stages 3 and 4, processing and storage: each platform records its own work, and outside systems have to be sent in or registered. Stages 5 and 6, governance, analysis and AI, marked as a documented gap: ownership unclear at European banks and Citibank, and outdated documents cutting model accuracy in a benchmark. Stages 7 and 8, visualization and retirement, marked as a documented gap: retention rules that were not followed in France and Denmark, and hardware retired without a proper inventory at Morgan Stanley; no visualization case was found. Summary: each tool reports on what is connected to it; in the cases reviewed, the failures were data that did not reach a monitor, unclear ownership and rules that were not followed. After, what the mechanisms do and where they stop. Stages 1 and 2: schema checks at the source with Confluent Schema Registry, which checks shape, not meaning. Stages 3 and 4: lineage recorded by the platform in Snowflake, Databricks and Google, and dbt contracts when a model builds; inside the platform only, unless sent in. Stages 5 and 6: a named owner, and limits on Copilot search; contract formats have fields for team and roles, and Restricted Content Discovery hides sites from Copilot search while permissions are fixed. Stages 7 and 8: expiry rules that run on their own, such as S3 Lifecycle and BigQuery expiration; one copy at a time, and recovery copies last days longer. Summary: documented as mechanisms, with no independent measure of the results found." style="background: var(--panel); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 16px; padding: 24px; margin-top: 24px;">
             <p class="ul-h">Before and after: the same eight stages, with checks added at each end</p>
@@ -259,15 +255,14 @@ permalink: /case-studies/unmonitored-lifecycle/
           <p class="ul-cap">Orange marks a gap documented in sections 2 and 3. Cyan marks a mechanism documented in section 3 or in the shifts that follow.</p>
 
           <h3>Shift 1: checks at the source</h3>
-          <p>A data contract covers the structure and the meaning of the data a system sends. The software checks described here enforce the structure.</p>
+          <p>A data contract covers both the structure and the meaning of the data a system sends, though the software checks described here enforce only the structure.</p>
           <ul>
             <li><strong>Confluent Schema Registry:</strong> it checks a new schema against the previous one before accepting it. The check can be switched off<sup><a href="#src-12" aria-label="Source 12">12</a></sup>.</li>
             <li><strong>dbt model contracts:</strong> a contract fixes the column names and data types a model must return. If the model does not match, it does not build<sup><a href="#src-20" aria-label="Source 20">20</a></sup>.</li>
             <li><strong>Open Data Contract Standard:</strong> an open file format for contracts, with sections for schema, data quality, team and roles. It grew out of PayPal's template<sup><a href="#src-69" aria-label="Source 69">69</a> <a href="#src-70" aria-label="Source 70">70</a></sup>.</li>
           </ul>
-          <p>Two company accounts are quoted here. In 2022, six months in, GoCardless had about 30 contracts covering about 60% of the asynchronous events passed between its services. Its author wrote that data quality "has started to improve" and gave no figure<sup><a href="#src-71" aria-label="Source 71">71</a></sup>. Whatnot wrote in 2023 that it keeps monitoring its warehouse as well, because enforcement "won't be perfect"<sup><a href="#src-72" aria-label="Source 72">72</a></sup>.</p>
-          <p>A 2023 study of open-source data pipeline projects gives indirect support: wrong data types were the largest single cause of data problems, at 33%<sup><a href="#src-73" aria-label="Source 73">73</a></sup>.</p>
-          <p>Two limits apply. These checks cover shape: none of them claims to catch a value whose meaning changed. And this review found no independent study that counts data incidents before and after contracts.</p>
+          <p>Six months into its contracts work in 2022, GoCardless had about 30 contracts covering about 60% of the asynchronous events passed between its services. The author of its write-up said data quality "has started to improve" but gave no figure<sup><a href="#src-71" aria-label="Source 71">71</a></sup>. Whatnot wrote in 2023 that it still monitors its warehouse too, because enforcement "won't be perfect"<sup><a href="#src-72" aria-label="Source 72">72</a></sup>. Some indirect support comes from a 2023 study of open-source data pipeline projects, where wrong data types were the largest single cause of data problems, at 33%<sup><a href="#src-73" aria-label="Source 73">73</a></sup>.</p>
+          <p>These checks cover shape, and none of them claims to catch a value whose meaning changed. And no independent study has counted data incidents before and after contracts.</p>
 
           <h3>Shift 2: metadata the systems report themselves</h3>
           <p>Metadata is data about data: what a table holds, who used it, where it came from. The shift is from descriptions that people type into a catalog to records the platform writes as it works.</p>
@@ -276,11 +271,11 @@ permalink: /case-studies/unmonitored-lifecycle/
             <li><strong>Databricks Unity Catalog:</strong> it captures lineage automatically for queries run on Databricks, down to the column<sup><a href="#src-21" aria-label="Source 21">21</a></sup>.</li>
             <li><strong>Google:</strong> lineage is recorded automatically and kept "for only 30 days"<sup><a href="#src-23" aria-label="Source 23">23</a></sup>.</li>
           </ul>
-          <p>Two large companies explain why they collect metadata automatically. Google's internal catalog indexed more than 26 billion data sets in 2016, and more than 5% of them were deleted every day<sup><a href="#src-74" aria-label="Source 74">74</a></sup>. LinkedIn wrote in 2019 that it rebuilt its metadata system so that each source pushes its own records, after finding that a central fleet of crawlers "quickly becomes a nightmare"<sup><a href="#src-75" aria-label="Source 75">75</a></sup>.</p>
-          <p>Each platform records only its own work. Microsoft is retiring the classic Purview data catalog and moving data governance into Microsoft Fabric<sup><a href="#src-29" aria-label="Source 29">29</a></sup>. This review found no measurement of how fast a hand-kept catalog goes out of date, or of the benefit of the automatic kind.</p>
+          <p>Google and LinkedIn have both explained why they collect metadata automatically. Google's internal catalog indexed more than 26 billion data sets in 2016, and more than 5% of them were deleted every day<sup><a href="#src-74" aria-label="Source 74">74</a></sup>. LinkedIn wrote in 2019 that it rebuilt its metadata system so that each source pushes its own records, after finding that a central fleet of crawlers "quickly becomes a nightmare"<sup><a href="#src-75" aria-label="Source 75">75</a></sup>.</p>
+          <p>Each platform still records only its own work, and Microsoft is retiring the classic Purview data catalog and moving data governance into Microsoft Fabric<sup><a href="#src-29" aria-label="Source 29">29</a></sup>. How fast a hand-kept catalog goes out of date, and how much the automatic kind helps, are both unmeasured.</p>
 
           <h3>Shift 3: expiry rules that run on their own</h3>
-          <p>The storage systems reviewed here can delete or expire data after a set time. Some do it on their own. Delta Lake needs the command to be run. Each setting removes one copy. Other copies stay for a while.</p>
+          <p>Each storage system reviewed here can delete or expire data after a set time. Some do it on their own, while Delta Lake needs someone to run the command. Either way, a setting removes one copy, and other copies stay around for a while.</p>
           <div class="tw"><table>
             <thead><tr><th>Mechanism</th><th>What it does</th><th>What it leaves</th></tr></thead>
             <tbody>
@@ -291,11 +286,11 @@ permalink: /case-studies/unmonitored-lifecycle/
               <tr><td data-h="Mechanism">Microsoft Purview retention<sup><a href="#src-79" aria-label="Source 79">79</a></sup></td><td data-h="What it does">Applies retention and deletion rules to content. By default, retention wins over deletion</td><td data-h="What it leaves">A disposition review lets a person check content before it is permanently deleted</td></tr>
             </tbody>
           </table></div>
-          <p>One company has published its own results at scale. Meta wrote in 2020 that its deletion framework, DELF, runs billions of deletions a day and depends on developers labelling their data correctly<sup><a href="#src-80" aria-label="Source 80">80</a> <a href="#src-81" aria-label="Source 81">81</a></sup>. In 2023 it described a second system that removed petabytes of unused data in one year. That system cannot remove data that any code still refers to<sup><a href="#src-82" aria-label="Source 82">82</a></sup>.</p>
-          <p>The law asks for more than a setting. The EU's data protection law requires that personal data be kept no longer than necessary and that the company be able to demonstrate it<sup><a href="#src-83" aria-label="Source 83">83</a></sup>.</p>
+          <p>One company, Meta, has published its own results at scale. In 2020 it wrote that its deletion framework, DELF, runs billions of deletions a day and depends on developers labelling their data correctly<sup><a href="#src-80" aria-label="Source 80">80</a> <a href="#src-81" aria-label="Source 81">81</a></sup>. A second system, described in 2023, removed petabytes of unused data in one year, though it can't remove data that any code still refers to<sup><a href="#src-82" aria-label="Source 82">82</a></sup>.</p>
+          <p>The EU's data protection law asks for more than a setting: personal data must be kept no longer than necessary, and the company has to be able to demonstrate that<sup><a href="#src-83" aria-label="Source 83">83</a></sup>.</p>
 
           <h3>What the evidence cannot yet tell us</h3>
-          <p>This review found no answer to six questions:</p>
+          <p>Six questions have no answer yet:</p>
           <ul>
             <li><strong>Coverage:</strong> how many companies monitor every lifecycle stage.</li>
             <li><strong>Detection:</strong> how the incidents in section 2 were found.</li>
@@ -308,15 +303,15 @@ permalink: /case-studies/unmonitored-lifecycle/
 
         <section id="sec-5">
           <h2>Conclusion: a lifecycle monitoring checklist</h2>
-          <p>This review proposes an order of work. It is reasoning, not a finding, and this review found no study that compares one order with another.</p>
-          <p>Two standards point in different directions. The Basel Committee's 2013 principles for banks call governance, data architecture and IT infrastructure "preconditions" for the other principles, and its 2023 review told banks to designate data owners<sup><a href="#src-84" aria-label="Source 84">84</a> <a href="#src-85" aria-label="Source 85">85</a></sup>. The US cybersecurity framework of 2024 says its functions "should be addressed concurrently"<sup><a href="#src-86" aria-label="Source 86">86</a></sup>.</p>
+          <p>The order of work below is reasoned rather than tested, since no study compares one order of work with another.</p>
+          <p>Two standards point different ways. The Basel Committee's 2013 principles for banks call governance, data architecture and IT infrastructure "preconditions" for the other principles, and its 2023 review told banks to designate data owners<sup><a href="#src-84" aria-label="Source 84">84</a> <a href="#src-85" aria-label="Source 85">85</a></sup>. The US cybersecurity framework of 2024, by contrast, says its functions "should be addressed concurrently"<sup><a href="#src-86" aria-label="Source 86">86</a></sup>.</p>
           <ul>
             <li><strong>1. Name owners:</strong> one accountable person for each data set and each system.</li>
             <li><strong>2. Connect the unwatched edges:</strong> source systems, loads from outside parties, and hardware about to be retired.</li>
             <li><strong>3. Limit what Copilot and similar search tools can reach:</strong> until old and overshared content is sorted.</li>
             <li><strong>4. Automate expiry:</strong> and check every copy, not only the first.</li>
           </ul>
-          <p>Each question in the checklist is tied to a finding on this page. They are questions to ask, not requirements of any one standard.</p>
+          <p>Each question in the checklist ties back to a finding on this page. They're questions to ask, and none of them is a requirement of any one standard.</p>
           <div class="tw"><table>
             <thead><tr><th>Question to ask</th><th>Why it is on the list</th></tr></thead>
             <tbody>
@@ -335,13 +330,12 @@ permalink: /case-studies/unmonitored-lifecycle/
 
           <h3>Where human judgment stays mandatory</h3>
           <ul>
-            <li><strong>Ownership:</strong> a tool can record who owns a data set. A person has to accept the job.</li>
-            <li><strong>Meaning:</strong> schema checks cover shape. What a value means, and when that meaning changes, is decided by people.</li>
-            <li><strong>Legal holds:</strong> the EU's right to erasure does not apply where data is needed for a legal obligation or a legal claim<sup><a href="#src-83" aria-label="Source 83">83</a></sup>. Someone has to decide when that is the case.</li>
-            <li><strong>Deletion approval:</strong> this is a design choice, not a universal rule. Microsoft Purview offers a review by a person before permanent deletion<sup><a href="#src-79" aria-label="Source 79">79</a></sup>. Meta removes unused data after a notice and a waiting period, without waiting for sign-off<sup><a href="#src-82" aria-label="Source 82">82</a></sup>.</li>
+            <li><strong>Ownership:</strong> a tool can record who owns a data set, but a person has to accept the job.</li>
+            <li><strong>Meaning:</strong> schema checks cover shape. People decide what a value means and when that meaning has changed.</li>
+            <li><strong>Legal holds:</strong> the EU's right to erasure does not apply where data is needed for a legal obligation or a legal claim<sup><a href="#src-83" aria-label="Source 83">83</a></sup>, and someone has to decide when that is the case.</li>
+            <li><strong>Deletion approval:</strong> whether a person signs off is a design choice. Microsoft Purview offers a review by a person before permanent deletion<sup><a href="#src-79" aria-label="Source 79">79</a></sup>, while Meta removes unused data after a notice and a waiting period, without waiting for sign-off<sup><a href="#src-82" aria-label="Source 82">82</a></sup>.</li>
           </ul>
-          <p>A documented tool exists at every stage, though none covers a whole stage. In the cases reviewed here, the gap was a part that no one connected or no one was named to own.</p>
-          <p>Closing it is ordinary work: a name on each data set, a check at each end, and a rule that runs without being asked. The case for that work is documented. How well each fix works has not yet been independently measured.</p>
+          <p>Every stage has a documented tool, though none covers a whole stage, and in the cases reviewed here the gap was the part no one connected or no one was named to own. Closing it is ordinary work: a name on each data set, a check at each end, and a rule that runs without being asked. How well each of those fixes works hasn't been independently measured yet.</p>
         </section>
 
         <section id="sources">
