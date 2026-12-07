@@ -41,7 +41,7 @@ test('resume data has the agreed shape: every bullet opens with one lead-in', ()
   }
 });
 
-test('web page leaves out experience, skills and training; the PDF page keeps them in full', () => {
+test('web page leaves out experience and training (skills show as the map); the PDF page keeps them in full', () => {
   const html = readFileSync(join(dir, 'resume/index.html'), 'utf8');
   const pdf = readFileSync(join(dir, 'resume/pdf/index.html'), 'utf8');
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
@@ -51,7 +51,10 @@ test('web page leaves out experience, skills and training; the PDF page keeps th
     assert.ok(has(pdf, b.text), `pdf: ${b.lead}`);
     assert.ok(!html.includes(b.lead), `web: ${b.lead} is off the page`);
   }
-  for (const id of ['summary', 'experience', 'earlier', 'skills', 'training']) assert.doesNotMatch(html, new RegExp(`id="${id}"`), id);
+  for (const id of ['summary', 'experience', 'earlier', 'training']) assert.doesNotMatch(html, new RegExp(`id="${id}"`), id);
+  // skills come back as the skills map (Stephen 2026-12-06), placed above Projects
+  assert.ok(html.indexOf('id="skills"') > 0 && html.indexOf('id="skills"') < html.indexOf('id="projects"'), 'skills map sits above Projects');
+  assert.match(html, /id="skm-stage"/);
   assert.doesNotMatch(html, /rs-tag|data-rs-bar|rs-draft|rs-hint/, 'no skill filter left');
 });
 

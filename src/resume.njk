@@ -3,15 +3,16 @@ layout: layouts/shell.njk
 title: Résumé
 description: Résumé of Stephen Groff, Senior BI Developer in Minneapolis–Saint Paul.
 permalink: /resume/
-styles: ["/assets/css/resume.css"]
-scripts: ["/assets/js/universe.js", "/assets/js/resume.js"]
+styles: ["/assets/css/resume.css", "/assets/css/skills-map.css"]
+scripts: ["/assets/js/universe.js", "/assets/js/resume.js", "/assets/js/skills-data.js", "/assets/js/skills-map.js"]
 chatFab: true
 chatPlaceholder: "Ask me about my experience"
 ---
 {#- The web résumé, in the landing page's look on its starfield (no black hole).
     Contact: src/_data/resume.json (shared with /resume/pdf/, which the PDF is printed from).
     Projects and case studies: src/_data/resumeShowcase.js (lib/resume-showcase.mjs), read from builds.json.
-    Experience, skills and training are off this page for now (the PDF keeps them). -#}
+    Skills: a full-width map (src/assets/js/skills-map.js, data in skills-data.js), above Projects.
+    Experience and training are off this page for now (the PDF keeps them). -#}
 {% from "components/tool-drawing.njk" import toolDrawing -%}
 {%- set c = resume.contact -%}
 {%- set sc = resumeShowcase -%}
@@ -28,6 +29,11 @@ chatPlaceholder: "Ask me about my experience"
     <li><a class="rs-pdf" href="/resume/stephen-groff-resume.pdf" download>Download résumé</a></li>
   </ul>
 </header>
+
+<section id="skills" class="rs-sec skm-sec" aria-labelledby="skills-h">
+  <h2 class="rs-h2" id="skills-h">Skills</h2>
+  <div class="skm"><div id="skm-stage" role="group" aria-label="Skills map: hard skills, tools, soft skills and companies, and the links between them"></div></div>
+</section>
 
 <section id="projects" class="rs-sec" aria-labelledby="projects-h">
   <h2 class="rs-h2" id="projects-h">Projects</h2>
