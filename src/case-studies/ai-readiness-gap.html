@@ -99,32 +99,31 @@ permalink: /case-studies/ai-readiness-gap/
         <section id="sec-1">
           <h2>Executive summary and thesis</h2>
           <p>In a 2025 survey of 505 data and analytics leaders at large enterprises, 88% reported that their data was ready for AI. In the same survey, 43% named data readiness as their biggest obstacle to AI<sup><a href="#src-1" aria-label="Source 1">1</a></sup>.</p>
-          <p>Companies are putting AI to work on data they manage with uneven care, and AI adds new places for that data to be stored. Each of the three questions below is answered from published evidence.</p>
+          <p>Companies are putting AI to work on data they manage with uneven care, and AI adds new places for that data to be stored. This page asks three questions and answers each from published evidence:</p>
           <ul>
-            <li><strong>Are companies using AI in their data lifecycle?</strong> Yes, for a few narrow jobs: tagging sensitive columns, drafting table descriptions and writing pipeline code. A person usually approves the result. No survey measures how widespread this is.</li>
-            <li><strong>Do companies understand their data lifecycle?</strong> Where it has been measured, complete data management is the exception. Many measured organizations sit in the middle: the basics are in place and the work is unfinished.</li>
-            <li><strong>How will AI change the data lifecycle?</strong> It adds copies, and it feeds its own output back in. Search indexes, caches, assistant memory and fine-tuned models each hold company data. Each one needs an owner, a lineage record (where the data came from and where it went) and a deletion rule.</li>
+            <li><strong>Are companies using AI in their data lifecycle?</strong> Yes, for a few narrow jobs such as tagging sensitive columns, drafting table descriptions and writing pipeline code, and a person usually approves the result. No survey measures how widespread this is.</li>
+            <li><strong>Do companies understand their data lifecycle?</strong> Where anyone has measured it, complete data management is the exception. Many of the measured organizations sit in the middle, with the basics in place and the work unfinished.</li>
+            <li><strong>How will AI change the data lifecycle?</strong> It adds copies, and it feeds its own output back in. Search indexes, caches, assistant memory and fine-tuned models each hold company data, and each one needs an owner, a lineage record (where the data came from and where it went) and a deletion rule.</li>
           </ul>
           <h3>The thesis, revised</h3>
-          <p>The starting thesis was that AI does not fix a broken data lifecycle; it exposes and accelerates its flaws. The evidence supports a narrower claim. <strong>AI adds new copies and new inputs to the data lifecycle, and the automation that works today runs on tags, rules and definitions that people wrote first.</strong></p>
-          <p>Three popular claims did not survive the checking:</p>
+          <p>This review started from the thesis that AI doesn't fix a broken data lifecycle; it exposes and accelerates its flaws. The evidence supports something narrower. <strong>AI adds new copies and new inputs to the data lifecycle, and the automation that works today runs on tags, rules and definitions that people wrote first.</strong></p>
+          <p>Three popular claims didn't survive the checking:</p>
           <ul>
             <li><strong>"Most AI projects stall before production."</strong> The surveys disagree with each other, and the best-known figures are estimates.</li>
             <li><strong>"The data is the reason AI fails."</strong> Data is one leading cause. Leadership ranks first in the best study, and model quality is still on the list.</li>
             <li><strong>"The data lifecycle used to be a straight line."</strong> The published lifecycle models were loops, or stages that overlap, long before generative AI.</li>
           </ul>
           <h3>How this was researched</h3>
-          <p>The review draws on 68 sources of five kinds: official statistics, regulator and audit reports, research papers, product documentation, and surveys run by software companies, consultancies and investors. A source with a commercial interest in its own finding is marked in the Sources list.</p>
-          <p>Each figure was checked a second time against the original document. In one case, the S&amp;P Global survey, the check was against press coverage of the original. Figures that could not be read at the source were left out.</p>
+          <p>The review draws on 68 sources of five kinds: official statistics, regulator and audit reports, research papers, product documentation, and surveys run by software companies, consultancies and investors. The Sources list marks any source with a commercial interest in its own finding.</p>
+          <p>Each figure was checked a second time against the original document, except the S&amp;P Global survey, which was checked against press coverage of the original. Figures that couldn't be read at the source were left out. Where this page says no study, survey or source measures something, none turned up in this review. That doesn't mean none exists.</p>
         </section>
 
         <section id="sec-2">
           <h2>Current state: are companies using AI in their data lifecycle?</h2>
-          <p>Two different things share the phrase "AI and data". The first is <strong>data for AI</strong>: feeding company data into an AI application, such as a chatbot that searches company documents. The second is <strong>AI on data</strong>: using AI to do the data management work itself, such as classifying, cataloging, cleaning and monitoring data.</p>
-          <p>The first is well measured. The second is not.</p>
+          <p>Two different things share the phrase "AI and data". The first is <strong>data for AI</strong>: feeding company data into an AI application, such as a chatbot that searches company documents. The second is <strong>AI on data</strong>: using AI to do the data management work itself, such as classifying, cataloging, cleaning and monitoring data. The first is well measured and the second isn't.</p>
 
           <h3>How many companies use AI at all</h3>
-          <p>The answer depends on who is counted. Official statistics that sample all businesses put AI use near one in five. Surveys of large-company panels put it near nine in ten.</p>
+          <p>The answer depends on who is counted. Official statistics that sample all businesses put AI use near one in five, while surveys of large-company panels put it near nine in ten.</p>
           <div class="tw"><table>
             <thead><tr><th>Source</th><th>Who was counted</th><th>Share using AI</th></tr></thead>
             <tbody>
@@ -138,7 +137,7 @@ permalink: /case-studies/ai-readiness-gap/
           <p>Among EU enterprises that use AI, the leading purposes are marketing or sales (34.70%) and business administration or management (31.05%)<sup><a href="#src-3" aria-label="Source 3">3</a></sup>.</p>
 
           <h3>What AI does inside the data lifecycle today</h3>
-          <p>No representative survey measures how many companies use AI for data management work. The evidence is of two kinds: documented cases at named companies, and small surveys that software companies ran in their own communities.</p>
+          <p>How many companies use AI for data management work is not measured by any representative survey. What exists instead is documented cases at named companies, plus small surveys that software companies ran in their own communities.</p>
           <div class="tw"><table>
             <thead><tr><th>Job</th><th>What is documented</th><th>Who checks the result</th></tr></thead>
             <tbody>
@@ -150,17 +149,16 @@ permalink: /case-studies/ai-readiness-gap/
               <tr><td data-h="Job">Preparing and cleaning data</td><td data-h="What is documented">30% of more than 540 members of a data community use AI for automated data preparation. The survey does not define the term<sup><a href="#src-11" aria-label="Source 11">11</a></sup></td><td data-h="Who checks the result">Not measured</td></tr>
             </tbody>
           </table></div>
-          <p>The two company cases share a pattern: a narrow job, done at high volume, with a person checking. Uber labeled under 1% of its datasets by hand as a baseline and left the rest to DataK9<sup><a href="#src-7" aria-label="Source 7">7</a></sup>. At Grab, owners changed on average less than one tag on each table they reviewed<sup><a href="#src-8" aria-label="Source 8">8</a></sup>.</p>
-          <p>Both cases are the companies' own reports. Grab's estimated saving of about 360 working days a year rests on an assumption of two minutes of manual work per entity.</p>
-          <p>No source measures how much of the cleaning, mapping and governing of data is still done by hand. The claim that this work "remains largely manual" is unmeasured, so it is not made here.</p>
+          <p>The two company cases share a pattern: a narrow job, done at high volume, with a person checking. Uber labeled under 1% of its datasets by hand as a baseline and left the rest to DataK9<sup><a href="#src-7" aria-label="Source 7">7</a></sup>. At Grab, owners changed on average less than one tag on each table they reviewed<sup><a href="#src-8" aria-label="Source 8">8</a></sup>. Both are the companies' own reports, and Grab's estimated saving of about 360 working days a year assumes two minutes of manual work per entity.</p>
+          <p>Nobody has measured how much of the cleaning, mapping and governing of data is still done by hand, so this page doesn't claim that the work "remains largely manual".</p>
 
           <h3>Build or buy</h3>
           <p>Buying is now the common route for AI in general. In a November 2025 survey of 495 US enterprise AI decision-makers, 76% of AI use cases were purchased, up from 53% a year earlier<sup><a href="#src-12" aria-label="Source 12">12</a></sup>. The survey was run by Menlo Ventures, an investor in AI companies.</p>
           <p>Inside the data lifecycle, both routes are documented. Uber and Grab built their own tagging systems. Snowflake, Databricks and Amazon Web Services build tagging, masking and access features into their data platforms; section 4 describes them.</p>
-          <p>This review found no study that compares how often each route succeeds for data management work. It also found no documented case of a custom-built AI agent managing data with no person approving.</p>
+          <p>No study compares how often each route succeeds for data management work, and there's no documented case of a custom-built AI agent managing data with no person approving.</p>
 
           <h3>Do AI projects stall, and is the data to blame?</h3>
-          <p>The claim that most AI projects stall before production is repeated widely. The surveys do not agree.</p>
+          <p>The claim that most AI projects stall before production gets repeated widely, but the surveys don't agree.</p>
           <div class="tw"><table>
             <thead><tr><th>Source</th><th>Who was asked</th><th>Finding</th></tr></thead>
             <tbody>
@@ -171,14 +169,13 @@ permalink: /case-studies/ai-readiness-gap/
             </tbody>
           </table></div>
           <p>Every figure in the table is self-reported, and three of the four sources have a commercial interest in the answer. The widely quoted figure that more than 80% of AI projects fail appears in a RAND report as an outside estimate. RAND did not measure it<sup><a href="#src-16" aria-label="Source 16">16</a></sup>.</p>
-          <p>On causes, the most careful evidence is RAND's own: interviews with 65 experienced data scientists and engineers, published in 2024<sup><a href="#src-16" aria-label="Source 16">16</a></sup>. Among the 50 who worked in industry, 84% named a leadership failure as the primary reason AI projects fail. Data problems were the second most common reason, and 30 of the 50 described persistent data quality issues.</p>
-          <p>The report flags its own limit. Most interviewees were engineers, not managers, which may tilt the result toward blaming leadership.</p>
-          <p>The model itself is still on the list. RAND's fifth cause is technology that is not yet mature enough for the task, and the MIT NANDA report lists concerns about model output quality among its five top barriers<sup><a href="#src-16" aria-label="Source 16">16</a> <a href="#src-14" aria-label="Source 14">14</a></sup>. Data is a leading cause of failure, and one of several.</p>
+          <p>On causes, the most careful evidence is RAND's own: interviews with 65 experienced data scientists and engineers, published in 2024<sup><a href="#src-16" aria-label="Source 16">16</a></sup>. Among the 50 who worked in industry, 84% named a leadership failure as the primary reason AI projects fail. Data problems were the second most common reason, and 30 of the 50 described persistent data quality issues. The report flags its own limit: most interviewees were engineers, not managers, which may tilt the result toward blaming leadership.</p>
+          <p>The model itself is still on the list. RAND's fifth cause is technology that is not yet mature enough for the task, and the MIT NANDA report lists concerns about model output quality among its five top barriers<sup><a href="#src-16" aria-label="Source 16">16</a> <a href="#src-14" aria-label="Source 14">14</a></sup>. Data is a leading cause of failure, but it's one of several.</p>
         </section>
 
         <section id="sec-3">
           <h2>The blind spot: do companies understand their data lifecycle?</h2>
-          <p>No study measures whether a company understands its data lifecycle. What has been measured is narrower: how organizations rate their own capability, and whether they comply with a regulator's rules. Three groups have been measured well.</p>
+          <p>Whether a company understands its data lifecycle is not something any study measures. The measurements are narrower: how organizations rate their own capability, and whether they comply with a regulator's rules. Three groups have been measured well.</p>
           <div class="tw"><table>
             <thead><tr><th>Who was measured</th><th>Result</th><th>Limit</th></tr></thead>
             <tbody>
@@ -192,7 +189,7 @@ permalink: /case-studies/ai-readiness-gap/
 
           <h3>Unstructured data: the famous number has no source</h3>
           <p>Unstructured data is content that does not sit in rows and columns: documents, emails and transcripts. The often-quoted claim that it makes up 80% of company data has been repeated since at least 1998. No one has traced it to a study<sup><a href="#src-21" aria-label="Source 21">21</a> <a href="#src-22" aria-label="Source 22">22</a></sup>.</p>
-          <p>The only survey numbers are guesses by the people asked. The answer depends on who was asked.</p>
+          <p>The only survey numbers are guesses by the people asked, and they depend on who was asked.</p>
           <div class="tw"><table>
             <thead><tr><th>Survey</th><th>Who guessed</th><th>Average guess</th></tr></thead>
             <tbody>
@@ -201,10 +198,9 @@ permalink: /case-studies/ai-readiness-gap/
               <tr><td data-h="Survey">Splunk-sponsored survey, 2019<sup><a href="#src-24" aria-label="Source 24">24</a></sup></td><td data-h="Who guessed">More than 1,300 business and IT managers in seven countries</td><td data-h="Average guess">55% of data is "dark", defined as data that is not being used</td></tr>
             </tbody>
           </table></div>
-          <p>None of these is a measurement. What is measured is the difficulty. In a 2026 survey of 300 storage and IT executives at large US companies, 56% named classifying and tagging unstructured data as their top challenge in preparing for AI, up from 41% in 2024<sup><a href="#src-25" aria-label="Source 25">25</a></sup>. The survey was run by Komprise, which sells software for managing unstructured data.</p>
-          <p>A common claim is that unmapped data silently breaks AI models. No study shows that, and data that nobody uses does not reach a model. The documented risk is a different one: an outdated document that <em>is</em> retrieved changes the answer.</p>
-          <p>A 2026 benchmark study, not yet peer reviewed, tested 317 cases in which an accepted fact had been reversed, in medicine, law, software and platform policy<sup><a href="#src-26" aria-label="Source 26">26</a></sup>. A single outdated document flipped 30% to 37% of the answers that two open models, Llama and Qwen, got right without it. Some models recognized a document as outdated and followed it anyway.</p>
-          <p>The study's own limit applies: a benchmark does not establish how deployed company systems behave.</p>
+          <p>None of these is a measurement. The difficulty, though, has been measured. In a 2026 survey of 300 storage and IT executives at large US companies, 56% named classifying and tagging unstructured data as their top challenge in preparing for AI, up from 41% in 2024<sup><a href="#src-25" aria-label="Source 25">25</a></sup>. The survey was run by Komprise, which sells software for managing unstructured data.</p>
+          <p>Unmapped data is often said to silently break AI models. No study shows that, and data that nobody uses doesn't reach a model. The documented risk is a different one: an outdated document that <em>is</em> retrieved changes the answer.</p>
+          <p>A 2026 benchmark study, not yet peer reviewed, tested 317 cases in which an accepted fact had been reversed, in medicine, law, software and platform policy<sup><a href="#src-26" aria-label="Source 26">26</a></sup>. A single outdated document flipped 30% to 37% of the answers that two open models, Llama and Qwen, got right without it. Some models recognized a document as outdated and followed it anyway. As a benchmark, though, the study doesn't establish how deployed company systems behave.</p>
 
           <h3>Ownership: where the handoffs fail</h3>
           <p>Regulators and auditors who inspect data management keep finding a gap between the systems that hold data and the people accountable for it.</p>
@@ -223,15 +219,15 @@ permalink: /case-studies/ai-readiness-gap/
               <tr><td data-h="Case">Citibank, US OCC, 2024<sup><a href="#src-31" aria-label="Source 31">31</a></sup></td><td data-h="What went wrong at the handoff">The bank did not make sufficient progress on a 2020 order covering data governance</td><td data-h="Outcome">$75 million penalty added in 2024</td></tr>
             </tbody>
           </table></div>
-          <p>These are single cases. They show what the gap looks like when it surfaces, not how common it is. The Capita case is a security case, and the regulator made no finding about retention.</p>
+          <p>These are single cases. They show what the gap looks like when it surfaces and say nothing about how common it is. Capita's was also a security case, and the regulator made no finding about retention.</p>
 
           <h3>Governance: incomplete, but not proven reactive</h3>
-          <p>A common claim is that most organizations trace lineage only after a failure or an audit. No study measures when lineage is traced. What is measured is how much lineage exists.</p>
+          <p>Most organizations are said to trace lineage only after a failure or an audit, but no study measures when lineage is traced. The measurements cover how much lineage exists.</p>
           <ul>
             <li><strong>Largest banks:</strong> the Basel Committee reported in 2023 that several of the 31 banks still lacked complete data lineage<sup><a href="#src-17" aria-label="Source 17">17</a></sup>.</li>
             <li><strong>Cloud environments:</strong> in a 2023 survey of more than 250 data professionals, 39% had not implemented a lineage control in the cloud, and 7% rated their lineage capability as achieved<sup><a href="#src-32" aria-label="Source 32">32</a></sup>.</li>
           </ul>
-          <p>The enforcement cases in the table came to light after an incident. That is a fact about those cases. It does not show what most organizations do.</p>
+          <p>The enforcement cases in the table came to light after an incident, which is true of those cases and shows nothing about what most organizations do.</p>
 
           <h3>Retention and deletion</h3>
           <p>The record on deleting data is mixed, and the failures run in both directions.</p>
@@ -252,7 +248,7 @@ permalink: /case-studies/ai-readiness-gap/
             <li><strong>US Geological Survey:</strong> six stages, with activities such as quality management performed continuously across all of them<sup><a href="#src-38" aria-label="Source 38">38</a></sup>.</li>
             <li><strong>Digital Curation Centre:</strong> a ring diagram with the data at the centre<sup><a href="#src-39" aria-label="Source 39">39</a></sup>.</li>
           </ul>
-          <p>So the diagram starts from a loop with governance alongside. The change AI makes is to add copies.</p>
+          <p>The diagram below therefore starts from a loop with governance alongside, and shows AI's change as added copies.</p>
 
           <div class="rg" role="img" aria-label="Before and after diagram. Before AI: the data lifecycle as published is a loop of six stages: plan, collect, process, analyze, share, and keep or delete, after which reuse starts the loop again. Governance runs alongside every stage. Four documented gaps are marked in orange: unstructured files are hard to classify at the collect stage, lineage is incomplete at the process stage, deletion misses backup copies at the keep or delete stage, and ownership is unclear in governance. After AI: the same six-stage loop, plus four kinds of copy that AI adds, marked in cyan: search and vector indexes, caches, assistant memory and fine-tuned models. Each copy needs a lineage record and a deletion rule. AI-written output can return as input. No single tool yet deletes across every copy. People approve and fixed rules enforce." style="background: var(--panel); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 16px; padding: 24px; margin-top: 24px;">
             <p class="rg-h">Before and after: the same loop, with more copies</p>
@@ -355,10 +351,10 @@ permalink: /case-studies/ai-readiness-gap/
           </table></div>
           <ul>
             <li><strong>What works today:</strong> Deletion inside one product. Each tool in the table documents how to delete its own copy. Entries in a vector database are directly addressable, so personal data in them can be deleted one entry at a time<sup><a href="#src-63" aria-label="Source 63">63</a></sup>.</li>
-            <li><strong>Limits:</strong> This review found no documented tool that carries one deletion through every copy. Research on making a trained model forget shows suppression more than removal. In one study the forgotten behavior was restored by minimal fine-tuning. In another, a model that retained 21% of the targeted knowledge retained 83% after it was compressed to 4-bit precision<sup><a href="#src-64" aria-label="Source 64">64</a> <a href="#src-65" aria-label="Source 65">65</a></sup>. A 2026 preprint recovered deleted vectors from the raw index files of three vector index implementations, given access to the storage layer<sup><a href="#src-66" aria-label="Source 66">66</a></sup>.</li>
+            <li><strong>Limits:</strong> No documented tool carries one deletion through every copy. Research on making a trained model forget shows suppression more than removal. In one study the forgotten behavior was restored by minimal fine-tuning. In another, a model that retained 21% of the targeted knowledge retained 83% after it was compressed to 4-bit precision<sup><a href="#src-64" aria-label="Source 64">64</a> <a href="#src-65" aria-label="Source 65">65</a></sup>. A 2026 preprint recovered deleted vectors from the raw index files of three vector index implementations, given access to the storage layer<sup><a href="#src-66" aria-label="Source 66">66</a></sup>.</li>
             <li><strong>Where people must decide:</strong> What to tell a person whose data is still inside a model, and whether retraining is proportionate. The CNIL accepts output filtering in place of retraining only where the filter is shown to be effective and robust<sup><a href="#src-62" aria-label="Source 62">62</a></sup>.</li>
           </ul>
-          <p>A popular prediction is that data teams will become "context architects". The work is real: someone has to write and maintain the business definitions in Shift 2. The job title is rare.</p>
+          <p>A popular prediction is that data teams will become "context architects". The work is real, since someone has to write and maintain the business definitions in Shift 2, but the job title is rare.</p>
           <ul>
             <li><strong>Job titles:</strong> in a July 2026 snapshot of 115,348 job postings, the title "context engineer" appeared 2 times and "prompt engineer" 4 times<sup><a href="#src-67" aria-label="Source 67">67</a></sup>.</li>
             <li><strong>Skills named in listings:</strong> on 30 November 2026, 638 of 431,479 listings on another job site mentioned context engineering, about 0.1%<sup><a href="#src-68" aria-label="Source 68">68</a></sup>.</li>
@@ -378,8 +374,8 @@ permalink: /case-studies/ai-readiness-gap/
 
         <section id="sec-5">
           <h2>Conclusion: a lifecycle-first readiness checklist</h2>
-          <p>The evidence supports a plain order of work. Know where the data and its copies are. Name who owns them. Then let fixed rules and AI tools do the repetitive part.</p>
-          <p>Each question in the checklist is tied to a finding on this page. They are questions to ask, not requirements of any one standard. The timing words in them, such as "on a schedule", are this review's advice.</p>
+          <p>The evidence supports a plain order of work: know where the data and its copies are, name who owns them, and only then let fixed rules and AI tools do the repetitive part.</p>
+          <p>Each question in the checklist is tied to a finding on this page. None of them is a requirement of any one standard, and the timing words in them, such as "on a schedule", are this review's advice.</p>
           <div class="tw"><table>
             <thead><tr><th>Question to ask</th><th>Why it is on the list</th></tr></thead>
             <tbody>

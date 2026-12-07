@@ -4,7 +4,7 @@
     "pre": "I turn data into decisions for leadership, with ",
     "highlight": "AI",
     "post": " in the data lifecycle.",
-    "body": "10+ years of enterprise reporting in healthcare, manufacturing and supply chain. I help leadership turn data into decisions and bring AI into the data lifecycle: strategy, trusted models, governed reporting and working AI tools.",
+    "body": "10+ years of enterprise reporting in healthcare, manufacturing and supply chain. I help leadership turn data into decisions, and I bring AI into the data lifecycle through strategy, trusted models, governed reporting and working AI tools.",
     "headline": "I turn data into decisions",
     "headlineAccent": "decisions"
   },
@@ -52,17 +52,17 @@
       {
         "id": "ai-tools-and-platforms",
         "title": "AI tools and platforms",
-        "body": "Microsoft Copilot agents grounded in team SharePoint content, built on my own initiative and now used by my team and one other business unit, plus working tools I direct Claude Code to build from written specs and tests."
+        "body": "On my own initiative I built Microsoft Copilot agents grounded in team SharePoint content, and my team and one other business unit now use them. I also direct Claude Code to build working tools from written specs and tests."
       },
       {
         "id": "analytics-and-executive-reporting",
         "title": "Analytics and executive reporting",
-        "body": "Director to C-suite dashboards, including a real-time order operations display, month-end sales forecasts and automated nightly PDF distribution, plus Power BI, Tableau and Sigma self-service analytics."
+        "body": "Dashboards for directors and the C-suite, including a real-time order operations display, month-end sales forecasts and automated nightly PDF distribution. I've also built self-service analytics in Power BI, Tableau and Sigma."
       },
       {
         "id": "governance-and-compliance",
         "title": "Governance and compliance",
-        "body": "Moving reporting onto semantic models whose definitions and calculations are owned by business unit data stewards, and regulatory compliance reporting built from the ground up for a health plan: Commercial MLR, Medicare Advantage, Part D and Medicaid Managed Care."
+        "body": "I'm moving reporting onto semantic models whose definitions and calculations belong to business unit data stewards. For a health plan, I built regulatory compliance reporting from the ground up: Commercial MLR, Medicare Advantage, Part D and Medicaid Managed Care."
       },
       {
         "id": "data-as-competitive-advantage",

@@ -37,7 +37,7 @@
         }
       ],
       "problem": "A data platform is hard to explain. The dashboard is visible, but the steps behind it are not, and neither is where AI fits into them.",
-      "approach": "I built three 3D films in Three.js, drawn in points of light, at a fictional hospital called Tamsworth Health. Act 1 follows one row of data from a bedside monitor to a decision and, years later, to its deletion. Act 2 follows the same row with AI at each stage: an AI tool drafts the first round, and a person in a named role decides. Act 3 follows the same row once an ontology gives it a name, links and rules, and ends with an AI-proposed lab order that a clinician signs. Acts 1 and 2 each have a companion page. The Blueprint explains every stage in plain words: who is responsible, the rules, the tools and what breaks. Build your AI data stack lists the tools for each stage and where a person still decides. I worked with Claude. Each film was designed on paper first, one stage was built as a proof, and every scene was checked at three window sizes.",
+      "approach": "I built three 3D films in Three.js, drawn in points of light, at a fictional hospital called Tamsworth Health. Act 1 follows one row of data from a bedside monitor to a decision and, years later, to its deletion. Act 2 tracks the same row with AI at each stage: an AI tool drafts the first round, and a person in a named role decides. In Act 3 an ontology gives the row a name, links and rules, and the film ends with an AI-proposed lab order that a clinician signs. Acts 1 and 2 each have a companion page. The Blueprint explains every stage in plain words: who is responsible, the rules, the tools and what breaks. Build your AI data stack lists the tools for each stage and where a person still decides. I worked with Claude. Each film was designed on paper first, one stage was built as a proof, and every scene was checked at three window sizes.",
       "result": "All three films and both companion pages are public. They open in a browser with nothing to install, and each page carries everything it needs. All data is synthetic.",
       "figures": [],
       "stats": []
@@ -69,7 +69,7 @@
       ],
       "problem": "A personal agile board: one place to plan my own work in sprints, review each sprint and keep a history.",
       "approach": "I built a single-page board with Claude and published it as a private Claude artifact. Cards, projects, sprints, check-ins and retros live in the artifact's own database. The source file is the master copy, and a download button plus snapshots in a backup folder make the data easy to back up and restore.",
-      "result": "A personal board published as a private Claude artifact. Republishing the one source file updates the live page, and the data can be restored from a backup.",
+      "result": "The board is live as a private Claude artifact. Republishing the one source file updates the live page, and the data can be restored from a backup.",
       "figures": [],
       "stats": []
     }
@@ -169,7 +169,7 @@
           "value": "Archived"
         }
       ],
-      "problem": "The question: can a systematic model score altcoins and issue signals that still hold up after trading costs?",
+      "problem": "Can a systematic model score altcoins and issue signals that still hold up after trading costs?",
       "approach": "The goal was a system that logs signals and runs a simulated portfolio. It used free data sources only, stored exactly as received. Each approach was checked by walk-forward testing that keeps delisted coins in, under written protocols with written pass marks, and a final exam period that was never opened. Every design decision and every failed attempt was recorded.",
       "result": "Closed in November 2026 and archived. No tested rule was worth trading. It placed no orders, and nothing here is trading advice.",
       "report": "/case-studies/steppenwolf/",

@@ -102,9 +102,9 @@ permalink: /case-studies/calendar-devops-productivity/
           <p>The two tools plan the same week on different assumptions. Jira Cloud's individual capacity plans, which assign people to projects week by week, are "built around a standard 40-hour workweek"<sup><a href="#src-1" aria-label="Source 1">1</a></sup>. Outlook offers every working hour with no event in it to people booking meetings<sup><a href="#src-2" aria-label="Source 2">2</a></sup>. None of the trackers checked reads the calendar.</p>
           <p>This review asks four questions.</p>
           <ul>
-            <li><strong>Does the split between calendar and work tracker cause planning failures, and would merging them improve delivery?</strong> The split is documented in the tools themselves. This review found no study that links meeting load to missed sprint commitments, and no study that tests a merged tool against delivery.</li>
-            <li><strong>Are Outlook and Google Calendar hurting the people who build?</strong> Both offer any open working hour as available. Meetings and interruptions go with lower self-rated productivity and more stress. This review found no study of their effect on shipped work.</li>
-            <li><strong>Are AI tools reducing meetings, or adding noise?</strong> Neither is shown. In the one randomized trial, workers given Microsoft 365 Copilot by lottery spent less time on email and the same time in meetings. This review found no measurement of whether AI recaps are read.</li>
+            <li><strong>Does the split between calendar and work tracker cause planning failures, and would merging them improve delivery?</strong> The split is documented in the tools themselves. No study links meeting load to missed sprint commitments, and nobody has tested a merged tool against delivery.</li>
+            <li><strong>Are Outlook and Google Calendar hurting the people who build?</strong> Both offer any open working hour as available. Meetings and interruptions go with lower self-rated productivity and more stress. Their effect on shipped work is unstudied.</li>
+            <li><strong>Are AI tools reducing meetings, or adding noise?</strong> Neither is shown. In the one randomized trial, workers given Microsoft 365 Copilot by lottery spent less time on email and the same time in meetings. Whether anyone reads AI recaps is unmeasured.</li>
             <li><strong>Where is the line between protecting focus and surveillance?</strong> In the design: what the tool collects and who can see it. Across 94 research samples, electronic monitoring brought no performance gain and more stress.</li>
           </ul>
           <p><strong>The problem is documented and the popular numbers are overstated. The fix has not been tested, so it is a design to pilot.</strong></p>
@@ -123,7 +123,7 @@ permalink: /case-studies/calendar-devops-productivity/
           </table></div>
 
           <h3>How this was researched</h3>
-          <p>The review draws on 64 sources: product documentation, research papers, surveys, statutes and court decisions. Every figure was re-opened at its source or at the press report named beside it, and a source with a commercial interest in its finding is marked in the Sources list. "Found no study" means the searches for this review found none, and nothing on this page is legal advice.</p>
+          <p>The review draws on 64 sources: product documentation, research papers, surveys, statutes and court decisions. Every figure was re-opened at its source or at the press report named beside it, and a source with a commercial interest in its finding is marked in the Sources list. Where this page says no study exists or that something is untested, none turned up in the searches for this review. Nothing on this page is legal advice.</p>
         </section>
 
         <section id="sec-2">
@@ -170,7 +170,7 @@ permalink: /case-studies/calendar-devops-productivity/
             <li><strong>ING, 185 teams:</strong> across 2,208 epics, which are large pieces of work that span several sprints, late delivery went with larger projects, more dependencies and a history of lateness. The study did not measure meetings or people's availability<sup><a href="#src-5" aria-label="Source 5">5</a></sup>.</li>
             <li><strong>A 2024 review of 82 studies of agile estimation:</strong> eight of them examined why estimates go wrong. The reasons included unclear requirements, overlooked tasks and staff turnover. None was meetings, interruptions or availability<sup><a href="#src-22" aria-label="Source 22">22</a></sup>.</li>
           </ul>
-          <p>This review found no study that measures sprint outcomes against the meeting load on engineers' calendars. The link between meetings and missed sprints is untested, though not disproved.</p>
+          <p>No study measures sprint outcomes against the meeting load on engineers' calendars, so the link between meetings and missed sprints is untested, though not disproved.</p>
           <p>One written rule budgets for interrupt work. Google's 2016 guidance for its site reliability engineering teams caps purely operational work at 50% of each engineer's time, with no more than 25% spent on call<sup><a href="#src-23" aria-label="Source 23">23</a></sup>. It is a cap for one kind of team and does not measure any effect.</p>
 
           <h3>The comparison matrix</h3>
@@ -209,7 +209,7 @@ permalink: /case-studies/calendar-devops-productivity/
             <li><strong>GitHub engineers:</strong> GitHub followed 40 of its own engineers for two weeks. The chance of a self-rated good day was 82% with few or no interruptions and 7% when interrupted most of the day<sup><a href="#src-36" aria-label="Source 36">36</a></sup>.</li>
             <li><strong>Laboratory experiment, 2008:</strong> 48 participants, mostly students, answered emails. Those interrupted every two minutes spent less time on the task itself, not counting the time the interruptions took, and quality did not drop. They reported more stress, frustration and time pressure<sup><a href="#src-37" aria-label="Source 37">37</a></sup>.</li>
           </ul>
-          <p>This review found no study that tests a particular block length, or that compares scattered with batched meetings, against what developers ship.</p>
+          <p>No test links any particular block length, or scattered versus batched meetings, to what developers ship.</p>
           <p>Two findings cut against the simple story that other people's meetings are the whole problem.</p>
           <ul>
             <li><strong>People interrupt themselves:</strong> in the 36-person data set, 22% of task switches followed an outside interruption and 18% were people interrupting themselves. The rest were natural stopping points<sup><a href="#src-38" aria-label="Source 38">38</a></sup>.</li>
@@ -250,7 +250,7 @@ permalink: /case-studies/calendar-devops-productivity/
             <li><strong>94 samples, 23,461 people:</strong> a 2023 meta-analysis, a study that pools the results of earlier studies, found no evidence that electronic monitoring improves performance. Being monitored went with higher stress whatever form the monitoring took<sup><a href="#src-8" aria-label="Source 8">8</a></sup>.</li>
             <li><strong>Stated purpose:</strong> in the same analysis, the purpose an employer gave for monitoring made little measurable difference to its effects.</li>
           </ul>
-          <p>The analysis covers many kinds of work. This review found no study of employer monitoring that looks at software developers specifically.</p>
+          <p>The analysis covers many kinds of work. None of the monitoring studies looks at software developers specifically.</p>
           <p>If a stated purpose does not reliably change how monitoring is experienced, the protection has to be built into the tool: what it collects and who can see it. Several products and frameworks already draw that line.</p>
           <ul>
             <li><strong>Microsoft Productivity Score:</strong> a preview feature showed named users' actions over 28 days. On December 1, 2020, Microsoft announced that it was removing user names from the product<sup><a href="#src-44" aria-label="Source 44">44</a></sup>.</li>
@@ -258,7 +258,7 @@ permalink: /case-studies/calendar-devops-productivity/
             <li><strong>SPACE framework, 2021:</strong> its advice to teams is to "report only anonymized, aggregate results at the team or group level"<sup><a href="#src-47" aria-label="Source 47">47</a></sup>.</li>
             <li><strong>DORA guidance:</strong> software delivery performance "is not an individual measure"<sup><a href="#src-48" aria-label="Source 48">48</a></sup>.</li>
           </ul>
-          <p>This review found no study that tests whether reporting group totals protects the individuals in the group.</p>
+          <p>Whether reporting group totals protects the individuals in the group is untested.</p>
           <p>The law sets conditions on monitoring. The table summarizes five rules. It is not legal advice.</p>
           <div class="tw"><table>
             <thead><tr><th>Rule</th><th>What it requires</th><th>Status</th></tr></thead>
@@ -320,13 +320,13 @@ permalink: /case-studies/calendar-devops-productivity/
           <h3>Shift 1: capacity-aware sprint planning</h3>
           <p>Before the team commits to a sprint, the tool would calculate each person's available hours: working hours minus meetings already booked, time off and on-call shifts. Today that subtraction is manual.</p>
           <p>The calculation should leave room for work nobody planned. In the 2016 State of DevOps survey of more than 4,600 technical professionals, even the highest-performing teams reported spending 21% of their time on unplanned work and rework<sup><a href="#src-59" aria-label="Source 59">59</a></sup>.</p>
-          <p><strong>Evidence status: untested.</strong> This review found no study that measures sprint outcomes against capacity taken from the calendar.</p>
+          <p><strong>Evidence status: untested.</strong> Sprint outcomes have not been measured against capacity taken from the calendar.</p>
 
           <h3>Shift 2: automated focus and deployment defense</h3>
           <p>When an engineer picks up a sprint task, the calendar would reserve a long block for it. The team calendar would also show deployment freezes and on-call shifts.</p>
           <p>Part of this exists. Reclaim turns assigned Jira issues into protected time blocks on Google or Outlook calendars, sized by the Jira estimate and placed inside the active sprint. Reclaim publishes no figures on what this does to delivery<sup><a href="#src-25" aria-label="Source 25">25</a></sup>.</p>
           <p>Automatic focus blocks have one randomized trial. At one large US technology company, 48 of 89 engineers were given automatic Focus Time blocks for three weeks<sup><a href="#src-7" aria-label="Source 7">7</a></sup>. They reported larger gains in their own performance and in immersion in their work than the other 41, and they worked a slightly shorter day. Their coding time did not increase. The performance gain fell short of the usual threshold for statistical significance, and nothing about delivery was measured. Microsoft Research ran the trial on a Microsoft feature.</p>
-          <p>Two cautions apply to the block itself.</p>
+          <p>The block itself comes with two cautions.</p>
           <ul>
             <li><strong>Length:</strong> half a day in Graham's 2009 essay, two hours in Clockwise's data and one, two or four hours in Viva Insights are conventions and settings. None of these lengths has been tested.</li>
             <li><strong>Over-scheduling:</strong> in eight lab and field studies with consumers and students, free time that ended in a scheduled commitment felt shorter than the same amount of open time, and people did less with it<sup><a href="#src-60" aria-label="Source 60">60</a></sup>.</li>
@@ -337,13 +337,13 @@ permalink: /case-studies/calendar-devops-productivity/
           <p>Routine status would come from the work itself. A digest built from commits, pull requests and ticket changes would answer "what changed" without a meeting. The stand-up would keep its problem-solving and drop its status round.</p>
           <p>In 146 open-source projects, pull requests whose descriptions were partly written by an early GitHub Copilot preview were reviewed about 19 hours faster than similar pull requests without it. That study compared existing pull requests and did not run an experiment<sup><a href="#src-61" aria-label="Source 61">61</a></sup>.</p>
           <p>The randomized Copilot trial showed that a digest does not remove a meeting by itself. The team has to agree to drop the status round.</p>
-          <p><strong>Evidence status: indirect.</strong> The stand-up study supports moving status out of the meeting. This review found no study that tests an AI-written status digest against meeting time or delivery.</p>
+          <p><strong>Evidence status: indirect.</strong> The stand-up study supports moving status out of the meeting. No trial measures what an AI-written status digest does to meeting time or delivery.</p>
 
           <h3>What the evidence cannot yet tell us</h3>
           <ul>
-            <li><strong>Whether a merged tool improves delivery:</strong> this review found no study of one, independent or from a company that sells one.</li>
-            <li><strong>Whether AI recaps are read, and whether AI notetakers make people speak less freely:</strong> this review found no measurement of the first and no controlled study of the second.</li>
-            <li><strong>Long-term effects:</strong> the focus-block trial ran for three weeks and the Copilot trial for six months. This review found no longer study.</li>
+            <li><strong>Whether a merged tool improves delivery:</strong> there is no study of one, either independent or from a company that sells one.</li>
+            <li><strong>Whether AI recaps are read, and whether AI notetakers make people speak less freely:</strong> the first is unmeasured, and the second has no controlled study.</li>
+            <li><strong>Long-term effects:</strong> the focus-block trial ran for three weeks and the Copilot trial for six months, and there is no longer study.</li>
           </ul>
         </section>
 

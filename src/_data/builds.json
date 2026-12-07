@@ -26,14 +26,14 @@
       {
         "tool": {
           "name": "AI Data Lifecycle",
-          "summary": "A short film that follows the same row of synthetic patient data through the eight stages, with AI drafting each step and a named person deciding. It ends on a gap no single tool closes: deleting every AI copy of the row.",
+          "summary": "The same row of synthetic patient data and the same eight stages, this time with AI drafting each step and a named person deciding. The short film ends on a gap no single tool closes: deleting every AI copy of the row.",
           "open": "https://stephenprescott.github.io/data-central/ai-journey/",
           "drawing": "graph"
         },
         "story": {
-          "problem": "Claims that AI will run the data lifecycle skip the hard parts. Which steps are AI and which are fixed rules? Who signs off each draft? And what happens to the copies made for AI tools when the source row is deleted?",
+          "problem": "Claims that AI will run the data lifecycle skip the hard parts: which steps are AI and which are fixed rules, who signs off each draft, and what happens to the copies made for AI tools when the source row is deleted.",
           "approach": "Every stage has two beats: AI drafts, then a named role decides (data owner, engineer, steward, analyst, operations director). AI is shown wrong twice and unsure twice, each time caught by that person. Fixed rules, such as a storage threshold, are drawn as rules, not AI.",
-          "result": "A public film of about six minutes, nothing to install, all data synthetic. It ends at deletion: the source row goes once the data owner approves and legal confirms no hold, but its two AI copies remain. Every tool claim was checked against vendor documentation; a companion page lists the tools by stage."
+          "result": "The film is public and runs about six minutes in a browser, with nothing to install and only synthetic data. It ends at deletion: the source row goes once the data owner approves and legal confirms no hold, but its two AI copies remain. Every tool claim was checked against vendor documentation; a companion page lists the tools by stage."
         },
         "caseStudy": {
           "name": "The AI Readiness Gap: How Artificial Intelligence is Reshaping the Enterprise Data Lifecycle",
@@ -45,14 +45,14 @@
       {
         "tool": {
           "name": "Ontology",
-          "summary": "A short film that follows the same row of synthetic patient data through the eight stages once an ontology is added: the row becomes one patient visit, linked to its patient, clinic and lab order, with its access rules attached. It ends with AI proposing an urgent lab order that a clinician signs.",
+          "summary": "A short film that adds an ontology to the same eight stages: the row of synthetic patient data becomes one patient visit, linked to its patient, clinic and lab order, with its access rules attached. It ends with AI proposing an urgent lab order that a clinician signs.",
           "open": "https://stephenprescott.github.io/data-central/ontology-journey/",
           "drawing": "graph"
         },
         "story": {
           "problem": "Pointed at raw tables, AI has to guess what each column means and which records are the same patient. It can read data, but nothing makes it safe to let it change the systems a hospital runs on. An ontology is the proposed fix, but the word is rarely explained in plain terms, and the tools that build one are young.",
           "approach": "The same bedside-monitor row and the same eight stages as the first two films, so only the ontology changes. It does nothing at the source. After cleaning, software and a data steward settle which records are one patient, and the row becomes one patient visit with links. Access rules sit on the visit and bind AI too. Each stage was checked against a written research base.",
-          "result": "A public film of about five minutes, nothing to install, all data synthetic. It ends in a closed loop: the operations director approves faster lab results, AI proposes an urgent blood panel as an unsigned order, a clinician signs it, a record is kept, and the result comes back as new rows. It closes on early days: the tools are young, and people still make the calls."
+          "result": "The film is public and about five minutes long. Nothing needs installing, and every record in it is synthetic. It ends in a closed loop: the operations director approves faster lab results, AI proposes an urgent blood panel as an unsigned order, a clinician signs it, a record is kept, and the result comes back as new rows. It closes on early days: the tools are young, and people still make the calls."
         },
         "caseStudy": {
           "name": "Agentic Ontology: Does It Exist, and Does It Actually Work?",
