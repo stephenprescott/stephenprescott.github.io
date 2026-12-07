@@ -58,11 +58,16 @@ test('web page leaves out experience and training (skills show as the map); the 
   assert.doesNotMatch(html, /rs-tag|data-rs-bar|rs-draft|rs-hint/, 'no skill filter left');
 });
 
-test('resume never mentions Steppenwolf, Jobscan or why Stephen left Tactile', () => {
+// Extra blocked words live in a local file that is never committed (.git/info/exclude).
+const privateList = join(root, 'test/.private-blocklist.json');
+const blocked = ['steppenwolf', 'jobscan', 'quant radar', ...(existsSync(privateList) ? JSON.parse(readFileSync(privateList, 'utf8')) : [])];
+const blockedRe = new RegExp(blocked.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i');
+
+test('resume never mentions blocked topics', () => {
   for (const f of ['resume/index.html', 'resume/pdf/index.html']) {
-    assert.doesNotMatch(readFileSync(join(dir, f), 'utf8'), /steppenwolf|jobscan|quant radar/i, f);
+    assert.doesNotMatch(readFileSync(join(dir, f), 'utf8'), blockedRe, f);
   }
-  assert.doesNotMatch(JSON.stringify(resume), /steppenwolf|jobscan/i);
+  assert.doesNotMatch(JSON.stringify(resume), blockedRe);
 });
 
 test('web résumé: dark shell, contact, Download résumé link, starfield, Projects and Case studies', () => {
