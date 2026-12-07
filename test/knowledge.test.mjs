@@ -95,7 +95,7 @@ test('an "Projects" source cites /#builds with the public build, tool and case-s
   const src = buildKnowledgePack(data).sources.find((s) => s.title === 'Projects');
   assert.ok(src, 'Projects source');
   assert.equal(src.url, `${data.site.url}/#builds`);
-  for (const n of ['Task Execution', 'Quant Radar', 'Calendar Execution', 'Jobscan', 'Ceremony vs. Velocity: Is Agile Failing in the AI Era, and What Replaces Legacy Tools?', 'Can a Rules-Based Agent Out-Trade a Human? Step One Said Not Yet']) assert.ok(src.text.includes(n), n);
+  for (const n of ['Task Execution', 'Quant Radar', 'Execution Calendar', 'Jobscan', 'Ceremony vs. Velocity: Is Agile Failing in the AI Era, and What Replaces Legacy Tools?', 'Can a Rules-Based Agent Out-Trade a Human? Step One Said Not Yet']) assert.ok(src.text.includes(n), n);
   assert.match(src.text, /systematic model can score altcoins/, 'tool summary');
 });
 
@@ -110,7 +110,7 @@ test('the Projects source carries the approved story lines and no null or placeh
 test('project sources use the public names; no source title or text has a never-show name', () => {
   const pack = buildKnowledgePack(data);
   const titles = pack.sources.map((s) => s.title);
-  for (const t of ['Project: Task Execution', 'Project: Calendar Execution', 'Project: Quant Radar', 'Project: Jobscan']) assert.ok(titles.includes(t), t);
+  for (const t of ['Project: Task Execution', 'Project: Execution Calendar', 'Project: Quant Radar', 'Project: Jobscan']) assert.ok(titles.includes(t), t);
   for (const s of pack.sources) {
     assert.doesNotMatch(s.title, banned, s.title);
     assert.doesNotMatch(s.text, banned, `${s.title} text`);

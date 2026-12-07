@@ -39,7 +39,7 @@ window.SKDATA = {
     { id: 'copilot', label: 'Copilot Studio', full: 'Microsoft Copilot Studio & Copilot', sec: 'ai' },
     { id: 'claude', label: 'Claude Code', full: 'Claude Code (sessions & helper agents)', sec: 'ai' },
     { id: 'taskx', label: 'Task Execution', full: 'Task Execution (sprint board)', sec: 'ai', site: 1 },
-    { id: 'calx', label: 'Calendar Execution', full: 'Calendar Execution (time-block planner)', sec: 'ai', site: 1 },
+    { id: 'calx', label: 'Execution Calendar', full: 'Execution Calendar (time-block planner)', sec: 'ai', site: 1 },
     { id: 'first', label: 'First Light', full: 'First Light (morning log)', sec: 'ai', site: 1 },
     { id: 'last', label: 'Last Light', full: 'Last Light (end-of-day log)', sec: 'ai', site: 1 }
   ],

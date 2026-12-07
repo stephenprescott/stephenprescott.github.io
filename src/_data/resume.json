@@ -58,7 +58,7 @@
   ],
   "projectBlurbs": {
     "Task Execution": "A two-week sprint board with daily check-ins and an end-of-sprint look back.",
-    "Calendar Execution": "A time-block day planner that turns daily reviews into weekly and monthly recaps.",
+    "Execution Calendar": "A time-block day planner that turns daily reviews into weekly and monthly recaps.",
     "First Light": "A three-minute morning log: energy, the day's top priority and a plan for setbacks.",
     "Last Light": "A three-minute end-of-day log: the win, the lesson and what is still open."
   },
@@ -113,7 +113,7 @@
       "Agile",
       "Applied AI"
     ],
-    "Calendar Execution": [
+    "Execution Calendar": [
       "Applied AI"
     ]
   },

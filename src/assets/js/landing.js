@@ -139,7 +139,7 @@
     if (pk) $$('.pk', pk).forEach(function (k) { var on = +k.dataset.pair === st.p; k.setAttribute('aria-checked', String(on)); k.tabIndex = on ? 0 : -1; });
     placeInd(); edges();
   }
-  /* the live region: "Calendar Execution: Calendar Execution and Reimagined Ops Calendar" (cleared first, so a repeat is heard) */
+  /* the live region: "Execution Calendar: Execution Calendar and Reimagined Ops Calendar" (cleared first, so a repeat is heard) */
   var sayT = 0;
   function say(t) { if (!sayEl) return; clearTimeout(sayT); sayEl.textContent = ''; sayT = setTimeout(function () { sayEl.textContent = t; }, 40); }
   function where() {
