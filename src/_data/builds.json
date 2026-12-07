@@ -20,7 +20,8 @@
           "name": "The Unmonitored Lifecycle: Where Enterprise Data Management Breaks",
           "summary": "No published measure shows how many companies watch their data from creation to deletion. The failures that are documented sit at both ends of that path, and several of the most repeated cost figures turn out to be estimates or have no published method at all.",
           "href": "/case-studies/unmonitored-lifecycle/",
-          "published": "2026-11-30"
+          "published": "2026-11-30",
+          "featured": true
         }
       },
       {

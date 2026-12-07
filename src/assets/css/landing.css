@@ -432,8 +432,31 @@ a.tw:focus-visible{transform:translateY(-4px)}
 .cs-n{font:500 17px/1.3 var(--sans);color:var(--white);transition:color .2s}
 .cs-list a:hover .cs-n{color:var(--accent-hi)}
 .cs-list .dz-ey{flex:none;text-align:right}
+/* landing.js caps the list at five rows (.scrolls: more below; .at-end: arrow turns up). List and arrow sit on the
+   grid; wide, the card has no height of its own (contain:size), so it matches the list */
+.cs-more{display:contents}
+.cs-down{grid-column:2}
+@media (min-width:761px){
+  .cs-wrap{row-gap:6px}
+  .cs-feat{contain:size;min-height:0;padding:28px 32px}
+  .cs-t{font-size:clamp(24px,.9rem + 1.1vw,32px)}
+  .cs-s{flex:0 1 auto;min-height:0;overflow:hidden;font-size:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}
+  .cs-read{padding-top:16px}
+}
+.cs-more .cs-list{position:relative;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(154,167,187,.25) transparent}
+.cs-more.scrolls:not(.at-end) .cs-list{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 56px),transparent)}
+.cs-down{align-self:center;display:grid;place-items:center;width:40px;height:40px;margin-top:10px;padding:0;border:0;border-radius:50%;cursor:pointer;color:var(--accent);background:rgba(255,138,92,.08);box-shadow:inset 0 0 0 1px rgba(255,138,92,.38);transition:color .2s,background .2s,transform .3s var(--ease)}
+.cs-down:hover,.cs-down:focus-visible{color:var(--accent-hi);background:rgba(255,138,92,.16)}
+.cs-down[hidden]{display:none}
+.cs-more.at-end .cs-down{transform:rotate(180deg)}
+@media (prefers-reduced-motion:no-preference){
+  .cs-more .cs-list{scroll-behavior:smooth}
+  .cs-more.scrolls:not(.at-end) .cs-down svg{animation:cs-nudge 2.4s var(--ease) infinite}
+}
+@keyframes cs-nudge{0%,60%,100%{transform:none}30%{transform:translateY(3px)}}
 @media (max-width:760px){
   .cs-wrap{grid-template-columns:1fr}
+  .cs-down{grid-column:1}
   .cs-feat>*:not(.cs-art){max-width:none}
   .cs-art{display:none}
   .cs-list a{flex-direction:column;align-items:flex-start;gap:6px}

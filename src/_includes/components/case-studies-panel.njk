@@ -1,17 +1,19 @@
-{#- The Case Studies tab: the newest case study as a large card (its build's drawing, faded in on the right) beside a
-    list of the rest, each tagged by its build. Reads every pair's caseStudy that has an href; `published` orders them
-    (newest first, ties keep file order). id="case-studies" is the no-JS target of the link row's "Case Studies". -#}
+{#- The Case Studies tab: the featured case study (the one marked "featured": true, else the newest) as a large card
+    (its build's drawing, faded in on the right) beside a list of the rest, each tagged by its build. Reads every pair's
+    caseStudy that has an href; `published` orders them (newest first, ties keep file order). The list shows five rows
+    and scrolls; landing.js sizes it and runs the arrow button (without JS the whole list shows and the button stays
+    hidden). id="case-studies" is the no-JS target of the link row's "Case Studies". -#}
 {% from "components/tool-drawing.njk" import toolDrawing -%}
 {% macro caseStudiesPanel(buildsData) -%}
 {%- set items = [] -%}
-{%- for b in buildsData.all %}{% for p in b.pairs %}{% if p.caseStudy and p.caseStudy.href %}{% set _ = items.push({ name: p.caseStudy.name, nameHtml: p.caseStudy.nameHtml, href: p.caseStudy.href, text: p.caseStudy.blurb or p.caseStudy.summary, published: p.caseStudy.published or "", build: b.name, drawing: p.tool.drawing, tool: p.tool.name }) %}{% endif %}{% endfor %}{% endfor -%}
+{%- for b in buildsData.all %}{% for p in b.pairs %}{% if p.caseStudy and p.caseStudy.href %}{% set _ = items.push({ name: p.caseStudy.name, nameHtml: p.caseStudy.nameHtml, href: p.caseStudy.href, text: p.caseStudy.blurb or p.caseStudy.summary, published: p.caseStudy.published or "", featured: p.caseStudy.featured, build: b.name, drawing: p.tool.drawing, tool: p.tool.name }) %}{% endif %}{% endfor %}{% endfor -%}
 {%- set sorted = items | sort(true, false, "published") -%}
-{%- set f = sorted[0] -%}
+{%- set f = (sorted | selectattr("featured") | first) or sorted[0] -%}
 <section class="lp-build lp-cases" id="lp-build-case-studies" data-build="case-studies" data-group="main" role="tabpanel" aria-labelledby="lp-bname-case-studies">
 <h2 class="lp-bname" id="lp-bname-case-studies">Case Studies</h2>
 {% if f %}<div class="cs-wrap" id="case-studies">
 <a class="cs-feat" href="{{ f.href }}"><span class="tw-art cs-art" aria-hidden="true">{{ toolDrawing(f.drawing, f.tool) }}</span><p class="dz-ey">{{ f.build }}</p><h3 class="cs-t">{% if f.nameHtml %}{{ f.nameHtml | safe }}{% else %}{{ f.name }}{% endif %}</h3><p class="cs-s">{{ f.text }}</p><span class="cs-read">Read the case study <span aria-hidden="true">→</span></span></a>
-<ul class="cs-list">{% for c in sorted %}{% if loop.index0 > 0 %}<li><a href="{{ c.href }}"><span class="cs-n">{% if c.nameHtml %}{{ c.nameHtml | safe }}{% else %}{{ c.name }}{% endif %}</span><span class="dz-ey">{{ c.build }}</span></a></li>{% endif %}{% endfor %}</ul>
+<div class="cs-more"><ul class="cs-list" id="cs-list">{% for c in sorted %}{% if c.href != f.href %}<li><a href="{{ c.href }}"><span class="cs-n">{% if c.nameHtml %}{{ c.nameHtml | safe }}{% else %}{{ c.name }}{% endif %}</span><span class="dz-ey">{{ c.build }}</span></a></li>{% endif %}{% endfor %}</ul><button class="cs-down" type="button" aria-controls="cs-list" aria-label="Show more case studies" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div>{% endif %}
 </section>
 {%- endmacro %}

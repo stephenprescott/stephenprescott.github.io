@@ -637,3 +637,21 @@
   window.addEventListener('pointerdown', arrived, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); reArrive(); });
 })();
+
+/* Case Studies list: five rows show, the rest scroll. Height = the fifth row's foot, re-measured as rows resize (the
+   tab starts hidden). The arrow pages down; at the end it turns up and goes back to the top. */
+(function () {
+  var box = document.querySelector('.cs-more'), list = box && box.children[0], btn = box && box.children[1], cl = box && box.classList;
+  if (!btn) return;
+  function size() { var r = list.children[4]; if (r && r.offsetHeight) list.style.maxHeight = r.offsetTop + r.offsetHeight + 'px'; state(); }
+  function state() {
+    var more = list.scrollHeight - list.clientHeight > 1, end = more && list.scrollTop + list.clientHeight >= list.scrollHeight - 2;
+    cl.toggle('scrolls', more); cl.toggle('at-end', end); btn.hidden = !more;
+    btn.setAttribute('aria-label', end ? 'Back to the first case studies' : 'Show more case studies');
+  }
+  btn.onclick = function () { list.scrollTo({ top: end() ? 0 : list.scrollTop + list.clientHeight * .8 }); };
+  function end() { return cl.contains('at-end'); }
+  list.addEventListener('scroll', state, { passive: true });
+  var ro = new ResizeObserver(size);
+  ro.observe(list); [].forEach.call(list.children, function (c) { ro.observe(c); });
+})();
