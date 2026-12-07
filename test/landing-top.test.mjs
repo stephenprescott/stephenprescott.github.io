@@ -61,7 +61,7 @@ test('enhanced: html.lp-on, Landing.state() and Landing.flyTo, one build and one
   });
 });
 
-test('cards rotate every 4.32 s', async () => {
+test('cards rotate every 5 s', async () => {
   await withPage({}, async (page) => {
     // Timed from one change to the next (card 1 -> 2), so the time to page-ready is not counted. landing.js counts
     // each frame as at most 100 ms (a long frame or a throttled tab never skips a card), so under a loaded test run
@@ -78,8 +78,8 @@ test('cards rotate every 4.32 s', async () => {
         requestAnimationFrame(poll);
       })(performance.now());
     }));
-    assert.ok(r.wall >= 4000, `card 1 -> 2 after ${Math.round(r.wall)} ms of wall clock: too early`);
-    assert.ok(r.clamped >= 4000 && r.clamped <= 4700, `card 1 -> 2 took ${Math.round(r.clamped)} ms of clamped frame time`);
+    assert.ok(r.wall >= 4700, `card 1 -> 2 after ${Math.round(r.wall)} ms of wall clock: too early`);
+    assert.ok(r.clamped >= 4700 && r.clamped <= 5400, `card 1 -> 2 took ${Math.round(r.clamped)} ms of clamped frame time`);
   });
 });
 

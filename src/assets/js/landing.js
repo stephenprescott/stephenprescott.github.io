@@ -469,8 +469,8 @@
   var rsT = 0;
   window.addEventListener('resize', function () { clearTimeout(rsT); rsT = setTimeout(layout, 120); });
 
-  /* ============ cards: one at a time, a calm cross-fade every 4.32 s ============ */
-  var DUR = 4320, CI = 0, elapsed = 0, lastT = 0, hoverP = false;
+  /* ============ cards: one at a time, a calm cross-fade every 5 s ============ */
+  var DUR = 5000, CI = 0, elapsed = 0, lastT = 0, hoverP = false;
   var cardEls = $$('.lp-card', cardsEl), deck = $('.lp-deck', cardsEl), NC = cardEls.length;
   function showCard(i) {
     if (i === CI) return;

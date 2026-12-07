@@ -10,29 +10,29 @@
   },
   "capabilities": [
     {
-      "id": "decision-intelligence",
-      "title": "Data & Decision Intelligence",
-      "text": "Turning raw business data into clear forecasts and strategy."
+      "id": "data-ai-strategy",
+      "title": "Data & AI Strategy",
+      "text": "Where data and AI can move the business, and the plan to get there."
     },
     {
-      "id": "data-lifecycle-mesh",
-      "title": "Data Lifecycle & Mesh Engineer",
-      "text": "Building reliable, end-to-end pipelines that organize company data."
+      "id": "ai-ready-data",
+      "title": "AI-Ready Data Foundations",
+      "text": "One trusted base of company data that people and AI can both use."
     },
     {
-      "id": "kinetic-governance",
-      "title": "Kinetic Intelligence & Governance",
-      "text": "Setting security guardrails so AI safely automates business tasks."
+      "id": "applied-ai-agents",
+      "title": "Applied AI & Agents",
+      "text": "AI agents and tools that take real work off people's plates."
     },
     {
-      "id": "ontology-telemetry",
-      "title": "AI Ontology & Telemetry",
-      "text": "Connecting business data to ground AI and track performance."
+      "id": "end-to-end-data",
+      "title": "End-to-End Data Systems",
+      "text": "The whole chain, from raw source systems to the executive dashboard."
     },
     {
-      "id": "autonomous-intelligence",
-      "title": "Autonomous Intelligence Developer",
-      "text": "Building custom AI agents that automate multi-step workflows."
+      "id": "systems-process-redesign",
+      "title": "Systems & Process Redesign",
+      "text": "Walking into broken setups and rebuilding them so they work."
     }
   ],
   "expertise": {

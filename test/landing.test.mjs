@@ -52,8 +52,8 @@ test('cards: five capability cards with the exact copy, and no links in them', a
   const cards = $('#lp-cards .lp-card');
   assert.equal(cards.length, 5);
   assert.deepEqual(cards.find('h2').map((_, h) => text($(h))).get(), [
-    'Data & Decision Intelligence', 'Data Lifecycle & Mesh Engineer', 'Kinetic Intelligence & Governance',
-    'AI Ontology & Telemetry', 'Autonomous Intelligence Developer',
+    'Data & AI Strategy', 'AI-Ready Data Foundations', 'Applied AI & Agents',
+    'End-to-End Data Systems', 'Systems & Process Redesign',
   ]);
   cards.each((i, card) => {
     const p = $(card).find('p');

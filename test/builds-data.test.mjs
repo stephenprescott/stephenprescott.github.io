@@ -81,9 +81,9 @@ test('a new build with one bare pair is accepted', () => {
 
 test('capabilities are the five cards in order', () => {
   const caps = home.capabilities;
-  assert.deepEqual(caps.map((c) => c.title), ['Data & Decision Intelligence', 'Data Lifecycle & Mesh Engineer', 'Kinetic Intelligence & Governance', 'AI Ontology & Telemetry', 'Autonomous Intelligence Developer']);
-  assert.equal(caps[0].text, 'Turning raw business data into clear forecasts and strategy.');
-  assert.equal(caps[4].text, 'Building custom AI agents that automate multi-step workflows.');
+  assert.deepEqual(caps.map((c) => c.title), ['Data & AI Strategy', 'AI-Ready Data Foundations', 'Applied AI & Agents', 'End-to-End Data Systems', 'Systems & Process Redesign']);
+  assert.equal(caps[0].text, 'Where data and AI can move the business, and the plan to get there.');
+  assert.equal(caps[4].text, 'Walking into broken setups and rebuilding them so they work.');
 });
 
 test('no placeholder words in builds data', () => {
