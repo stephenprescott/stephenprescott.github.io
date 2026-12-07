@@ -4,11 +4,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
 import { build } from './helpers/build.mjs';
+import { NEVER_SHOW } from './helpers/never-show-list.mjs';
 
 // Names and facts that must never appear on `/` (spec: "Anti-goals"). Matched as whole phrases,
 // case-insensitive, in visible text and in text-bearing attributes. URLs (href, src) are exempt.
 const BANNED = [
-  'Task Execution', 'Execution Calendar', 'Steppenwolf', 'Sprint Telemetry', 'Jobscan Board', 'Journal',
+  ...NEVER_SHOW, // internal names: a local list, never committed
   'Minneapolis–Saint Paul', 'Senior BI Developer',
 ];
 const TEXT_ATTRS = ['alt', 'title', 'placeholder'];
@@ -32,16 +33,17 @@ export function shownText(html) {
   return parts.join('\n');
 }
 
-export const hits = (text) => BANNED.filter((b) => phrase(b).test(text));
+export const hits = (text, list = BANNED) => list.filter((b) => phrase(b).test(text));
 
 test('the matcher: whole phrases, any case, attributes included, URLs exempt', () => {
+  const sample = ['Sample Name', 'Sample Board', 'Journal', 'Minneapolis–Saint Paul', 'Senior BI Developer'];
   const html = `<html><head><title>t</title></head><body>
     <a href="/projects/task-execution/" aria-label="SAMPLE name board">x</a>
-    <img src="/journal.png" alt="ok"><p>journaling is fine, Jobscan boards are not a phrase match</p>
+    <img src="/journal.png" alt="ok"><p>journaling is fine, Sample boards are not a phrase match</p>
     <span title="Senior   BI developer"></span><p>Minneapolis-Saint Paul</p></body></html>`;
-  assert.deepEqual(hits(shownText(html)), ['Task Execution', 'Minneapolis–Saint Paul', 'Senior BI Developer']);
-  assert.deepEqual(hits(shownText('<body><p>The Jobscan Board</p></body>')), ['Jobscan Board']);
-  assert.deepEqual(hits(shownText('<body><a href="/case-studies/morning-journaling/">Read</a></body>')), []);
+  assert.deepEqual(hits(shownText(html), sample), ['Sample Name', 'Minneapolis–Saint Paul', 'Senior BI Developer']);
+  assert.deepEqual(hits(shownText('<body><p>The Sample Board</p></body>'), sample), ['Sample Board']);
+  assert.deepEqual(hits(shownText('<body><a href="/case-studies/morning-journaling/">Read</a></body>'), sample), []);
 });
 
 test('never-show names are absent from the built /, and "Jobscan" alone is allowed', async () => {

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildBuildsData, assertBuilds } from '../lib/builds-data.mjs';
+import { NEVER_SHOW } from './helpers/never-show-list.mjs';
 const builds = JSON.parse(readFileSync(new URL('../src/_data/builds.json', import.meta.url)));
 const home = JSON.parse(readFileSync(new URL('../src/_data/home.json', import.meta.url)));
 
@@ -92,7 +93,7 @@ test('no placeholder words in builds data', () => {
 
 test('never-show names are absent from builds data and capabilities', () => {
   const text = JSON.stringify([builds, home.capabilities]);
-  for (const name of ['Task Execution', 'Execution Calendar', 'Steppenwolf', 'Sprint Telemetry', 'Jobscan Board', 'Journal']) {
+  for (const name of NEVER_SHOW) {
     assert.ok(!new RegExp(`\\b${name}\\b`).test(text), name); // whole words: "Journals" in a study intro is fine
   }
 });

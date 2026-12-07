@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { build } from './helpers/build.mjs';
 import { buildKnowledgePack } from '../lib/knowledge.mjs';
+import { NEVER_SHOW } from './helpers/never-show-list.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const load = (n) => JSON.parse(readFileSync(join(root, 'src/_data', `${n}.json`), 'utf8'));
@@ -12,8 +13,8 @@ const data = {
   resume: load('resume'), projects: load('projects'), builds: load('builds'),
 };
 // The names that never show on the site (spec, "Never show"); the pack uses the public names instead.
-const BANNED = ['Task Execution', 'Execution Calendar', 'Steppenwolf', 'Sprint Telemetry', 'Jobscan Board', 'Journal'];
-const banned = new RegExp(`\\b(${BANNED.join('|')})\\b`, 'i');
+// The list is local only (test/helpers/never-show-list.mjs); with no list, nothing is banned.
+const banned = NEVER_SHOW.length ? new RegExp(`\\b(${NEVER_SHOW.join('|')})\\b`, 'i') : /(?!)/;
 
 test('pack has sequential ids, absolute urls, and plain text', () => {
   const pack = buildKnowledgePack(data);
