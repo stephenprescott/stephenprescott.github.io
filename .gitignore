@@ -5,3 +5,6 @@ scripts/vendor/
 worktrees/
 docs/superpowers/
 .wrangler/
+
+# Hand-over notes stay private (public repo)
+working/handoff/

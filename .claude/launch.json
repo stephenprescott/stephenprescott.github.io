@@ -21,6 +21,12 @@
         "C:/Documents/AI/Data Central/publish"
       ],
       "port": 8091
+    },
+    {
+      "name": "webgpu-sketches",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8782", "--bind", "127.0.0.1", "--directory", "C:/Documents/AI/Data Central/working/2026-12-05_webgpu-sketches"],
+      "port": 8782
     }
   ]
 }
