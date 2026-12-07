@@ -247,10 +247,11 @@ function renderPanel() {
   const lst = !locked && VAR.panelList ? VAR.panelList() : null;
   const html = lst ? lst : !locked ? (coP ? `<div class="pdom">${domButtons()}</div>` + roleHTML(coP) : teleHTML()) : R[locked] ? roleHTML(locked) : itemHTML(locked);
   panelEl.innerHTML = `<div class="fade">${html}</div>`;
-  panelEl.scrollTop = 0;
-  /* show fewer evidence lines (with a Show all button) when the panel would overflow */
-  if ((locked || coP) && !showAll && evCap > 1 && panelEl.scrollHeight > panelEl.clientHeight + 1) { evCap--; renderPanel(); return; }
+  panelEl.classList.toggle('is-tele', !lst && !locked && !coP);
+  /* the panel never scrolls: show fewer evidence lines (with a Show all button) when it would outgrow the fan */
+  if ((locked || coP) && !showAll && evCap > 1 && panelEl.offsetHeight > PLIM + 1) { evCap--; renderPanel(); return; }
   evCap = 9;
+  layout();
   VAR.onPanel && VAR.onPanel();
 }
 function makePanel(style) {
@@ -444,10 +445,10 @@ function moreBlock(ct, p, y, W, shownT, shownS, nc = 5) {
   }
   return y;
 }
-/* draw-in on scroll; a timer marks each group done, and VAR.finish forces every group to its final drawn state */
+/* draw-in as the page scrolls each group into the window; a timer marks each group done, and VAR.finish forces every group to its final drawn state */
 function drawIn(d, groups) {
   const rev = gr => { if (!gr.g.classList.contains('dr-pre')) return; gr.g.classList.remove('dr-pre'); later(() => gr.g.classList.add('dr-done'), 1400); };
-  const scan = () => { const t = d.scrollTop, b = t + d.clientHeight; groups.forEach(gr => { if (gr.y0 < b - 30 && gr.y1 > t + 30) rev(gr); }); };
+  const scan = () => { const r = d.getBoundingClientRect(), k = r.height / (d.offsetHeight || 1), t = Math.max(0, -r.top / k), b = (innerHeight - r.top) / k; groups.forEach(gr => { if (gr.y0 < b - 30 && gr.y1 > t + 30) rev(gr); }); };
   later(scan, 60); later(scan, 900);
   VAR.finish = () => groups.forEach(gr => { gr.g.classList.remove('dr-pre'); gr.g.classList.add('dr-done'); });
   VAR.animState = () => ({ undrawn: groups.filter(gr => !gr.g.classList.contains('dr-done')).length, groups: groups.length,
@@ -1561,46 +1562,84 @@ function bxListHTML(types) {
 }
 
 /* ================= variations ================= */
-const VB = { logo: 'brand', dom: 'panel', focus: 'zoom', roles: 'trace', scroll: 1, render: rH(allH1) };
+const VB = { logo: 'brand', dom: 'panel', focus: 'zoom', roles: 'trace', render: rH(allH1) };
 const VARS = [
   { ...VB, id: 'B1', name: 'Hide / show' }
 ];
 
+/* ================= layout: nothing in the map scrolls on its own (Stephen 2026-12-06: Fit A, Narrow A) =================
+   The fan is drawn at its full height and the page grows to hold it.
+   At WIDE and up: the 700px sidebar (panel, Projects, Case studies) with the fan beside it.
+   Under WIDE: the fan runs full width, then the panel, Projects and Case studies. */
+const PW = 700, GAP = 48, WIDE = 2320, MINW = 1760, FMIN = 1700, W3 = 1600;
+let PLIM = Infinity, SIDE = false, AV = 0, FH = 0, sideEl = null;
+const MOVE = ['projects', 'case-studies'].map(id => document.getElementById(id)).filter(Boolean);
+const skSec = stage && stage.closest('section');
 
-const PW = 700, PH = 640, WIDE = 2320, MINW = 1760;
-function renderDiag() {
+function renderOnce() {
   REG = { nodes: {}, links: {} };
   TIM.forEach(clearTimeout); TIM = [];
   VAR.after = VAR.finish = VAR.animState = VAR.onSpot = VAR.onPanel = VAR.panelCo = VAR.onEsc = VAR.panelList = null;
-  diagEl.innerHTML = ''; diagEl.onscroll = null; diagEl.scrollTop = 0;
+  diagEl.innerHTML = ''; diagEl.onscroll = null;
+  css(diagEl, { width: DW, height: 'auto', transform: '' });
   VAR.render(diagEl, DW, DH);
+  const ct = diagEl.querySelector('.g8-ct');
+  return ct ? ct.offsetHeight : diagEl.scrollHeight;
+}
+/* draws the fan at its full height; when the space is narrower than the fan, it is drawn wider and scaled down to fit */
+function renderDiag() {
+  const k = Math.min(1, AV / (SIDE ? FMIN : MINW));
+  DW = Math.round(AV / k); DH = 0;
+  const h = renderOnce();
+  /* the box stops one filter-bar height short of the drawing, so the sticky bar lets go where the fan ends (the drawing overflows into that space) */
+  const bh = (diagEl.querySelector('.g8-bar') || {}).offsetHeight || 0;
+  css(diagEl, { height: h - bh, transform: k < 1 ? `scale(${k})` : '', transformOrigin: '0 0' });
+  FH = Math.ceil(h * k);
+  /* the filter bar sticks under the site's sticky nav while the page scrolls past the fan */
+  const bar = diagEl.querySelector('.g8-bar'), nav = document.querySelector('.sh-nav');
+  if (bar) bar.style.top = (nav && getComputedStyle(nav).position !== 'static' ? nav.offsetHeight : 0) / k + 'px';
+  PLIM = SIDE ? FH : Infinity;
+  if (diagEl.onscroll) diagEl.onscroll();
+  layout();
+}
+/* the stage holds everything: the fan, the panel, and in the sidebar Projects and Case studies under the panel */
+function layout() {
+  if (!panelEl || !diagEl) return;
+  const ph = panelEl.offsetHeight;
+  stage.style.marginBottom = '';
+  if (SIDE) {
+    css(sideEl, { top: ph + 40 });
+    stage.style.height = Math.max(FH, ph + 40 + sideEl.offsetHeight) + 'px';
+  } else {
+    css(panelEl, { top: FH + 24 });
+    stage.style.height = FH + 24 + ph + 'px';
+  }
 }
 
 function mount(i) {
   VAR = VARS[i]; locked = null; spotSec = null; FX.dom = FX.co = null; bxReset();
+  if (skSec && MOVE.length) skSec.after(...MOVE);
+  if (sideEl) { sideEl.remove(); sideEl = null; }
   stage.innerHTML = ''; stage.className = 'v' + VAR.id + (VAR.rlhov ? ' rlhov' : ''); panelEl = null;
-  const SW = stage.clientWidth, SH = stage.clientHeight, wide = SW >= WIDE;
-  stage.classList.toggle('skm-narrow', !wide);
-  diagEl = H('div', 'diag' + (VAR.scroll ? ' vk-scroll' : ''), stage);
-  if (wide) {
-    /* 2560-class screens: the panel on the left, the fan beside it */
-    DW = SW - PW - 48; DH = SH; stage.style.marginBottom = '';
-    css(diagEl, { left: PW + 48, width: DW, height: DH });
-    makePanel({ left: 0, top: 0, bottom: 0, width: PW });
+  const SW = stage.clientWidth;
+  SIDE = SW >= WIDE;
+  stage.classList.toggle('skm-side', SIDE); stage.classList.toggle('skm-narrow', !SIDE); stage.classList.toggle('skm-w3', !SIDE && SW >= W3);
+  diagEl = H('div', 'diag', stage);
+  if (SIDE) {
+    /* the panel on the left with Projects and Case studies under it, the fan beside them */
+    AV = SW - PW - GAP; css(diagEl, { left: PW + GAP });
+    makePanel({ left: 0, top: 0, width: PW });
+    sideEl = H('div', 'skm-more', stage.parentNode); css(sideEl, { left: 0, width: PW }); sideEl.append(...MOVE);
   } else {
-    /* narrower screens: the fan takes the full width, the panel moves below it;
-       when even the full width is narrower than the fan, the fan scales down to fit */
-    const k = Math.min(1, SW / MINW);
-    DW = Math.round(SW / k); DH = Math.round(SH / k); stage.style.marginBottom = (PH + 24) + 'px';
-    css(diagEl, { left: 0, width: DW, height: DH, transform: k < 1 ? `scale(${k})` : '', transformOrigin: '0 0' });
-    const pw = Math.min(SW, 1100); /* the résumé column's width, centred like the column */
-    makePanel({ left: Math.round((SW - pw) / 2), top: SH + 24, width: pw, height: PH });
+    /* the fan takes the full width (scaled down when the window is narrower than the fan), the panel below it */
+    AV = SW; css(diagEl, { left: 0 });
+    makePanel({ left: 0, top: 0, width: SW }); /* full width; its sections sit in columns (skills-map.css) */
   }
   renderDiag(); renderPanel();
 }
-
-
 const stageBoot = () => { if (stage) mount(0); };
 document.fonts.ready.then(stageBoot);
-let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) < 40) return; rw = innerWidth; clearTimeout(window.__skmT); window.__skmT = setTimeout(stageBoot, 250); });
+addEventListener('scroll', () => { if (diagEl && diagEl.onscroll) diagEl.onscroll(); }, { passive: true });
+let rw = innerWidth;
+addEventListener('resize', () => { if (Math.abs(innerWidth - rw) < 40) return; rw = innerWidth; clearTimeout(window.__skmT); window.__skmT = setTimeout(stageBoot, 250); });
 })();

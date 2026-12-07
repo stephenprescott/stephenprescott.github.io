@@ -178,7 +178,6 @@
 .skm .jobs a:hover{color:var(--accent-hi)}
 
 /* ---------- round 9b r5: vertical renderers ---------- */
-.skm .diag.vk-scroll{overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#34404f transparent}
 .skm .vk-ov{position:sticky;top:0;display:block;pointer-events:none;z-index:0}
 .skm .vk-ct{position:relative;z-index:1}
 .skm .vk-hdr,.skm .vk-ftr{position:sticky;z-index:3;background:rgba(11,15,21,.97)}
@@ -510,7 +509,31 @@
 
 /* ---------- page placement: full window width below the column-width heading ---------- */
 .skm{position:relative;width:calc(100vw - 80px);margin:20px 0 0 calc(50% - 50vw + 40px);color:var(--ink);font:400 16px/1.5 var(--sans)}
-#skm-stage{position:relative;height:min(1280px,calc(100vh - 120px));min-height:900px}
+/* the stage grows to hold the whole fan and the panel; nothing in the map scrolls on its own (skills-map.js layout) */
+#skm-stage{position:relative}
+.skm .diag{overflow:visible}
 /* the panel in the site's tool-window glass (resume.css .tw) */
 .skm .panel{border:1px solid rgba(154,167,187,.2);border-radius:12px;background:linear-gradient(180deg,rgba(25,33,47,.74),rgba(12,17,25,.82));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 20px 40px -24px rgba(0,0,0,.75),0 0 48px -22px rgba(79,216,235,.24)}
+/* the panel never scrolls: it grows to fit, and the stage reserves the room (skills-map.js layout) */
+.skm .panel{overflow:visible}
+/* below the fan, the summary panel runs full width with its sections in columns */
+.skm .skm-narrow .panel.is-tele .fade{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start;grid-template-rows:repeat(6,auto) 1fr}
+.skm .skm-narrow .panel.is-tele .fade>*{grid-column:1}
+.skm .skm-narrow .panel.is-tele .fade>.two{grid-column:2;grid-row:1/span 7;grid-template-columns:1fr}
+.skm .skm-w3 .panel.is-tele .fade{grid-template-columns:1.15fr 1fr 1fr 1fr}
+.skm .skm-w3 .panel.is-tele .fade>.sec+.sec{grid-column:2;grid-row:1/span 7}
+.skm .skm-w3 .panel.is-tele .fade>.two{display:contents}
+.skm .skm-w3 .panel.is-tele .fade>.two>.sec{grid-row:1/span 7}
+.skm .skm-w3 .panel.is-tele .fade>.two>.sec:first-child{grid-column:3}
+.skm .skm-w3 .panel.is-tele .fade>.two>.sec:last-child{grid-column:4}
+/* a traced item's panel below the fan flows into balanced columns */
+.skm .skm-narrow .panel:not(.is-tele) .fade{columns:2;column-gap:56px}
+.skm .skm-w3 .panel:not(.is-tele) .fade{columns:3}
+.skm .skm-narrow .panel:not(.is-tele) .fade>:not(.sec),.skm .skm-narrow .panel:not(.is-tele) .sec>*{break-inside:avoid}
+/* at 2560-class widths Projects and Case studies sit in the sidebar under the panel (skills-map.js moves them into .skm-more) */
+.skm .skm-more{position:absolute}
+.skm .skm-more .rs-sec{margin-top:0}
+.skm .skm-more .rs-sec+.rs-sec{margin-top:40px}
+.skm .skm-more .rs-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.skm .skm-more .cs-list{grid-template-columns:repeat(2,minmax(0,1fr))}
