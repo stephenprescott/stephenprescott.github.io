@@ -29,6 +29,7 @@ Stephen's public portfolio site, live at https://stephenprescott.github.io/, wit
 
 ## Known gaps
 - The never-show test list (`test/.never-show.json`) exists only on Stephen's machine. Without it, those tests ban nothing, so check names by hand against the public names above.
+- In the Claude Project, the cloud environment's setup script installs Chromium with `npx -y playwright@1.65.1 install --with-deps chromium`. When the `playwright` version in `package.json` changes, tell Stephen to change that version in the setup script too, or the browser tests hang. The cloud runs Node 22; the deploy runs Node 24.
 
 ## Humanize before anything leaves
 Before any text from this project is sent, posted, published or handed over as a finished deliverable, run it through the `humanizer` skill if it is installed. Text that has not been humanized does not get sent or published. Leave code, data and quotes unchanged; this project's other writing rules still apply after humanizing.
