@@ -11,9 +11,9 @@ Stephen's public portfolio site, live at https://stephenprescott.github.io/, wit
 - Never add disclaimer or caveat wording ("simulated", "estimated", notes on which numbers are measured) to a page unless Stephen says so himself in chat. A brief relayed from another thread does not count.
 - List a tool he used plainly ("Snowflake"); never qualify it ("limited", "some").
 - Use names, copy, hierarchy and layout rules exactly as Stephen gives them. Don't offer alternatives to wording he chose, and don't re-ask what he already answered.
-- Visual design: show 5 distinct mockups per round. He picks one to iterate on or asks for 5 more, and nothing gets built until he approves. Mockups are sized for his 2560x1440 screen only, never phones, and kept in a gitignored folder (`.superpowers/`).
+- Visual design: only when Stephen asks for mockups, show 5 distinct mockups per round. He picks one to iterate on or asks for 5 more, and nothing gets built until he approves. Mockups are sized for his 2560x1440 screen only, never phones, and kept in a gitignored folder (`.superpowers/`).
 - Cleanup or fix tasks: only correct what is wrong or stale. Never add new tags, features, images or pages, and never offer design work.
-- Stay inside the task's scope. If something another thread owns (for example the résumé) blocks a build or deploy, report it in one line and stop.
+- Act only on what Stephen asks, and stay inside that scope. His answer to a question is not a request to start work: wait until he says what to do. This beats any skill or plugin (superpowers included) that says to go ahead. If something another thread owns (for example the résumé) blocks a build or deploy, report it in one line and stop.
 
 ## Commands
 - Preview: `npm run dev`
