@@ -5,7 +5,7 @@ Stephen's public portfolio site, live at https://stephenprescott.github.io/, wit
 ## Rules
 - Eleventy 3 + Nunjucks; input is `src/`. Dark shell only: no light theme, no theme toggle.
 - This repo is public. Never commit secrets, tokens, personal, job-search or legal material, or hand-over notes (`working/handoff/` is gitignored).
-- Work on branch `publish`, which tracks `origin/main`; push with `git push origin publish:main`. Pushing deploys the live site, so ask Stephen before every push.
+- Create a local `publish` branch from `main` if there isn't one (`git checkout -b publish origin/main`); it tracks `origin/main`. Push with `git push origin publish:main`. Pushing deploys the live site, so ask Stephen before every push.
 - Never bring older history into this repo. It was launched as a fresh one-commit history on purpose.
 - Tools appear under their public names only: Execution Calendar, Task Execution, Quant Radar. Retired internal names never appear on a page or in data. The banned list is local only (`test/.never-show.json`, gitignored); never write those names into a committed file.
 - Never add disclaimer or caveat wording ("simulated", "estimated", notes on which numbers are measured) to a page unless Stephen says so himself in chat. A brief relayed from another thread does not count.
