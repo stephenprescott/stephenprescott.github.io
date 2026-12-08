@@ -7,7 +7,7 @@ Stephen's public portfolio site, live at https://stephenprescott.github.io/, wit
 - This repo is public. Never commit secrets, tokens, personal, job-search or legal material, or hand-over notes (`working/handoff/` is gitignored).
 - Create a local `publish` branch from `main` if there isn't one (`git checkout -b publish origin/main`); it tracks `origin/main`. Push with `git push origin publish:main`. Pushing deploys the live site, so ask Stephen before every push.
 - Never bring older history into this repo. It was launched as a fresh one-commit history on purpose.
-- Tools appear under their public names only: Execution Calendar, Task Execution, Quant Radar. Retired internal names never appear on a page or in data. The banned list is local only (`test/.never-show.json`, gitignored); never write those names into a committed file.
+- Tools appear under their public names only: Execution Calendar, Task Execution, Quant Radar. Retired internal names never appear on a page or in data. The banned list is in the Claude Project's memory (`never-show.md`) and on Stephen's machine as `test/.never-show.json`, which is never committed; never write those names into a committed file.
 - Never add disclaimer or caveat wording ("simulated", "estimated", notes on which numbers are measured) to a page unless Stephen says so himself in chat. A brief relayed from another thread does not count.
 - List a tool he used plainly ("Snowflake"); never qualify it ("limited", "some").
 - Use names, copy, hierarchy and layout rules exactly as Stephen gives them. Don't offer alternatives to wording he chose, and don't re-ask what he already answered.
@@ -28,7 +28,7 @@ Stephen's public portfolio site, live at https://stephenprescott.github.io/, wit
 - Replies to Stephen: short, in two parts, what is happening and what he needs to decide (or "nothing"). Decision questions are one plain sentence with no file names, slugs or jargon.
 
 ## Known gaps
-- The never-show test list (`test/.never-show.json`) exists only on Stephen's machine. Without it, those tests ban nothing, so check names by hand against the public names above.
+- A fresh clone has no `test/.never-show.json`, and without it the never-show tests ban nothing. Before running them in a thread, create it from project memory as `never-show.md` says (add it to `.git/info/exclude` first).
 - In the Claude Project, the cloud environment's setup script installs Chromium with `npx -y playwright@1.65.1 install --with-deps chromium`. When the `playwright` version in `package.json` changes, tell Stephen to change that version in the setup script too, or the browser tests hang. The cloud runs Node 22; the deploy runs Node 24.
 
 ## Humanize before anything leaves
