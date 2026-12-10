@@ -5,6 +5,6 @@ export const data = {
   eleventyExcludeFromCollections: true,
 };
 
-export default function render({ site, home, experience, resume, projects, builds }) {
-  return JSON.stringify(buildKnowledgePack({ site, home, experience, resume, projects, builds }));
+export default function render({ site, home, resume, projects, builds }) {
+  return JSON.stringify(buildKnowledgePack({ site, home, resume, projects, builds }));
 }

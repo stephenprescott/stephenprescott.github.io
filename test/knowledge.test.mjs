@@ -9,7 +9,7 @@ import { NEVER_SHOW } from './helpers/never-show-list.mjs';
 const root = resolve(import.meta.dirname, '..');
 const load = (n) => JSON.parse(readFileSync(join(root, 'src/_data', `${n}.json`), 'utf8'));
 const data = {
-  site: load('site'), home: load('home'), experience: load('experience'),
+  site: load('site'), home: load('home'),
   resume: load('resume'), projects: load('projects'), builds: load('builds'),
 };
 // The names that never show on the site (spec, "Never show"); the pack uses the public names instead.
