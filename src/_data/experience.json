@@ -9,13 +9,13 @@
     "period": "11/2022 – 01/2023",
     "title": "Data Engineer",
     "org": "Mynd · Oakland, CA (Remote)",
-    "body": "Built dbt models in Sigma Computing and restructured dbt models from the bronze layer."
+    "body": "Built Sigma dashboards on dbt models in Redshift and reviewed dbt pull requests in GitHub."
   },
   {
     "period": "12/2019 – 01/2023",
     "title": "Senior Data Consultant",
     "org": "Bright Health · Minneapolis–Saint Paul, MN (Remote)",
-    "body": "Built regulatory compliance reporting (Commercial MLR, Medicare Advantage, Part D, Medicaid Managed Care) and Databricks / Delta Lake ETL. Maintained models before each reporting cycle and tuned Databricks cluster performance."
+    "body": "Built regulatory compliance reporting (Commercial MLR, Medicare Advantage, Part D, Market Conduct Annual Statements) and Databricks / Delta Lake ETL. Maintained models before each reporting cycle and flagged recurring Databricks cluster failures to data engineering."
   },
   {
     "period": "01/2018 – 12/2019",

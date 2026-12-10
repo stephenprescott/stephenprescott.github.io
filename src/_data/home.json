@@ -52,7 +52,7 @@
       {
         "id": "ai-tools-and-platforms",
         "title": "AI tools and platforms",
-        "body": "On my own initiative I built Microsoft Copilot agents grounded in team SharePoint content, and my team and one other business unit now use them. I also direct Claude Code to build working tools from written specs and tests."
+        "body": "On my own initiative I built four Microsoft Copilot Studio agents for Sales, Patient Services and Customer Service, grounded in team SharePoint content and email. I also direct Claude Code to build working tools from written specs and tests."
       },
       {
         "id": "analytics-and-executive-reporting",
@@ -62,7 +62,7 @@
       {
         "id": "governance-and-compliance",
         "title": "Governance and compliance",
-        "body": "I'm moving reporting onto semantic models whose definitions and calculations belong to business unit data stewards. For a health plan, I built regulatory compliance reporting from the ground up: Commercial MLR, Medicare Advantage, Part D and Medicaid Managed Care."
+        "body": "I'm moving reporting onto semantic models whose definitions and calculations belong to business unit data stewards. For a health plan, I built regulatory compliance reporting from the ground up: Commercial MLR, Medicare Advantage, Part D and Market Conduct Annual Statements."
       },
       {
         "id": "data-as-competitive-advantage",
