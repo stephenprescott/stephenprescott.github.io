@@ -258,7 +258,7 @@ test('every internal link on / resolves to a built page, and every fragment to a
   }
   assert.deepEqual(dead, []);
   // the case-study pages brought in with the publish merge
-  for (const p of ['/case-studies/calendar-devops-productivity/', '/case-studies/cognitive-grounding/', '/case-studies/steppenwolf/']) assert.ok(load(p), `${p} is built`);
+  for (const p of ['/case-studies/calendar-devops-productivity/', '/case-studies/cognitive-grounding/', '/case-studies/rules-based-agent/']) assert.ok(load(p), `${p} is built`);
 });
 
 test('head: title, a description from the five capability titles, JSON-LD jobTitle from site.json', async () => {

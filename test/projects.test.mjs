@@ -101,17 +101,17 @@ const launchProjects = JSON.parse(readFileSync(join(root, 'src/_data/projects.js
 
 test('launch case studies exist in order with case-study pages', () => {
   const slugs = launchProjects.filter((p) => p.caseStudy).map((p) => p.slug);
-  for (const s of ['data-central', 'task-execution', 'execution-calendar', 'jobscan-board', 'steppenwolf']) assert.ok(slugs.includes(s), s);
+  for (const s of ['data-central', 'task-execution', 'execution-calendar', 'jobscan', 'quant-radar']) assert.ok(slugs.includes(s), s);
   assert.equal(launchProjects.find((p) => p.slug === 'multi-source-pipeline'), undefined);
-  assert.deepEqual(launchProjects.map((p) => p.slug), ['data-central', 'task-execution', 'execution-calendar', 'jobscan-board', 'steppenwolf']);
+  assert.deepEqual(launchProjects.map((p) => p.slug), ['data-central', 'task-execution', 'execution-calendar', 'jobscan', 'quant-radar']);
 });
-test('steppenwolf is marked Archived and the card shows the badge', async () => {
-  assert.equal(launchProjects.find((p) => p.slug === 'steppenwolf').status, 'Archived');
+test('quant-radar is marked Archived and the card shows the badge', async () => {
+  assert.equal(launchProjects.find((p) => p.slug === 'quant-radar').status, 'Archived');
   const html = readFileSync(join(await build(), 'projects/index.html'), 'utf8');
   assert.match(html, /class="ws-tag-status"[^>]*>\s*<span class="ws-tag">Archived<\/span>/);
 });
 test('jobscan is described plainly as a job-search tool', () => {
-  const j = launchProjects.find((p) => p.slug === 'jobscan-board');
+  const j = launchProjects.find((p) => p.slug === 'jobscan');
   assert.match(`${j.summary} ${j.caseStudy.problem}`, /job (search|postings)/i);
 });
 test('data central links to the live journey', () => {

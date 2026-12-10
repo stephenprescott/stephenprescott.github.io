@@ -109,7 +109,7 @@
     }
   },
   {
-    "slug": "jobscan-board",
+    "slug": "jobscan",
     "title": "Jobscan",
     "eyebrow": "Personal project · 2026",
     "summary": "The tool I built to find and rank job postings for my own job search: it collects postings three times a day, removes duplicates, scores them against written rules and shows the results in a small web app.",
@@ -141,7 +141,7 @@
     }
   },
   {
-    "slug": "steppenwolf",
+    "slug": "quant-radar",
     "title": "Quant Radar",
     "eyebrow": "Personal project · 2026",
     "summary": "A research project that tested whether a systematic model can score altcoins and issue Buy, Neutral, Exit or Short signals, judged on return after trading costs.",
@@ -172,7 +172,7 @@
       "problem": "Can a systematic model score altcoins and issue signals that still hold up after trading costs?",
       "approach": "The goal was a system that logs signals and runs a simulated portfolio. It used free data sources only, stored exactly as received. Each approach was checked by walk-forward testing that keeps delisted coins in, under written protocols with written pass marks, and a final exam period that was never opened. Every design decision and every failed attempt was recorded.",
       "result": "Closed in November 2026 and archived. No tested rule was worth trading. It placed no orders, and nothing here is trading advice.",
-      "report": "/case-studies/steppenwolf/",
+      "report": "/case-studies/rules-based-agent/",
       "figures": [],
       "stats": []
     }

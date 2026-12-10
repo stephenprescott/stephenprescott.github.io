@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
 import * as cheerio from 'cheerio';
 import { build } from './helpers/build.mjs';
 import { NEVER_SHOW } from './helpers/never-show-list.mjs';
@@ -64,4 +64,40 @@ test('never-show names are absent from the built / with the chat on (panel, star
   const text = shownText(html) + '\n' + starters.join('\n');
   assert.match(text, /Ask me about my experience/);
   assert.deepEqual(hits(text), []);
+});
+
+// Every built file, not just `/`: page text, the chat pack, llms.txt and the sitemap.
+const walk = (dir) => readdirSync(dir, { withFileTypes: true })
+  .flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
+// Case-sensitive, so a common word in plain prose is not a hit.
+const nameHit = (text, name) => new RegExp(`\\b${escape(name).replace(/\s+/g, '\\s+')}\\b`).test(text);
+// Source-list entries (id "src-N" or "sN") cite publication titles as published, so they are not scanned.
+const withoutSources = (html) => {
+  const $ = cheerio.load(html);
+  $('[id]').filter((_, el) => /^s(rc-)?\d+$/.test(el.attribs.id)).remove();
+  return $.html();
+};
+// A name as it would appear in a web address: lower case, words joined by hyphens.
+const slug = (name) => name.toLowerCase().trim().split(/\s+/).join('-');
+
+test('never-show names are absent from every built page, the chat pack, llms.txt and the sitemap', async () => {
+  const out = await build('production', { chatEndpoint: 'https://chat.test/ask' });
+  const found = [];
+  for (const file of walk(out).filter((f) => /\.(html|json|txt|xml)$/.test(f))) {
+    const raw = readFileSync(file, 'utf8');
+    const text = file.endsWith('.html') ? shownText(withoutSources(raw)) : raw;
+    for (const name of NEVER_SHOW) if (nameHit(text, name)) found.push(`${relative(out, file)}: ${name}`);
+  }
+  assert.deepEqual(found, []);
+});
+
+test('no built page address contains a never-show name', async () => {
+  const out = await build();
+  const tokens = (p) => `-${p.toLowerCase().split(/[\/\\.]+/).join('-')}-`;
+  const found = [];
+  for (const file of walk(out)) {
+    const path = relative(out, file).split(sep).join('/');
+    for (const name of NEVER_SHOW) if (tokens(path).includes(`-${slug(name)}-`)) found.push(`${path}: ${name}`);
+  }
+  assert.deepEqual(found, []);
 });

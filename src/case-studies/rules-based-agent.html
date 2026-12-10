@@ -1,5 +1,5 @@
 ---
-permalink: /case-studies/steppenwolf/
+permalink: /case-studies/rules-based-agent/
 ---
 <!doctype html>
 <html lang="en">
@@ -79,7 +79,7 @@ permalink: /case-studies/steppenwolf/
 <p>The setup was $5,000 on Kraken, spot only and buying only, with no fixed holding time, so the model only had to find good points to get in and out. Stops sat at the latest support level, and both the stop and the profit target counted the fee, so the fee set how much profit was enough<sup><a href="#s1" aria-label="Source 1">1</a></sup>.</p>
 <p>An agent might win because a human's worst habits are well measured (section 2). Rules can't panic, chase a headline or hold a loser hoping it comes back.</p>
 <p>This study keeps two kinds of agent apart:</p>
-<ul><li><strong>Algorithmic:</strong> fixed rules written in advance, which the machine only follows. This is all Steppenwolf ever tested.</li><li><strong>Agentic:</strong> an AI model reads the market and makes the call itself. Steppenwolf never let an AI make a trading decision, so everything here about agentic trading comes from outside evidence.</li></ul>
+<ul><li><strong>Algorithmic:</strong> fixed rules written in advance, which the machine only follows. This is all Quant Radar ever tested.</li><li><strong>Agentic:</strong> an AI model reads the market and makes the call itself. Quant Radar never let an AI make a trading decision, so everything here about agentic trading comes from outside evidence.</li></ul>
 </section>
 
 <section id="sec-2"><h2>Current reality: humans, rules and AI agents, measured</h2>
@@ -95,7 +95,7 @@ permalink: /case-studies/steppenwolf/
 </section>
 
 <section id="sec-3"><h2>The blind spot: an agent can only follow an edge that exists</h2>
-<p>Placing orders on Kraken is a solved problem, so the agent was never the hard part. The hard part was step one, finding rules that make money, and Steppenwolf found three separate reasons it never got past it.</p>
+<p>Placing orders on Kraken is a solved problem, so the agent was never the hard part. The hard part was step one, finding rules that make money, and Quant Radar found three separate reasons it never got past it.</p>
 <h3>1. The rules lost money even before fees (v2)</h3>
 <p>v2 was my own design: stops at support levels, five entry signals, counts of coin mentions on X (Twitter), and profit after fees as the only goal. It ran once on 253 coins, in ten versions, at $500 a trade<sup><a href="#s2" aria-label="Source 2">2</a></sup>.</p>
 <p>All ten versions lost money after costs, $41,949 in total over 2,554 trades. With every fee and spread added back they still lost <strong>$29,328</strong>. Every version was negative before costs, by $815 to $7,039. About one trade in four made money<sup><a href="#s3" aria-label="Source 3">3</a></sup>.</p>
@@ -144,7 +144,7 @@ permalink: /case-studies/steppenwolf/
 </section>
 
 <section id="sec-5"><h2>Conclusion: is a rules-based agent a better trader than a human?</h2>
-<p><strong>Steppenwolf's own answer is not yet, because there was nothing to automate.</strong> No signal or rule it found made money after Kraken fees. My own design lost money before fees, so cheaper fees could not have saved it.</p>
+<p><strong>Quant Radar's own answer is not yet, because there was nothing to automate.</strong> No signal or rule it found made money after Kraken fees. My own design lost money before fees, so cheaper fees could not have saved it.</p>
 <h3>What the outside evidence adds</h3>
 <ul><li><strong>On discipline, rules beat people.</strong> They don't sell winners early or hold losers out of hope.</li><li><strong>On returns, rules don't beat people by default.</strong> At the fund level the two roughly tie after fees, and a rule with no edge just loses more consistently.</li><li><strong>AI agents that decide for themselves are unproven.</strong> The real-money tests last weeks, and most entries lose or trail buy-and-hold.</li></ul>
 <h3>For anyone building a trading agent</h3>

@@ -22,7 +22,7 @@ test('pack has sequential ids, absolute urls, and plain text', () => {
 });
 test('pack covers every case study, the resume and the phone number', () => {
   const all = JSON.stringify(buildKnowledgePack(data));
-  for (const s of ['data-central', 'task-execution', 'execution-calendar', 'jobscan-board', 'steppenwolf']) assert.match(all, new RegExp(`/projects/${s}/`));
+  for (const s of ['data-central', 'task-execution', 'execution-calendar', 'jobscan', 'quant-radar']) assert.match(all, new RegExp(`/projects/${s}/`));
   assert.match(all, /651-300-7201/);
 });
 test('pack contains only published data (no local file paths)', () => {
@@ -44,7 +44,7 @@ test('build emits /chat/knowledge.json, /llms.txt and Person JSON-LD on home', a
   assert.ok(JSON.parse(readFileSync(join(out, 'chat/knowledge.json'), 'utf8')).sources.length > 5);
   const llms = readFileSync(join(out, 'llms.txt'), 'utf8');
   assert.match(llms, /^# Stephen Groff/m);
-  assert.match(llms, /\/projects\/steppenwolf\//);
+  assert.match(llms, /\/projects\/quant-radar\//);
   assert.match(llms, /\/resume\//);
   assert.match(readFileSync(join(out, 'index.html'), 'utf8'), /"@type":\s*"Person"/);
 });

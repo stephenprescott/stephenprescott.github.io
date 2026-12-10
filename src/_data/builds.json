@@ -193,7 +193,7 @@
         "caseStudy": {
           "name": "Can a Rules-Based Agent Out-Trade a Human? Step One Said Not Yet",
           "summary": "The goal was an agent that makes the buy and sell calls under a fixed set of rules, and makes them better than a person would. Before any agent could trade, its rules had to show a profit. None did, and most lost money before a single fee was charged.",
-          "href": "/case-studies/steppenwolf/",
+          "href": "/case-studies/rules-based-agent/",
           "published": "2026-12-02"
         }
       }
