@@ -3,6 +3,12 @@
    and Download PDF. Steel blue (#4a6b8a, 5.6:1 on white, 5.3:1 on #f6f7f9) only for dates and meta.
    Lead-in text stays semibold ink. Everything else is neutral grey. */
 
+/* Selawik (OFL) is Microsoft's open, metric-compatible stand-in for Segoe UI. It is bundled because the deploy
+   runs on Linux, which has no Segoe UI and would fall back to a much wider font. */
+@font-face { font-family: "Selawik"; font-weight: 400; font-display: block; src: url("/assets/css/fonts/selawik-400.woff2") format("woff2"); }
+@font-face { font-family: "Selawik"; font-weight: 600; font-display: block; src: url("/assets/css/fonts/selawik-600.woff2") format("woff2"); }
+@font-face { font-family: "Selawik"; font-weight: 700; font-display: block; src: url("/assets/css/fonts/selawik-700.woff2") format("woff2"); }
+
 :root {
   --ground: #ffffff;
   --panel: #f6f7f9;
@@ -14,7 +20,7 @@
   --accent: #1f3a5f;      /* navy: the single accent */
   --accent-hover: #142a47;
   --steel: #4a6b8a;       /* dates and meta only */
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sans: "Selawik", "Segoe UI", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
@@ -190,45 +196,52 @@ ul { margin: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
   @page { size: Letter; margin: 0.45in 0.5in; }
+  /* Keep the navy bullet squares and the heading rules, which browsers drop from print by default. */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .site-nav, .site-footer, .btn-pdf, .jump-block, .project .more { display: none; }
-  body { padding: 0; font-size: 10pt; line-height: 1.45; }
+  body { padding: 0; font-size: 10pt; line-height: 1.36; }
   .wrap { max-width: none; padding: 0; }
   /* One column: name and contact, then the main column, then skills/training/education. */
   .layout { display: flex; flex-direction: column; padding: 0; gap: 0; }
   .sidebar { display: contents; }
   .sidebar > .eyebrow { display: none; }
-  .contact { padding-bottom: 10pt; border-bottom: 1px solid var(--rule-strong); margin-bottom: 12pt; }
+  .contact { padding-bottom: 8pt; border-bottom: 1px solid var(--rule-strong); margin-bottom: 9pt; }
   .main { order: 1; }
-  .side-cols { order: 2; margin-top: 14pt; }
+  .side-cols { order: 2; margin-top: 4pt; break-inside: avoid; }
   .stats { display: none; }
   .name { font-size: 22pt; }
-  .contact { display: flex; flex-wrap: wrap; gap: 3pt 14pt; margin-top: 8pt; font-size: 9pt; }
-  .side-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 20pt; }
-  .side-block { margin-top: 10pt; padding-top: 8pt; }
-  .skills { gap: 6pt; }
+  .contact { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3pt 6pt; margin-top: 6pt; font-size: 8.75pt; }
+  .contact li { gap: 3pt; }
+  .contact svg { width: 12px; height: 12px; }
+  .headline { margin-top: 5pt; line-height: 1.36; }
+  .side-cols { display: grid; grid-template-columns: 1.6fr 1fr; gap: 0 20pt; }
+  .side-block { margin-top: 7pt; padding-top: 6pt; }
+  .side-block .eyebrow { margin-bottom: 5pt; }
+  .skills { gap: 3.5pt; }
   /* Skills print as plain " · " lists instead of pills. */
-  .skills p { font-size: 8.5pt; line-height: 1.4; color: var(--body); }
+  .skills p { font-size: 8.5pt; line-height: 1.32; color: var(--body); }
   .skills .tag { display: inline; padding: 0; margin: 0; border: 0; background: none; font-size: 8.5pt; }
   .skills h3 { margin-bottom: 1pt; font-size: 9pt; }
-  .side-list { font-size: 8.5pt; gap: 4pt; }
-  .main section + section { margin-top: 16pt; }
-  .sec-head { margin-bottom: 8pt; }
+  .side-list { font-size: 8.5pt; line-height: 1.32; gap: 3.5pt; }
+  .main section + section { margin-top: 10pt; }
+  .sec-head { margin-bottom: 5pt; }
   .sec-head h2 { font-size: 13pt; }
-  .summary p { font-size: 10.5pt; line-height: 1.5; }
+  .summary p { font-size: 10pt; line-height: 1.4; }
   .stats { margin-top: 10pt; }
   .stats li { padding: 6pt 9pt; }
   .stats b { font-size: 15pt; }
   .stats span { font-size: 8pt; margin-top: 2pt; }
-  .project { box-shadow: none; padding: 10pt 12pt; }
-  .project ul, .role ul { gap: 4pt; font-size: 9.5pt; }
-  .role { padding: 2pt 0 10pt; }
-  .role + .role { padding-top: 10pt; }
-  .role-head { margin-bottom: 5pt; break-after: avoid; }
-  .role li, .project li, .sec-head { break-inside: avoid; }
+  .project { box-shadow: none; padding: 7pt 10pt; }
+  .project header { margin-bottom: 4pt; }
+  .project ul, .role ul { gap: 2.5pt; font-size: 9.5pt; }
+  .role { padding: 0 0 7pt; }
+  .role + .role { padding-top: 7pt; }
+  .role-head { row-gap: 1pt; margin-bottom: 3pt; break-after: avoid; }
+  .role, .role li, .project, .sec-head { break-inside: avoid; }
   .sec-head { break-after: avoid; }
   .role-head h3 { font-size: 11pt; }
-  .earlier { gap: 8pt; }
+  .earlier { gap: 6pt; }
   .earlier li { break-inside: avoid; }
-  .earlier p { font-size: 9.5pt; margin-top: 3pt; }
+  .earlier p { font-size: 9.5pt; margin-top: 2pt; }
   a { text-decoration: none; }
 }

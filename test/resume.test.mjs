@@ -133,8 +133,10 @@ test('pdf script writes a 3-page Letter PDF from /resume/pdf/', async () => {
   assert.equal(pdf.subarray(0, 4).toString(), '%PDF');
   const s = pdf.toString('latin1');
   const pages = (s.match(/\/Type\s*\/Page[^s]/g) || []).length;
-  // TEMP: CI (Linux fonts) renders 4 pages; local renders 3. Restore <= 3 once the PDF fits on CI.
-  assert.ok(pages >= 1 && pages <= 4, `${pages} pages`);
+  assert.equal(pages, 3);
+  // Only the bundled font, so the PDF looks the same on the Linux deploy as it does on Windows.
+  const fonts = [...new Set([...s.matchAll(/\/BaseFont\s*\/[A-Z]{6}\+([^\s/>]+)/g)].map((m) => m[1]))];
+  assert.ok(fonts.length > 0 && fonts.every((f) => f.startsWith('Selawik')), `fonts: ${fonts.join(', ')}`);
   assert.match(s, /\/MediaBox\s*\[\s*0 0 612 792\s*\]/);
 });
 

@@ -7,7 +7,7 @@ Stephen Groff's portfolio site (Eleventy 3 + Nunjucks), with an "Ask Stephen's A
 One data file, two outputs. Edit only `src/_data/resume.json` (the content of the approved "Quiet Navy" résumé; every bullet is a `lead` ending in a colon plus plain `text`).
 
 - `/resume/` (`src/resume.njk`, `src/assets/css/resume.css`, `src/assets/js/resume.js`): the web résumé on the dark shell, in the Résumé link's cyan instead of the site's orange. The sidebar holds the profile, Download PDF, a Jump to list that marks the section in view, and the skills. Roles expand and collapse. Projects and Case studies come from the main Projects in `builds.json` (Data Central first, with its résumé bullets; the "other" builds stay off the résumé).
-- `/resume/pdf/` (`src/resume-pdf.njk`, styles in `src/_includes/resume/pdf.css`): the print design the PDF is made from, light on purpose, `noindex` and out of the sitemap. `node scripts/build-resume-pdf.mjs _site` prints it to `/resume/stephen-groff-resume.pdf` (Letter, 4 pages), which the Download PDF button serves.
+- `/resume/pdf/` (`src/resume-pdf.njk`, styles in `src/_includes/resume/pdf.css`): the print design the PDF is made from, light on purpose, `noindex` and out of the sitemap. `node scripts/build-resume-pdf.mjs _site` prints it to `/resume/stephen-groff-resume.pdf` (Letter, 3 pages, in the bundled Selawik font), which the Download PDF button serves.
 
 Toolchain verified: Node v24.22.3, npm 11.19.1, git 2.55.0. The deploy workflow builds on Node 24.
 
