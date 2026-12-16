@@ -82,6 +82,16 @@ eleventyExcludeFromCollections: true
             {% endfor %}
           </ul>
         </section>
+
+        <section class="side-block side-projects" aria-labelledby="projects-h">
+          <h2 class="eyebrow" id="projects-h">Projects</h2>
+          {% for g in resume.pdfProjects %}{% if g.group %}<h3>{{ g.group }}</h3>
+          {% endif %}<ul class="side-list">
+            {% for p in g.items %}<li><a href="{{ p.href }}">{{ p.title }}</a><br>{{ p.text }}</li>
+            {% endfor %}
+          </ul>
+          {% endfor %}
+        </section>
       </div>
     </div>
   </aside>

@@ -124,6 +124,14 @@ test('PDF page: the print design, out of the sitemap and not indexed', () => {
   assert.match(html, /--accent: #1f3a5f;/);
   assert.equal((html.match(/<article class="role">/g) || []).length, resume.experience.length);
   assert.doesNotMatch(html, /id="projects"|class="stats"/, 'no number strip or Selected projects (Stephen 2026-12-16)');
+  // the sidebar ends with linked projects: Data Central acts 1 to 3, Execution Calendar, Task Execution
+  const open = new Map(builds.flatMap((b) => b.pairs).map((p) => [p.tool.name, p.tool.open]));
+  const side = resume.pdfProjects.flatMap((g) => g.items);
+  assert.equal(side.length, 5);
+  for (const p of side) {
+    assert.equal(p.href, open.get(p.title.replace(/^Act \d: /, '')), p.title);
+    assert.ok(html.includes(`<a href="${p.href}">${p.title}</a>`), p.title);
+  }
   assert.doesNotMatch(readFileSync(join(dir, 'sitemap.xml'), 'utf8'), /\/resume\/pdf\//);
 });
 

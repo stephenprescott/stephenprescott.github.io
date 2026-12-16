@@ -56,6 +56,42 @@
       ]
     }
   ],
+  "pdfProjects": [
+    {
+      "group": "Data Central",
+      "items": [
+        {
+          "title": "Act 1: Data Lifecycle",
+          "href": "https://stephenprescott.github.io/data-central/journey/",
+          "text": "A short film that follows one row of synthetic patient data from a bedside monitor to its deletion ten years later."
+        },
+        {
+          "title": "Act 2: AI Data Lifecycle",
+          "href": "https://stephenprescott.github.io/data-central/ai-journey/",
+          "text": "The same row, with AI drafting each step and a named person deciding."
+        },
+        {
+          "title": "Act 3: Ontology",
+          "href": "https://stephenprescott.github.io/data-central/ontology-journey/",
+          "text": "The same row, linked to its patient, clinic and lab order, with its access rules attached."
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "title": "Execution Calendar",
+          "href": "https://stephenprescott.github.io/demos/execution-calendar/",
+          "text": "A time-block day planner that turns daily reviews into weekly and monthly recaps."
+        },
+        {
+          "title": "Task Execution",
+          "href": "https://stephenprescott.github.io/demos/task-execution/",
+          "text": "A two-week sprint board with daily check-ins and an end-of-sprint look back."
+        }
+      ]
+    }
+  ],
   "projectBlurbs": {
     "Task Execution": "A two-week sprint board with daily check-ins and an end-of-sprint look back.",
     "Execution Calendar": "A time-block day planner that turns daily reviews into weekly and monthly recaps.",

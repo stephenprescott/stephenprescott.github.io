@@ -95,6 +95,9 @@ ul { margin: 0; padding: 0; }
   background: #fff; border: 1px solid var(--rule); border-radius: 10px;
 }
 .side-list { list-style: none; display: grid; gap: 9px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.side-projects h3 { font: 600 12.5px/1.3 var(--sans); letter-spacing: -.005em; margin-bottom: 6px; }
+.side-projects .side-list + .side-list { margin-top: 9px; }
+.side-projects a { font-weight: 600; }
 .side-list strong { color: var(--ink); font-weight: 600; }
 
 /* Main */
@@ -194,6 +197,10 @@ ul { margin: 0; padding: 0; }
   .skills h3 { font-size: 8.5pt; margin-bottom: 3pt; }
   .skills .tag { font-size: 7.5pt; line-height: 1.25; margin: 0 2.5pt 2.5pt 0; padding: 1.5pt 5pt; border-radius: 6pt; }
   .side-list { font-size: 8pt; line-height: 1.35; gap: 4pt; }
+  .side-projects h3 { font-size: 8.5pt; margin-bottom: 3pt; }
+  .side-projects .side-list { gap: 6pt; }
+  .side-projects .side-list + .side-list { margin-top: 9pt; }
+  .side-projects a { text-decoration: underline; }
 
   .main section + section { margin-top: 12pt; }
   .sec-head { margin-bottom: 7pt; gap: 10pt; break-inside: avoid; break-after: avoid; }
