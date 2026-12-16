@@ -123,6 +123,7 @@ test('PDF page: the print design, out of the sitemap and not indexed', () => {
   assert.match(html, /@page \{ size: Letter; margin: 0\.45in 0\.5in; \}/);
   assert.match(html, /--accent: #1f3a5f;/);
   assert.equal((html.match(/<article class="role">/g) || []).length, resume.experience.length);
+  assert.doesNotMatch(html, /id="projects"|class="stats"/, 'no number strip or Selected projects (Stephen 2026-12-16)');
   assert.doesNotMatch(readFileSync(join(dir, 'sitemap.xml'), 'utf8'), /\/resume\/pdf\//);
 });
 

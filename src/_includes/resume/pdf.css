@@ -104,35 +104,11 @@ ul { margin: 0; padding: 0; }
 .sec-head::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 
 .summary p { margin: 0; font-size: 18px; line-height: 1.65; color: #1f2937; letter-spacing: -.005em; }
-.stats {
-  list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 28px;
-  border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); overflow: hidden;
-}
-.stats li { padding: 14px 16px; }
-.stats li + li { border-left: 1px solid var(--rule); }
-.stats b { display: block; font-size: 26px; line-height: 1.1; font-weight: 650; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.stats span { font-size: 13px; color: var(--muted); line-height: 1.35; display: block; margin-top: 5px; }
-
-.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.project {
-  background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 20px 22px;
-  box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 2px 8px rgba(17,24,39,.03);
-}
-.project.wide { grid-column: 1 / -1; }
-.project header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-.project h3 { font-size: 18px; letter-spacing: -.02em; }
-.project h3 a { color: var(--ink); text-decoration: none; }
-.project h3 a:hover { color: var(--accent); text-decoration: underline; }
-.project .meta { font-size: 12.5px; font-weight: 500; color: var(--steel); }
-.project .more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; text-decoration: none; }
-.project .more:hover { text-decoration: underline; }
-
 /* Bullets: a small accent square is the lead-in's left marker; lead-in in semibold ink, rest in body grey */
-.project ul, .role ul { list-style: none; display: grid; }
-.project ul { gap: 8px; font-size: 15px; }
+.role ul { list-style: none; display: grid; }
 .role ul { gap: 8px; font-size: 15.5px; }
-.project li, .role li, .earlier p { position: relative; padding-left: 18px; color: var(--body); }
-.project li::before, .role li::before, .earlier p::before {
+.role li, .earlier p { position: relative; padding-left: 18px; color: var(--body); }
+.role li::before, .earlier p::before {
   content: ""; position: absolute; left: 1px; top: .66em; width: 6px; height: 6px; border-radius: 1.5px; background: var(--accent);
 }
 /* Emphasis rule (3C): every bullet opens with a short lead-in, nothing else bold */
@@ -164,7 +140,6 @@ ul { margin: 0; padding: 0; }
   .layout { grid-template-columns: 1fr; gap: 40px; padding-top: 28px; }
   .sidebar { position: static; max-height: none; overflow: visible; }
   .side-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
-  .projects { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -175,12 +150,6 @@ ul { margin: 0; padding: 0; }
   .side-cols { display: block; }
   .jump { grid-template-columns: 1fr 1fr; column-gap: 12px; }
   .summary p { font-size: 16.5px; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  .stats li { padding: 12px 14px; }
-  .stats li + li { border-left: 0; }
-  .stats li:nth-child(even) { border-left: 1px solid var(--rule); }
-  .stats li:nth-child(n+3) { border-top: 1px solid var(--rule); }
-  .stats b { font-size: 22px; }
   .main section + section { margin-top: 44px; }
   .role-head { grid-template-columns: 1fr; }
   .role-head .org, .role-head .dates { text-align: left; }
@@ -190,58 +159,59 @@ ul { margin: 0; padding: 0; }
   .role ul { font-size: 15px; }
   .earlier li { grid-template-columns: 1fr; }
   .earlier .dates { text-align: left; }
-  .project { padding: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
   @page { size: Letter; margin: 0.45in 0.5in; }
-  /* Keep the navy bullet squares and the heading rules, which browsers drop from print by default. */
+  /* Keep the sidebar panel, navy bullet squares and heading rules, which browsers drop from print by default. */
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .site-nav, .site-footer, .btn-pdf, .jump-block, .project .more { display: none; }
-  body { padding: 0; font-size: 10pt; line-height: 1.36; }
+  .site-nav, .site-footer, .btn-pdf, .jump-block { display: none; }
+  body { padding: 0; font-size: 9.5pt; line-height: 1.4; }
   .wrap { max-width: none; padding: 0; }
-  /* One column: name and contact, then the main column, then skills/training/education. */
-  .layout { display: flex; flex-direction: column; padding: 0; gap: 0; }
-  .sidebar { display: contents; }
-  .sidebar > .eyebrow { display: none; }
-  .contact { padding-bottom: 8pt; border-bottom: 1px solid var(--rule-strong); margin-bottom: 9pt; }
-  .main { order: 1; }
-  .side-cols { order: 2; margin-top: 4pt; break-inside: avoid; }
-  .stats { display: none; }
-  .name { font-size: 22pt; }
-  .contact { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3pt 6pt; margin-top: 6pt; font-size: 8.75pt; }
-  .contact li { gap: 3pt; }
-  .contact svg { width: 12px; height: 12px; }
-  .headline { margin-top: 5pt; line-height: 1.36; }
-  .side-cols { display: grid; grid-template-columns: 1.6fr 1fr; gap: 0 20pt; }
-  .side-block { margin-top: 7pt; padding-top: 6pt; }
-  .side-block .eyebrow { margin-bottom: 5pt; }
-  .skills { gap: 3.5pt; }
-  /* Skills print as plain " · " lists instead of pills. */
-  .skills p { font-size: 8.5pt; line-height: 1.32; color: var(--body); }
-  .skills .tag { display: inline; padding: 0; margin: 0; border: 0; background: none; font-size: 8.5pt; }
-  .skills h3 { margin-bottom: 1pt; font-size: 9pt; }
-  .side-list { font-size: 8.5pt; line-height: 1.32; gap: 3.5pt; }
-  .main section + section { margin-top: 10pt; }
-  .sec-head { margin-bottom: 5pt; }
-  .sec-head h2 { font-size: 13pt; }
-  .summary p { font-size: 10pt; line-height: 1.4; }
-  .stats { margin-top: 10pt; }
-  .stats li { padding: 6pt 9pt; }
-  .stats b { font-size: 15pt; }
-  .stats span { font-size: 8pt; margin-top: 2pt; }
-  .project { box-shadow: none; padding: 7pt 10pt; }
-  .project header { margin-bottom: 4pt; }
-  .project ul, .role ul { gap: 2.5pt; font-size: 9.5pt; }
-  .role { padding: 0 0 7pt; }
-  .role + .role { padding-top: 7pt; }
-  .role-head { row-gap: 1pt; margin-bottom: 3pt; break-after: avoid; }
-  .role, .role li, .project, .sec-head { break-inside: avoid; }
-  .sec-head { break-after: avoid; }
-  .role-head h3 { font-size: 11pt; }
-  .earlier { gap: 6pt; }
-  .earlier li { break-inside: avoid; }
-  .earlier p { font-size: 9.5pt; margin-top: 2pt; }
   a { text-decoration: none; }
+
+  /* The sidebar panel runs down the left of all three pages (10.1in of content each): contact and skills,
+     then the rest of the skills, then training and education. */
+  .layout { display: block; padding: 0; }
+  .sidebar { position: static; float: left; width: 2.3in; height: 30.25in; max-height: none; overflow: visible; margin: 0; padding: 14pt 13pt; border-radius: 8pt; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .main { margin-left: 2.58in; }
+  .sidebar .eyebrow { font-size: 7.5pt; margin-bottom: 5pt; }
+  .name { font-size: 21pt; }
+  .headline { margin-top: 6pt; font-size: 9pt; line-height: 1.4; }
+  .headline strong { font-size: 10.5pt; }
+  .contact { margin-top: 10pt; gap: 4pt; font-size: 8.5pt; line-height: 1.35; }
+  .contact li { gap: 6pt; }
+  .contact svg { width: 10pt; height: 10pt; }
+  .side-cols { display: block; }
+  .side-block { margin-top: 10pt; padding-top: 9pt; }
+  .skills { display: block; }
+  .skills > div { break-inside: avoid; }
+  .skills > div + div { margin-top: 5pt; }
+  .skills > div:nth-child(4), .side-cols > div { break-before: page; }
+  .skills > div:nth-child(4) { margin-top: 0; }
+  .side-cols > div > .side-block:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+  .skills h3 { font-size: 8.5pt; margin-bottom: 3pt; }
+  .skills .tag { font-size: 7.5pt; line-height: 1.25; margin: 0 2.5pt 2.5pt 0; padding: 1.5pt 5pt; border-radius: 6pt; }
+  .side-list { font-size: 8pt; line-height: 1.35; gap: 4pt; }
+
+  .main section + section { margin-top: 12pt; }
+  .sec-head { margin-bottom: 7pt; gap: 10pt; break-inside: avoid; break-after: avoid; }
+  .sec-head h2 { font-size: 14pt; }
+  .summary p { display: flow-root; font-size: 10.5pt; line-height: 1.5; }
+  .role { padding: 0 0 9pt; }
+  .role + .role { border-top: 0; padding-top: 0; }
+  .role + .role .role-head { border-top: 1px solid var(--rule); padding-top: 9pt; }
+  .role-head { gap: 1pt 14pt; margin-bottom: 5pt; break-inside: avoid; break-after: avoid; }
+  .role-head h3 { font-size: 11.5pt; }
+  .role-head .org { font-size: 10pt; }
+  .role-head .where, .role-head .dates { font-size: 9pt; }
+  .role ul, .earlier { display: block; font-size: 9.5pt; }
+  .role li { display: flow-root; break-inside: avoid; }
+  .role li + li { margin-top: 3.5pt; }
+  .earlier li { break-inside: avoid; }
+  .earlier li + li { margin-top: 9pt; }
+  .earlier h3 { font-size: 10.5pt; }
+  .earlier .org, .earlier .dates { font-size: 9pt; }
+  .earlier p { font-size: 9.5pt; margin-top: 2pt; }
 }

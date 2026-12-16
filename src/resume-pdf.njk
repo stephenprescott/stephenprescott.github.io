@@ -50,7 +50,6 @@ eleventyExcludeFromCollections: true
       <p class="eyebrow">Jump to</p>
       <ul class="jump">
         <li><a href="#summary">Summary</a></li>
-        <li><a href="#projects">Selected projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#earlier">Earlier career</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -91,28 +90,6 @@ eleventyExcludeFromCollections: true
     <section class="summary" id="summary" aria-labelledby="summary-h">
       <div class="sec-head"><h2 id="summary-h">Summary</h2></div>
       <p>{{ resume.summary }}</p>
-      <ul class="stats" aria-label="Highlights">
-        {% for s in resume.stats %}<li><b>{{ s.value }}</b><span>{{ s.label }}</span></li>
-        {% endfor %}
-      </ul>
-    </section>
-
-    <section id="projects" aria-labelledby="projects-h">
-      <div class="sec-head"><h2 id="projects-h">Selected projects</h2></div>
-      <div class="projects">
-        {% for p in resume.projects %}<article class="project{% if resume.projects.length == 1 %} wide{% endif %}">
-          <header>
-            <h3><a href="{{ p.href }}">{{ p.title }}</a></h3>
-            <span class="meta">{{ p.meta }}</span>
-          </header>
-          <ul>
-            {% for b in p.bullets %}<li><b class="lead">{{ b.lead }}</b> {{ b.text }}</li>
-            {% endfor %}
-          </ul>
-          <a class="more" href="{{ p.href }}">View project →</a>
-        </article>
-        {% endfor %}
-      </div>
     </section>
 
     <section id="experience" aria-labelledby="exp-h">
