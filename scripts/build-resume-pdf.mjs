@@ -14,7 +14,8 @@ let server;
 let browser;
 try {
   server = await serve(resolve(siteDir));
-  browser = await chromium.launch();
+  // Linux Chromium (the deploy) otherwise rounds letter widths to whole pixels, which spaces the text unevenly.
+  browser = await chromium.launch({ args: ['--font-render-hinting=none'] });
   const page = await browser.newPage();
   const res = await page.goto(`${server.url}/resume/pdf/`, { waitUntil: 'networkidle' });
   if (!res || !res.ok()) throw new Error(`/resume/pdf/ returned HTTP ${res ? res.status() : 'no response'}`);

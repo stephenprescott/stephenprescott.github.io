@@ -170,7 +170,7 @@ ul { margin: 0; padding: 0; }
   /* Keep the sidebar panel, navy bullet squares and heading rules, which browsers drop from print by default. */
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .site-nav, .site-footer, .btn-pdf, .jump-block { display: none; }
-  body { padding: 0; font-size: 9.5pt; line-height: 1.4; }
+  body { padding: 0; font-size: 9.5pt; line-height: 1.4; text-rendering: geometricPrecision; }
   .wrap { max-width: none; padding: 0; }
   a { text-decoration: none; }
 
